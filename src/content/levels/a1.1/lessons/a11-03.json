@@ -1,0 +1,449 @@
+{
+  "id": "a11-03",
+  "title": "Zahlen 0–100",
+  "subtitle": {
+    "en": "Numbers & age",
+    "ar": "الأعداد والعمر"
+  },
+  "goal": {
+    "en": "I can count to 100 and say my age and phone number.",
+    "ar": "أستطيع العدّ حتى 100 وقول عمري ورقم هاتفي."
+  },
+  "bookRef": "Q1–Q2 (p. 103–104)",
+  "words": [
+    {
+      "de": "null",
+      "en": "0",
+      "ar": "صفر",
+      "visual": {
+        "kind": "digits",
+        "value": "0"
+      }
+    },
+    {
+      "de": "eins",
+      "en": "1",
+      "ar": "واحد",
+      "visual": {
+        "kind": "digits",
+        "value": "1"
+      }
+    },
+    {
+      "de": "zwei",
+      "en": "2",
+      "ar": "اثنان",
+      "visual": {
+        "kind": "digits",
+        "value": "2"
+      }
+    },
+    {
+      "de": "drei",
+      "en": "3",
+      "ar": "ثلاثة",
+      "visual": {
+        "kind": "digits",
+        "value": "3"
+      }
+    },
+    {
+      "de": "vier",
+      "en": "4",
+      "ar": "أربعة",
+      "visual": {
+        "kind": "digits",
+        "value": "4"
+      }
+    },
+    {
+      "de": "fünf",
+      "en": "5",
+      "ar": "خمسة",
+      "visual": {
+        "kind": "digits",
+        "value": "5"
+      }
+    },
+    {
+      "de": "sechs",
+      "en": "6",
+      "ar": "ستة",
+      "visual": {
+        "kind": "digits",
+        "value": "6"
+      }
+    },
+    {
+      "de": "sieben",
+      "en": "7",
+      "ar": "سبعة",
+      "visual": {
+        "kind": "digits",
+        "value": "7"
+      }
+    },
+    {
+      "de": "acht",
+      "en": "8",
+      "ar": "ثمانية",
+      "visual": {
+        "kind": "digits",
+        "value": "8"
+      }
+    },
+    {
+      "de": "neun",
+      "en": "9",
+      "ar": "تسعة",
+      "visual": {
+        "kind": "digits",
+        "value": "9"
+      }
+    },
+    {
+      "de": "zehn",
+      "en": "10",
+      "ar": "عشرة",
+      "visual": {
+        "kind": "digits",
+        "value": "10"
+      }
+    },
+    {
+      "de": "elf",
+      "en": "11",
+      "ar": "أحد عشر",
+      "visual": {
+        "kind": "digits",
+        "value": "11"
+      }
+    },
+    {
+      "de": "zwölf",
+      "en": "12",
+      "ar": "اثنا عشر",
+      "visual": {
+        "kind": "digits",
+        "value": "12"
+      }
+    },
+    {
+      "de": "sechzehn",
+      "en": "16",
+      "ar": "ستة عشر",
+      "visual": {
+        "kind": "digits",
+        "value": "16"
+      }
+    },
+    {
+      "de": "siebzehn",
+      "en": "17",
+      "ar": "سبعة عشر",
+      "visual": {
+        "kind": "digits",
+        "value": "17"
+      }
+    },
+    {
+      "de": "zwanzig",
+      "en": "20",
+      "ar": "عشرون",
+      "visual": {
+        "kind": "digits",
+        "value": "20"
+      }
+    },
+    {
+      "de": "dreißig",
+      "en": "30",
+      "ar": "ثلاثون",
+      "visual": {
+        "kind": "digits",
+        "value": "30"
+      }
+    },
+    {
+      "de": "hundert",
+      "en": "100",
+      "ar": "مئة",
+      "visual": {
+        "kind": "digits",
+        "value": "100"
+      }
+    },
+    {
+      "de": "alt",
+      "en": "old",
+      "ar": "عُمر / كبير السن"
+    },
+    {
+      "de": "das Jahr",
+      "en": "year",
+      "ar": "السنة"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wie alt bist du?",
+      "en": "How old are you? (informal)",
+      "ar": "كم عمرك؟ (غير رسمي)"
+    },
+    {
+      "de": "Wie alt sind Sie?",
+      "en": "How old are you? (formal)",
+      "ar": "كم عمرك؟ (رسمي)"
+    },
+    {
+      "de": "Ich bin fünfundzwanzig Jahre alt.",
+      "en": "I am 25 years old.",
+      "ar": "عمري خمسة وعشرون عامًا."
+    },
+    {
+      "de": "Wie ist deine Telefonnummer?",
+      "en": "What is your phone number?",
+      "ar": "ما رقم هاتفك؟"
+    },
+    {
+      "de": "Meine Nummer ist null, fünf, fünf, zwei …",
+      "en": "My number is 0, 5, 5, 2 …",
+      "ar": "رقمي هو 0، 5، 5، 2 …"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "21–99: like Arabic!",
+        "ar": "من 21 إلى 99: مثل العربية تمامًا!"
+      },
+      "body": {
+        "en": "After 20, German says the small number first, then „und“, then the tens — exactly like Arabic „واحد وعشرون“. Write it as one word.",
+        "ar": "بعد العشرين تقول الألمانية الرقم الصغير أولًا، ثم «und» (و)، ثم العشرات — تمامًا مثل «واحد وعشرون» بالعربية. وتُكتب ككلمة واحدة."
+      },
+      "table": {
+        "rows": [
+          [
+            "Number",
+            "German",
+            "Pattern"
+          ],
+          [
+            "21",
+            "einundzwanzig",
+            "1 + und + 20"
+          ],
+          [
+            "25",
+            "fünfundzwanzig",
+            "5 + und + 20"
+          ],
+          [
+            "48",
+            "achtundvierzig",
+            "8 + und + 40"
+          ],
+          [
+            "99",
+            "neunundneunzig",
+            "9 + und + 90"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "13–19 and the tens",
+        "ar": "من 13 إلى 19 والعشرات"
+      },
+      "body": {
+        "en": "13–19 = number + zehn: dreizehn, vierzehn … Tens end in -zig: vierzig, fünfzig. Watch out: sechzehn, siebzehn (letters dropped) and dreißig (ß, not z).",
+        "ar": "من 13 إلى 19 = الرقم + zehn: ‏dreizehn، vierzehn … والعشرات تنتهي بـ ‎-zig‎: ‏vierzig، fünfzig. انتبه: sechzehn و siebzehn (حُذفت حروف) و dreißig (بحرف ß وليس z)."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "25 = ?",
+      "options": [
+        "zwanzigfünf",
+        "fünfundzwanzig",
+        "fünfzwanzig"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Small number + und + tens: fünf-und-zwanzig.",
+        "ar": "الرقم الصغير + und + العشرات: ‏fünf-und-zwanzig."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "30 = ___",
+      "accept": [
+        "dreißig",
+        "dreissig"
+      ],
+      "explain": {
+        "en": "30 is dreißig — with ß, the only ten that doesn't end in -zig.",
+        "ar": "30 هي dreißig — بحرف ß، وهي العشرة الوحيدة التي لا تنتهي بـ ‎-zig‎."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "siebzehn",
+      "options": [
+        "17",
+        "70",
+        "7"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "-zehn = teen (13–19). -zig = tens (20–90).",
+        "ar": "‎-zehn‎ للأعداد 13–19، و ‎-zig‎ للعشرات 20–90."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "achtundvierzig",
+      "options": [
+        "84",
+        "48",
+        "40"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "acht-und-vierzig = 8 and 40 = 48. The first number you hear is the last digit.",
+        "ar": "acht-und-vierzig = ثمانية وأربعون = 48. الرقم الأول الذي تسمعه هو آحاد العدد."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "bin",
+        "zwanzig",
+        "Jahre",
+        "alt",
+        "."
+      ],
+      "translation": {
+        "en": "I am 20 years old.",
+        "ar": "عمري عشرون عامًا."
+      },
+      "explain": {
+        "en": "Ich bin + number + Jahre alt.",
+        "ar": "Ich bin + العدد + Jahre alt."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "„Wie alt bist du?“ asks about your …",
+        "ar": "«Wie alt bist du?» سؤال عن …"
+      },
+      "options": [
+        {
+          "en": "name",
+          "ar": "الاسم"
+        },
+        {
+          "en": "age",
+          "ar": "العمر"
+        },
+        {
+          "en": "phone number",
+          "ar": "رقم الهاتف"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "alt = old. Wie alt = how old.",
+        "ar": "alt = عمر/كبير. ‏Wie alt = كم العمر."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "zwölf",
+          "en": "12",
+          "ar": "12"
+        },
+        {
+          "de": "sechzehn",
+          "en": "16",
+          "ar": "16"
+        },
+        {
+          "de": "sechzig",
+          "en": "60",
+          "ar": "60"
+        },
+        {
+          "de": "hundert",
+          "en": "100",
+          "ar": "100"
+        },
+        {
+          "de": "elf",
+          "en": "11",
+          "ar": "11"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "47 = ___",
+      "accept": [
+        "siebenundvierzig"
+      ],
+      "explain": {
+        "en": "7 + und + 40: sieben-und-vierzig.",
+        "ar": "7 + und + 40: ‏sieben-und-vierzig."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "73 = ___",
+      "accept": [
+        "dreiundsiebzig"
+      ],
+      "explain": {
+        "en": "3 + und + 70: drei-und-siebzig. (siebzig, not siebenzig)",
+        "ar": "3 + und + 70: ‏drei-und-siebzig. (siebzig وليس siebenzig)"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "zweiunddreißig = ?",
+      "options": [
+        "23",
+        "32",
+        "320"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "zwei (2) und dreißig (30) = 32.",
+        "ar": "zwei (2) und dreißig (30) = 32."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "einundneunzig",
+      "options": [
+        "19",
+        "91",
+        "99"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ein-und-neunzig = 1 and 90 = 91.",
+        "ar": "ein-und-neunzig = واحد وتسعون = 91."
+      }
+    }
+  ]
+}

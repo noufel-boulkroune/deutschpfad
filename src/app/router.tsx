@@ -1,0 +1,48 @@
+/**
+ * Routes. Hash URLs (#/lesson/a11-02/words) work on any static host with no
+ * server config and keep old bookmarks working. Pages load on demand.
+ */
+import { createHashRouter, Link, useRouteError } from "react-router";
+import { Layout } from "./Layout";
+import { HomePage } from "../features/home/HomePage";
+import { useT } from "../shared/i18n";
+
+const lazy = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) => async () => ({ Component: (await load())[name] });
+
+function ErrorPage() {
+  const t = useT();
+  const err = useRouteError();
+  console.error(err);
+  return <div className="card empty"><p>{t.notFound}</p><Link className="btn" to="/">{t.home}</Link></div>;
+}
+
+export const router = createHashRouter([
+  {
+    path: "/",
+    element: <Layout />,
+    errorElement: <ErrorPage />,
+    // Shown for a moment while the first page's code loads (deep links like #/lesson/…).
+    hydrateFallbackElement: <div className="pageload" aria-busy="true" />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: "course", lazy: lazy(() => import("../features/course/CoursePage"), "CoursePage") },
+      { path: "lesson/:id/:step?", lazy: lazy(() => import("../features/lesson/LessonPage"), "LessonPage") },
+      { path: "practice", lazy: lazy(() => import("../features/practice/PracticePage"), "PracticePage") },
+      { path: "review", lazy: lazy(() => import("../features/practice/PracticePage"), "PracticePage") },
+      { path: "session/:unit", lazy: lazy(() => import("../features/session/ClassSessionPage"), "ClassSessionPage") },
+      { path: "videos", lazy: lazy(() => import("../features/videos/VideosPage"), "VideosPage") },
+      { path: "words", lazy: lazy(() => import("../features/words/WordsPage"), "WordsPage") },
+      { path: "journey", lazy: lazy(() => import("../features/journey/JourneyPage"), "JourneyPage") },
+      { path: "more", lazy: lazy(() => import("../features/more/MorePage"), "MorePage") },
+      { path: "settings", lazy: lazy(() => import("../features/settings/SettingsPage"), "SettingsPage") },
+      { path: "class/:unit", lazy: lazy(() => import("../features/class/ClassPage"), "ClassPage") },
+      { path: "tutor", lazy: lazy(() => import("../features/tutor/TutorPage"), "TutorPage") },
+      // German audio QA (roadmap 2.5): dev server and the owner's private build only.
+      ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1"
+        ? [{ path: "dev/audio-check", lazy: lazy(() => import("../features/dev/AudioCheckPage"), "AudioCheckPage") }]
+        : []),
+      { path: "home", element: <HomePage /> },
+      { path: "*", element: <ErrorPage /> },
+    ],
+  },
+]);

@@ -1,0 +1,268 @@
+{
+  "id": "a11-15",
+  "title": "nicht oder kein?",
+  "subtitle": {
+    "en": "Saying no: negation",
+    "ar": "النفي"
+  },
+  "goal": {
+    "en": "I can say what I don't have and don't do.",
+    "ar": "أستطيع أن أقول ما لا أملكه وما لا أفعله."
+  },
+  "bookRef": "N4 (p. 97)",
+  "words": [
+    {
+      "de": "nein",
+      "en": "no",
+      "ar": "لا"
+    },
+    {
+      "de": "nicht",
+      "en": "not",
+      "ar": "لا / ليس"
+    },
+    {
+      "de": "kein / keine",
+      "en": "no / not a",
+      "ar": "لا … أيّ"
+    },
+    {
+      "de": "leider",
+      "en": "unfortunately",
+      "ar": "للأسف"
+    },
+    {
+      "de": "auch nicht",
+      "en": "not … either",
+      "ar": "ولا … أيضًا"
+    },
+    {
+      "de": "das Auto",
+      "en": "car",
+      "ar": "السيارة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚗"
+      }
+    },
+    {
+      "de": "die Kinder",
+      "en": "children",
+      "ar": "الأطفال"
+    },
+    {
+      "de": "die Zeit",
+      "en": "time",
+      "ar": "الوقت"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe kein Auto.",
+      "en": "I don't have a car.",
+      "ar": "ليس لديّ سيارة."
+    },
+    {
+      "de": "Ich habe leider keine Zeit.",
+      "en": "Unfortunately I don't have time.",
+      "ar": "للأسف ليس لديّ وقت."
+    },
+    {
+      "de": "Er hat keine Kinder.",
+      "en": "He has no children.",
+      "ar": "ليس لديه أطفال."
+    },
+    {
+      "de": "Ich bin nicht verheiratet.",
+      "en": "I am not married.",
+      "ar": "لست متزوّجًا."
+    },
+    {
+      "de": "Ich wohne nicht in Berlin.",
+      "en": "I don't live in Berlin.",
+      "ar": "لا أسكن في برلين."
+    },
+    {
+      "de": "Ich trinke keinen Kaffee.",
+      "en": "I don't drink coffee.",
+      "ar": "لا أشرب القهوة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "kein = for nouns with ein/eine or no article",
+        "ar": "kein = مع الأسماء التي تأخذ ein/eine أو بدون أداة"
+      },
+      "body": {
+        "en": "If you could say ein/eine — or there's no article — use kein. Just add k!",
+        "ar": "إذا كان بإمكانك قول ein/eine — أو لا توجد أداة — استعمل kein. فقط أضف k!"
+      },
+      "table": {
+        "rows": [
+          [
+            "Positive",
+            "Negative"
+          ],
+          [
+            "ein Auto",
+            "kein Auto"
+          ],
+          [
+            "eine Wohnung",
+            "keine Wohnung"
+          ],
+          [
+            "einen Kaffee",
+            "keinen Kaffee"
+          ],
+          [
+            "Kinder (plural)",
+            "keine Kinder"
+          ],
+          [
+            "Zeit (no article)",
+            "keine Zeit"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "nicht = for everything else",
+        "ar": "nicht = لكل ما عدا ذلك"
+      },
+      "body": {
+        "en": "Use nicht with verbs, adjectives, places and names: Ich komme nicht. Das ist nicht gut. Das ist nicht Sara.",
+        "ar": "استعمل nicht مع الأفعال والصفات والأماكن والأسماء: ‏Ich komme nicht. ‏Das ist nicht gut. ‏Das ist nicht Sara."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Ich habe ___ Auto.",
+      "options": [
+        "nicht",
+        "kein",
+        "keine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ein Auto → kein Auto.",
+        "ar": "ein Auto ← kein Auto."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das Essen ist ___ gut.",
+      "options": [
+        "kein",
+        "keine",
+        "nicht"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "gut is an adjective → nicht.",
+        "ar": "gut صفة ← nicht."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wir haben ___ Kinder.",
+      "options": [
+        "keine",
+        "kein",
+        "nicht"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Plural → keine.",
+        "ar": "الجمع ← keine."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich habe leider ___ Zeit.",
+      "accept": [
+        "keine"
+      ],
+      "explain": {
+        "en": "die Zeit (no article here) → keine Zeit.",
+        "ar": "die Zeit (دون أداة هنا) ← keine Zeit."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich wohne ___ in Oran.",
+      "accept": [
+        "nicht"
+      ],
+      "explain": {
+        "en": "Negating a place → nicht.",
+        "ar": "نفي مكان ← nicht."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "bin",
+        "nicht",
+        "verheiratet",
+        "."
+      ],
+      "translation": {
+        "en": "I am not married.",
+        "ar": "لست متزوّجًا."
+      },
+      "explain": {
+        "en": "nicht goes before the adjective.",
+        "ar": "nicht تأتي قبل الصفة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich trinke ___ Kaffee.",
+      "options": [
+        "kein",
+        "keinen",
+        "nicht"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "einen Kaffee → keinen Kaffee.",
+        "ar": "einen Kaffee ← keinen Kaffee."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Anna hat ___ Hunger, aber sie hat Durst.",
+      "accept": [
+        "keinen"
+      ],
+      "explain": {
+        "en": "der Hunger → keinen Hunger (like einen → keinen).",
+        "ar": "der Hunger ← keinen Hunger (مثل einen ← keinen)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das Essen ist ___ schlecht, sondern sehr lecker.",
+      "options": [
+        "kein",
+        "nicht",
+        "keine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "schlecht is an adjective → nicht.",
+        "ar": "schlecht صفة ← nicht."
+      }
+    }
+  ]
+}

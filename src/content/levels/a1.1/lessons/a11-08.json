@@ -1,0 +1,279 @@
+{
+  "id": "a11-08",
+  "title": "Berufe",
+  "subtitle": {
+    "en": "Jobs",
+    "ar": "المهن"
+  },
+  "goal": {
+    "en": "I can say what I do for a living.",
+    "ar": "أستطيع أن أقول ما هي مهنتي."
+  },
+  "bookRef": "H7–H9 (p. 66–67)",
+  "words": [
+    {
+      "de": "der Beruf",
+      "en": "job / profession",
+      "ar": "المهنة"
+    },
+    {
+      "de": "der Lehrer / die Lehrerin",
+      "en": "teacher",
+      "ar": "المعلّم / المعلّمة"
+    },
+    {
+      "de": "der Arzt / die Ärztin",
+      "en": "doctor",
+      "ar": "الطبيب / الطبيبة"
+    },
+    {
+      "de": "der Student / die Studentin",
+      "en": "student (university)",
+      "ar": "الطالب / الطالبة"
+    },
+    {
+      "de": "der Ingenieur / die Ingenieurin",
+      "en": "engineer",
+      "ar": "المهندس / المهندسة"
+    },
+    {
+      "de": "der Entwickler / die Entwicklerin",
+      "en": "developer",
+      "ar": "المطوّر / المطوّرة"
+    },
+    {
+      "de": "der Verkäufer / die Verkäuferin",
+      "en": "salesperson",
+      "ar": "البائع / البائعة"
+    },
+    {
+      "de": "der Kellner / die Kellnerin",
+      "en": "waiter / waitress",
+      "ar": "النادل / النادلة"
+    },
+    {
+      "de": "der Koch / die Köchin",
+      "en": "cook",
+      "ar": "الطبّاخ / الطبّاخة"
+    },
+    {
+      "de": "der Mechaniker / die Mechanikerin",
+      "en": "mechanic",
+      "ar": "الميكانيكي / الميكانيكية"
+    },
+    {
+      "de": "arbeiten als",
+      "en": "to work as",
+      "ar": "يعمل كـ"
+    },
+    {
+      "de": "arbeitslos",
+      "en": "unemployed",
+      "ar": "عاطل عن العمل"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Was bist du von Beruf?",
+      "en": "What do you do? (informal)",
+      "ar": "ما مهنتك؟ (غير رسمي)"
+    },
+    {
+      "de": "Was machen Sie beruflich?",
+      "en": "What do you do? (formal)",
+      "ar": "ما عملك؟ (رسمي)"
+    },
+    {
+      "de": "Ich bin Ingenieur.",
+      "en": "I am an engineer.",
+      "ar": "أنا مهندس."
+    },
+    {
+      "de": "Ich arbeite als Entwickler.",
+      "en": "I work as a developer.",
+      "ar": "أعمل كمطوّر."
+    },
+    {
+      "de": "Meine Mutter ist Ärztin.",
+      "en": "My mother is a doctor.",
+      "ar": "أمّي طبيبة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Female form: add -in",
+        "ar": "المؤنث: أضف ‎-in‎"
+      },
+      "body": {
+        "en": "Most jobs: der … → die …in. Some also get an umlaut: Arzt → Ärztin, Koch → Köchin.",
+        "ar": "معظم المهن: der … ← die …in. وبعضها يأخذ أيضًا نقطتين: Arzt ← Ärztin، Koch ← Köchin."
+      },
+      "table": {
+        "rows": [
+          [
+            "Man",
+            "Woman"
+          ],
+          [
+            "der Lehrer",
+            "die Lehrerin"
+          ],
+          [
+            "der Student",
+            "die Studentin"
+          ],
+          [
+            "der Arzt",
+            "die Ärztin"
+          ],
+          [
+            "der Koch",
+            "die Köchin"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "No 'a' before the job",
+        "ar": "لا أداة قبل المهنة"
+      },
+      "body": {
+        "en": "German says „Ich bin Lehrer“ — not „Ich bin ein Lehrer“.",
+        "ar": "نقول بالألمانية «Ich bin Lehrer» — وليس «Ich bin ein Lehrer»."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "fill",
+      "prompt": "der Lehrer → die ___",
+      "accept": [
+        "Lehrerin"
+      ],
+      "explain": {
+        "en": "Add -in for the female form.",
+        "ar": "أضف ‎-in‎ للمؤنث."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "der Arzt → die ___",
+      "accept": [
+        "Ärztin",
+        "Aerztin"
+      ],
+      "explain": {
+        "en": "Arzt gets an umlaut: Ärztin.",
+        "ar": "Arzt تأخذ نقطتين: Ärztin."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which is correct?",
+        "ar": "أيّها صحيح؟"
+      },
+      "options": [
+        "Ich bin ein Student.",
+        "Ich bin Student.",
+        "Ich bin der Student."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "No article before a job: Ich bin Student.",
+        "ar": "لا أداة قبل المهنة: Ich bin Student."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "arbeite",
+        "als",
+        "Entwickler",
+        "."
+      ],
+      "translation": {
+        "en": "I work as a developer.",
+        "ar": "أعمل كمطوّر."
+      },
+      "explain": {
+        "en": "arbeiten als + job (no article).",
+        "ar": "arbeiten als + المهنة (دون أداة)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Was ___ Sie beruflich?",
+      "options": [
+        "macht",
+        "machen",
+        "machst"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Sie (formal) → -en: Sie machen.",
+        "ar": "Sie (رسمي) ← ‎-en‎: ‏Sie machen."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "die Ärztin",
+          "en": "doctor",
+          "ar": "طبيبة"
+        },
+        {
+          "de": "der Kellner",
+          "en": "waiter",
+          "ar": "نادل"
+        },
+        {
+          "de": "die Köchin",
+          "en": "cook",
+          "ar": "طبّاخة"
+        },
+        {
+          "de": "der Verkäufer",
+          "en": "salesperson",
+          "ar": "بائع"
+        },
+        {
+          "de": "der Ingenieur",
+          "en": "engineer",
+          "ar": "مهندس"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "der Ingenieur → die ___",
+      "accept": [
+        "Ingenieurin"
+      ],
+      "explain": {
+        "en": "Add -in.",
+        "ar": "أضف ‎-in‎."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "der Verkäufer → die ___",
+      "accept": [
+        "Verkäuferin",
+        "Verkaeuferin"
+      ],
+      "explain": {
+        "en": "Verkäufer + in.",
+        "ar": "Verkäufer + in."
+      }
+    }
+  ]
+}

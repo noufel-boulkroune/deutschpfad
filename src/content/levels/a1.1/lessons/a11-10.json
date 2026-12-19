@@ -1,0 +1,325 @@
+{
+  "id": "a11-10",
+  "title": "Im Café",
+  "subtitle": {
+    "en": "Ordering drinks",
+    "ar": "طلب المشروبات"
+  },
+  "goal": {
+    "en": "I can order a drink and something to eat in a café.",
+    "ar": "أستطيع طلب مشروب وشيء للأكل في مقهى."
+  },
+  "bookRef": "F3 (p. 47)",
+  "words": [
+    {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "ar": "القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "der Tee",
+      "en": "tea",
+      "ar": "الشاي",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍵"
+      }
+    },
+    {
+      "de": "das Wasser",
+      "en": "water",
+      "ar": "الماء",
+      "visual": {
+        "kind": "emoji",
+        "value": "💧"
+      }
+    },
+    {
+      "de": "der Orangensaft",
+      "en": "orange juice",
+      "ar": "عصير البرتقال"
+    },
+    {
+      "de": "die Milch",
+      "en": "milk",
+      "ar": "الحليب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥛"
+      }
+    },
+    {
+      "de": "der Zucker",
+      "en": "sugar",
+      "ar": "السكر"
+    },
+    {
+      "de": "mit",
+      "en": "with",
+      "ar": "مع"
+    },
+    {
+      "de": "ohne",
+      "en": "without",
+      "ar": "بدون"
+    },
+    {
+      "de": "viel",
+      "en": "a lot",
+      "ar": "كثير"
+    },
+    {
+      "de": "wenig",
+      "en": "a little",
+      "ar": "قليل"
+    },
+    {
+      "de": "der Kuchen",
+      "en": "cake",
+      "ar": "الكعكة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍰"
+      }
+    },
+    {
+      "de": "das Glas",
+      "en": "glass",
+      "ar": "الكأس"
+    },
+    {
+      "de": "die Flasche",
+      "en": "bottle",
+      "ar": "القارورة"
+    },
+    {
+      "de": "möchten",
+      "en": "would like",
+      "ar": "يرغب في"
+    },
+    {
+      "de": "nehmen",
+      "en": "to take",
+      "ar": "يأخذ"
+    },
+    {
+      "de": "trinken",
+      "en": "to drink",
+      "ar": "يشرب"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Was möchten Sie trinken?",
+      "en": "What would you like to drink?",
+      "ar": "ماذا تريد أن تشرب؟"
+    },
+    {
+      "de": "Ich hätte gern einen Kaffee mit Milch.",
+      "en": "I'd like a coffee with milk.",
+      "ar": "أريد قهوة بالحليب من فضلك."
+    },
+    {
+      "de": "Ich nehme einen Tee ohne Zucker.",
+      "en": "I'll have a tea without sugar.",
+      "ar": "سآخذ شايًا بدون سكر."
+    },
+    {
+      "de": "Ein Glas Wasser, bitte.",
+      "en": "A glass of water, please.",
+      "ar": "كأس ماء من فضلك."
+    },
+    {
+      "de": "Möchten Sie auch etwas essen?",
+      "en": "Would you also like something to eat?",
+      "ar": "هل تريد أن تأكل شيئًا أيضًا؟"
+    },
+    {
+      "de": "Zahlen, bitte!",
+      "en": "The bill, please!",
+      "ar": "الحساب من فضلك!"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Three polite ways to order",
+        "ar": "ثلاث طرق مهذّبة للطلب"
+      },
+      "body": {
+        "en": "Ich möchte … / Ich nehme … / Ich hätte gern … — all are polite. „Ich hätte gern“ is the most polite.",
+        "ar": "Ich möchte … / Ich nehme … / Ich hätte gern … — كلها مهذّبة. و«Ich hätte gern» هي الأكثر تهذيبًا."
+      }
+    },
+    {
+      "heading": {
+        "en": "When you order: der → einen",
+        "ar": "عند الطلب: der ← einen"
+      },
+      "body": {
+        "en": "After möchte / nehme / hätte gern, der-words use einen. die and das don't change.",
+        "ar": "بعد möchte / nehme / hätte gern تأخذ كلمات der الأداة einen. أما die و das فلا تتغيّر."
+      },
+      "table": {
+        "rows": [
+          [
+            "Noun",
+            "I'd like …"
+          ],
+          [
+            "der Kaffee",
+            "einen Kaffee"
+          ],
+          [
+            "der Tee",
+            "einen Tee"
+          ],
+          [
+            "die Cola",
+            "eine Cola"
+          ],
+          [
+            "das Wasser",
+            "ein Wasser"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Ich hätte gern ___ Tee.",
+      "options": [
+        "ein",
+        "eine",
+        "einen"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "der Tee → when ordering: einen Tee.",
+        "ar": "der Tee ← عند الطلب: einen Tee."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich nehme ___ Wasser.",
+      "options": [
+        "ein",
+        "einen",
+        "eine"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "das Wasser → ein Wasser (das doesn't change).",
+        "ar": "das Wasser ← ein Wasser (das لا تتغيّر)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Kaffee ___ Zucker, bitte. (without)",
+        "ar": "Kaffee ___ Zucker, bitte. (بدون)"
+      },
+      "accept": [
+        "ohne"
+      ],
+      "explain": {
+        "en": "ohne = without, mit = with.",
+        "ar": "ohne = بدون، mit = مع."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Was",
+        "möchten",
+        "Sie",
+        "trinken",
+        "?"
+      ],
+      "translation": {
+        "en": "What would you like to drink?",
+        "ar": "ماذا تريد أن تشرب؟"
+      },
+      "explain": {
+        "en": "With möchten, the second verb (trinken) goes to the end.",
+        "ar": "مع möchten يذهب الفعل الثاني (trinken) إلى آخر الجملة."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Zahlen, bitte!",
+      "options": [
+        "Zahlen, bitte!",
+        "Zucker, bitte!",
+        "Danke schön!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Zahlen, bitte! = The bill, please! (zahlen = to pay).",
+        "ar": "Zahlen, bitte! = الحساب من فضلك! (zahlen = يدفع)."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "die Milch",
+          "en": "milk",
+          "ar": "الحليب"
+        },
+        {
+          "de": "der Zucker",
+          "en": "sugar",
+          "ar": "السكر"
+        },
+        {
+          "de": "die Flasche",
+          "en": "bottle",
+          "ar": "القارورة"
+        },
+        {
+          "de": "der Kuchen",
+          "en": "cake",
+          "ar": "الكعكة"
+        },
+        {
+          "de": "wenig",
+          "en": "a little",
+          "ar": "قليل"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Der ___ bringt die Getränke.",
+      "accept": [
+        "Kellner"
+      ],
+      "explain": {
+        "en": "der Kellner = the waiter.",
+        "ar": "der Kellner = النادل."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Anna und Sara ___ im Café. (sein)",
+      "accept": [
+        "sind"
+      ],
+      "explain": {
+        "en": "Anna und Sara = sie (they) → sind.",
+        "ar": "Anna und Sara = sie (هم) ← sind."
+      }
+    }
+  ]
+}

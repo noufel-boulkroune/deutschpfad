@@ -1,0 +1,50 @@
+/**
+ * Bootstrap: start services, then render.
+ *   store (zustand, persisted) → services (audio, class, tutor) → router → pages
+ */
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { RouterProvider } from "react-router";
+import { registerSW } from "virtual:pwa-register";
+import { router } from "./app/router";
+import { useUpdate } from "./app/UpdateBanner";
+import { initSrs } from "./domain/srs";
+import { audio, configureAudio, onAudioFailure } from "./services/audio";
+import { setSfx } from "./services/audio/sfx";
+import { messages } from "./shared/i18n";
+import { toast } from "./shared/ui/toast";
+import { initClass } from "./services/class";
+import { initAssess } from "./services/speech/assess";
+import { initTutor } from "./services/tutor";
+import { useApp } from "./store";
+import "./styles/global.css";
+
+async function start() {
+  await initSrs();
+
+  // Keep the audio service in sync with the learner's settings.
+  const sync = () => { const { rate, voice, sfx } = useApp.getState().settings; configureAudio({ rate, voice }); setSfx(sfx); };
+  sync();
+  useApp.subscribe(sync);
+  onAudioFailure(() => toast(messages(useApp.getState().settings.lang).audioFailed));
+  // Dev-only test hook (stripped from production builds): e2e tests drive the audio service directly.
+  if (import.meta.env.DEV) (window as unknown as { __dpAudio?: typeof audio }).__dpAudio = audio;
+
+  void initClass(useApp.getState().classCode);
+  initAssess();
+  void initTutor();
+
+  if (location.protocol.startsWith("http")) {
+    // Remove the old site's offline cache (it used caches named "dp-v1", "dp-v2"…).
+    void caches?.keys().then((keys) => keys.filter((k) => /^dp-v\d+$/.test(k)).forEach((k) => void caches.delete(k)));
+    const update = registerSW({ onNeedRefresh: () => useUpdate.setState({ apply: () => void update(true) }) });
+  }
+
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  );
+}
+
+void start();

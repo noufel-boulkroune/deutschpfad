@@ -1,0 +1,327 @@
+{
+  "id": "a11-12",
+  "title": "Die Familie",
+  "subtitle": {
+    "en": "Family & marital status",
+    "ar": "العائلة والحالة الاجتماعية"
+  },
+  "goal": {
+    "en": "I can talk about my family.",
+    "ar": "أستطيع التحدّث عن عائلتي."
+  },
+  "bookRef": "A12–A14 (p. 15–16)",
+  "words": [
+    {
+      "de": "die Familie",
+      "en": "family",
+      "ar": "العائلة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨‍👩‍👧‍👦"
+      }
+    },
+    {
+      "de": "die Eltern",
+      "en": "parents",
+      "ar": "الوالدان"
+    },
+    {
+      "de": "der Vater",
+      "en": "father",
+      "ar": "الأب",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨"
+      }
+    },
+    {
+      "de": "die Mutter",
+      "en": "mother",
+      "ar": "الأم",
+      "visual": {
+        "kind": "emoji",
+        "value": "👩"
+      }
+    },
+    {
+      "de": "die Geschwister",
+      "en": "siblings",
+      "ar": "الإخوة"
+    },
+    {
+      "de": "der Bruder",
+      "en": "brother",
+      "ar": "الأخ",
+      "visual": {
+        "kind": "emoji",
+        "value": "👦"
+      }
+    },
+    {
+      "de": "die Schwester",
+      "en": "sister",
+      "ar": "الأخت",
+      "visual": {
+        "kind": "emoji",
+        "value": "👧"
+      }
+    },
+    {
+      "de": "der Sohn",
+      "en": "son",
+      "ar": "الابن"
+    },
+    {
+      "de": "die Tochter",
+      "en": "daughter",
+      "ar": "الابنة"
+    },
+    {
+      "de": "die Großeltern",
+      "en": "grandparents",
+      "ar": "الأجداد"
+    },
+    {
+      "de": "der Opa",
+      "en": "grandpa",
+      "ar": "الجد",
+      "visual": {
+        "kind": "emoji",
+        "value": "👴"
+      }
+    },
+    {
+      "de": "die Oma",
+      "en": "grandma",
+      "ar": "الجدة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👵"
+      }
+    },
+    {
+      "de": "der Onkel",
+      "en": "uncle",
+      "ar": "العم / الخال"
+    },
+    {
+      "de": "die Tante",
+      "en": "aunt",
+      "ar": "العمة / الخالة"
+    },
+    {
+      "de": "ledig",
+      "en": "single",
+      "ar": "أعزب"
+    },
+    {
+      "de": "verheiratet",
+      "en": "married",
+      "ar": "متزوّج"
+    },
+    {
+      "de": "geschieden",
+      "en": "divorced",
+      "ar": "مطلّق"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe zwei Brüder und eine Schwester.",
+      "en": "I have two brothers and one sister.",
+      "ar": "لديّ أخوان وأخت واحدة."
+    },
+    {
+      "de": "Mein Vater heißt Ahmed.",
+      "en": "My father is called Ahmed.",
+      "ar": "أبي اسمه أحمد."
+    },
+    {
+      "de": "Meine Mutter ist Lehrerin.",
+      "en": "My mother is a teacher.",
+      "ar": "أمّي معلّمة."
+    },
+    {
+      "de": "Bist du verheiratet? – Nein, ich bin ledig.",
+      "en": "Are you married? – No, I'm single.",
+      "ar": "هل أنت متزوّج؟ – لا، أنا أعزب."
+    },
+    {
+      "de": "Hast du Geschwister?",
+      "en": "Do you have siblings?",
+      "ar": "هل لديك إخوة؟"
+    },
+    {
+      "de": "Das ist Saras Mutter.",
+      "en": "That is Sara's mother.",
+      "ar": "هذه والدة سارة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "mein / meine, dein / deine",
+        "ar": "mein / meine و dein / deine"
+      },
+      "body": {
+        "en": "my/your follow the article: der & das → mein/dein, die & plural → meine/deine.",
+        "ar": "«ـي» و«ـك» تتبعان الأداة: der و das ← mein/dein، و die والجمع ← meine/deine."
+      },
+      "table": {
+        "rows": [
+          [
+            "Noun",
+            "my",
+            "your"
+          ],
+          [
+            "der Vater",
+            "mein Vater",
+            "dein Vater"
+          ],
+          [
+            "das Kind",
+            "mein Kind",
+            "dein Kind"
+          ],
+          [
+            "die Mutter",
+            "meine Mutter",
+            "deine Mutter"
+          ],
+          [
+            "die Eltern (plural)",
+            "meine Eltern",
+            "deine Eltern"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Sara's mother = Saras Mutter",
+        "ar": "والدة سارة = Saras Mutter"
+      },
+      "body": {
+        "en": "Add -s to the name, with NO apostrophe: Saras Bruder, Ahmeds Tochter.",
+        "ar": "أضف ‎-s‎ إلى الاسم، دون فاصلة علوية: Saras Bruder، Ahmeds Tochter."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "___ Mutter heißt Fatima.",
+      "options": [
+        "Mein",
+        "Meine",
+        "Meinen"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Mutter → meine Mutter.",
+        "ar": "die Mutter ← meine Mutter."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Bruder ist Student.",
+      "options": [
+        "Mein",
+        "Meine",
+        "Mine"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Bruder → mein Bruder.",
+        "ar": "der Bruder ← mein Bruder."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Die Mutter von Hanna = ___ Mutter",
+      "accept": [
+        "Hannas"
+      ],
+      "explain": {
+        "en": "Name + s, no apostrophe: Hannas Mutter.",
+        "ar": "الاسم + s، دون فاصلة علوية: Hannas Mutter."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "die Eltern",
+          "en": "parents",
+          "ar": "الوالدان"
+        },
+        {
+          "de": "die Geschwister",
+          "en": "siblings",
+          "ar": "الإخوة"
+        },
+        {
+          "de": "die Tochter",
+          "en": "daughter",
+          "ar": "الابنة"
+        },
+        {
+          "de": "verheiratet",
+          "en": "married",
+          "ar": "متزوّج"
+        },
+        {
+          "de": "ledig",
+          "en": "single",
+          "ar": "أعزب"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "words": [
+        "Hast",
+        "du",
+        "Geschwister",
+        "?"
+      ],
+      "translation": {
+        "en": "Do you have siblings?",
+        "ar": "هل لديك إخوة؟"
+      },
+      "explain": {
+        "en": "Yes/no questions start with the verb.",
+        "ar": "أسئلة نعم/لا تبدأ بالفعل."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Meine Großeltern wohnen in Annaba.",
+      "options": [
+        {
+          "en": "grandparents",
+          "ar": "الأجداد"
+        },
+        {
+          "en": "parents",
+          "ar": "الوالدان"
+        },
+        {
+          "en": "siblings",
+          "ar": "الإخوة"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Groß + Eltern = grandparents.",
+        "ar": "Groß + Eltern = الأجداد."
+      }
+    }
+  ]
+}

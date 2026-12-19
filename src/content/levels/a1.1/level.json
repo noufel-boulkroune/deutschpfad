@@ -1,0 +1,203 @@
+{
+  "id": "A1.1",
+  "name": {
+    "en": "A1.1 — First steps",
+    "ar": "A1.1 — الخطوات الأولى"
+  },
+  "units": [
+    {
+      "id": "s0",
+      "number": 0,
+      "name": {
+        "en": "Start here: letters & sounds",
+        "ar": "ابدأ من هنا: الحروف والأصوات"
+      },
+      "lessons": [
+        {
+          "id": "a11-00",
+          "label": "Alphabet"
+        },
+        {
+          "id": "a11-01",
+          "label": "Laute"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "number": 1,
+      "name": {
+        "en": "First contacts",
+        "ar": "التعارف الأول"
+      },
+      "lessons": [
+        {
+          "id": "a11-02",
+          "label": "Lektion 1"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "name": {
+        "en": "Numbers · Sie or du",
+        "ar": "الأعداد · Sie أم du"
+      },
+      "lessons": [
+        {
+          "id": "a11-03",
+          "label": "Zahlen"
+        },
+        {
+          "id": "a11-04",
+          "label": "Lektion 2"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "number": 3,
+      "name": {
+        "en": "Origin · countries · jobs",
+        "ar": "الأصل · البلدان · المهن"
+      },
+      "lessons": [
+        {
+          "id": "a11-05",
+          "label": "Lektion 3"
+        },
+        {
+          "id": "a11-06",
+          "label": "Lektion 5"
+        },
+        {
+          "id": "a11-08",
+          "label": "Lektion 7"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "number": 4,
+      "name": {
+        "en": "Verbs · the form",
+        "ar": "الأفعال · الاستمارة"
+      },
+      "lessons": [
+        {
+          "id": "a11-07",
+          "label": "Lektion 8"
+        },
+        {
+          "id": "a11-09",
+          "label": "Lektion 9"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "number": 5,
+      "name": {
+        "en": "At the café · articles",
+        "ar": "في المقهى · أدوات التعريف"
+      },
+      "lessons": [
+        {
+          "id": "a11-10",
+          "label": "Lektion 10"
+        },
+        {
+          "id": "a11-11",
+          "label": "Artikel"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "number": 6,
+      "name": {
+        "en": "People & family · my/your",
+        "ar": "الناس والعائلة · ـي/ـك"
+      },
+      "lessons": [
+        {
+          "id": "a11-12",
+          "label": "Lektion 11 + 17"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "number": 7,
+      "name": {
+        "en": "Hobbies · asking questions",
+        "ar": "الهوايات · طرح الأسئلة"
+      },
+      "lessons": [
+        {
+          "id": "a11-13",
+          "label": "Lektion 12"
+        },
+        {
+          "id": "a11-19",
+          "label": "Lektion 14"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "number": 8,
+      "name": {
+        "en": "Restaurant · negation",
+        "ar": "المطعم · النفي"
+      },
+      "lessons": [
+        {
+          "id": "a11-16",
+          "label": "Lektion 15"
+        },
+        {
+          "id": "a11-15",
+          "label": "Negation"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "number": 9,
+      "name": {
+        "en": "Plural · the home · compound words",
+        "ar": "الجمع · المسكن · الكلمات المركّبة"
+      },
+      "lessons": [
+        {
+          "id": "a11-17",
+          "label": "Lektion 18"
+        },
+        {
+          "id": "a11-14",
+          "label": "Lektion 19"
+        },
+        {
+          "id": "a11-20",
+          "label": "Lektion 20"
+        }
+      ]
+    },
+    {
+      "id": "rev",
+      "number": null,
+      "name": {
+        "en": "Revision A1.1",
+        "ar": "مراجعة A1.1"
+      },
+      "lessons": [
+        {
+          "id": "a11-18",
+          "label": "Revision"
+        }
+      ]
+    }
+  ]
+}

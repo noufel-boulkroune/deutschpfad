@@ -1,0 +1,151 @@
+/**
+ * Course content model.
+ *
+ * Content is plain JSON (one file per lesson) so it can later come from a CMS
+ * or an API without touching UI code. Lesson ids are progress keys in users'
+ * saved data: never rename them.
+ */
+
+/** Text shown in the learner's interface language. */
+export interface Localized {
+  en: string;
+  ar: string;
+}
+
+/**
+ * Exercise text: German text is a plain string (shown as-is in every language);
+ * English text carries its Arabic translation.
+ */
+export type Text = string | Localized;
+
+/**
+ * Memory cue for a concrete word (shown on the MEET card, options and the match game).
+ * Only for concrete words: abstract words have none (no forced emojis).
+ */
+export type Visual =
+  | { kind: "color"; value: string } // "#rrggbb" swatch
+  | { kind: "emoji"; value: string }
+  | { kind: "digits"; value: string };
+
+/** A German word or phrase with its meaning. */
+export interface Entry {
+  de: string;
+  en: string;
+  ar: string;
+  visual?: Visual;
+}
+
+export interface GrammarTable {
+  /** First row is the header. */
+  rows: string[][];
+  /** Columns whose cells are German and can be played as audio. */
+  germanColumns: number[];
+}
+
+export interface GrammarSection {
+  heading: Localized;
+  body: Localized;
+  table?: GrammarTable;
+}
+
+interface ExerciseBase {
+  /** Why the answer is right. Shown after every answer. */
+  explain?: Localized;
+  /** Translation of the prompt. */
+  translation?: Localized;
+}
+
+export interface ChoiceExercise extends ExerciseBase {
+  type: "choice";
+  prompt: Text;
+  options: Text[];
+  answer: number;
+}
+
+export interface ListenExercise extends ExerciseBase {
+  type: "listen";
+  /** German text that is played. */
+  audio: string;
+  options: Text[];
+  answer: number;
+}
+
+export interface FillExercise extends ExerciseBase {
+  type: "fill";
+  /** Use ___ for the gap. */
+  prompt: Text;
+  /** Accepted answers; the first one is shown as the solution. */
+  accept: string[];
+}
+
+export interface OrderExercise extends ExerciseBase {
+  type: "order";
+  /** Words in the correct order. Punctuation tokens are added automatically. */
+  words: string[];
+}
+
+export interface MatchExercise extends ExerciseBase {
+  type: "match";
+  pairs: Entry[];
+}
+
+export interface SpeakExercise extends ExerciseBase {
+  type: "speak";
+  /** German sentence the learner must say. */
+  text: string;
+}
+
+export type Exercise =
+  | ChoiceExercise
+  | ListenExercise
+  | FillExercise
+  | OrderExercise
+  | MatchExercise
+  | SpeakExercise;
+
+export type ExerciseType = Exercise["type"];
+
+export interface Lesson {
+  id: string;
+  title: string;
+  subtitle: Localized;
+  goal: Localized;
+  /** Reference to the course book (section and page only). */
+  bookRef?: string;
+  words: Entry[];
+  phrases: Entry[];
+  grammar: GrammarSection[];
+  exercises: Exercise[];
+}
+
+/** A Stunde (class session) in the teacher's order. */
+export interface Unit {
+  id: string;
+  /** Stunde number, or null for revision units. */
+  number: number | null;
+  name: Localized;
+  lessons: { id: string; label: string }[];
+}
+
+export interface LevelInfo {
+  id: string;
+  name: Localized;
+  ready: boolean;
+}
+
+export interface Level {
+  id: string;
+  name: Localized;
+  units: Unit[];
+}
+
+/** Extra vocabulary for a level, by topic (src/content/levels/<level>/vocabulary.json). */
+export interface VocabTopic {
+  id: string;
+  name: Localized;
+  words: Entry[];
+}
+
+export interface Vocabulary {
+  topics: VocabTopic[];
+}

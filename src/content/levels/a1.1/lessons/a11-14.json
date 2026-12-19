@@ -1,0 +1,411 @@
+{
+  "id": "a11-14",
+  "title": "Die Wohnung",
+  "subtitle": {
+    "en": "My home",
+    "ar": "مسكني"
+  },
+  "goal": {
+    "en": "I can describe my home.",
+    "ar": "أستطيع وصف مسكني."
+  },
+  "bookRef": "C1–C6 (p. 24–27)",
+  "words": [
+    {
+      "de": "die Wohnung",
+      "en": "apartment",
+      "ar": "الشقة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏢"
+      }
+    },
+    {
+      "de": "das Haus",
+      "en": "house",
+      "ar": "المنزل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏠"
+      }
+    },
+    {
+      "de": "das Zimmer",
+      "en": "room",
+      "ar": "الغرفة"
+    },
+    {
+      "de": "das Wohnzimmer",
+      "en": "living room",
+      "ar": "غرفة الجلوس"
+    },
+    {
+      "de": "das Schlafzimmer",
+      "en": "bedroom",
+      "ar": "غرفة النوم"
+    },
+    {
+      "de": "die Küche",
+      "en": "kitchen",
+      "ar": "المطبخ"
+    },
+    {
+      "de": "das Bad",
+      "en": "bathroom",
+      "ar": "الحمّام",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛁"
+      }
+    },
+    {
+      "de": "der Balkon",
+      "en": "balcony",
+      "ar": "الشرفة"
+    },
+    {
+      "de": "die Treppe",
+      "en": "stairs",
+      "ar": "الدرج"
+    },
+    {
+      "de": "das Sofa",
+      "en": "sofa",
+      "ar": "الأريكة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛋️"
+      }
+    },
+    {
+      "de": "das Bett",
+      "en": "bed",
+      "ar": "السرير",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛏️"
+      }
+    },
+    {
+      "de": "der Kühlschrank",
+      "en": "fridge",
+      "ar": "الثلاجة"
+    },
+    {
+      "de": "groß",
+      "en": "big",
+      "ar": "كبير"
+    },
+    {
+      "de": "klein",
+      "en": "small",
+      "ar": "صغير"
+    },
+    {
+      "de": "hell",
+      "en": "bright",
+      "ar": "مضيء"
+    },
+    {
+      "de": "gemütlich",
+      "en": "cosy",
+      "ar": "مريح"
+    },
+    {
+      "de": "modern",
+      "en": "modern",
+      "ar": "حديث"
+    },
+    {
+      "de": "alt",
+      "en": "old",
+      "ar": "قديم"
+    },
+    {
+      "de": "neu",
+      "en": "new",
+      "ar": "جديد"
+    },
+    {
+      "de": "dunkel",
+      "en": "dark",
+      "ar": "مظلم"
+    },
+    {
+      "de": "billig",
+      "en": "cheap",
+      "ar": "رخيص"
+    },
+    {
+      "de": "teuer",
+      "en": "expensive",
+      "ar": "غالٍ"
+    },
+    {
+      "de": "schön",
+      "en": "beautiful",
+      "ar": "جميل"
+    },
+    {
+      "de": "hässlich",
+      "en": "ugly",
+      "ar": "قبيح"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich wohne in einer Wohnung.",
+      "en": "I live in an apartment.",
+      "ar": "أسكن في شقة."
+    },
+    {
+      "de": "Die Wohnung hat drei Zimmer.",
+      "en": "The apartment has three rooms.",
+      "ar": "الشقة فيها ثلاث غرف."
+    },
+    {
+      "de": "Es gibt einen Balkon.",
+      "en": "There is a balcony.",
+      "ar": "توجد شرفة."
+    },
+    {
+      "de": "Im Wohnzimmer gibt es ein Sofa.",
+      "en": "In the living room there is a sofa.",
+      "ar": "في غرفة الجلوس توجد أريكة."
+    },
+    {
+      "de": "Meine Küche ist klein, aber modern.",
+      "en": "My kitchen is small but modern.",
+      "ar": "مطبخي صغير لكنه حديث."
+    },
+    {
+      "de": "Ich lebe in der Stadt.",
+      "en": "I live in the city.",
+      "ar": "أعيش في المدينة."
+    },
+    {
+      "de": "Ich lebe auf dem Land.",
+      "en": "I live in the countryside.",
+      "ar": "أعيش في الريف."
+    },
+    {
+      "de": "Die Wohnung ist 70 Quadratmeter groß.",
+      "en": "The apartment is 70 square metres.",
+      "ar": "مساحة الشقة 70 مترًا مربعًا."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "es gibt = there is / there are",
+        "ar": "es gibt = يوجد / توجد"
+      },
+      "body": {
+        "en": "After es gibt, der-words use einen (like when ordering). die and das stay the same.",
+        "ar": "بعد es gibt تأخذ كلمات der الأداة einen (كما عند الطلب). أما die و das فتبقى كما هي."
+      },
+      "table": {
+        "rows": [
+          [
+            "Noun",
+            "There is …"
+          ],
+          [
+            "der Balkon",
+            "Es gibt einen Balkon."
+          ],
+          [
+            "die Küche",
+            "Es gibt eine Küche."
+          ],
+          [
+            "das Bad",
+            "Es gibt ein Bad."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Describing: ist + adjective",
+        "ar": "الوصف: ist + صفة"
+      },
+      "body": {
+        "en": "The adjective after ist never changes: Das Zimmer ist groß. Die Küche ist groß.",
+        "ar": "الصفة بعد ist لا تتغيّر أبدًا: ‏Das Zimmer ist groß. ‏Die Küche ist groß."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Es gibt ___ Balkon.",
+      "options": [
+        "ein",
+        "einen",
+        "eine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "der Balkon → es gibt einen Balkon.",
+        "ar": "der Balkon ← es gibt einen Balkon."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Es gibt ___ Küche.",
+      "options": [
+        "eine",
+        "einen",
+        "ein"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "die Küche → eine Küche.",
+        "ar": "die Küche ← eine Küche."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Meine",
+        "Küche",
+        "ist",
+        "klein",
+        "aber",
+        "modern",
+        "."
+      ],
+      "translation": {
+        "en": "My kitchen is small but modern.",
+        "ar": "مطبخي صغير لكنه حديث."
+      },
+      "explain": {
+        "en": "aber = but. It joins two sentences without changing word order.",
+        "ar": "aber = لكن. تربط جملتين دون تغيير ترتيب الكلمات."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "die Küche",
+          "en": "kitchen",
+          "ar": "المطبخ"
+        },
+        {
+          "de": "das Schlafzimmer",
+          "en": "bedroom",
+          "ar": "غرفة النوم"
+        },
+        {
+          "de": "der Kühlschrank",
+          "en": "fridge",
+          "ar": "الثلاجة"
+        },
+        {
+          "de": "die Treppe",
+          "en": "stairs",
+          "ar": "الدرج"
+        },
+        {
+          "de": "gemütlich",
+          "en": "cosy",
+          "ar": "مريح"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Die Wohnung ist nicht klein, sie ist ___. (big)",
+        "ar": "Die Wohnung ist nicht klein, sie ist ___. (كبيرة)"
+      },
+      "accept": [
+        "groß",
+        "gross"
+      ],
+      "explain": {
+        "en": "groß = big, klein = small.",
+        "ar": "groß = كبير، klein = صغير."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Im Schlafzimmer gibt es ein Bett.",
+      "options": [
+        {
+          "en": "bedroom",
+          "ar": "غرفة النوم"
+        },
+        {
+          "en": "kitchen",
+          "ar": "المطبخ"
+        },
+        {
+          "en": "living room",
+          "ar": "غرفة الجلوس"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "schlafen = to sleep → Schlafzimmer = bedroom.",
+        "ar": "schlafen = ينام ← Schlafzimmer = غرفة النوم."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "alt",
+          "en": "neu",
+          "ar": "neu"
+        },
+        {
+          "de": "hell",
+          "en": "dunkel",
+          "ar": "dunkel"
+        },
+        {
+          "de": "billig",
+          "en": "teuer",
+          "ar": "teuer"
+        },
+        {
+          "de": "groß",
+          "en": "klein",
+          "ar": "klein"
+        },
+        {
+          "de": "schön",
+          "en": "hässlich",
+          "ar": "hässlich"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "words": [
+        "Im",
+        "Wohnzimmer",
+        "gibt",
+        "es",
+        "ein",
+        "Sofa",
+        "."
+      ],
+      "translation": {
+        "en": "In the living room there is a sofa.",
+        "ar": "في غرفة الجلوس توجد أريكة."
+      },
+      "explain": {
+        "en": "Verb (gibt) in 2nd position, then es.",
+        "ar": "الفعل (gibt) في المرتبة الثانية ثم es."
+      }
+    }
+  ]
+}

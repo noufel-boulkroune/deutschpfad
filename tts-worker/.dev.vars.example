@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored) for `npm run dev` in tts-worker/.
+AZURE_SPEECH_KEY=paste-your-azure-speech-key-here
+# GOOGLE_TTS_KEY=only-if-TTS_PROVIDER=google

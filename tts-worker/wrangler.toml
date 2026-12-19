@@ -1,0 +1,30 @@
+# DeutschPfad TTS Worker — correct German audio on demand.
+# Secrets (never in this file or git):  wrangler secret put AZURE_SPEECH_KEY   (or GOOGLE_TTS_KEY)
+# Local dev secrets: tts-worker/.dev.vars (git-ignored), see .dev.vars.example
+name = "deutschpfad-tts"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+TTS_PROVIDER = "azure"            # azure | google | mock
+TTS_VOICE = "de-DE-KatjaNeural"   # must be de-DE-* and not Multilingual (Google: a de-DE-Chirp3-HD-* voice)
+AZURE_REGION = "westeurope"       # region of your Azure Speech resource
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173,http://localhost:4180"
+RATE_LIMIT_PER_MIN = "60"         # fallback limit: new (uncached) clips per IP per minute
+DAILY_CHAR_BUDGET = "15000"       # new TTS characters per UTC day for the whole Worker (≈ 450k/month < Azure F0's 500k)
+DAILY_ASSESS_SECONDS = "600"      # pronunciation scoring, seconds of audio per UTC day (≈ 5 h/month = Azure F0 speech-to-text)
+
+# Clip cache + daily budget. Needed in production: the Cache API does NOT work on *.workers.dev,
+# so without R2 every request would call Azure. Create once: npx wrangler r2 bucket create deutschpfad-tts
+# (wrangler dev simulates it locally).
+[[r2_buckets]]
+binding = "AUDIO_CACHE"
+bucket_name = "deutschpfad-tts"
+
+# Per-IP limit shared across Cloudflare locations (Workers Rate Limiting binding).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 60
+  period = 60

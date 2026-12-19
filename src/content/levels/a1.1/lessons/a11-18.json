@@ -1,0 +1,239 @@
+{
+  "id": "a11-18",
+  "title": "Wiederholung A1.1",
+  "subtitle": {
+    "en": "Review test · Introduce yourself",
+    "ar": "اختبار المراجعة · قدّم نفسك"
+  },
+  "goal": {
+    "en": "I can introduce myself in 10 sentences.",
+    "ar": "أستطيع تقديم نفسي في 10 جمل."
+  },
+  "words": [],
+  "phrases": [
+    {
+      "de": "Hallo! Ich heiße Karim Benali.",
+      "en": "Hello! My name is Karim Benali.",
+      "ar": "مرحبًا! اسمي كريم بن علي."
+    },
+    {
+      "de": "Ich bin achtundzwanzig Jahre alt.",
+      "en": "I am 28 years old.",
+      "ar": "عمري ثمانية وعشرون عامًا."
+    },
+    {
+      "de": "Ich komme aus Algerien und wohne in Constantine.",
+      "en": "I come from Algeria and live in Constantine.",
+      "ar": "أنا من الجزائر وأسكن في قسنطينة."
+    },
+    {
+      "de": "Ich bin Entwickler von Beruf.",
+      "en": "I'm a developer by profession.",
+      "ar": "مهنتي مطوّر."
+    },
+    {
+      "de": "Ich bin ledig und habe zwei Geschwister.",
+      "en": "I'm single and have two siblings.",
+      "ar": "أنا أعزب ولديّ أخوان."
+    },
+    {
+      "de": "Ich spreche Arabisch, Französisch und ein bisschen Deutsch.",
+      "en": "I speak Arabic, French and a little German.",
+      "ar": "أتكلّم العربية والفرنسية والقليل من الألمانية."
+    },
+    {
+      "de": "Meine Wohnung ist klein, aber gemütlich.",
+      "en": "My apartment is small but cosy.",
+      "ar": "شقتي صغيرة لكنها مريحة."
+    },
+    {
+      "de": "In meiner Freizeit spiele ich gern Fußball.",
+      "en": "In my free time I like playing football.",
+      "ar": "في وقت فراغي أحب لعب كرة القدم."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Your turn: introduce yourself",
+        "ar": "دورك: قدّم نفسك"
+      },
+      "body": {
+        "en": "Write or say 10 sentences about yourself. Use this checklist: name · age · country · city · job · family · languages · home · hobbies. Use the model sentences above and change the details.",
+        "ar": "اكتب أو قل 10 جمل عن نفسك. استعمل هذه القائمة: الاسم · العمر · البلد · المدينة · المهنة · العائلة · اللغات · المسكن · الهوايات. استعمل الجمل النموذجية أعلاه وغيّر التفاصيل."
+      }
+    },
+    {
+      "heading": {
+        "en": "Word order in one rule",
+        "ar": "ترتيب الكلمات في قاعدة واحدة"
+      },
+      "body": {
+        "en": "In a normal sentence the verb is ALWAYS in 2nd position — even if the sentence starts with something else: „In meiner Freizeit spiele ich …“.",
+        "ar": "في الجملة العادية يكون الفعل دائمًا في المرتبة الثانية — حتى لو بدأت الجملة بشيء آخر: «In meiner Freizeit spiele ich …»."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Guten Tag! Wie ___ Sie?",
+      "options": [
+        "heißt",
+        "heißen",
+        "heiße"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Sie → -en: Wie heißen Sie?",
+        "ar": "Sie ← ‎-en‎: ‏Wie heißen Sie?"
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "zweiundsechzig",
+      "options": [
+        "26",
+        "62",
+        "60"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "zwei-und-sechzig = 2 and 60 = 62.",
+        "ar": "zwei-und-sechzig = اثنان وستون = 62."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Woher kommen Sie?",
+      "options": [
+        "In Oran.",
+        "Aus Tunesien.",
+        "Sehr gut."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "woher → aus + country.",
+        "ar": "woher ← aus + البلد."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Er ___ Arzt. (sein)",
+      "accept": [
+        "ist"
+      ],
+      "explain": {
+        "en": "sein: er ist.",
+        "ar": "sein: ‏er ist."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "In Deutschland ___ man Deutsch.",
+      "options": [
+        "sprecht",
+        "spricht",
+        "sprechen"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "man → spricht (like er).",
+        "ar": "man ← spricht (مثل er)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich hätte gern ___ Orangensaft.",
+      "options": [
+        "ein",
+        "einen",
+        "eine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "der Orangensaft → einen.",
+        "ar": "der Orangensaft ← einen."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Schwester heißt Amel.",
+      "options": [
+        "Mein",
+        "Meine",
+        "Meinen"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Schwester → meine.",
+        "ar": "die Schwester ← meine."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich habe ___ Auto. (no car)",
+        "ar": "Ich habe ___ Auto. (ليس لديّ سيارة)"
+      },
+      "accept": [
+        "kein"
+      ],
+      "explain": {
+        "en": "ein Auto → kein Auto.",
+        "ar": "ein Auto ← kein Auto."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "die Lampe → ?",
+      "options": [
+        "die Lampes",
+        "die Lampen",
+        "die Lämper"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die-words → -(e)n.",
+        "ar": "كلمات die ← ‎-(e)n‎."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "In",
+        "meiner",
+        "Freizeit",
+        "lese",
+        "ich",
+        "gern",
+        "."
+      ],
+      "translation": {
+        "en": "In my free time I like reading.",
+        "ar": "في وقت فراغي أحب القراءة."
+      },
+      "explain": {
+        "en": "Verb in 2nd position: In meiner Freizeit (1) lese (2) ich …",
+        "ar": "الفعل في المرتبة الثانية: In meiner Freizeit (1) lese (2) ich …"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Your classmate: „Wie geht's?“",
+        "ar": "زميلك في القسم: «Wie geht's?»"
+      },
+      "options": [
+        "Gut, danke. Und dir?",
+        "Gut, danke. Und Ihnen?",
+        "Ich heiße Ali."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Classmate = informal → und dir?",
+        "ar": "زميل الدراسة = غير رسمي ← und dir?"
+      }
+    }
+  ]
+}
