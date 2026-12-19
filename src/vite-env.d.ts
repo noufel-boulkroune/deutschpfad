@@ -1,0 +1,14 @@
+/// <reference types="vite/client" />
+/// <reference types="vite-plugin-pwa/client" />
+
+interface ImportMetaEnv {
+  /** Base URL of the TTS Worker (tts-worker/), e.g. http://localhost:8787. Unset = no on-demand TTS. */
+  readonly VITE_TTS_URL?: string;
+  /** "1" in the owner's private build: enables the German audio QA page (#/dev/audio-check). */
+  readonly VITE_QA?: string;
+  /** Set by `npm run build:private`: the owner's copy with class-private.js. */
+  readonly VITE_PRIVATE?: string;
+}
+
+/** Stunden (unit ids) that have encrypted class materials; set at build time from public/class-locked.js. */
+declare const __CLASS_UNITS__: string[];

@@ -1,0 +1,295 @@
+{
+  "id": "a11-06",
+  "title": "Länder und Sprachen",
+  "subtitle": {
+    "en": "Countries & languages",
+    "ar": "البلدان واللغات"
+  },
+  "goal": {
+    "en": "I can say which languages I speak.",
+    "ar": "أستطيع أن أقول اللغات التي أتكلّمها."
+  },
+  "bookRef": "A8 (p. 12), A11 (p. 14)",
+  "words": [
+    {
+      "de": "Deutschland",
+      "en": "Germany",
+      "ar": "ألمانيا"
+    },
+    {
+      "de": "Deutsch",
+      "en": "German",
+      "ar": "الألمانية"
+    },
+    {
+      "de": "Algerien",
+      "en": "Algeria",
+      "ar": "الجزائر"
+    },
+    {
+      "de": "Arabisch",
+      "en": "Arabic",
+      "ar": "العربية"
+    },
+    {
+      "de": "Frankreich",
+      "en": "France",
+      "ar": "فرنسا"
+    },
+    {
+      "de": "Französisch",
+      "en": "French",
+      "ar": "الفرنسية"
+    },
+    {
+      "de": "Spanien",
+      "en": "Spain",
+      "ar": "إسبانيا"
+    },
+    {
+      "de": "Spanisch",
+      "en": "Spanish",
+      "ar": "الإسبانية"
+    },
+    {
+      "de": "Italien",
+      "en": "Italy",
+      "ar": "إيطاليا"
+    },
+    {
+      "de": "Italienisch",
+      "en": "Italian",
+      "ar": "الإيطالية"
+    },
+    {
+      "de": "England",
+      "en": "England",
+      "ar": "إنجلترا"
+    },
+    {
+      "de": "Englisch",
+      "en": "English",
+      "ar": "الإنجليزية"
+    },
+    {
+      "de": "Marokko",
+      "en": "Morocco",
+      "ar": "المغرب"
+    },
+    {
+      "de": "Tunesien",
+      "en": "Tunisia",
+      "ar": "تونس"
+    },
+    {
+      "de": "Ägypten",
+      "en": "Egypt",
+      "ar": "مصر"
+    },
+    {
+      "de": "die Sprache",
+      "en": "language",
+      "ar": "اللغة"
+    },
+    {
+      "de": "sprechen",
+      "en": "to speak",
+      "ar": "يتكلّم"
+    },
+    {
+      "de": "ein bisschen",
+      "en": "a little",
+      "ar": "قليلًا"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Welche Sprachen sprichst du?",
+      "en": "Which languages do you speak?",
+      "ar": "ما اللغات التي تتكلّمها؟"
+    },
+    {
+      "de": "Ich spreche Arabisch und Englisch.",
+      "en": "I speak Arabic and English.",
+      "ar": "أتكلّم العربية والإنجليزية."
+    },
+    {
+      "de": "Ich spreche ein bisschen Deutsch.",
+      "en": "I speak a little German.",
+      "ar": "أتكلّم القليل من الألمانية."
+    },
+    {
+      "de": "In Deutschland spricht man Deutsch.",
+      "en": "In Germany people speak German.",
+      "ar": "في ألمانيا يتكلّم الناس الألمانية."
+    },
+    {
+      "de": "In Algerien spricht man Arabisch und Tamazight.",
+      "en": "In Algeria people speak Arabic and Tamazight.",
+      "ar": "في الجزائر يتكلّم الناس العربية والأمازيغية."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "sprechen changes its vowel",
+        "ar": "الفعل sprechen يغيّر حرفه الصوتي"
+      },
+      "body": {
+        "en": "With du and er/sie/es, e becomes i. Languages are written with a capital letter and no article.",
+        "ar": "مع du و er/sie/es يتحوّل e إلى i. وأسماء اللغات تُكتب بحرف كبير ودون أداة تعريف."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "sprechen"
+          ],
+          [
+            "ich",
+            "spreche"
+          ],
+          [
+            "du",
+            "sprichst"
+          ],
+          [
+            "er / sie / es / man",
+            "spricht"
+          ],
+          [
+            "wir",
+            "sprechen"
+          ],
+          [
+            "ihr",
+            "sprecht"
+          ],
+          [
+            "sie / Sie",
+            "sprechen"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "man = people in general",
+        "ar": "man = الناس عمومًا"
+      },
+      "body": {
+        "en": "man works like er/sie: In Spanien spricht man Spanisch.",
+        "ar": "man تُصرَّف مثل er/sie: ‏In Spanien spricht man Spanisch."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "Frankreich",
+          "en": "France",
+          "ar": "فرنسا"
+        },
+        {
+          "de": "Spanien",
+          "en": "Spain",
+          "ar": "إسبانيا"
+        },
+        {
+          "de": "Ägypten",
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        {
+          "de": "Tunesien",
+          "en": "Tunisia",
+          "ar": "تونس"
+        },
+        {
+          "de": "Italien",
+          "en": "Italy",
+          "ar": "إيطاليا"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "In Frankreich spricht man ___.",
+      "accept": [
+        "Französisch",
+        "Franzoesisch"
+      ],
+      "explain": {
+        "en": "Frankreich (country) → Französisch (language).",
+        "ar": "Frankreich (البلد) ← Französisch (اللغة)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Du ___ sehr gut Englisch!",
+      "options": [
+        "sprechst",
+        "sprichst",
+        "spricht"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "sprechen: e → i with du: du sprichst.",
+        "ar": "في sprechen يتحوّل e إلى i مع du: ‏du sprichst."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "In Italien ___ man Italienisch.",
+      "options": [
+        "spricht",
+        "sprechen",
+        "spreche"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "man takes the er/sie form: man spricht.",
+        "ar": "man تأخذ صيغة er/sie: ‏man spricht."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "spreche",
+        "ein",
+        "bisschen",
+        "Deutsch",
+        "."
+      ],
+      "translation": {
+        "en": "I speak a little German.",
+        "ar": "أتكلّم القليل من الألمانية."
+      },
+      "explain": {
+        "en": "ein bisschen goes right before the language.",
+        "ar": "ein bisschen تأتي مباشرة قبل اسم اللغة."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Arabisch",
+      "options": [
+        "Arabisch",
+        "Algerien",
+        "Englisch"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Languages often end in -isch: Arabisch, Englisch, Spanisch.",
+        "ar": "أسماء اللغات تنتهي غالبًا بـ ‎-isch‎: ‏Arabisch، Englisch، Spanisch."
+      }
+    }
+  ]
+}

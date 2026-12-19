@@ -1,0 +1,34 @@
+[
+  {
+    "id": "A1.1",
+    "name": {
+      "en": "A1.1 — First steps",
+      "ar": "A1.1 — الخطوات الأولى"
+    },
+    "ready": true
+  },
+  {
+    "id": "A1.2",
+    "name": {
+      "en": "A1.2 — Everyday life",
+      "ar": "A1.2 — الحياة اليومية"
+    },
+    "ready": false
+  },
+  {
+    "id": "A2",
+    "name": {
+      "en": "A2",
+      "ar": "A2"
+    },
+    "ready": false
+  },
+  {
+    "id": "B1",
+    "name": {
+      "en": "B1",
+      "ar": "B1"
+    },
+    "ready": false
+  }
+]

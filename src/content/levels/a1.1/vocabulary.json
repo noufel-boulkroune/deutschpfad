@@ -1,0 +1,2431 @@
+{
+ "topics": [
+  {
+   "id": "colors",
+   "name": {
+    "en": "Colours",
+    "ar": "الألوان"
+   },
+   "words": [
+    {
+     "de": "rot",
+     "en": "red",
+     "ar": "أحمر",
+     "visual": {
+      "kind": "color",
+      "value": "#d62828"
+     }
+    },
+    {
+     "de": "blau",
+     "en": "blue",
+     "ar": "أزرق",
+     "visual": {
+      "kind": "color",
+      "value": "#1d4ed8"
+     }
+    },
+    {
+     "de": "grün",
+     "en": "green",
+     "ar": "أخضر",
+     "visual": {
+      "kind": "color",
+      "value": "#2e9e44"
+     }
+    },
+    {
+     "de": "gelb",
+     "en": "yellow",
+     "ar": "أصفر",
+     "visual": {
+      "kind": "color",
+      "value": "#f5c400"
+     }
+    },
+    {
+     "de": "schwarz",
+     "en": "black",
+     "ar": "أسود",
+     "visual": {
+      "kind": "color",
+      "value": "#111111"
+     }
+    },
+    {
+     "de": "weiß",
+     "en": "white",
+     "ar": "أبيض",
+     "visual": {
+      "kind": "color",
+      "value": "#ffffff"
+     }
+    },
+    {
+     "de": "grau",
+     "en": "grey",
+     "ar": "رمادي",
+     "visual": {
+      "kind": "color",
+      "value": "#8a8f98"
+     }
+    },
+    {
+     "de": "braun",
+     "en": "brown",
+     "ar": "بنّي",
+     "visual": {
+      "kind": "color",
+      "value": "#7b4a24"
+     }
+    },
+    {
+     "de": "orange",
+     "en": "orange",
+     "ar": "برتقالي",
+     "visual": {
+      "kind": "color",
+      "value": "#f77f00"
+     }
+    },
+    {
+     "de": "rosa",
+     "en": "pink",
+     "ar": "وردي",
+     "visual": {
+      "kind": "color",
+      "value": "#f4a6c1"
+     }
+    },
+    {
+     "de": "lila",
+     "en": "purple",
+     "ar": "بنفسجي",
+     "visual": {
+      "kind": "color",
+      "value": "#8e44ad"
+     }
+    },
+    {
+     "de": "die Farbe",
+     "en": "colour",
+     "ar": "اللون",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎨"
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "name": {
+    "en": "Days & time",
+    "ar": "الأيام والوقت"
+   },
+   "words": [
+    {
+     "de": "Montag",
+     "en": "Monday",
+     "ar": "الاثنين"
+    },
+    {
+     "de": "Dienstag",
+     "en": "Tuesday",
+     "ar": "الثلاثاء"
+    },
+    {
+     "de": "Mittwoch",
+     "en": "Wednesday",
+     "ar": "الأربعاء"
+    },
+    {
+     "de": "Donnerstag",
+     "en": "Thursday",
+     "ar": "الخميس"
+    },
+    {
+     "de": "Freitag",
+     "en": "Friday",
+     "ar": "الجمعة"
+    },
+    {
+     "de": "Samstag",
+     "en": "Saturday",
+     "ar": "السبت"
+    },
+    {
+     "de": "Sonntag",
+     "en": "Sunday",
+     "ar": "الأحد"
+    },
+    {
+     "de": "das Wochenende",
+     "en": "weekend",
+     "ar": "عطلة نهاية الأسبوع"
+    },
+    {
+     "de": "der Tag",
+     "en": "day",
+     "ar": "اليوم"
+    },
+    {
+     "de": "die Woche",
+     "en": "week",
+     "ar": "الأسبوع"
+    },
+    {
+     "de": "der Monat",
+     "en": "month",
+     "ar": "الشهر"
+    },
+    {
+     "de": "das Jahr",
+     "en": "year",
+     "ar": "السنة"
+    },
+    {
+     "de": "heute",
+     "en": "today",
+     "ar": "اليوم"
+    },
+    {
+     "de": "morgen",
+     "en": "tomorrow",
+     "ar": "غدًا"
+    },
+    {
+     "de": "gestern",
+     "en": "yesterday",
+     "ar": "أمس"
+    },
+    {
+     "de": "jetzt",
+     "en": "now",
+     "ar": "الآن"
+    },
+    {
+     "de": "später",
+     "en": "later",
+     "ar": "لاحقًا"
+    },
+    {
+     "de": "früh",
+     "en": "early",
+     "ar": "مبكّرًا"
+    },
+    {
+     "de": "spät",
+     "en": "late",
+     "ar": "متأخّرًا"
+    },
+    {
+     "de": "die Stunde",
+     "en": "hour",
+     "ar": "الساعة (مدة)"
+    },
+    {
+     "de": "die Minute",
+     "en": "minute",
+     "ar": "الدقيقة"
+    },
+    {
+     "de": "der Morgen",
+     "en": "morning",
+     "ar": "الصباح"
+    },
+    {
+     "de": "der Mittag",
+     "en": "noon",
+     "ar": "الظهر"
+    },
+    {
+     "de": "der Nachmittag",
+     "en": "afternoon",
+     "ar": "بعد الظهر"
+    },
+    {
+     "de": "der Abend",
+     "en": "evening",
+     "ar": "المساء"
+    },
+    {
+     "de": "die Nacht",
+     "en": "night",
+     "ar": "الليل"
+    },
+    {
+     "de": "Wie spät ist es?",
+     "en": "What time is it?",
+     "ar": "كم الساعة؟"
+    },
+    {
+     "de": "Es ist acht Uhr.",
+     "en": "It is eight o'clock.",
+     "ar": "الساعة الثامنة."
+    }
+   ]
+  },
+  {
+   "id": "months",
+   "name": {
+    "en": "Months & seasons",
+    "ar": "الشهور والفصول"
+   },
+   "words": [
+    {
+     "de": "Januar",
+     "en": "January",
+     "ar": "يناير / جانفي"
+    },
+    {
+     "de": "Februar",
+     "en": "February",
+     "ar": "فبراير / فيفري"
+    },
+    {
+     "de": "März",
+     "en": "March",
+     "ar": "مارس"
+    },
+    {
+     "de": "April",
+     "en": "April",
+     "ar": "أبريل / أفريل"
+    },
+    {
+     "de": "Mai",
+     "en": "May",
+     "ar": "مايو / ماي"
+    },
+    {
+     "de": "Juni",
+     "en": "June",
+     "ar": "يونيو / جوان"
+    },
+    {
+     "de": "Juli",
+     "en": "July",
+     "ar": "يوليو / جويلية"
+    },
+    {
+     "de": "August",
+     "en": "August",
+     "ar": "أغسطس / أوت"
+    },
+    {
+     "de": "September",
+     "en": "September",
+     "ar": "سبتمبر"
+    },
+    {
+     "de": "Oktober",
+     "en": "October",
+     "ar": "أكتوبر"
+    },
+    {
+     "de": "November",
+     "en": "November",
+     "ar": "نوفمبر"
+    },
+    {
+     "de": "Dezember",
+     "en": "December",
+     "ar": "ديسمبر"
+    },
+    {
+     "de": "der Frühling",
+     "en": "spring",
+     "ar": "الربيع",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌷"
+     }
+    },
+    {
+     "de": "der Sommer",
+     "en": "summer",
+     "ar": "الصيف",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏖️"
+     }
+    },
+    {
+     "de": "der Herbst",
+     "en": "autumn",
+     "ar": "الخريف",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍂"
+     }
+    },
+    {
+     "de": "der Winter",
+     "en": "winter",
+     "ar": "الشتاء",
+     "visual": {
+      "kind": "emoji",
+      "value": "⛄"
+     }
+    },
+    {
+     "de": "der Geburtstag",
+     "en": "birthday",
+     "ar": "عيد الميلاد",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎂"
+     }
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": {
+    "en": "Food & drink",
+    "ar": "الأكل والشرب"
+   },
+   "words": [
+    {
+     "de": "das Brot",
+     "en": "bread",
+     "ar": "الخبز",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍞"
+     }
+    },
+    {
+     "de": "das Brötchen",
+     "en": "bread roll",
+     "ar": "الخبز الصغير",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥖"
+     }
+    },
+    {
+     "de": "die Butter",
+     "en": "butter",
+     "ar": "الزبدة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧈"
+     }
+    },
+    {
+     "de": "der Käse",
+     "en": "cheese",
+     "ar": "الجبن",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧀"
+     }
+    },
+    {
+     "de": "die Milch",
+     "en": "milk",
+     "ar": "الحليب",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥛"
+     }
+    },
+    {
+     "de": "der Apfel",
+     "en": "apple",
+     "ar": "التفاحة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍎"
+     }
+    },
+    {
+     "de": "die Banane",
+     "en": "banana",
+     "ar": "الموزة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍌"
+     }
+    },
+    {
+     "de": "die Orange",
+     "en": "orange (fruit)",
+     "ar": "البرتقالة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍊"
+     }
+    },
+    {
+     "de": "die Kartoffel",
+     "en": "potato",
+     "ar": "البطاطا",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥔"
+     }
+    },
+    {
+     "de": "der Reis",
+     "en": "rice",
+     "ar": "الأرز",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍚"
+     }
+    },
+    {
+     "de": "die Nudeln",
+     "en": "pasta",
+     "ar": "المعكرونة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍝"
+     }
+    },
+    {
+     "de": "das Fleisch",
+     "en": "meat",
+     "ar": "اللحم",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥩"
+     }
+    },
+    {
+     "de": "das Hähnchen",
+     "en": "chicken",
+     "ar": "الدجاج",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍗"
+     }
+    },
+    {
+     "de": "der Fisch",
+     "en": "fish",
+     "ar": "السمك",
+     "visual": {
+      "kind": "emoji",
+      "value": "🐟"
+     }
+    },
+    {
+     "de": "das Gemüse",
+     "en": "vegetables",
+     "ar": "الخضار",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥦"
+     }
+    },
+    {
+     "de": "das Obst",
+     "en": "fruit",
+     "ar": "الفاكهة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍇"
+     }
+    },
+    {
+     "de": "die Tomate",
+     "en": "tomato",
+     "ar": "الطماطم",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍅"
+     }
+    },
+    {
+     "de": "die Zwiebel",
+     "en": "onion",
+     "ar": "البصل",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧅"
+     }
+    },
+    {
+     "de": "der Zucker",
+     "en": "sugar",
+     "ar": "السكر"
+    },
+    {
+     "de": "das Salz",
+     "en": "salt",
+     "ar": "الملح",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧂"
+     }
+    },
+    {
+     "de": "der Saft",
+     "en": "juice",
+     "ar": "العصير",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧃"
+     }
+    },
+    {
+     "de": "der Tee",
+     "en": "tea",
+     "ar": "الشاي",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍵"
+     }
+    },
+    {
+     "de": "das Frühstück",
+     "en": "breakfast",
+     "ar": "الفطور",
+     "visual": {
+      "kind": "emoji",
+      "value": "🍳"
+     }
+    },
+    {
+     "de": "das Mittagessen",
+     "en": "lunch",
+     "ar": "الغداء"
+    },
+    {
+     "de": "das Abendessen",
+     "en": "dinner",
+     "ar": "العشاء"
+    },
+    {
+     "de": "essen",
+     "en": "to eat",
+     "ar": "يأكل"
+    },
+    {
+     "de": "trinken",
+     "en": "to drink",
+     "ar": "يشرب"
+    },
+    {
+     "de": "kochen",
+     "en": "to cook",
+     "ar": "يطبخ"
+    },
+    {
+     "de": "der Hunger",
+     "en": "hunger",
+     "ar": "الجوع"
+    },
+    {
+     "de": "der Durst",
+     "en": "thirst",
+     "ar": "العطش"
+    },
+    {
+     "de": "lecker",
+     "en": "tasty",
+     "ar": "لذيذ"
+    },
+    {
+     "de": "Ich habe Hunger.",
+     "en": "I'm hungry.",
+     "ar": "أنا جائع."
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "name": {
+    "en": "At home",
+    "ar": "في البيت"
+   },
+   "words": [
+    {
+     "de": "das Bett",
+     "en": "bed",
+     "ar": "السرير",
+     "visual": {
+      "kind": "emoji",
+      "value": "🛏️"
+     }
+    },
+    {
+     "de": "der Tisch",
+     "en": "table",
+     "ar": "الطاولة"
+    },
+    {
+     "de": "der Stuhl",
+     "en": "chair",
+     "ar": "الكرسي",
+     "visual": {
+      "kind": "emoji",
+      "value": "🪑"
+     }
+    },
+    {
+     "de": "der Schrank",
+     "en": "cupboard / wardrobe",
+     "ar": "الخزانة"
+    },
+    {
+     "de": "das Sofa",
+     "en": "sofa",
+     "ar": "الأريكة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🛋️"
+     }
+    },
+    {
+     "de": "die Lampe",
+     "en": "lamp",
+     "ar": "المصباح",
+     "visual": {
+      "kind": "emoji",
+      "value": "💡"
+     }
+    },
+    {
+     "de": "das Fenster",
+     "en": "window",
+     "ar": "النافذة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🪟"
+     }
+    },
+    {
+     "de": "der Kühlschrank",
+     "en": "fridge",
+     "ar": "الثلاجة"
+    },
+    {
+     "de": "der Herd",
+     "en": "stove",
+     "ar": "الموقد"
+    },
+    {
+     "de": "die Dusche",
+     "en": "shower",
+     "ar": "الدُّش",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚿"
+     }
+    },
+    {
+     "de": "die Toilette",
+     "en": "toilet",
+     "ar": "المرحاض",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚽"
+     }
+    },
+    {
+     "de": "der Spiegel",
+     "en": "mirror",
+     "ar": "المرآة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🪞"
+     }
+    },
+    {
+     "de": "das Regal",
+     "en": "shelf",
+     "ar": "الرف"
+    },
+    {
+     "de": "der Teppich",
+     "en": "carpet",
+     "ar": "السجادة"
+    },
+    {
+     "de": "die Treppe",
+     "en": "stairs",
+     "ar": "الدرج"
+    },
+    {
+     "de": "der Garten",
+     "en": "garden",
+     "ar": "الحديقة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏡"
+     }
+    },
+    {
+     "de": "das Haus",
+     "en": "house",
+     "ar": "المنزل",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏠"
+     }
+    },
+    {
+     "de": "der Schlüssel",
+     "en": "key",
+     "ar": "المفتاح",
+     "visual": {
+      "kind": "emoji",
+      "value": "🔑"
+     }
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "name": {
+    "en": "Body & health",
+    "ar": "الجسم والصحة"
+   },
+   "words": [
+    {
+     "de": "der Kopf",
+     "en": "head",
+     "ar": "الرأس"
+    },
+    {
+     "de": "das Auge",
+     "en": "eye",
+     "ar": "العين",
+     "visual": {
+      "kind": "emoji",
+      "value": "👁️"
+     }
+    },
+    {
+     "de": "das Ohr",
+     "en": "ear",
+     "ar": "الأذن",
+     "visual": {
+      "kind": "emoji",
+      "value": "👂"
+     }
+    },
+    {
+     "de": "die Nase",
+     "en": "nose",
+     "ar": "الأنف",
+     "visual": {
+      "kind": "emoji",
+      "value": "👃"
+     }
+    },
+    {
+     "de": "der Mund",
+     "en": "mouth",
+     "ar": "الفم",
+     "visual": {
+      "kind": "emoji",
+      "value": "👄"
+     }
+    },
+    {
+     "de": "der Zahn",
+     "en": "tooth",
+     "ar": "السنّ",
+     "visual": {
+      "kind": "emoji",
+      "value": "🦷"
+     }
+    },
+    {
+     "de": "die Haare",
+     "en": "hair",
+     "ar": "الشعر"
+    },
+    {
+     "de": "die Hand",
+     "en": "hand",
+     "ar": "اليد",
+     "visual": {
+      "kind": "emoji",
+      "value": "✋"
+     }
+    },
+    {
+     "de": "der Arm",
+     "en": "arm",
+     "ar": "الذراع",
+     "visual": {
+      "kind": "emoji",
+      "value": "💪"
+     }
+    },
+    {
+     "de": "das Bein",
+     "en": "leg",
+     "ar": "الساق",
+     "visual": {
+      "kind": "emoji",
+      "value": "🦵"
+     }
+    },
+    {
+     "de": "der Fuß",
+     "en": "foot",
+     "ar": "القدم",
+     "visual": {
+      "kind": "emoji",
+      "value": "🦶"
+     }
+    },
+    {
+     "de": "der Bauch",
+     "en": "belly",
+     "ar": "البطن"
+    },
+    {
+     "de": "der Rücken",
+     "en": "back",
+     "ar": "الظهر"
+    },
+    {
+     "de": "krank",
+     "en": "ill",
+     "ar": "مريض",
+     "visual": {
+      "kind": "emoji",
+      "value": "🤒"
+     }
+    },
+    {
+     "de": "gesund",
+     "en": "healthy",
+     "ar": "سليم / بصحة جيدة"
+    },
+    {
+     "de": "der Arzt",
+     "en": "doctor (man)",
+     "ar": "الطبيب",
+     "visual": {
+      "kind": "emoji",
+      "value": "👨‍⚕️"
+     }
+    },
+    {
+     "de": "die Ärztin",
+     "en": "doctor (woman)",
+     "ar": "الطبيبة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👩‍⚕️"
+     }
+    },
+    {
+     "de": "Ich habe Kopfschmerzen.",
+     "en": "I have a headache.",
+     "ar": "عندي صداع."
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "name": {
+    "en": "Clothes",
+    "ar": "الملابس"
+   },
+   "words": [
+    {
+     "de": "die Hose",
+     "en": "trousers",
+     "ar": "البنطال",
+     "visual": {
+      "kind": "emoji",
+      "value": "👖"
+     }
+    },
+    {
+     "de": "das Hemd",
+     "en": "shirt",
+     "ar": "القميص",
+     "visual": {
+      "kind": "emoji",
+      "value": "👔"
+     }
+    },
+    {
+     "de": "das T-Shirt",
+     "en": "T-shirt",
+     "ar": "القميص القصير",
+     "visual": {
+      "kind": "emoji",
+      "value": "👕"
+     }
+    },
+    {
+     "de": "der Pullover",
+     "en": "pullover",
+     "ar": "الكنزة"
+    },
+    {
+     "de": "die Jacke",
+     "en": "jacket",
+     "ar": "السترة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧥"
+     }
+    },
+    {
+     "de": "der Mantel",
+     "en": "coat",
+     "ar": "المعطف"
+    },
+    {
+     "de": "das Kleid",
+     "en": "dress",
+     "ar": "الفستان",
+     "visual": {
+      "kind": "emoji",
+      "value": "👗"
+     }
+    },
+    {
+     "de": "der Rock",
+     "en": "skirt",
+     "ar": "التنورة"
+    },
+    {
+     "de": "die Schuhe",
+     "en": "shoes",
+     "ar": "الأحذية",
+     "visual": {
+      "kind": "emoji",
+      "value": "👟"
+     }
+    },
+    {
+     "de": "die Socken",
+     "en": "socks",
+     "ar": "الجوارب",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧦"
+     }
+    },
+    {
+     "de": "die Mütze",
+     "en": "cap / beanie",
+     "ar": "القبعة الصوفية",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧢"
+     }
+    },
+    {
+     "de": "die Tasche",
+     "en": "bag",
+     "ar": "الحقيبة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👜"
+     }
+    }
+   ]
+  },
+  {
+   "id": "town",
+   "name": {
+    "en": "Town & transport",
+    "ar": "المدينة والمواصلات"
+   },
+   "words": [
+    {
+     "de": "die Stadt",
+     "en": "city / town",
+     "ar": "المدينة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏙️"
+     }
+    },
+    {
+     "de": "das Dorf",
+     "en": "village",
+     "ar": "القرية",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏘️"
+     }
+    },
+    {
+     "de": "der Bahnhof",
+     "en": "train station",
+     "ar": "محطة القطار",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚉"
+     }
+    },
+    {
+     "de": "der Bus",
+     "en": "bus",
+     "ar": "الحافلة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚌"
+     }
+    },
+    {
+     "de": "der Zug",
+     "en": "train",
+     "ar": "القطار",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚆"
+     }
+    },
+    {
+     "de": "die U-Bahn",
+     "en": "underground / metro",
+     "ar": "المترو",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚇"
+     }
+    },
+    {
+     "de": "das Auto",
+     "en": "car",
+     "ar": "السيارة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚗"
+     }
+    },
+    {
+     "de": "das Fahrrad",
+     "en": "bicycle",
+     "ar": "الدراجة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚲"
+     }
+    },
+    {
+     "de": "das Taxi",
+     "en": "taxi",
+     "ar": "سيارة الأجرة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚕"
+     }
+    },
+    {
+     "de": "der Flughafen",
+     "en": "airport",
+     "ar": "المطار",
+     "visual": {
+      "kind": "emoji",
+      "value": "🛫"
+     }
+    },
+    {
+     "de": "das Flugzeug",
+     "en": "plane",
+     "ar": "الطائرة",
+     "visual": {
+      "kind": "emoji",
+      "value": "✈️"
+     }
+    },
+    {
+     "de": "die Haltestelle",
+     "en": "stop (bus/tram)",
+     "ar": "المحطة (موقف)",
+     "visual": {
+      "kind": "emoji",
+      "value": "🚏"
+     }
+    },
+    {
+     "de": "das Krankenhaus",
+     "en": "hospital",
+     "ar": "المستشفى",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏥"
+     }
+    },
+    {
+     "de": "die Apotheke",
+     "en": "pharmacy",
+     "ar": "الصيدلية",
+     "visual": {
+      "kind": "emoji",
+      "value": "💊"
+     }
+    },
+    {
+     "de": "die Bank",
+     "en": "bank",
+     "ar": "البنك",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏦"
+     }
+    },
+    {
+     "de": "die Post",
+     "en": "post office",
+     "ar": "مكتب البريد",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏤"
+     }
+    },
+    {
+     "de": "der Supermarkt",
+     "en": "supermarket",
+     "ar": "السوق المركزي",
+     "visual": {
+      "kind": "emoji",
+      "value": "🛒"
+     }
+    },
+    {
+     "de": "das Geschäft",
+     "en": "shop",
+     "ar": "المتجر",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏪"
+     }
+    },
+    {
+     "de": "die Schule",
+     "en": "school",
+     "ar": "المدرسة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏫"
+     }
+    },
+    {
+     "de": "die Universität",
+     "en": "university",
+     "ar": "الجامعة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎓"
+     }
+    },
+    {
+     "de": "das Kino",
+     "en": "cinema",
+     "ar": "السينما",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎬"
+     }
+    },
+    {
+     "de": "das Hotel",
+     "en": "hotel",
+     "ar": "الفندق",
+     "visual": {
+      "kind": "emoji",
+      "value": "🏨"
+     }
+    },
+    {
+     "de": "der Park",
+     "en": "park",
+     "ar": "الحديقة العامة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌳"
+     }
+    },
+    {
+     "de": "links",
+     "en": "left",
+     "ar": "يسارًا",
+     "visual": {
+      "kind": "emoji",
+      "value": "⬅️"
+     }
+    },
+    {
+     "de": "rechts",
+     "en": "right",
+     "ar": "يمينًا",
+     "visual": {
+      "kind": "emoji",
+      "value": "➡️"
+     }
+    },
+    {
+     "de": "geradeaus",
+     "en": "straight ahead",
+     "ar": "إلى الأمام مباشرة",
+     "visual": {
+      "kind": "emoji",
+      "value": "⬆️"
+     }
+    },
+    {
+     "de": "Wo ist der Bahnhof?",
+     "en": "Where is the station?",
+     "ar": "أين محطة القطار؟"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": {
+    "en": "Weather",
+    "ar": "الطقس"
+   },
+   "words": [
+    {
+     "de": "das Wetter",
+     "en": "weather",
+     "ar": "الطقس"
+    },
+    {
+     "de": "die Sonne",
+     "en": "sun",
+     "ar": "الشمس",
+     "visual": {
+      "kind": "emoji",
+      "value": "☀️"
+     }
+    },
+    {
+     "de": "der Regen",
+     "en": "rain",
+     "ar": "المطر",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌧️"
+     }
+    },
+    {
+     "de": "der Schnee",
+     "en": "snow",
+     "ar": "الثلج",
+     "visual": {
+      "kind": "emoji",
+      "value": "❄️"
+     }
+    },
+    {
+     "de": "der Wind",
+     "en": "wind",
+     "ar": "الريح",
+     "visual": {
+      "kind": "emoji",
+      "value": "💨"
+     }
+    },
+    {
+     "de": "die Wolke",
+     "en": "cloud",
+     "ar": "الغيمة",
+     "visual": {
+      "kind": "emoji",
+      "value": "☁️"
+     }
+    },
+    {
+     "de": "warm",
+     "en": "warm",
+     "ar": "دافئ"
+    },
+    {
+     "de": "kalt",
+     "en": "cold",
+     "ar": "بارد",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥶"
+     }
+    },
+    {
+     "de": "heiß",
+     "en": "hot",
+     "ar": "حارّ",
+     "visual": {
+      "kind": "emoji",
+      "value": "🥵"
+     }
+    },
+    {
+     "de": "Es regnet.",
+     "en": "It's raining.",
+     "ar": "إنها تمطر."
+    },
+    {
+     "de": "Es schneit.",
+     "en": "It's snowing.",
+     "ar": "إنها تثلج."
+    },
+    {
+     "de": "Die Sonne scheint.",
+     "en": "The sun is shining.",
+     "ar": "الشمس مشرقة."
+    }
+   ]
+  },
+  {
+   "id": "verbs",
+   "name": {
+    "en": "Everyday verbs",
+    "ar": "أفعال يومية"
+   },
+   "words": [
+    {
+     "de": "machen",
+     "en": "to do / make",
+     "ar": "يفعل / يصنع"
+    },
+    {
+     "de": "gehen",
+     "en": "to go (on foot)",
+     "ar": "يذهب (مشيًا)"
+    },
+    {
+     "de": "kommen",
+     "en": "to come",
+     "ar": "يأتي"
+    },
+    {
+     "de": "wohnen",
+     "en": "to live (reside)",
+     "ar": "يسكن"
+    },
+    {
+     "de": "lernen",
+     "en": "to learn",
+     "ar": "يتعلّم"
+    },
+    {
+     "de": "arbeiten",
+     "en": "to work",
+     "ar": "يعمل"
+    },
+    {
+     "de": "spielen",
+     "en": "to play",
+     "ar": "يلعب"
+    },
+    {
+     "de": "lesen",
+     "en": "to read",
+     "ar": "يقرأ"
+    },
+    {
+     "de": "schreiben",
+     "en": "to write",
+     "ar": "يكتب"
+    },
+    {
+     "de": "hören",
+     "en": "to hear / listen",
+     "ar": "يسمع"
+    },
+    {
+     "de": "sehen",
+     "en": "to see",
+     "ar": "يرى"
+    },
+    {
+     "de": "fahren",
+     "en": "to drive / ride",
+     "ar": "يقود / يركب"
+    },
+    {
+     "de": "kaufen",
+     "en": "to buy",
+     "ar": "يشتري"
+    },
+    {
+     "de": "brauchen",
+     "en": "to need",
+     "ar": "يحتاج"
+    },
+    {
+     "de": "möchten",
+     "en": "would like",
+     "ar": "يودّ"
+    },
+    {
+     "de": "mögen",
+     "en": "to like",
+     "ar": "يحبّ"
+    },
+    {
+     "de": "können",
+     "en": "can / to be able to",
+     "ar": "يستطيع"
+    },
+    {
+     "de": "müssen",
+     "en": "must / to have to",
+     "ar": "يجب عليه"
+    },
+    {
+     "de": "wollen",
+     "en": "to want",
+     "ar": "يريد"
+    },
+    {
+     "de": "schlafen",
+     "en": "to sleep",
+     "ar": "ينام"
+    },
+    {
+     "de": "aufstehen",
+     "en": "to get up",
+     "ar": "ينهض"
+    },
+    {
+     "de": "verstehen",
+     "en": "to understand",
+     "ar": "يفهم"
+    },
+    {
+     "de": "fragen",
+     "en": "to ask",
+     "ar": "يسأل"
+    },
+    {
+     "de": "antworten",
+     "en": "to answer",
+     "ar": "يجيب"
+    },
+    {
+     "de": "sagen",
+     "en": "to say",
+     "ar": "يقول"
+    },
+    {
+     "de": "geben",
+     "en": "to give",
+     "ar": "يعطي"
+    },
+    {
+     "de": "nehmen",
+     "en": "to take",
+     "ar": "يأخذ"
+    },
+    {
+     "de": "finden",
+     "en": "to find",
+     "ar": "يجد"
+    },
+    {
+     "de": "suchen",
+     "en": "to look for",
+     "ar": "يبحث عن"
+    },
+    {
+     "de": "öffnen",
+     "en": "to open",
+     "ar": "يفتح"
+    },
+    {
+     "de": "schließen",
+     "en": "to close",
+     "ar": "يُغلق"
+    },
+    {
+     "de": "beginnen",
+     "en": "to begin",
+     "ar": "يبدأ"
+    },
+    {
+     "de": "warten",
+     "en": "to wait",
+     "ar": "ينتظر"
+    },
+    {
+     "de": "helfen",
+     "en": "to help",
+     "ar": "يساعد"
+    },
+    {
+     "de": "bezahlen",
+     "en": "to pay",
+     "ar": "يدفع"
+    },
+    {
+     "de": "kosten",
+     "en": "to cost",
+     "ar": "يكلّف"
+    },
+    {
+     "de": "wissen",
+     "en": "to know (a fact)",
+     "ar": "يعرف (معلومة)"
+    },
+    {
+     "de": "kennen",
+     "en": "to know (a person/place)",
+     "ar": "يعرف (شخصًا/مكانًا)"
+    },
+    {
+     "de": "lieben",
+     "en": "to love",
+     "ar": "يحبّ (حبًّا)"
+    },
+    {
+     "de": "tanzen",
+     "en": "to dance",
+     "ar": "يرقص"
+    },
+    {
+     "de": "schwimmen",
+     "en": "to swim",
+     "ar": "يسبح"
+    },
+    {
+     "de": "reisen",
+     "en": "to travel",
+     "ar": "يسافر"
+    },
+    {
+     "de": "besuchen",
+     "en": "to visit",
+     "ar": "يزور"
+    },
+    {
+     "de": "bleiben",
+     "en": "to stay",
+     "ar": "يبقى"
+    },
+    {
+     "de": "sitzen",
+     "en": "to sit",
+     "ar": "يجلس"
+    },
+    {
+     "de": "stehen",
+     "en": "to stand",
+     "ar": "يقف"
+    },
+    {
+     "de": "laufen",
+     "en": "to run / walk",
+     "ar": "يركض / يمشي"
+    },
+    {
+     "de": "telefonieren",
+     "en": "to phone",
+     "ar": "يتّصل هاتفيًا"
+    }
+   ]
+  },
+  {
+   "id": "adjectives",
+   "name": {
+    "en": "Describing things",
+    "ar": "الصفات"
+   },
+   "words": [
+    {
+     "de": "groß",
+     "en": "big / tall",
+     "ar": "كبير / طويل"
+    },
+    {
+     "de": "klein",
+     "en": "small",
+     "ar": "صغير"
+    },
+    {
+     "de": "alt",
+     "en": "old",
+     "ar": "قديم / كبير في السن"
+    },
+    {
+     "de": "neu",
+     "en": "new",
+     "ar": "جديد"
+    },
+    {
+     "de": "jung",
+     "en": "young",
+     "ar": "شاب / صغير في السن"
+    },
+    {
+     "de": "gut",
+     "en": "good",
+     "ar": "جيّد"
+    },
+    {
+     "de": "schlecht",
+     "en": "bad",
+     "ar": "سيّئ"
+    },
+    {
+     "de": "teuer",
+     "en": "expensive",
+     "ar": "غالٍ"
+    },
+    {
+     "de": "billig",
+     "en": "cheap",
+     "ar": "رخيص"
+    },
+    {
+     "de": "lang",
+     "en": "long",
+     "ar": "طويل"
+    },
+    {
+     "de": "kurz",
+     "en": "short",
+     "ar": "قصير"
+    },
+    {
+     "de": "schnell",
+     "en": "fast",
+     "ar": "سريع"
+    },
+    {
+     "de": "langsam",
+     "en": "slow",
+     "ar": "بطيء"
+    },
+    {
+     "de": "laut",
+     "en": "loud",
+     "ar": "عالي الصوت"
+    },
+    {
+     "de": "leise",
+     "en": "quiet",
+     "ar": "هادئ"
+    },
+    {
+     "de": "leicht",
+     "en": "easy / light",
+     "ar": "سهل / خفيف"
+    },
+    {
+     "de": "schwer",
+     "en": "difficult / heavy",
+     "ar": "صعب / ثقيل"
+    },
+    {
+     "de": "richtig",
+     "en": "correct",
+     "ar": "صحيح"
+    },
+    {
+     "de": "falsch",
+     "en": "wrong",
+     "ar": "خاطئ"
+    },
+    {
+     "de": "frei",
+     "en": "free (not taken)",
+     "ar": "فارغ / متاح"
+    },
+    {
+     "de": "offen",
+     "en": "open",
+     "ar": "مفتوح"
+    },
+    {
+     "de": "geschlossen",
+     "en": "closed",
+     "ar": "مُغلق"
+    },
+    {
+     "de": "müde",
+     "en": "tired",
+     "ar": "متعب"
+    },
+    {
+     "de": "glücklich",
+     "en": "happy",
+     "ar": "سعيد"
+    },
+    {
+     "de": "traurig",
+     "en": "sad",
+     "ar": "حزين"
+    },
+    {
+     "de": "nett",
+     "en": "nice",
+     "ar": "لطيف"
+    },
+    {
+     "de": "freundlich",
+     "en": "friendly",
+     "ar": "ودود"
+    },
+    {
+     "de": "wichtig",
+     "en": "important",
+     "ar": "مهمّ"
+    },
+    {
+     "de": "einfach",
+     "en": "simple",
+     "ar": "بسيط"
+    },
+    {
+     "de": "voll",
+     "en": "full",
+     "ar": "ممتلئ"
+    },
+    {
+     "de": "leer",
+     "en": "empty",
+     "ar": "فارغ"
+    }
+   ]
+  },
+  {
+   "id": "things",
+   "name": {
+    "en": "Everyday things",
+    "ar": "أشياء يومية"
+   },
+   "words": [
+    {
+     "de": "das Buch",
+     "en": "book",
+     "ar": "الكتاب",
+     "visual": {
+      "kind": "emoji",
+      "value": "📖"
+     }
+    },
+    {
+     "de": "das Heft",
+     "en": "notebook",
+     "ar": "الدفتر",
+     "visual": {
+      "kind": "emoji",
+      "value": "📓"
+     }
+    },
+    {
+     "de": "der Stift",
+     "en": "pen / pencil",
+     "ar": "القلم",
+     "visual": {
+      "kind": "emoji",
+      "value": "✏️"
+     }
+    },
+    {
+     "de": "der Kugelschreiber",
+     "en": "ballpoint pen",
+     "ar": "قلم الحبر الجاف",
+     "visual": {
+      "kind": "emoji",
+      "value": "🖊️"
+     }
+    },
+    {
+     "de": "das Papier",
+     "en": "paper",
+     "ar": "الورق",
+     "visual": {
+      "kind": "emoji",
+      "value": "📄"
+     }
+    },
+    {
+     "de": "die Tafel",
+     "en": "board (classroom)",
+     "ar": "السبّورة"
+    },
+    {
+     "de": "das Handy",
+     "en": "mobile phone",
+     "ar": "الهاتف المحمول",
+     "visual": {
+      "kind": "emoji",
+      "value": "📱"
+     }
+    },
+    {
+     "de": "der Computer",
+     "en": "computer",
+     "ar": "الحاسوب",
+     "visual": {
+      "kind": "emoji",
+      "value": "💻"
+     }
+    },
+    {
+     "de": "das Geld",
+     "en": "money",
+     "ar": "المال",
+     "visual": {
+      "kind": "emoji",
+      "value": "💶"
+     }
+    },
+    {
+     "de": "die Zeitung",
+     "en": "newspaper",
+     "ar": "الجريدة",
+     "visual": {
+      "kind": "emoji",
+      "value": "📰"
+     }
+    },
+    {
+     "de": "der Brief",
+     "en": "letter (mail)",
+     "ar": "الرسالة",
+     "visual": {
+      "kind": "emoji",
+      "value": "✉️"
+     }
+    },
+    {
+     "de": "das Foto",
+     "en": "photo",
+     "ar": "الصورة",
+     "visual": {
+      "kind": "emoji",
+      "value": "📷"
+     }
+    },
+    {
+     "de": "die Brille",
+     "en": "glasses",
+     "ar": "النظّارة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👓"
+     }
+    },
+    {
+     "de": "der Ausweis",
+     "en": "ID card",
+     "ar": "بطاقة الهوية",
+     "visual": {
+      "kind": "emoji",
+      "value": "🪪"
+     }
+    },
+    {
+     "de": "die Fahrkarte",
+     "en": "ticket (travel)",
+     "ar": "تذكرة السفر",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎫"
+     }
+    },
+    {
+     "de": "das Wörterbuch",
+     "en": "dictionary",
+     "ar": "القاموس"
+    }
+   ]
+  },
+  {
+   "id": "smallwords",
+   "name": {
+    "en": "Small useful words",
+    "ar": "كلمات صغيرة مفيدة"
+   },
+   "words": [
+    {
+     "de": "wer",
+     "en": "who",
+     "ar": "من"
+    },
+    {
+     "de": "was",
+     "en": "what",
+     "ar": "ماذا"
+    },
+    {
+     "de": "wo",
+     "en": "where",
+     "ar": "أين"
+    },
+    {
+     "de": "woher",
+     "en": "where from",
+     "ar": "من أين"
+    },
+    {
+     "de": "wohin",
+     "en": "where to",
+     "ar": "إلى أين"
+    },
+    {
+     "de": "wann",
+     "en": "when",
+     "ar": "متى"
+    },
+    {
+     "de": "wie",
+     "en": "how",
+     "ar": "كيف"
+    },
+    {
+     "de": "warum",
+     "en": "why",
+     "ar": "لماذا"
+    },
+    {
+     "de": "wie viel",
+     "en": "how much",
+     "ar": "كم"
+    },
+    {
+     "de": "und",
+     "en": "and",
+     "ar": "و"
+    },
+    {
+     "de": "oder",
+     "en": "or",
+     "ar": "أو"
+    },
+    {
+     "de": "aber",
+     "en": "but",
+     "ar": "لكن"
+    },
+    {
+     "de": "sehr",
+     "en": "very",
+     "ar": "جدًّا"
+    },
+    {
+     "de": "auch",
+     "en": "also",
+     "ar": "أيضًا"
+    },
+    {
+     "de": "immer",
+     "en": "always",
+     "ar": "دائمًا"
+    },
+    {
+     "de": "oft",
+     "en": "often",
+     "ar": "غالبًا"
+    },
+    {
+     "de": "manchmal",
+     "en": "sometimes",
+     "ar": "أحيانًا"
+    },
+    {
+     "de": "nie",
+     "en": "never",
+     "ar": "أبدًا"
+    },
+    {
+     "de": "hier",
+     "en": "here",
+     "ar": "هنا"
+    },
+    {
+     "de": "dort",
+     "en": "there",
+     "ar": "هناك"
+    },
+    {
+     "de": "viel",
+     "en": "much / a lot",
+     "ar": "كثير"
+    },
+    {
+     "de": "wenig",
+     "en": "little / few",
+     "ar": "قليل"
+    },
+    {
+     "de": "gern",
+     "en": "gladly (like to)",
+     "ar": "بكل سرور (بِحبّ)"
+    },
+    {
+     "de": "zusammen",
+     "en": "together",
+     "ar": "معًا"
+    },
+    {
+     "de": "Entschuldigung!",
+     "en": "Excuse me! / Sorry!",
+     "ar": "عفوًا! / آسف!"
+    },
+    {
+     "de": "Ich verstehe das nicht.",
+     "en": "I don't understand that.",
+     "ar": "لا أفهم ذلك."
+    },
+    {
+     "de": "Noch einmal, bitte.",
+     "en": "Once more, please.",
+     "ar": "مرة أخرى من فضلك."
+    },
+    {
+     "de": "Langsam, bitte.",
+     "en": "Slowly, please.",
+     "ar": "ببطء من فضلك."
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "name": {
+    "en": "Shopping",
+    "ar": "التسوّق"
+   },
+   "words": [
+    {
+     "de": "der Preis",
+     "en": "price",
+     "ar": "السعر"
+    },
+    {
+     "de": "der Euro",
+     "en": "euro",
+     "ar": "اليورو"
+    },
+    {
+     "de": "der Cent",
+     "en": "cent",
+     "ar": "السنت"
+    },
+    {
+     "de": "das Kilo",
+     "en": "kilo",
+     "ar": "الكيلو"
+    },
+    {
+     "de": "die Flasche",
+     "en": "bottle",
+     "ar": "القارورة"
+    },
+    {
+     "de": "die Packung",
+     "en": "pack",
+     "ar": "العلبة"
+    },
+    {
+     "de": "die Kasse",
+     "en": "checkout",
+     "ar": "الصندوق (للدفع)"
+    },
+    {
+     "de": "die Quittung",
+     "en": "receipt",
+     "ar": "الإيصال"
+    },
+    {
+     "de": "Was kostet das?",
+     "en": "How much is that?",
+     "ar": "كم ثمن هذا؟"
+    },
+    {
+     "de": "Das kostet zwei Euro.",
+     "en": "That costs two euros.",
+     "ar": "ثمنه يوروان."
+    },
+    {
+     "de": "Ich nehme das.",
+     "en": "I'll take it.",
+     "ar": "سآخذ هذا."
+    },
+    {
+     "de": "Haben Sie Brot?",
+     "en": "Do you have bread?",
+     "ar": "هل عندكم خبز؟"
+    },
+    {
+     "de": "Kann ich mit Karte zahlen?",
+     "en": "Can I pay by card?",
+     "ar": "هل يمكنني الدفع بالبطاقة؟"
+    },
+    {
+     "de": "Das ist zu teuer.",
+     "en": "That's too expensive.",
+     "ar": "هذا غالٍ جدًّا."
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "name": {
+    "en": "Work & study",
+    "ar": "العمل والدراسة"
+   },
+   "words": [
+    {
+     "de": "die Arbeit",
+     "en": "work",
+     "ar": "العمل"
+    },
+    {
+     "de": "der Beruf",
+     "en": "profession",
+     "ar": "المهنة"
+    },
+    {
+     "de": "die Firma",
+     "en": "company",
+     "ar": "الشركة"
+    },
+    {
+     "de": "das Büro",
+     "en": "office",
+     "ar": "المكتب"
+    },
+    {
+     "de": "der Kollege",
+     "en": "colleague (man)",
+     "ar": "الزميل"
+    },
+    {
+     "de": "die Kollegin",
+     "en": "colleague (woman)",
+     "ar": "الزميلة"
+    },
+    {
+     "de": "der Chef",
+     "en": "boss (man)",
+     "ar": "المدير"
+    },
+    {
+     "de": "die Chefin",
+     "en": "boss (woman)",
+     "ar": "المديرة"
+    },
+    {
+     "de": "der Kurs",
+     "en": "course",
+     "ar": "الدورة"
+    },
+    {
+     "de": "die Prüfung",
+     "en": "exam",
+     "ar": "الامتحان"
+    },
+    {
+     "de": "die Hausaufgabe",
+     "en": "homework",
+     "ar": "الواجب المنزلي"
+    },
+    {
+     "de": "die Pause",
+     "en": "break",
+     "ar": "الاستراحة"
+    },
+    {
+     "de": "der Termin",
+     "en": "appointment",
+     "ar": "الموعد"
+    },
+    {
+     "de": "Ich arbeite als Ingenieur.",
+     "en": "I work as an engineer.",
+     "ar": "أعمل مهندسًا."
+    },
+    {
+     "de": "Ich lerne Deutsch.",
+     "en": "I'm learning German.",
+     "ar": "أتعلّم الألمانية."
+    }
+   ]
+  },
+  {
+   "id": "freetime",
+   "name": {
+    "en": "Free time",
+    "ar": "وقت الفراغ"
+   },
+   "words": [
+    {
+     "de": "das Hobby",
+     "en": "hobby",
+     "ar": "الهواية"
+    },
+    {
+     "de": "der Sport",
+     "en": "sport",
+     "ar": "الرياضة"
+    },
+    {
+     "de": "der Fußball",
+     "en": "football",
+     "ar": "كرة القدم",
+     "visual": {
+      "kind": "emoji",
+      "value": "⚽"
+     }
+    },
+    {
+     "de": "die Musik",
+     "en": "music",
+     "ar": "الموسيقى",
+     "visual": {
+      "kind": "emoji",
+      "value": "🎵"
+     }
+    },
+    {
+     "de": "der Film",
+     "en": "film",
+     "ar": "الفيلم"
+    },
+    {
+     "de": "das Spiel",
+     "en": "game",
+     "ar": "اللعبة"
+    },
+    {
+     "de": "der Urlaub",
+     "en": "holiday",
+     "ar": "العطلة",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧳"
+     }
+    },
+    {
+     "de": "das Meer",
+     "en": "sea",
+     "ar": "البحر",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌊"
+     }
+    },
+    {
+     "de": "der Berg",
+     "en": "mountain",
+     "ar": "الجبل",
+     "visual": {
+      "kind": "emoji",
+      "value": "⛰️"
+     }
+    },
+    {
+     "de": "spazieren gehen",
+     "en": "to go for a walk",
+     "ar": "يتنزّه"
+    },
+    {
+     "de": "Rad fahren",
+     "en": "to cycle",
+     "ar": "يركب الدراجة"
+    },
+    {
+     "de": "fotografieren",
+     "en": "to take photos",
+     "ar": "يلتقط صورًا"
+    },
+    {
+     "de": "Ich spiele gern Fußball.",
+     "en": "I like playing football.",
+     "ar": "أحب لعب كرة القدم."
+    },
+    {
+     "de": "Was machst du am Wochenende?",
+     "en": "What are you doing at the weekend?",
+     "ar": "ماذا تفعل في عطلة نهاية الأسبوع؟"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "name": {
+    "en": "People",
+    "ar": "الناس"
+   },
+   "words": [
+    {
+     "de": "der Mensch",
+     "en": "human being",
+     "ar": "الإنسان"
+    },
+    {
+     "de": "die Leute",
+     "en": "people",
+     "ar": "الناس"
+    },
+    {
+     "de": "der Freund",
+     "en": "friend (man)",
+     "ar": "الصديق"
+    },
+    {
+     "de": "die Freundin",
+     "en": "friend (woman)",
+     "ar": "الصديقة"
+    },
+    {
+     "de": "der Nachbar",
+     "en": "neighbour (man)",
+     "ar": "الجار"
+    },
+    {
+     "de": "die Nachbarin",
+     "en": "neighbour (woman)",
+     "ar": "الجارة"
+    },
+    {
+     "de": "das Baby",
+     "en": "baby",
+     "ar": "الرضيع",
+     "visual": {
+      "kind": "emoji",
+      "value": "👶"
+     }
+    },
+    {
+     "de": "der Junge",
+     "en": "boy",
+     "ar": "الولد",
+     "visual": {
+      "kind": "emoji",
+      "value": "👦"
+     }
+    },
+    {
+     "de": "das Mädchen",
+     "en": "girl",
+     "ar": "البنت",
+     "visual": {
+      "kind": "emoji",
+      "value": "👧"
+     }
+    },
+    {
+     "de": "der Herr",
+     "en": "gentleman / Mr",
+     "ar": "السيد"
+    },
+    {
+     "de": "die Dame",
+     "en": "lady",
+     "ar": "السيدة"
+    },
+    {
+     "de": "der Gast",
+     "en": "guest",
+     "ar": "الضيف"
+    }
+   ]
+  }
+ ]
+}

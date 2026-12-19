@@ -1,0 +1,63 @@
+/** Tiny HTML helpers for the static study pages (everything is escaped). */
+export const esc = (s: string) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** JSON for a <script type="application/ld+json"> block (no "</script>" breakout). */
+export const jsonLd = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
+export const de = (s: string) => `<span lang="de">${esc(s)}</span>`;
+export const ar = (s: string) => `<span lang="ar" dir="rtl">${esc(s)}</span>`;
+
+export const STYLE = `
+:root{--ink:#14213d;--muted:#5d6680;--line:#e4e7ee;--bg:#f6f5f1;--card:#fff;--accent:#f2b705;--good:#1f7a45}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ebf3;--muted:#a3abbe;--line:#2c3446;--bg:#0f1420;--card:#171e2d;--good:#5fd08f}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:16px}header.site{background:#14213d;color:#fff}header.site div{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.site a{color:#fff;text-decoration:none;font-weight:700}header.site b{color:var(--accent)}
+nav.crumbs{font-size:.9rem;color:var(--muted);margin:8px 0}nav.crumbs a{color:inherit}
+h1{font-size:1.7rem;line-height:1.25;margin:.3em 0}h2{margin-top:1.6em;font-size:1.25rem}h3{font-size:1.05rem}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.muted{color:var(--muted)}[lang=ar]{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:start;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}td:first-child{font-weight:600}
+td[lang=ar]{text-align:right}details{margin:6px 0}summary{cursor:pointer;color:var(--good);font-weight:600}
+ol.practice li{margin:10px 0}.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0}
+ul.lessons{padding-inline-start:20px}ul.lessons li{margin:4px 0}footer{max-width:860px;margin:30px auto;padding:0 16px;color:var(--muted);font-size:.9rem}
+@media print{:root{--ink:#000;--muted:#444;--line:#bbb;--bg:#fff;--card:#fff;--good:#000}header.site,.actions,.pager,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}details::details-content{content-visibility:visible;display:block}summary{color:#000}}
+`;
+
+export function page(o: { title: string; description: string; canonical?: string; image?: string; root: string; jsonLd: unknown[]; body: string; og?: { type: string } }): string {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.description)}">
+${o.canonical ? `<link rel="canonical" href="${esc(o.canonical)}">` : ""}
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.description)}">
+<meta property="og:type" content="${esc(o.og?.type ?? "article")}">
+${o.canonical ? `<meta property="og:url" content="${esc(o.canonical)}">` : ""}
+<meta property="og:site_name" content="DeutschPfad">
+${o.image ? `<meta property="og:image" content="${esc(o.image)}">` : ""}
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="${o.root}icons/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="LLM-friendly course summary" href="${o.root}llms.txt">
+<style>${STYLE}</style>
+${o.jsonLd.map(jsonLd).join("\n")}
+</head>
+<body>
+<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted" style="color:#cfd6e6">Free German A1 · English &amp; العربية</span><a class="btn" style="margin-inline-start:auto;background:#f2b705;color:#14213d" href="${o.root}#/">Open the app</a></div></header>
+<main>
+${o.body}
+</main>
+<script>addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})</script>
+<footer>DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic. <a href="${o.root}llms.txt">llms.txt</a></footer>
+</body>
+</html>
+`;
+}

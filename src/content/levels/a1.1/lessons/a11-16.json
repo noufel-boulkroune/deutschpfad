@@ -1,0 +1,366 @@
+{
+  "id": "a11-16",
+  "title": "Im Restaurant",
+  "subtitle": {
+    "en": "Eating out",
+    "ar": "في المطعم"
+  },
+  "goal": {
+    "en": "I can order food, comment on it and pay.",
+    "ar": "أستطيع طلب الطعام والتعليق عليه والدفع."
+  },
+  "bookRef": "F4–F6 (p. 48–50)",
+  "words": [
+    {
+      "de": "das Restaurant",
+      "en": "restaurant",
+      "ar": "المطعم",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍽️"
+      }
+    },
+    {
+      "de": "die Speisekarte",
+      "en": "menu",
+      "ar": "قائمة الطعام"
+    },
+    {
+      "de": "die Rechnung",
+      "en": "bill",
+      "ar": "الفاتورة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧾"
+      }
+    },
+    {
+      "de": "der Gast",
+      "en": "guest",
+      "ar": "الضيف / الزبون"
+    },
+    {
+      "de": "die Suppe",
+      "en": "soup",
+      "ar": "الحساء",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍲"
+      }
+    },
+    {
+      "de": "der Salat",
+      "en": "salad",
+      "ar": "السلطة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥗"
+      }
+    },
+    {
+      "de": "das Brot",
+      "en": "bread",
+      "ar": "الخبز",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍞"
+      }
+    },
+    {
+      "de": "das Fleisch",
+      "en": "meat",
+      "ar": "اللحم",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥩"
+      }
+    },
+    {
+      "de": "das Hähnchen",
+      "en": "chicken",
+      "ar": "الدجاج",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍗"
+      }
+    },
+    {
+      "de": "der Fisch",
+      "en": "fish",
+      "ar": "السمك",
+      "visual": {
+        "kind": "emoji",
+        "value": "🐟"
+      }
+    },
+    {
+      "de": "die Pommes",
+      "en": "fries",
+      "ar": "البطاطا المقلية",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍟"
+      }
+    },
+    {
+      "de": "die Nachspeise",
+      "en": "dessert",
+      "ar": "التحلية",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍨"
+      }
+    },
+    {
+      "de": "Hunger haben",
+      "en": "to be hungry",
+      "ar": "يكون جائعًا"
+    },
+    {
+      "de": "Durst haben",
+      "en": "to be thirsty",
+      "ar": "يكون عطشانًا"
+    },
+    {
+      "de": "bestellen",
+      "en": "to order",
+      "ar": "يطلب"
+    },
+    {
+      "de": "bezahlen",
+      "en": "to pay",
+      "ar": "يدفع"
+    },
+    {
+      "de": "lecker",
+      "en": "tasty",
+      "ar": "لذيذ"
+    },
+    {
+      "de": "zusammen",
+      "en": "together",
+      "ar": "معًا"
+    },
+    {
+      "de": "getrennt",
+      "en": "separately",
+      "ar": "كلٌّ على حدة"
+    },
+    {
+      "de": "das Trinkgeld",
+      "en": "tip",
+      "ar": "البقشيش"
+    },
+    {
+      "de": "satt",
+      "en": "full (not hungry)",
+      "ar": "شبعان"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe Hunger.",
+      "en": "I'm hungry.",
+      "ar": "أنا جائع."
+    },
+    {
+      "de": "Die Speisekarte, bitte.",
+      "en": "The menu, please.",
+      "ar": "قائمة الطعام من فضلك."
+    },
+    {
+      "de": "Ich hätte gern das Hähnchen mit Pommes.",
+      "en": "I'd like the chicken with fries.",
+      "ar": "أريد الدجاج مع البطاطا المقلية."
+    },
+    {
+      "de": "Die Suppe schmeckt sehr gut!",
+      "en": "The soup tastes very good!",
+      "ar": "الحساء لذيذ جدًا!"
+    },
+    {
+      "de": "Die Rechnung, bitte.",
+      "en": "The bill, please.",
+      "ar": "الفاتورة من فضلك."
+    },
+    {
+      "de": "Zusammen oder getrennt?",
+      "en": "Together or separately?",
+      "ar": "معًا أم كلٌّ على حدة؟"
+    },
+    {
+      "de": "Das macht 18 Euro.",
+      "en": "That's 18 euros.",
+      "ar": "المبلغ 18 يورو."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Hunger haben — German 'has' hunger",
+        "ar": "Hunger haben — الألماني «يملك» الجوع"
+      },
+      "body": {
+        "en": "German says „Ich habe Hunger“ (I have hunger), not „Ich bin Hunger“. Same with Durst.",
+        "ar": "نقول بالألمانية «Ich habe Hunger» (لديّ جوع)، وليس «Ich bin Hunger». وكذلك مع Durst."
+      }
+    },
+    {
+      "heading": {
+        "en": "schmecken = to taste",
+        "ar": "schmecken = يكون طعمه"
+      },
+      "body": {
+        "en": "Das schmeckt gut / lecker / nicht gut. With one thing: schmeckt. With plural: schmecken (Die Pommes schmecken gut).",
+        "ar": "Das schmeckt gut / lecker / nicht gut. مع شيء واحد: schmeckt. ومع الجمع: schmecken ‏(Die Pommes schmecken gut)."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You're hungry. You say:",
+        "ar": "أنت جائع. تقول:"
+      },
+      "options": [
+        "Ich bin Hunger.",
+        "Ich habe Hunger.",
+        "Ich habe Durst."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Hunger haben: Ich habe Hunger.",
+        "ar": "Hunger haben: ‏Ich habe Hunger."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You want to pay. You say:",
+        "ar": "تريد أن تدفع. تقول:"
+      },
+      "options": [
+        "Die Speisekarte, bitte.",
+        "Die Rechnung, bitte.",
+        "Guten Appetit!"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Rechnung = the bill.",
+        "ar": "die Rechnung = الفاتورة."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Die Suppe ___ sehr gut! (tastes)",
+        "ar": "Die Suppe ___ sehr gut! (طعمها)"
+      },
+      "accept": [
+        "schmeckt"
+      ],
+      "explain": {
+        "en": "die Suppe (one thing) → schmeckt.",
+        "ar": "die Suppe (شيء واحد) ← schmeckt."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "hätte",
+        "gern",
+        "einen",
+        "Salat",
+        "."
+      ],
+      "translation": {
+        "en": "I'd like a salad.",
+        "ar": "أريد سلطة."
+      },
+      "explain": {
+        "en": "der Salat → einen Salat.",
+        "ar": "der Salat ← einen Salat."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "das Fleisch",
+          "en": "meat",
+          "ar": "اللحم"
+        },
+        {
+          "de": "das Brot",
+          "en": "bread",
+          "ar": "الخبز"
+        },
+        {
+          "de": "die Nachspeise",
+          "en": "dessert",
+          "ar": "التحلية"
+        },
+        {
+          "de": "getrennt",
+          "en": "separately",
+          "ar": "كلٌّ على حدة"
+        },
+        {
+          "de": "das Trinkgeld",
+          "en": "tip",
+          "ar": "البقشيش"
+        }
+      ]
+    },
+    {
+      "type": "listen",
+      "audio": "Zusammen oder getrennt?",
+      "options": [
+        {
+          "en": "Together or separately?",
+          "ar": "معًا أم كلٌّ على حدة؟"
+        },
+        {
+          "en": "Hungry or thirsty?",
+          "ar": "جائع أم عطشان؟"
+        },
+        {
+          "en": "Soup or salad?",
+          "ar": "حساء أم سلطة؟"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The waiter asks if you pay together or each person alone.",
+        "ar": "يسأل النادل هل تدفعون معًا أم كل شخص لوحده."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "Ich habe Hunger.",
+          "en": "Ich möchte eine Pizza.",
+          "ar": "Ich möchte eine Pizza."
+        },
+        {
+          "de": "Ich habe Durst.",
+          "en": "Ich möchte Wasser.",
+          "ar": "Ich möchte Wasser."
+        },
+        {
+          "de": "Ich bin satt.",
+          "en": "Nichts mehr, danke.",
+          "ar": "Nichts mehr, danke."
+        },
+        {
+          "de": "Ich möchte bezahlen.",
+          "en": "Die Rechnung, bitte.",
+          "ar": "Die Rechnung, bitte."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "a11-13",
+  "title": "Hobbys",
+  "subtitle": {
+    "en": "Hobbies & free time",
+    "ar": "الهوايات ووقت الفراغ"
+  },
+  "goal": {
+    "en": "I can say what I like to do in my free time.",
+    "ar": "أستطيع أن أقول ما أحب فعله في وقت فراغي."
+  },
+  "bookRef": "E12 (p. 41)",
+  "words": [
+    {
+      "de": "das Hobby",
+      "en": "hobby",
+      "ar": "الهواية"
+    },
+    {
+      "de": "die Freizeit",
+      "en": "free time",
+      "ar": "وقت الفراغ"
+    },
+    {
+      "de": "lesen",
+      "en": "to read",
+      "ar": "يقرأ"
+    },
+    {
+      "de": "Musik hören",
+      "en": "to listen to music",
+      "ar": "يستمع إلى الموسيقى"
+    },
+    {
+      "de": "Fußball spielen",
+      "en": "to play football",
+      "ar": "يلعب كرة القدم"
+    },
+    {
+      "de": "Videospiele spielen",
+      "en": "to play video games",
+      "ar": "يلعب ألعاب الفيديو"
+    },
+    {
+      "de": "schwimmen",
+      "en": "to swim",
+      "ar": "يسبح"
+    },
+    {
+      "de": "tanzen",
+      "en": "to dance",
+      "ar": "يرقص"
+    },
+    {
+      "de": "reisen",
+      "en": "to travel",
+      "ar": "يسافر"
+    },
+    {
+      "de": "kochen",
+      "en": "to cook",
+      "ar": "يطبخ"
+    },
+    {
+      "de": "zeichnen",
+      "en": "to draw",
+      "ar": "يرسم"
+    },
+    {
+      "de": "fotografieren",
+      "en": "to take photos",
+      "ar": "يصوّر"
+    },
+    {
+      "de": "gern",
+      "en": "gladly / like to",
+      "ar": "بِحُب / يحب أن"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Was ist dein Hobby?",
+      "en": "What is your hobby?",
+      "ar": "ما هوايتك؟"
+    },
+    {
+      "de": "Was machst du in deiner Freizeit?",
+      "en": "What do you do in your free time?",
+      "ar": "ماذا تفعل في وقت فراغك؟"
+    },
+    {
+      "de": "Ich spiele gern Fußball.",
+      "en": "I like playing football.",
+      "ar": "أحب لعب كرة القدم."
+    },
+    {
+      "de": "Ich lese gern Bücher.",
+      "en": "I like reading books.",
+      "ar": "أحب قراءة الكتب."
+    },
+    {
+      "de": "Meine Hobbys sind Reisen und Fotografieren.",
+      "en": "My hobbies are travelling and photography.",
+      "ar": "هواياتي السفر والتصوير."
+    },
+    {
+      "de": "Ich koche nicht gern.",
+      "en": "I don't like cooking.",
+      "ar": "لا أحب الطبخ."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "gern = I like doing it",
+        "ar": "gern = أحب فعل ذلك"
+      },
+      "body": {
+        "en": "Put gern right after the verb. nicht gern = don't like.",
+        "ar": "ضع gern مباشرة بعد الفعل. و nicht gern = لا أحب."
+      },
+      "table": {
+        "rows": [
+          [
+            "Sentence",
+            "Meaning"
+          ],
+          [
+            "Ich tanze.",
+            "I dance."
+          ],
+          [
+            "Ich tanze gern.",
+            "I like dancing."
+          ],
+          [
+            "Ich tanze nicht gern.",
+            "I don't like dancing."
+          ]
+        ],
+        "germanColumns": [
+          0
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "lesen changes its vowel",
+        "ar": "الفعل lesen يغيّر حرفه الصوتي"
+      },
+      "body": {
+        "en": "ich lese, du liest, er/sie liest. Like sprechen, the e becomes i(e) with du and er/sie.",
+        "ar": "ich lese، du liest، er/sie liest. مثل sprechen يتحوّل e إلى ie مع du و er/sie."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "höre",
+        "gern",
+        "Musik",
+        "."
+      ],
+      "translation": {
+        "en": "I like listening to music.",
+        "ar": "أحب الاستماع إلى الموسيقى."
+      },
+      "explain": {
+        "en": "gern comes right after the verb.",
+        "ar": "gern تأتي مباشرة بعد الفعل."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Sara ___ gern Bücher.",
+      "options": [
+        "lest",
+        "liest",
+        "lese"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "lesen: sie liest (e → ie).",
+        "ar": "lesen: ‏sie liest (e ← ie)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "„Ich schwimme nicht gern.“ means …",
+        "ar": "«Ich schwimme nicht gern.» تعني …"
+      },
+      "options": [
+        {
+          "en": "I like swimming.",
+          "ar": "أحب السباحة."
+        },
+        {
+          "en": "I don't like swimming.",
+          "ar": "لا أحب السباحة."
+        },
+        {
+          "en": "I can't swim.",
+          "ar": "لا أستطيع السباحة."
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "nicht gern = don't like.",
+        "ar": "nicht gern = لا أحب."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Was ist ___ Hobby? (your, informal)",
+        "ar": "Was ist ___ Hobby? (ـك، غير رسمي)"
+      },
+      "accept": [
+        "dein"
+      ],
+      "explain": {
+        "en": "das Hobby → dein Hobby.",
+        "ar": "das Hobby ← dein Hobby."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "zeichnen",
+          "en": "to draw",
+          "ar": "يرسم"
+        },
+        {
+          "de": "reisen",
+          "en": "to travel",
+          "ar": "يسافر"
+        },
+        {
+          "de": "kochen",
+          "en": "to cook",
+          "ar": "يطبخ"
+        },
+        {
+          "de": "schwimmen",
+          "en": "to swim",
+          "ar": "يسبح"
+        },
+        {
+          "de": "lesen",
+          "en": "to read",
+          "ar": "يقرأ"
+        }
+      ]
+    },
+    {
+      "type": "listen",
+      "audio": "Ich spiele gern Videospiele.",
+      "options": [
+        {
+          "en": "video games",
+          "ar": "ألعاب الفيديو"
+        },
+        {
+          "en": "football",
+          "ar": "كرة القدم"
+        },
+        {
+          "en": "music",
+          "ar": "الموسيقى"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Videospiele = video games.",
+        "ar": "Videospiele = ألعاب الفيديو."
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "a11-05",
+  "title": "Woher kommst du?",
+  "subtitle": {
+    "en": "Where you're from & where you live",
+    "ar": "من أين أنت وأين تسكن"
+  },
+  "goal": {
+    "en": "I can say where I come from and where I live, and ask others.",
+    "ar": "أستطيع أن أقول من أين أنا وأين أسكن، وأن أسأل الآخرين."
+  },
+  "bookRef": "A7–A8 (p. 12), N1–N2 (p. 94–95)",
+  "words": [
+    {
+      "de": "woher?",
+      "en": "where from?",
+      "ar": "من أين؟"
+    },
+    {
+      "de": "wo?",
+      "en": "where?",
+      "ar": "أين؟"
+    },
+    {
+      "de": "wer?",
+      "en": "who?",
+      "ar": "من؟"
+    },
+    {
+      "de": "was?",
+      "en": "what?",
+      "ar": "ماذا؟"
+    },
+    {
+      "de": "wie?",
+      "en": "how?",
+      "ar": "كيف؟"
+    },
+    {
+      "de": "kommen",
+      "en": "to come",
+      "ar": "يأتي"
+    },
+    {
+      "de": "wohnen",
+      "en": "to live (reside)",
+      "ar": "يسكن"
+    },
+    {
+      "de": "aus",
+      "en": "from",
+      "ar": "من"
+    },
+    {
+      "de": "in",
+      "en": "in",
+      "ar": "في"
+    },
+    {
+      "de": "die Stadt",
+      "en": "city",
+      "ar": "المدينة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏙️"
+      }
+    },
+    {
+      "de": "das Land",
+      "en": "country",
+      "ar": "البلد"
+    },
+    {
+      "de": "die Heimat",
+      "en": "home country",
+      "ar": "الوطن"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Woher kommst du?",
+      "en": "Where are you from? (informal)",
+      "ar": "من أين أنت؟ (غير رسمي)"
+    },
+    {
+      "de": "Woher kommen Sie?",
+      "en": "Where are you from? (formal)",
+      "ar": "من أين حضرتك؟ (رسمي)"
+    },
+    {
+      "de": "Ich komme aus Algerien.",
+      "en": "I come from Algeria.",
+      "ar": "أنا من الجزائر."
+    },
+    {
+      "de": "Wo wohnst du?",
+      "en": "Where do you live?",
+      "ar": "أين تسكن؟"
+    },
+    {
+      "de": "Ich wohne in Constantine.",
+      "en": "I live in Constantine.",
+      "ar": "أنا أسكن في قسنطينة."
+    },
+    {
+      "de": "Sie kommt aus der Türkei und wohnt in Berlin.",
+      "en": "She comes from Turkey and lives in Berlin.",
+      "ar": "هي من تركيا وتسكن في برلين."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "aus = from, in = in",
+        "ar": "aus = من، و in = في"
+      },
+      "body": {
+        "en": "kommen aus + country/city. wohnen in + city. A few countries take „der“: aus der Türkei, aus der Schweiz.",
+        "ar": "kommen aus + البلد/المدينة. ‏wohnen in + المدينة. بعض البلدان تأخذ «der»: ‏aus der Türkei، aus der Schweiz."
+      }
+    },
+    {
+      "heading": {
+        "en": "W-questions: the verb is always 2nd",
+        "ar": "أسئلة W: الفعل دائمًا في المرتبة الثانية"
+      },
+      "body": {
+        "en": "Question word → verb → person. The verb ending changes with the person.",
+        "ar": "أداة السؤال ← الفعل ← الشخص. وتتغير نهاية الفعل حسب الشخص."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "kommen",
+            "wohnen"
+          ],
+          [
+            "ich",
+            "komme",
+            "wohne"
+          ],
+          [
+            "du",
+            "kommst",
+            "wohnst"
+          ],
+          [
+            "er / sie",
+            "kommt",
+            "wohnt"
+          ],
+          [
+            "Sie (formal)",
+            "kommen",
+            "wohnen"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "fill",
+      "prompt": "Ich komme ___ Algerien.",
+      "accept": [
+        "aus"
+      ],
+      "explain": {
+        "en": "kommen aus = to come from.",
+        "ar": "kommen aus = يأتي من."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich wohne ___ Constantine.",
+      "accept": [
+        "in"
+      ],
+      "explain": {
+        "en": "wohnen in = to live in.",
+        "ar": "wohnen in = يسكن في."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ kommst du? – Aus Marokko.",
+      "options": [
+        "Wo",
+        "Woher",
+        "Wer"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The answer is 'from Morocco', so the question is woher (where from).",
+        "ar": "الجواب «من المغرب»، إذن السؤال بـ woher (من أين)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wo ___ du?",
+      "options": [
+        "wohne",
+        "wohnst",
+        "wohnt"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "du → -st: du wohnst.",
+        "ar": "مع du تكون النهاية ‎-st‎: ‏du wohnst."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Woher",
+        "kommen",
+        "Sie",
+        "?"
+      ],
+      "translation": {
+        "en": "Where are you from? (formal)",
+        "ar": "من أين حضرتك؟"
+      },
+      "explain": {
+        "en": "Question word, then verb, then person.",
+        "ar": "أداة السؤال، ثم الفعل، ثم الشخص."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Lena ___ aus Russland.",
+      "options": [
+        "komme",
+        "kommst",
+        "kommt"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Lena = sie (she) → -t: sie kommt.",
+        "ar": "Lena = sie (هي) ← النهاية ‎-t‎: ‏sie kommt."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Wo wohnst du?",
+      "options": [
+        "Wo wohnst du?",
+        "Woher kommst du?",
+        "Wer bist du?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "wo = where (place now). woher = where from.",
+        "ar": "wo = أين (المكان الآن). ‏woher = من أين."
+      }
+    }
+  ]
+}

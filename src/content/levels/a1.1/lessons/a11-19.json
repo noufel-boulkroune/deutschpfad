@@ -1,0 +1,294 @@
+{
+  "id": "a11-19",
+  "title": "W-Fragen & Ja/Nein-Fragen",
+  "subtitle": {
+    "en": "Asking questions",
+    "ar": "طرح الأسئلة"
+  },
+  "goal": {
+    "en": "I can ask W-questions and yes/no questions.",
+    "ar": "أستطيع طرح أسئلة W وأسئلة نعم/لا."
+  },
+  "bookRef": "N1–N4 (p. 94–97)",
+  "words": [
+    {
+      "de": "wer?",
+      "en": "who?",
+      "ar": "من؟"
+    },
+    {
+      "de": "was?",
+      "en": "what?",
+      "ar": "ماذا؟"
+    },
+    {
+      "de": "wann?",
+      "en": "when?",
+      "ar": "متى؟"
+    },
+    {
+      "de": "wo?",
+      "en": "where?",
+      "ar": "أين؟"
+    },
+    {
+      "de": "woher?",
+      "en": "where from?",
+      "ar": "من أين؟"
+    },
+    {
+      "de": "wie?",
+      "en": "how?",
+      "ar": "كيف؟"
+    },
+    {
+      "de": "wie alt?",
+      "en": "how old?",
+      "ar": "كم العمر؟"
+    },
+    {
+      "de": "wie viel?",
+      "en": "how much?",
+      "ar": "كم (للكمية)؟"
+    },
+    {
+      "de": "wie viele?",
+      "en": "how many?",
+      "ar": "كم (للعدد)؟"
+    },
+    {
+      "de": "ja",
+      "en": "yes",
+      "ar": "نعم"
+    },
+    {
+      "de": "nein",
+      "en": "no",
+      "ar": "لا"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wann arbeitest du?",
+      "en": "When do you work?",
+      "ar": "متى تعمل؟"
+    },
+    {
+      "de": "Wie viele Geschwister hast du?",
+      "en": "How many siblings do you have?",
+      "ar": "كم أخًا لديك؟"
+    },
+    {
+      "de": "Was machst du am Wochenende?",
+      "en": "What do you do at the weekend?",
+      "ar": "ماذا تفعل في عطلة نهاية الأسبوع؟"
+    },
+    {
+      "de": "Kommst du aus Algerien? – Ja.",
+      "en": "Are you from Algeria? – Yes.",
+      "ar": "هل أنت من الجزائر؟ – نعم."
+    },
+    {
+      "de": "Sprichst du Deutsch? – Ein bisschen.",
+      "en": "Do you speak German? – A little.",
+      "ar": "هل تتكلّم الألمانية؟ – قليلًا."
+    },
+    {
+      "de": "Hast du Kinder? – Nein, ich habe keine Kinder.",
+      "en": "Do you have children? – No, I don't.",
+      "ar": "هل لديك أطفال؟ – لا، ليس لديّ أطفال."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "W-question: W-word + verb + subject",
+        "ar": "سؤال W: أداة W + الفعل + الفاعل"
+      },
+      "body": {
+        "en": "W-questions start with a W-word and can't be answered with yes or no. The verb comes second.",
+        "ar": "أسئلة W تبدأ بأداة W ولا يُجاب عنها بنعم أو لا. والفعل يأتي في المرتبة الثانية."
+      },
+      "table": {
+        "rows": [
+          [
+            "1. W-word",
+            "2. Verb",
+            "3. Subject",
+            "…"
+          ],
+          [
+            "Wo",
+            "wohnst",
+            "du",
+            "?"
+          ],
+          [
+            "Wann",
+            "arbeitest",
+            "du",
+            "?"
+          ],
+          [
+            "Wie alt",
+            "ist",
+            "Ihre Mutter",
+            "?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Yes/no question: the verb comes FIRST",
+        "ar": "سؤال نعم/لا: الفعل يأتي أولًا"
+      },
+      "body": {
+        "en": "Just move the verb to the front: Du kommst aus Algerien. → Kommst du aus Algerien?",
+        "ar": "فقط انقل الفعل إلى البداية: Du kommst aus Algerien. ← Kommst du aus Algerien?"
+      },
+      "table": {
+        "rows": [
+          [
+            "1. Verb",
+            "2. Subject",
+            "…"
+          ],
+          [
+            "Kommst",
+            "du",
+            "aus Algerien?"
+          ],
+          [
+            "Sprechen",
+            "Sie",
+            "Deutsch?"
+          ],
+          [
+            "Hast",
+            "du",
+            "Kinder?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "___ arbeitest du? – Am Montag.",
+      "options": [
+        "Wo",
+        "Wann",
+        "Wer"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The answer is a time → wann (when).",
+        "ar": "الجواب وقت ← wann (متى)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ ist das? – Das ist Herr Klein.",
+      "options": [
+        "Was",
+        "Wer",
+        "Wie"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "A person → wer (who).",
+        "ar": "شخص ← wer (من)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "___ alt bist du? – Ich bin 30.",
+      "accept": [
+        "Wie"
+      ],
+      "explain": {
+        "en": "How old = wie alt.",
+        "ar": "كم العمر = wie alt."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Brüder hast du? – Zwei.",
+      "options": [
+        "Wie viel",
+        "Wie viele",
+        "Was"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Things you can count → wie viele.",
+        "ar": "أشياء تُعدّ ← wie viele."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Kommst",
+        "du",
+        "aus",
+        "Algerien",
+        "?"
+      ],
+      "translation": {
+        "en": "Are you from Algeria?",
+        "ar": "هل أنت من الجزائر؟"
+      },
+      "explain": {
+        "en": "Yes/no question → verb first.",
+        "ar": "سؤال نعم/لا ← الفعل أولًا."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Wo",
+        "wohnen",
+        "Sie",
+        "?"
+      ],
+      "translation": {
+        "en": "Where do you live? (formal)",
+        "ar": "أين تسكن؟ (رسمي)"
+      },
+      "explain": {
+        "en": "W-word, verb, subject.",
+        "ar": "أداة W، الفعل، الفاعل."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which one is a yes/no question?",
+        "ar": "أيّها سؤال نعم/لا؟"
+      },
+      "options": [
+        "Woher kommst du?",
+        "Sprichst du Arabisch?",
+        "Was machst du?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "It starts with the verb → answer ja or nein.",
+        "ar": "يبدأ بالفعل ← الجواب نعم أو لا."
+      }
+    }
+  ]
+}

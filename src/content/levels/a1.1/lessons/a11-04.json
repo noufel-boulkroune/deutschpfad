@@ -1,0 +1,259 @@
+{
+  "id": "a11-04",
+  "title": "Sie oder du?",
+  "subtitle": {
+    "en": "Formal & informal · How are you?",
+    "ar": "الرسمي وغير الرسمي · كيف حالك؟"
+  },
+  "goal": {
+    "en": "I can ask how someone is, formally and informally.",
+    "ar": "أستطيع أن أسأل عن حال شخص ما بشكل رسمي وغير رسمي."
+  },
+  "bookRef": "A10 (p. 13), I2 (p. 71)",
+  "words": [
+    {
+      "de": "du",
+      "en": "you (informal)",
+      "ar": "أنتَ / أنتِ (غير رسمي)"
+    },
+    {
+      "de": "Sie",
+      "en": "you (formal)",
+      "ar": "حضرتك (رسمي)"
+    },
+    {
+      "de": "Wie geht's?",
+      "en": "How are you?",
+      "ar": "كيف الحال؟"
+    },
+    {
+      "de": "gut",
+      "en": "good / well",
+      "ar": "جيد / بخير"
+    },
+    {
+      "de": "sehr gut",
+      "en": "very good",
+      "ar": "جيد جدًا"
+    },
+    {
+      "de": "Es geht.",
+      "en": "So-so.",
+      "ar": "لا بأس."
+    },
+    {
+      "de": "nicht so gut",
+      "en": "not so good",
+      "ar": "لست بخير تمامًا"
+    },
+    {
+      "de": "schlecht",
+      "en": "bad",
+      "ar": "سيئ"
+    },
+    {
+      "de": "auch",
+      "en": "also / too",
+      "ar": "أيضًا"
+    },
+    {
+      "de": "Bis bald!",
+      "en": "See you soon!",
+      "ar": "أراك قريبًا!"
+    },
+    {
+      "de": "Bis morgen!",
+      "en": "See you tomorrow!",
+      "ar": "إلى الغد!"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wie geht es Ihnen?",
+      "en": "How are you? (formal)",
+      "ar": "كيف حالك؟ (رسمي)"
+    },
+    {
+      "de": "Danke, gut. Und Ihnen?",
+      "en": "Fine, thanks. And you? (formal)",
+      "ar": "بخير، شكرًا. وأنت؟ (رسمي)"
+    },
+    {
+      "de": "Wie geht es dir?",
+      "en": "How are you? (informal)",
+      "ar": "كيف حالك؟ (غير رسمي)"
+    },
+    {
+      "de": "Mir geht's gut. Und dir?",
+      "en": "I'm fine. And you? (informal)",
+      "ar": "أنا بخير. وأنت؟ (غير رسمي)"
+    },
+    {
+      "de": "Mir geht es auch gut, danke.",
+      "en": "I'm fine too, thanks.",
+      "ar": "أنا أيضًا بخير، شكرًا."
+    },
+    {
+      "de": "Es geht. Ich bin müde.",
+      "en": "So-so. I'm tired.",
+      "ar": "لا بأس. أنا متعب."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "When to use Sie and du",
+        "ar": "متى نستعمل Sie ومتى du"
+      },
+      "body": {
+        "en": "Sie (always with a capital S) for adults you don't know, at work, in shops and offices. du for friends, family, children and classmates. If unsure, use Sie.",
+        "ar": "Sie (دائمًا بحرف S كبير) مع البالغين الذين لا تعرفهم، وفي العمل والمحلات والإدارات. و du مع الأصدقاء والعائلة والأطفال وزملاء الدراسة. إن لم تكن متأكدًا استعمل Sie."
+      },
+      "table": {
+        "rows": [
+          [
+            "Formal (Sie)",
+            "Informal (du)"
+          ],
+          [
+            "Guten Tag!",
+            "Hallo!"
+          ],
+          [
+            "Wie heißen Sie?",
+            "Wie heißt du?"
+          ],
+          [
+            "Wie geht es Ihnen?",
+            "Wie geht es dir?"
+          ],
+          [
+            "Und Ihnen?",
+            "Und dir?"
+          ],
+          [
+            "Auf Wiedersehen!",
+            "Tschüss!"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You meet your new boss. You say:",
+        "ar": "تلتقي بمديرك الجديد. تقول:"
+      },
+      "options": [
+        "Hallo! Wie geht's?",
+        "Guten Tag! Wie geht es Ihnen?",
+        "Tschüss!"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "With a boss you use the formal Sie form: Wie geht es Ihnen?",
+        "ar": "مع المدير نستعمل الصيغة الرسمية Sie: ‏Wie geht es Ihnen?"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Your friend asks „Wie geht's?“. You feel great:",
+        "ar": "صديقك يسأل «Wie geht's?». أنت في أحسن حال:"
+      },
+      "options": [
+        "Sehr gut!",
+        "Schlecht.",
+        "Auf Wiedersehen!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "sehr gut = very good.",
+        "ar": "sehr gut = جيد جدًا."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Wie geht es ___? (informal)",
+        "ar": "Wie geht es ___? (غير رسمي)"
+      },
+      "accept": [
+        "dir"
+      ],
+      "explain": {
+        "en": "Informal: Wie geht es dir? Formal: Wie geht es Ihnen?",
+        "ar": "غير رسمي: Wie geht es dir؟ رسمي: Wie geht es Ihnen؟"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Danke, gut. Und ___? (formal)",
+        "ar": "Danke, gut. Und ___? (رسمي)"
+      },
+      "accept": [
+        "Ihnen"
+      ],
+      "explain": {
+        "en": "Ihnen is the formal 'you' here — always with a capital I.",
+        "ar": "Ihnen هي «أنت» الرسمية هنا — دائمًا بحرف I كبير."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Mir",
+        "geht",
+        "es",
+        "gut",
+        "."
+      ],
+      "translation": {
+        "en": "I'm fine.",
+        "ar": "أنا بخير."
+      },
+      "explain": {
+        "en": "Literally: 'To me it goes well.'",
+        "ar": "حرفيًا: «معي الأمور تسير جيدًا»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Es geht.",
+      "options": [
+        "Es geht.",
+        "Bis bald!",
+        "Sehr gut!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Es geht = so-so, not great, not bad.",
+        "ar": "Es geht = لا بأس، ليس جيدًا ولا سيئًا."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which one is informal?",
+        "ar": "أيّها غير رسمي؟"
+      },
+      "options": [
+        "Auf Wiedersehen!",
+        "Wie heißen Sie?",
+        "Und dir?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "dir belongs to du (informal). Sie/Ihnen are formal.",
+        "ar": "dir تابعة لـ du (غير رسمي). أما Sie و Ihnen فرسمية."
+      }
+    }
+  ]
+}

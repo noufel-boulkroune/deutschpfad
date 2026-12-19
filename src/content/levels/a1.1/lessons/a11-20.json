@@ -1,0 +1,238 @@
+{
+  "id": "a11-20",
+  "title": "Komposita",
+  "subtitle": {
+    "en": "Compound words",
+    "ar": "الكلمات المركّبة"
+  },
+  "goal": {
+    "en": "I can understand long German words by splitting them.",
+    "ar": "أستطيع فهم الكلمات الألمانية الطويلة بتقسيمها."
+  },
+  "words": [
+    {
+      "de": "das Badezimmer",
+      "en": "bathroom",
+      "ar": "الحمّام",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛁"
+      }
+    },
+    {
+      "de": "das Arbeitszimmer",
+      "en": "study / office room",
+      "ar": "غرفة العمل"
+    },
+    {
+      "de": "das Kinderzimmer",
+      "en": "children's room",
+      "ar": "غرفة الأطفال"
+    },
+    {
+      "de": "das Esszimmer",
+      "en": "dining room",
+      "ar": "غرفة الطعام"
+    },
+    {
+      "de": "die Haustür",
+      "en": "front door",
+      "ar": "باب المنزل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚪"
+      }
+    },
+    {
+      "de": "die Kaffeetasse",
+      "en": "coffee cup",
+      "ar": "فنجان القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "das Schulbuch",
+      "en": "school book",
+      "ar": "الكتاب المدرسي",
+      "visual": {
+        "kind": "emoji",
+        "value": "📘"
+      }
+    },
+    {
+      "de": "das Erdgeschoss",
+      "en": "ground floor",
+      "ar": "الطابق الأرضي"
+    },
+    {
+      "de": "der Keller",
+      "en": "basement",
+      "ar": "القبو"
+    },
+    {
+      "de": "das Dach",
+      "en": "roof",
+      "ar": "السطح"
+    },
+    {
+      "de": "die Etage",
+      "en": "floor (level)",
+      "ar": "الطابق"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Das Badezimmer ist klein.",
+      "en": "The bathroom is small.",
+      "ar": "الحمّام صغير."
+    },
+    {
+      "de": "Mein Arbeitszimmer ist im Erdgeschoss.",
+      "en": "My study is on the ground floor.",
+      "ar": "غرفة عملي في الطابق الأرضي."
+    },
+    {
+      "de": "Die Kaffeetasse ist auf dem Tisch.",
+      "en": "The coffee cup is on the table.",
+      "ar": "فنجان القهوة على الطاولة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Word + word = new word",
+        "ar": "كلمة + كلمة = كلمة جديدة"
+      },
+      "body": {
+        "en": "German glues words together. The LAST word decides the article and the main meaning. Sometimes a small -s- or -e- joins them.",
+        "ar": "الألمانية تلصق الكلمات ببعضها. الكلمة الأخيرة هي التي تحدد الأداة والمعنى الأساسي. وأحيانًا يُضاف ‎-s-‎ أو ‎-e-‎ بينهما."
+      },
+      "table": {
+        "rows": [
+          [
+            "Word 1",
+            "Word 2",
+            "Compound"
+          ],
+          [
+            "das Haus",
+            "die Tür",
+            "die Haustür"
+          ],
+          [
+            "der Kaffee",
+            "die Tasse",
+            "die Kaffeetasse"
+          ],
+          [
+            "die Schule",
+            "das Buch",
+            "das Schulbuch"
+          ],
+          [
+            "die Arbeit",
+            "das Zimmer",
+            "das Arbeitszimmer"
+          ],
+          [
+            "das Bad",
+            "das Zimmer",
+            "das Badezimmer"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "das Haus + die Tür = ___ Haustür",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The last word is die Tür → die Haustür.",
+        "ar": "الكلمة الأخيرة die Tür ← die Haustür."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "die Kinder + das Zimmer = ___ Kinderzimmer",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Zimmer is das → das Kinderzimmer.",
+        "ar": "Zimmer محايد ← das Kinderzimmer."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "das Bad + das Zimmer = das ___",
+      "accept": [
+        "Badezimmer"
+      ],
+      "explain": {
+        "en": "Bad + e + Zimmer = Badezimmer.",
+        "ar": "Bad + e + Zimmer = Badezimmer."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "der Kaffee + die Tasse = ___ Kaffeetasse",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Tasse → die Kaffeetasse.",
+        "ar": "die Tasse ← die Kaffeetasse."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "das Esszimmer",
+          "en": "dining room",
+          "ar": "غرفة الطعام"
+        },
+        {
+          "de": "der Keller",
+          "en": "basement",
+          "ar": "القبو"
+        },
+        {
+          "de": "das Dach",
+          "en": "roof",
+          "ar": "السطح"
+        },
+        {
+          "de": "das Erdgeschoss",
+          "en": "ground floor",
+          "ar": "الطابق الأرضي"
+        },
+        {
+          "de": "die Haustür",
+          "en": "front door",
+          "ar": "باب المنزل"
+        }
+      ]
+    }
+  ]
+}

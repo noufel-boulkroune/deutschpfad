@@ -1,0 +1,408 @@
+{
+  "id": "a11-00",
+  "title": "Das Alphabet",
+  "subtitle": {
+    "en": "The letters A–Z, Ä Ö Ü ß",
+    "ar": "الحروف من A إلى Z و Ä Ö Ü ß"
+  },
+  "goal": {
+    "en": "I can say the German alphabet and spell my name.",
+    "ar": "أستطيع نطق الأبجدية الألمانية وتهجئة اسمي."
+  },
+  "words": [
+    {
+      "de": "A",
+      "en": "ah",
+      "ar": "آ"
+    },
+    {
+      "de": "B",
+      "en": "beh",
+      "ar": "بيه"
+    },
+    {
+      "de": "C",
+      "en": "tseh",
+      "ar": "تسيه"
+    },
+    {
+      "de": "D",
+      "en": "deh",
+      "ar": "ديه"
+    },
+    {
+      "de": "E",
+      "en": "eh",
+      "ar": "إيه"
+    },
+    {
+      "de": "F",
+      "en": "eff",
+      "ar": "إف"
+    },
+    {
+      "de": "G",
+      "en": "geh",
+      "ar": "ڨيه"
+    },
+    {
+      "de": "H",
+      "en": "hah",
+      "ar": "ها"
+    },
+    {
+      "de": "I",
+      "en": "ih",
+      "ar": "إي"
+    },
+    {
+      "de": "J",
+      "en": "jott",
+      "ar": "يوت"
+    },
+    {
+      "de": "K",
+      "en": "kah",
+      "ar": "كا"
+    },
+    {
+      "de": "L",
+      "en": "ell",
+      "ar": "إل"
+    },
+    {
+      "de": "M",
+      "en": "emm",
+      "ar": "إم"
+    },
+    {
+      "de": "N",
+      "en": "enn",
+      "ar": "إن"
+    },
+    {
+      "de": "O",
+      "en": "oh",
+      "ar": "أو"
+    },
+    {
+      "de": "P",
+      "en": "peh",
+      "ar": "پيه"
+    },
+    {
+      "de": "Q",
+      "en": "kuh",
+      "ar": "كو"
+    },
+    {
+      "de": "R",
+      "en": "err",
+      "ar": "إر"
+    },
+    {
+      "de": "S",
+      "en": "ess",
+      "ar": "إس"
+    },
+    {
+      "de": "T",
+      "en": "teh",
+      "ar": "تيه"
+    },
+    {
+      "de": "U",
+      "en": "uh",
+      "ar": "أو"
+    },
+    {
+      "de": "V",
+      "en": "fau",
+      "ar": "فاو"
+    },
+    {
+      "de": "W",
+      "en": "weh",
+      "ar": "ڤيه"
+    },
+    {
+      "de": "X",
+      "en": "iks",
+      "ar": "إكس"
+    },
+    {
+      "de": "Y",
+      "en": "üpsilon",
+      "ar": "إبسيلون"
+    },
+    {
+      "de": "Z",
+      "en": "tsett",
+      "ar": "تسيت"
+    },
+    {
+      "de": "Ä",
+      "en": "ä",
+      "ar": "إيه مفتوحة"
+    },
+    {
+      "de": "Ö",
+      "en": "ö",
+      "ar": "أو بشفاه مدوّرة"
+    },
+    {
+      "de": "Ü",
+      "en": "ü",
+      "ar": "إي بشفاه مدوّرة"
+    },
+    {
+      "de": "ß",
+      "en": "eszett",
+      "ar": "إس تسيت"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "A, B, C, D, E, F, G",
+      "en": "The first letters",
+      "ar": "الحروف الأولى"
+    },
+    {
+      "de": "Wie schreibt man das?",
+      "en": "How do you write that?",
+      "ar": "كيف يُكتب ذلك؟"
+    },
+    {
+      "de": "Können Sie das bitte buchstabieren?",
+      "en": "Can you spell that, please?",
+      "ar": "هل يمكنك تهجئة ذلك من فضلك؟"
+    },
+    {
+      "de": "Karim: K – A – R – I – M.",
+      "en": "Karim: K-A-R-I-M.",
+      "ar": "كريم: K-A-R-I-M."
+    },
+    {
+      "de": "Das schreibt man mit W.",
+      "en": "You write that with a W.",
+      "ar": "تُكتب بحرف W."
+    },
+    {
+      "de": "Wie bitte?",
+      "en": "Pardon? / Sorry?",
+      "ar": "عفوًا؟ / ماذا قلت؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "26 letters + 4 special ones",
+        "ar": "26 حرفًا + 4 حروف خاصة"
+      },
+      "body": {
+        "en": "German uses the same 26 letters as English, plus Ä, Ö, Ü and ß. Their NAMES are different — tap any row to hear it. Watch out for J (jott), V (fau), W (weh) and Z (tsett).",
+        "ar": "الألمانية تستعمل نفس الحروف الـ26 الإنجليزية، إضافةً إلى Ä و Ö و Ü و ß. لكن أسماءها مختلفة — اضغط على أي سطر لتسمعه. انتبه إلى J (يوت) و V (فاو) و W (ڤيه) و Z (تسيت)."
+      },
+      "table": {
+        "rows": [
+          [
+            "Letter",
+            "Name",
+            "Example"
+          ],
+          [
+            "E",
+            "eh",
+            "Essen"
+          ],
+          [
+            "I",
+            "ih",
+            "ich"
+          ],
+          [
+            "J",
+            "jott",
+            "ja"
+          ],
+          [
+            "V",
+            "fau",
+            "Vater"
+          ],
+          [
+            "W",
+            "weh",
+            "Wasser"
+          ],
+          [
+            "Y",
+            "üpsilon",
+            "Yoga"
+          ],
+          [
+            "Z",
+            "tsett",
+            "Zahl"
+          ],
+          [
+            "ß",
+            "eszett",
+            "Straße"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Nouns always start with a capital letter",
+        "ar": "الأسماء تبدأ دائمًا بحرف كبير"
+      },
+      "body": {
+        "en": "In German every noun is written with a capital letter, not only names: das Haus, die Lampe, der Kaffee.",
+        "ar": "في الألمانية كل اسم يُكتب بحرف كبير، وليس أسماء الأشخاص فقط: das Haus، die Lampe، der Kaffee."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "J",
+      "options": [
+        "J",
+        "G",
+        "Y"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "J is called 'jott' — and sounds like Y in 'yes'.",
+        "ar": "حرف J اسمه «يوت» — ويُنطق مثل الياء."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "W",
+      "options": [
+        "V",
+        "W",
+        "F"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "W is called 'weh' (with a V sound).",
+        "ar": "حرف W اسمه «ڤيه»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "V",
+      "options": [
+        "V",
+        "W",
+        "F"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "V is called 'fau' (with an F sound).",
+        "ar": "حرف V اسمه «فاو»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Z",
+      "options": [
+        "C",
+        "S",
+        "Z"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Z is called 'tsett'.",
+        "ar": "حرف Z اسمه «تسيت»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "E",
+      "options": [
+        "E",
+        "I",
+        "A"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "E = 'eh', I = 'ih'. English speakers often mix them up.",
+        "ar": "E = «إيه» و I = «إي». كثيرًا ما يُخلط بينهما."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which word is written correctly?",
+        "ar": "أي كلمة مكتوبة بشكل صحيح؟"
+      },
+      "options": [
+        "haus",
+        "Haus",
+        "HAUS"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Haus is a noun, so it starts with a capital letter.",
+        "ar": "Haus اسم، لذلك يبدأ بحرف كبير."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "J",
+          "en": "jott",
+          "ar": "يوت"
+        },
+        {
+          "de": "V",
+          "en": "fau",
+          "ar": "فاو"
+        },
+        {
+          "de": "W",
+          "en": "weh",
+          "ar": "ڤيه"
+        },
+        {
+          "de": "Z",
+          "en": "tsett",
+          "ar": "تسيت"
+        },
+        {
+          "de": "ß",
+          "en": "eszett",
+          "ar": "إس تسيت"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "words": [
+        "Wie",
+        "schreibt",
+        "man",
+        "das",
+        "?"
+      ],
+      "translation": {
+        "en": "How do you write that?",
+        "ar": "كيف يُكتب ذلك؟"
+      },
+      "explain": {
+        "en": "A very useful question in class!",
+        "ar": "سؤال مفيد جدًا في القسم!"
+      }
+    }
+  ]
+}

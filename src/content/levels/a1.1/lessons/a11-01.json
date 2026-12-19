@@ -1,0 +1,428 @@
+{
+  "id": "a11-01",
+  "title": "Laute & Silben",
+  "subtitle": {
+    "en": "Sounds, syllables & first short words",
+    "ar": "الأصوات والمقاطع وأولى الكلمات القصيرة"
+  },
+  "goal": {
+    "en": "I can read German words out loud correctly.",
+    "ar": "أستطيع قراءة الكلمات الألمانية بصوت عالٍ بشكل صحيح."
+  },
+  "words": [
+    {
+      "de": "da",
+      "en": "there",
+      "ar": "هناك"
+    },
+    {
+      "de": "du",
+      "en": "you",
+      "ar": "أنت"
+    },
+    {
+      "de": "wo",
+      "en": "where",
+      "ar": "أين"
+    },
+    {
+      "de": "Ei",
+      "en": "egg",
+      "ar": "بيضة"
+    },
+    {
+      "de": "Uhr",
+      "en": "clock",
+      "ar": "ساعة"
+    },
+    {
+      "de": "Wasser",
+      "en": "water",
+      "ar": "ماء"
+    },
+    {
+      "de": "Wohnung",
+      "en": "apartment",
+      "ar": "شقة"
+    },
+    {
+      "de": "Vater",
+      "en": "father",
+      "ar": "أب"
+    },
+    {
+      "de": "vier",
+      "en": "four",
+      "ar": "أربعة",
+      "visual": {
+        "kind": "digits",
+        "value": "4"
+      }
+    },
+    {
+      "de": "ja",
+      "en": "yes",
+      "ar": "نعم"
+    },
+    {
+      "de": "Zahl",
+      "en": "number",
+      "ar": "رقم"
+    },
+    {
+      "de": "heißen",
+      "en": "to be called",
+      "ar": "يُسمّى"
+    },
+    {
+      "de": "neun",
+      "en": "nine",
+      "ar": "تسعة",
+      "visual": {
+        "kind": "digits",
+        "value": "9"
+      }
+    },
+    {
+      "de": "schön",
+      "en": "beautiful",
+      "ar": "جميل"
+    },
+    {
+      "de": "sprechen",
+      "en": "to speak",
+      "ar": "يتكلّم"
+    },
+    {
+      "de": "Straße",
+      "en": "street",
+      "ar": "شارع"
+    },
+    {
+      "de": "acht",
+      "en": "eight",
+      "ar": "ثمانية",
+      "visual": {
+        "kind": "digits",
+        "value": "8"
+      }
+    },
+    {
+      "de": "ich",
+      "en": "I",
+      "ar": "أنا"
+    },
+    {
+      "de": "die Tür",
+      "en": "door",
+      "ar": "باب"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "ma – me – mi – mo – mu",
+      "en": "Read the syllables",
+      "ar": "اقرأ المقاطع"
+    },
+    {
+      "de": "wa – we – wi – wo – wu",
+      "en": "W sounds like V",
+      "ar": "W تُنطق مثل V"
+    },
+    {
+      "de": "ja – je – ji – jo – ju",
+      "en": "J sounds like Y",
+      "ar": "J تُنطق مثل الياء"
+    },
+    {
+      "de": "ei – ie – eu",
+      "en": "ai – ee – oi",
+      "ar": "اي – إي – وي"
+    },
+    {
+      "de": "Ich heiße Karim.",
+      "en": "My name is Karim.",
+      "ar": "اسمي كريم."
+    },
+    {
+      "de": "Wir wohnen in Wien.",
+      "en": "We live in Vienna.",
+      "ar": "نحن نسكن في فيينا."
+    },
+    {
+      "de": "Mein Vater spricht Deutsch.",
+      "en": "My father speaks German.",
+      "ar": "أبي يتكلّم الألمانية."
+    },
+    {
+      "de": "Die Straße ist schön.",
+      "en": "The street is beautiful.",
+      "ar": "الشارع جميل."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "The 10 sounds that trick beginners",
+        "ar": "الأصوات العشرة التي تُربك المبتدئين"
+      },
+      "body": {
+        "en": "German is read almost exactly as it is written. Learn these rules once and you can read any word. The most important: W sounds like English V, and V sounds like F.",
+        "ar": "الألمانية تُقرأ تقريبًا كما تُكتب. تعلّم هذه القواعد مرة واحدة وستستطيع قراءة أي كلمة. الأهم: حرف W يُنطق مثل V الإنجليزية، وحرف V يُنطق مثل F."
+      },
+      "table": {
+        "rows": [
+          [
+            "Letters",
+            "Sounds like",
+            "Example"
+          ],
+          [
+            "W",
+            "v (ڤ)",
+            "Wasser, wohnen, wir"
+          ],
+          [
+            "V",
+            "f (ف)",
+            "Vater, vier"
+          ],
+          [
+            "J",
+            "y (ي)",
+            "ja, Jahr"
+          ],
+          [
+            "Z",
+            "ts (تس)",
+            "Zahl, zehn"
+          ],
+          [
+            "ei",
+            "ai (اي)",
+            "heißen, mein, nein"
+          ],
+          [
+            "ie",
+            "ee (ii)",
+            "die, vier, Sie"
+          ],
+          [
+            "eu / äu",
+            "oi (وي)",
+            "neun, Deutsch"
+          ],
+          [
+            "sch",
+            "sh (ش)",
+            "schön, Schule"
+          ],
+          [
+            "sp / st (start)",
+            "shp / sht",
+            "sprechen, Straße"
+          ],
+          [
+            "ß",
+            "ss (س)",
+            "heißen, Straße"
+          ],
+          [
+            "ch (after a, o, u)",
+            "kh (خ)",
+            "acht, Buch"
+          ],
+          [
+            "ch (after i, e)",
+            "soft h (هـ خفيفة)",
+            "ich, sprechen"
+          ]
+        ],
+        "germanColumns": [
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Umlauts: ä, ö, ü",
+        "ar": "الأحرف ذات النقطتين: ä ö ü"
+      },
+      "body": {
+        "en": "ä sounds like the e in 'bed'. For ö, say 'e' with round lips. For ü, say 'i' with round lips. If you can't type them, write ae, oe, ue.",
+        "ar": "ä تُنطق مثل e في كلمة bed. لنطق ö قل «e» مع تدوير الشفتين. لنطق ü قل «i» مع تدوير الشفتين. إن لم تستطع كتابتها اكتب ae أو oe أو ue."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "How does W sound in „Wasser“?",
+        "ar": "كيف يُنطق W في «Wasser»؟"
+      },
+      "options": [
+        {
+          "en": "like English W",
+          "ar": "مثل W الإنجليزية"
+        },
+        {
+          "en": "like English V",
+          "ar": "مثل V الإنجليزية"
+        },
+        {
+          "en": "like F",
+          "ar": "مثل F"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "German W = English V. Wasser → 'vasser'.",
+        "ar": "حرف W الألماني = V الإنجليزي. Wasser تُنطق «ڤاسر»."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "How does V sound in „Vater“?",
+        "ar": "كيف يُنطق V في «Vater»؟"
+      },
+      "options": [
+        {
+          "en": "like F",
+          "ar": "مثل F"
+        },
+        {
+          "en": "like V",
+          "ar": "مثل V"
+        },
+        {
+          "en": "like W",
+          "ar": "مثل W"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "In most German words V sounds like F: Vater → 'fater', vier → 'fier'.",
+        "ar": "في معظم الكلمات الألمانية يُنطق V مثل F: ‏Vater «فاتر»، vier «فير»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "vier",
+      "options": [
+        "vier",
+        "wir",
+        "Bier"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "vier (four) starts with an F sound. wir (we) starts with a V sound.",
+        "ar": "vier (أربعة) تبدأ بصوت F، أما wir (نحن) فتبدأ بصوت V."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "neun",
+      "options": [
+        "nein",
+        "neun",
+        "nun"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "eu sounds like 'oi': neun = 'noin'. ei sounds like 'ai': nein = 'nain'.",
+        "ar": "eu تُنطق «وي»: ‏neun = «نوين». و ei تُنطق «اي»: ‏nein = «ناين»."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which word has the „ee“ sound?",
+        "ar": "أي كلمة فيها صوت «إي» الطويل؟"
+      },
+      "options": [
+        "mein",
+        "die",
+        "neun"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ie = long 'ee'. ei = 'ai'. Tip: say the SECOND letter: i-e → 'ee', e-i → 'ai'.",
+        "ar": "ie = «إي» طويلة، و ei = «اي». حيلة: انطق الحرف الثاني: i-e ← «إي»، e-i ← «اي»."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Straße",
+      "options": [
+        "Straße",
+        "Strasse mit S",
+        "Sprache"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "st at the start of a word sounds like 'sht'. ß = ss.",
+        "ar": "st في بداية الكلمة تُنطق «شت». و ß = ss."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "W",
+          "en": "v",
+          "ar": "ڤ"
+        },
+        {
+          "de": "V",
+          "en": "f",
+          "ar": "ف"
+        },
+        {
+          "de": "Z",
+          "en": "ts",
+          "ar": "تس"
+        },
+        {
+          "de": "J",
+          "en": "y",
+          "ar": "ي"
+        },
+        {
+          "de": "sch",
+          "en": "sh",
+          "ar": "ش"
+        }
+      ]
+    },
+    {
+      "type": "listen",
+      "audio": "wo",
+      "options": [
+        "wo",
+        "so",
+        "vo"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "wo (where) starts with a V sound.",
+        "ar": "wo (أين) تبدأ بصوت V."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Ei",
+      "options": [
+        "Ei",
+        "Uhr",
+        "ja"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ei sounds like 'ai': Ei = 'ai'.",
+        "ar": "ei تُنطق «اي»: Ei = «اي»."
+      }
+    }
+  ]
+}

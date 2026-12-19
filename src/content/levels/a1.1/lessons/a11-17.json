@@ -1,0 +1,283 @@
+{
+  "id": "a11-17",
+  "title": "Der Plural",
+  "subtitle": {
+    "en": "One → many",
+    "ar": "المفرد ← الجمع"
+  },
+  "goal": {
+    "en": "I know the main plural patterns.",
+    "ar": "أعرف أهم أنماط الجمع."
+  },
+  "bookRef": "B2 (p. 19), C3 (p. 25), J2 (p. 80)",
+  "words": [
+    {
+      "de": "der Tisch – die Tische",
+      "en": "table – tables",
+      "ar": "طاولة – طاولات"
+    },
+    {
+      "de": "der Stuhl – die Stühle",
+      "en": "chair – chairs",
+      "ar": "كرسي – كراسي"
+    },
+    {
+      "de": "das Kind – die Kinder",
+      "en": "child – children",
+      "ar": "طفل – أطفال"
+    },
+    {
+      "de": "das Buch – die Bücher",
+      "en": "book – books",
+      "ar": "كتاب – كتب"
+    },
+    {
+      "de": "der Mann – die Männer",
+      "en": "man – men",
+      "ar": "رجل – رجال"
+    },
+    {
+      "de": "die Frau – die Frauen",
+      "en": "woman – women",
+      "ar": "امرأة – نساء"
+    },
+    {
+      "de": "die Lampe – die Lampen",
+      "en": "lamp – lamps",
+      "ar": "مصباح – مصابيح"
+    },
+    {
+      "de": "das Auto – die Autos",
+      "en": "car – cars",
+      "ar": "سيارة – سيارات"
+    },
+    {
+      "de": "das Handy – die Handys",
+      "en": "phone – phones",
+      "ar": "هاتف – هواتف"
+    },
+    {
+      "de": "der Apfel – die Äpfel",
+      "en": "apple – apples",
+      "ar": "تفاحة – تفاحات"
+    },
+    {
+      "de": "das Zimmer – die Zimmer",
+      "en": "room – rooms",
+      "ar": "غرفة – غرف"
+    },
+    {
+      "de": "der Student – die Studenten",
+      "en": "student – students",
+      "ar": "طالب – طلاب"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe zwei Kinder.",
+      "en": "I have two children.",
+      "ar": "لديّ طفلان."
+    },
+    {
+      "de": "Die Wohnung hat drei Zimmer.",
+      "en": "The apartment has three rooms.",
+      "ar": "الشقة فيها ثلاث غرف."
+    },
+    {
+      "de": "Die Bücher sind neu.",
+      "en": "The books are new.",
+      "ar": "الكتب جديدة."
+    },
+    {
+      "de": "Wir sind Studenten.",
+      "en": "We are students.",
+      "ar": "نحن طلاب."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "The plural article is always die",
+        "ar": "أداة الجمع دائمًا die"
+      },
+      "body": {
+        "en": "der, die or das in the singular — in the plural it's always die. There's no single rule for the ending, so learn the plural with each word. These 5 patterns cover most words:",
+        "ar": "سواء كان المفرد der أو die أو das — في الجمع تكون الأداة دائمًا die. لا توجد قاعدة واحدة للنهاية، لذا احفظ الجمع مع كل كلمة. هذه الأنماط الخمسة تغطي معظم الكلمات:"
+      },
+      "table": {
+        "rows": [
+          [
+            "Pattern",
+            "Example",
+            "Often for"
+          ],
+          [
+            "-e (sometimes ¨)",
+            "Tisch → Tische, Stuhl → Stühle",
+            "der-words"
+          ],
+          [
+            "-er (+ ¨)",
+            "Kind → Kinder, Buch → Bücher",
+            "das-words"
+          ],
+          [
+            "-(e)n",
+            "Frau → Frauen, Lampe → Lampen",
+            "die-words"
+          ],
+          [
+            "-s",
+            "Auto → Autos, Handy → Handys",
+            "foreign words"
+          ],
+          [
+            "no change (sometimes ¨)",
+            "Zimmer → Zimmer, Apfel → Äpfel",
+            "words ending -er, -el, -en"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "die Frau → ?",
+      "options": [
+        "die Fraus",
+        "die Frauen",
+        "die Fräuer"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Most die-words take -(e)n: Frauen.",
+        "ar": "معظم كلمات die تأخذ ‎-(e)n‎: ‏Frauen."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "das Auto → ?",
+      "options": [
+        "die Autos",
+        "die Auten",
+        "die Äuto"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Foreign words often take -s: Autos.",
+        "ar": "الكلمات الأجنبية غالبًا تأخذ ‎-s‎: ‏Autos."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "das Kind → die ___",
+      "accept": [
+        "Kinder"
+      ],
+      "explain": {
+        "en": "das Kind → die Kinder (-er).",
+        "ar": "das Kind ← die Kinder ‏(-er)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "das Buch → die ___",
+      "accept": [
+        "Bücher",
+        "Buecher"
+      ],
+      "explain": {
+        "en": "-er plus umlaut: Bücher.",
+        "ar": "‎-er‎ مع نقطتين: Bücher."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Plural of „der Tisch“ uses which article?",
+        "ar": "جمع «der Tisch» يأخذ أي أداة؟"
+      },
+      "options": [
+        "der",
+        "das",
+        "die"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Every plural uses die.",
+        "ar": "كل جمع يأخذ die."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "das Zimmer → ?",
+      "options": [
+        "die Zimmern",
+        "die Zimmer",
+        "die Zimmers"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Words ending in -er often don't change: die Zimmer.",
+        "ar": "الكلمات المنتهية بـ ‎-er‎ غالبًا لا تتغيّر: die Zimmer."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "Stuhl",
+          "en": "Stühle",
+          "ar": "Stühle"
+        },
+        {
+          "de": "Mann",
+          "en": "Männer",
+          "ar": "Männer"
+        },
+        {
+          "de": "Lampe",
+          "en": "Lampen",
+          "ar": "Lampen"
+        },
+        {
+          "de": "Apfel",
+          "en": "Äpfel",
+          "ar": "Äpfel"
+        },
+        {
+          "de": "Student",
+          "en": "Studenten",
+          "ar": "Studenten"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "das Jahr → drei ___",
+      "accept": [
+        "Jahre"
+      ],
+      "explain": {
+        "en": "das Jahr → die Jahre (-e).",
+        "ar": "das Jahr ← die Jahre ‏(-e)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "der Schüler → die ___",
+      "accept": [
+        "Schüler",
+        "Schueler"
+      ],
+      "explain": {
+        "en": "Words ending in -er often don't change.",
+        "ar": "الكلمات المنتهية بـ ‎-er‎ غالبًا لا تتغيّر."
+      }
+    }
+  ]
+}

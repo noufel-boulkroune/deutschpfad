@@ -1,0 +1,329 @@
+{
+  "id": "a11-02",
+  "title": "Hallo! Ich heiße …",
+  "subtitle": {
+    "en": "Greetings & introducing yourself",
+    "ar": "التحية وتقديم نفسك"
+  },
+  "goal": {
+    "en": "I can greet people and say my name.",
+    "ar": "أستطيع أن أحيّي الناس وأقول اسمي."
+  },
+  "bookRef": "A1–A3 (p. 8–9), I1 (p. 70)",
+  "words": [
+    {
+      "de": "Hallo!",
+      "en": "Hello!",
+      "ar": "مرحبًا!"
+    },
+    {
+      "de": "Guten Morgen!",
+      "en": "Good morning!",
+      "ar": "صباح الخير!"
+    },
+    {
+      "de": "Guten Tag!",
+      "en": "Good day! (formal hello)",
+      "ar": "نهارك سعيد! (تحية رسمية)"
+    },
+    {
+      "de": "Guten Abend!",
+      "en": "Good evening!",
+      "ar": "مساء الخير!"
+    },
+    {
+      "de": "Gute Nacht!",
+      "en": "Good night!",
+      "ar": "تصبح على خير!"
+    },
+    {
+      "de": "Tschüss!",
+      "en": "Bye!",
+      "ar": "مع السلامة!"
+    },
+    {
+      "de": "Auf Wiedersehen!",
+      "en": "Goodbye! (formal)",
+      "ar": "إلى اللقاء! (رسمي)"
+    },
+    {
+      "de": "der Name",
+      "en": "name",
+      "ar": "الاسم"
+    },
+    {
+      "de": "heißen",
+      "en": "to be called",
+      "ar": "يُسمّى"
+    },
+    {
+      "de": "Freut mich!",
+      "en": "Nice to meet you!",
+      "ar": "تشرّفت!"
+    },
+    {
+      "de": "ja",
+      "en": "yes",
+      "ar": "نعم"
+    },
+    {
+      "de": "nein",
+      "en": "no",
+      "ar": "لا"
+    },
+    {
+      "de": "bitte",
+      "en": "please / you're welcome",
+      "ar": "من فضلك / عفوًا"
+    },
+    {
+      "de": "danke",
+      "en": "thank you",
+      "ar": "شكرًا"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Hallo! Ich heiße Karim.",
+      "en": "Hello! My name is Karim.",
+      "ar": "مرحبًا! اسمي كريم."
+    },
+    {
+      "de": "Mein Name ist Lina Haddad.",
+      "en": "My name is Lina Haddad.",
+      "ar": "اسمي لينا حداد."
+    },
+    {
+      "de": "Wie heißt du?",
+      "en": "What's your name? (informal)",
+      "ar": "ما اسمك؟ (غير رسمي)"
+    },
+    {
+      "de": "Wie heißen Sie?",
+      "en": "What's your name? (formal)",
+      "ar": "ما اسمك؟ (رسمي)"
+    },
+    {
+      "de": "Freut mich! – Freut mich auch!",
+      "en": "Nice to meet you! – Nice to meet you too!",
+      "ar": "تشرّفت! – وأنا أيضًا تشرّفت!"
+    },
+    {
+      "de": "Wer ist das? – Das ist Frau Weber.",
+      "en": "Who is that? – That is Mrs Weber.",
+      "ar": "من هذه؟ – هذه السيدة فيبر."
+    },
+    {
+      "de": "Das ist Herr Klein.",
+      "en": "That is Mr Klein.",
+      "ar": "هذا السيد كلاين."
+    },
+    {
+      "de": "Sind Sie Lehrerin? – Nein, ich bin Studentin.",
+      "en": "Are you a teacher? – No, I am a student.",
+      "ar": "هل أنتِ معلّمة؟ – لا، أنا طالبة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Three ways to say your name",
+        "ar": "ثلاث طرق لقول اسمك"
+      },
+      "body": {
+        "en": "All three mean the same. „Ich heiße …“ is the most common.",
+        "ar": "الثلاث لها نفس المعنى. «Ich heiße …» هي الأكثر استعمالًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "German",
+            "Literally"
+          ],
+          [
+            "Ich heiße Sara.",
+            "I am called Sara."
+          ],
+          [
+            "Mein Name ist Sara.",
+            "My name is Sara."
+          ],
+          [
+            "Ich bin Sara.",
+            "I am Sara."
+          ]
+        ],
+        "germanColumns": [
+          0
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Herr and Frau",
+        "ar": "Herr و Frau"
+      },
+      "body": {
+        "en": "Use Herr (Mr) or Frau (Mrs/Ms) with the FAMILY name: Herr Müller, Frau Belkacem. Not with the first name.",
+        "ar": "استعمل Herr (السيد) أو Frau (السيدة) مع اسم العائلة: ‏Herr Müller ،Frau Belkacem. وليس مع الاسم الأول."
+      }
+    },
+    {
+      "heading": {
+        "en": "One word, five meanings: Bitte",
+        "ar": "كلمة واحدة بخمسة معانٍ: Bitte"
+      },
+      "body": {
+        "en": "Bitte can mean: please · you're welcome · I beg you · here you go · Pardon? (Bitte?). The situation tells you which.",
+        "ar": "Bitte قد تعني: من فضلك · عفوًا · أرجوك · تفضّل · نعم؟ (Bitte?). والموقف هو الذي يحدد المعنى."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "It is 8:00 in the morning. You say:",
+        "ar": "الساعة الثامنة صباحًا. تقول:"
+      },
+      "options": [
+        "Guten Abend!",
+        "Guten Morgen!",
+        "Gute Nacht!"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Morgen = morning. Guten Abend is for the evening, Gute Nacht before sleeping.",
+        "ar": "Morgen = الصباح. ‏Guten Abend للمساء، و Gute Nacht قبل النوم."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich ___ Karim.",
+      "accept": [
+        "heiße",
+        "heisse"
+      ],
+      "translation": {
+        "en": "My name is Karim.",
+        "ar": "اسمي كريم."
+      },
+      "explain": {
+        "en": "With ich, the verb ends in -e: ich heiße.",
+        "ar": "مع ich ينتهي الفعل بـ ‎-e‎: ‏ich heiße."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Wie",
+        "heißt",
+        "du",
+        "?"
+      ],
+      "translation": {
+        "en": "What's your name?",
+        "ar": "ما اسمك؟"
+      },
+      "explain": {
+        "en": "Question word first, then the verb, then the person.",
+        "ar": "أداة السؤال أولًا، ثم الفعل، ثم الشخص."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Someone says „Freut mich!“. You answer:",
+        "ar": "شخص يقول «Freut mich!». تجيب:"
+      },
+      "options": [
+        "Tschüss!",
+        "Freut mich auch!",
+        "Gute Nacht!"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "auch = also/too. Freut mich auch = Nice to meet you too.",
+        "ar": "auch = أيضًا. ‏Freut mich auch = وأنا أيضًا تشرّفت."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which is correct?",
+        "ar": "أيّها صحيح؟"
+      },
+      "options": [
+        "Herr Karim",
+        "Herr Benali",
+        "Frau Lina"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Herr/Frau go with the family name, not the first name.",
+        "ar": "Herr و Frau تأتيان مع اسم العائلة، لا مع الاسم الأول."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Auf Wiedersehen!",
+      "options": [
+        "Auf Wiedersehen!",
+        "Guten Abend!",
+        "Freut mich!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Auf Wiedersehen = formal goodbye. Tschüss = informal bye.",
+        "ar": "Auf Wiedersehen = وداع رسمي. ‏Tschüss = وداع غير رسمي."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "danke",
+          "en": "thank you",
+          "ar": "شكرًا"
+        },
+        {
+          "de": "bitte",
+          "en": "please",
+          "ar": "من فضلك"
+        },
+        {
+          "de": "ja",
+          "en": "yes",
+          "ar": "نعم"
+        },
+        {
+          "de": "nein",
+          "en": "no",
+          "ar": "لا"
+        },
+        {
+          "de": "Tschüss!",
+          "en": "Bye!",
+          "ar": "مع السلامة!"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Someone says „Danke!“. You answer:",
+        "ar": "شخص يقول «Danke!». تجيب:"
+      },
+      "options": [
+        "Bitte!",
+        "Tschüss!",
+        "Hallo!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Danke → Bitte (you're welcome).",
+        "ar": "Danke ← Bitte (عفوًا)."
+      }
+    }
+  ]
+}

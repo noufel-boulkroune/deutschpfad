@@ -1,0 +1,316 @@
+{
+  "id": "a11-11",
+  "title": "der, die, das",
+  "subtitle": {
+    "en": "Articles: the and a",
+    "ar": "أدوات التعريف والتنكير"
+  },
+  "goal": {
+    "en": "I know the three genders and when to use der/die/das or ein/eine.",
+    "ar": "أعرف الأجناس الثلاثة ومتى أستعمل der/die/das أو ein/eine."
+  },
+  "bookRef": "J1–J2 (p. 79–80)",
+  "words": [
+    {
+      "de": "der Mann",
+      "en": "man",
+      "ar": "الرجل",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨"
+      }
+    },
+    {
+      "de": "die Frau",
+      "en": "woman",
+      "ar": "المرأة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👩"
+      }
+    },
+    {
+      "de": "das Kind",
+      "en": "child",
+      "ar": "الطفل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧒"
+      }
+    },
+    {
+      "de": "der Tisch",
+      "en": "table",
+      "ar": "الطاولة"
+    },
+    {
+      "de": "der Stuhl",
+      "en": "chair",
+      "ar": "الكرسي",
+      "visual": {
+        "kind": "emoji",
+        "value": "🪑"
+      }
+    },
+    {
+      "de": "die Lampe",
+      "en": "lamp",
+      "ar": "المصباح",
+      "visual": {
+        "kind": "emoji",
+        "value": "💡"
+      }
+    },
+    {
+      "de": "die Tasche",
+      "en": "bag",
+      "ar": "الحقيبة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👜"
+      }
+    },
+    {
+      "de": "das Buch",
+      "en": "book",
+      "ar": "الكتاب",
+      "visual": {
+        "kind": "emoji",
+        "value": "📖"
+      }
+    },
+    {
+      "de": "das Handy",
+      "en": "mobile phone",
+      "ar": "الهاتف المحمول",
+      "visual": {
+        "kind": "emoji",
+        "value": "📱"
+      }
+    },
+    {
+      "de": "der Schlüssel",
+      "en": "key",
+      "ar": "المفتاح",
+      "visual": {
+        "kind": "emoji",
+        "value": "🔑"
+      }
+    },
+    {
+      "de": "die Zeitung",
+      "en": "newspaper",
+      "ar": "الجريدة",
+      "visual": {
+        "kind": "emoji",
+        "value": "📰"
+      }
+    },
+    {
+      "de": "das Mädchen",
+      "en": "girl",
+      "ar": "البنت",
+      "visual": {
+        "kind": "emoji",
+        "value": "👧"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Was ist das? – Das ist ein Handy.",
+      "en": "What is that? – That is a phone.",
+      "ar": "ما هذا؟ – هذا هاتف."
+    },
+    {
+      "de": "Das Handy ist neu.",
+      "en": "The phone is new.",
+      "ar": "الهاتف جديد."
+    },
+    {
+      "de": "Das ist eine Tasche. Die Tasche ist schön.",
+      "en": "That is a bag. The bag is nice.",
+      "ar": "هذه حقيبة. الحقيبة جميلة."
+    },
+    {
+      "de": "Das ist ein Tisch. Der Tisch ist groß.",
+      "en": "That is a table. The table is big.",
+      "ar": "هذه طاولة. الطاولة كبيرة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Three genders",
+        "ar": "ثلاثة أجناس"
+      },
+      "body": {
+        "en": "Every German noun is masculine (der), feminine (die) or neuter (das). It is often NOT logical (das Mädchen = the girl). Always learn the noun WITH its article.",
+        "ar": "كل اسم ألماني إمّا مذكّر (der) أو مؤنّث (die) أو محايد (das). وغالبًا لا يكون منطقيًا (das Mädchen = البنت). احفظ الاسم دائمًا مع أداته."
+      },
+      "table": {
+        "rows": [
+          [
+            "",
+            "masculine",
+            "feminine",
+            "neuter"
+          ],
+          [
+            "the",
+            "der",
+            "die",
+            "das"
+          ],
+          [
+            "a",
+            "ein",
+            "eine",
+            "ein"
+          ],
+          [
+            "example",
+            "der Tisch",
+            "die Lampe",
+            "das Buch"
+          ]
+        ],
+        "germanColumns": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "ein or der?",
+        "ar": "ein أم der؟"
+      },
+      "body": {
+        "en": "ein/eine = something new, mentioned for the first time. der/die/das = something we already know. „Das ist ein Auto. Das Auto ist rot.“",
+        "ar": "ein/eine = شيء جديد يُذكر لأول مرة. ‏der/die/das = شيء نعرفه مسبقًا. «Das ist ein Auto. Das Auto ist rot.»"
+      }
+    },
+    {
+      "heading": {
+        "en": "Helpful clues",
+        "ar": "قرائن مفيدة"
+      },
+      "body": {
+        "en": "-ung, -heit, -keit → always die (die Zeitung). -chen → always das (das Mädchen). Male people → der, female people → die.",
+        "ar": "الكلمات المنتهية بـ ‎-ung‎ و ‎-heit‎ و ‎-keit‎ ← دائمًا die ‏(die Zeitung). والمنتهية بـ ‎-chen‎ ← دائمًا das ‏(das Mädchen). الذكور ← der، والإناث ← die."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "___ Zeitung",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "-ung is always die.",
+        "ar": "الكلمات المنتهية بـ ‎-ung‎ دائمًا die."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Mädchen",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "-chen is always das — even 'girl'!",
+        "ar": "الكلمات المنتهية بـ ‎-chen‎ دائمًا das — حتى «البنت»!"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das ist ___ Lampe.",
+      "options": [
+        "ein",
+        "eine",
+        "der"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Lampe → eine Lampe.",
+        "ar": "die Lampe ← eine Lampe."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Das ist ein Buch. ___ Buch ist neu.",
+      "accept": [
+        "Das"
+      ],
+      "explain": {
+        "en": "Second time we mention it → the article: das Buch.",
+        "ar": "في المرة الثانية نستعمل أداة التعريف: das Buch."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Das ist ein Stuhl. ___ Stuhl ist alt.",
+      "accept": [
+        "Der"
+      ],
+      "explain": {
+        "en": "ein Stuhl → der Stuhl (masculine).",
+        "ar": "ein Stuhl ← der Stuhl (مذكّر)."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Schlüssel",
+          "en": "key",
+          "ar": "المفتاح"
+        },
+        {
+          "de": "die Tasche",
+          "en": "bag",
+          "ar": "الحقيبة"
+        },
+        {
+          "de": "das Handy",
+          "en": "mobile phone",
+          "ar": "الهاتف المحمول"
+        },
+        {
+          "de": "der Stuhl",
+          "en": "chair",
+          "ar": "الكرسي"
+        },
+        {
+          "de": "die Zeitung",
+          "en": "newspaper",
+          "ar": "الجريدة"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Handy ist neu.",
+      "options": [
+        "Der",
+        "Die",
+        "Das"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "das Handy — a neuter noun. Learn it as one block: das Handy.",
+        "ar": "das Handy — اسم محايد. احفظه ككتلة واحدة: das Handy."
+      }
+    }
+  ]
+}

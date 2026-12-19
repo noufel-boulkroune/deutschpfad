@@ -1,0 +1,285 @@
+{
+  "id": "a11-09",
+  "title": "Das Formular",
+  "subtitle": {
+    "en": "Filling in a form · personal details",
+    "ar": "ملء استمارة · البيانات الشخصية"
+  },
+  "goal": {
+    "en": "I can give my personal details and spell my name.",
+    "ar": "أستطيع إعطاء بياناتي الشخصية وتهجئة اسمي."
+  },
+  "bookRef": "A4–A6 (p. 10–11)",
+  "words": [
+    {
+      "de": "das Formular",
+      "en": "form",
+      "ar": "الاستمارة"
+    },
+    {
+      "de": "der Vorname",
+      "en": "first name",
+      "ar": "الاسم الأول"
+    },
+    {
+      "de": "der Familienname",
+      "en": "family name",
+      "ar": "اسم العائلة"
+    },
+    {
+      "de": "die Adresse",
+      "en": "address",
+      "ar": "العنوان"
+    },
+    {
+      "de": "die Straße",
+      "en": "street",
+      "ar": "الشارع"
+    },
+    {
+      "de": "die Hausnummer",
+      "en": "house number",
+      "ar": "رقم المنزل"
+    },
+    {
+      "de": "die Postleitzahl",
+      "en": "postcode",
+      "ar": "الرمز البريدي"
+    },
+    {
+      "de": "der Wohnort",
+      "en": "place of residence",
+      "ar": "مكان السكن"
+    },
+    {
+      "de": "das Geburtsdatum",
+      "en": "date of birth",
+      "ar": "تاريخ الميلاد"
+    },
+    {
+      "de": "der Geburtsort",
+      "en": "place of birth",
+      "ar": "مكان الميلاد"
+    },
+    {
+      "de": "geboren",
+      "en": "born",
+      "ar": "مولود"
+    },
+    {
+      "de": "die Telefonnummer",
+      "en": "phone number",
+      "ar": "رقم الهاتف"
+    },
+    {
+      "de": "die Unterschrift",
+      "en": "signature",
+      "ar": "التوقيع"
+    },
+    {
+      "de": "buchstabieren",
+      "en": "to spell",
+      "ar": "يتهجّى"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wie ist Ihr Vorname?",
+      "en": "What is your first name?",
+      "ar": "ما اسمك الأول؟"
+    },
+    {
+      "de": "Wie ist Ihr Familienname?",
+      "en": "What is your family name?",
+      "ar": "ما اسم عائلتك؟"
+    },
+    {
+      "de": "Können Sie das bitte buchstabieren?",
+      "en": "Can you spell that, please?",
+      "ar": "هل يمكنك تهجئة ذلك من فضلك؟"
+    },
+    {
+      "de": "Wo sind Sie geboren?",
+      "en": "Where were you born?",
+      "ar": "أين وُلدت؟"
+    },
+    {
+      "de": "Ich bin in Algier geboren.",
+      "en": "I was born in Algiers.",
+      "ar": "وُلدت في الجزائر العاصمة."
+    },
+    {
+      "de": "Wie ist Ihre Adresse?",
+      "en": "What is your address?",
+      "ar": "ما عنوانك؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Ihr / Ihre = your (formal)",
+        "ar": "Ihr / Ihre = ‏ـكَ (رسمي)"
+      },
+      "body": {
+        "en": "Ihr for der- and das-words, Ihre for die-words. Always a capital I when it means 'your' (formal).",
+        "ar": "Ihr مع كلمات der و das، و Ihre مع كلمات die. ودائمًا بحرف I كبير عندما تعني «ـكَ» الرسمية."
+      },
+      "table": {
+        "rows": [
+          [
+            "Noun",
+            "your (formal)"
+          ],
+          [
+            "der Name",
+            "Ihr Name"
+          ],
+          [
+            "das Geburtsdatum",
+            "Ihr Geburtsdatum"
+          ],
+          [
+            "die Adresse",
+            "Ihre Adresse"
+          ],
+          [
+            "die Telefonnummer",
+            "Ihre Telefonnummer"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Wie ist ___ Adresse?",
+      "options": [
+        "Ihr",
+        "Ihre",
+        "Ihren"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Adresse → Ihre Adresse.",
+        "ar": "die Adresse ← Ihre Adresse."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wie ist ___ Vorname?",
+      "options": [
+        "Ihr",
+        "Ihre",
+        "ihre"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Vorname → Ihr Vorname.",
+        "ar": "der Vorname ← Ihr Vorname."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Vorname",
+          "en": "first name",
+          "ar": "الاسم الأول"
+        },
+        {
+          "de": "die Unterschrift",
+          "en": "signature",
+          "ar": "التوقيع"
+        },
+        {
+          "de": "geboren",
+          "en": "born",
+          "ar": "مولود"
+        },
+        {
+          "de": "die Postleitzahl",
+          "en": "postcode",
+          "ar": "الرمز البريدي"
+        },
+        {
+          "de": "der Wohnort",
+          "en": "residence",
+          "ar": "مكان السكن"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "bin",
+        "in",
+        "Algier",
+        "geboren",
+        "."
+      ],
+      "translation": {
+        "en": "I was born in Algiers.",
+        "ar": "وُلدت في الجزائر العاصمة."
+      },
+      "explain": {
+        "en": "German says 'I am born' — geboren goes to the end.",
+        "ar": "الألمانية تقول «أنا مولود» — وكلمة geboren تأتي في آخر الجملة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "The officer asks „Können Sie das buchstabieren?“ You should …",
+        "ar": "الموظف يسأل «Können Sie das buchstabieren?». عليك أن …"
+      },
+      "options": [
+        {
+          "en": "say your age",
+          "ar": "تقول عمرك"
+        },
+        {
+          "en": "spell it letter by letter",
+          "ar": "تتهجّاه حرفًا حرفًا"
+        },
+        {
+          "en": "sign the form",
+          "ar": "توقّع الاستمارة"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "buchstabieren = to spell (Buchstabe = letter).",
+        "ar": "buchstabieren = يتهجّى (Buchstabe = حرف)."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Wie ist Ihre Telefonnummer?",
+      "options": [
+        {
+          "en": "phone number",
+          "ar": "رقم الهاتف"
+        },
+        {
+          "en": "address",
+          "ar": "العنوان"
+        },
+        {
+          "en": "date of birth",
+          "ar": "تاريخ الميلاد"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Telefonnummer = phone number.",
+        "ar": "Telefonnummer = رقم الهاتف."
+      }
+    }
+  ]
+}

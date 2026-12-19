@@ -1,0 +1,408 @@
+{
+  "id": "a11-07",
+  "title": "ich, du, er … & Präsens",
+  "subtitle": {
+    "en": "Pronouns · sein, haben & present tense",
+    "ar": "الضمائر · sein و haben والمضارع"
+  },
+  "goal": {
+    "en": "I can use the right verb ending for every person.",
+    "ar": "أستطيع استعمال نهاية الفعل الصحيحة مع كل شخص."
+  },
+  "bookRef": "I1–I2 (p. 70–71)",
+  "words": [
+    {
+      "de": "ich",
+      "en": "I",
+      "ar": "أنا"
+    },
+    {
+      "de": "du",
+      "en": "you (one, informal)",
+      "ar": "أنتَ / أنتِ"
+    },
+    {
+      "de": "er",
+      "en": "he",
+      "ar": "هو"
+    },
+    {
+      "de": "sie",
+      "en": "she / they",
+      "ar": "هي / هم، هنّ"
+    },
+    {
+      "de": "es",
+      "en": "it",
+      "ar": "هو / هي (لغير العاقل)"
+    },
+    {
+      "de": "wir",
+      "en": "we",
+      "ar": "نحن"
+    },
+    {
+      "de": "ihr",
+      "en": "you (many, informal)",
+      "ar": "أنتم"
+    },
+    {
+      "de": "Sie",
+      "en": "you (formal)",
+      "ar": "حضرتك / حضراتكم"
+    },
+    {
+      "de": "sein",
+      "en": "to be",
+      "ar": "يكون"
+    },
+    {
+      "de": "haben",
+      "en": "to have",
+      "ar": "يملك"
+    },
+    {
+      "de": "machen",
+      "en": "to do / make",
+      "ar": "يفعل / يصنع"
+    },
+    {
+      "de": "lernen",
+      "en": "to learn",
+      "ar": "يتعلّم"
+    },
+    {
+      "de": "arbeiten",
+      "en": "to work",
+      "ar": "يعمل"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich bin Student.",
+      "en": "I am a student.",
+      "ar": "أنا طالب."
+    },
+    {
+      "de": "Wir lernen Deutsch.",
+      "en": "We are learning German.",
+      "ar": "نحن نتعلّم الألمانية."
+    },
+    {
+      "de": "Ihr seid sehr nett.",
+      "en": "You (all) are very nice.",
+      "ar": "أنتم لطفاء جدًا."
+    },
+    {
+      "de": "Er hat ein Auto.",
+      "en": "He has a car.",
+      "ar": "لديه سيارة."
+    },
+    {
+      "de": "Was machst du?",
+      "en": "What are you doing?",
+      "ar": "ماذا تفعل؟"
+    },
+    {
+      "de": "Sie arbeitet in Algier.",
+      "en": "She works in Algiers.",
+      "ar": "هي تعمل في الجزائر العاصمة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Regular endings",
+        "ar": "النهايات المنتظمة"
+      },
+      "body": {
+        "en": "Take the infinitive (lernen), remove -en (lern-), add the ending. If the stem ends in -t or -d (arbeit-), add an extra e: du arbeitest, er arbeitet.",
+        "ar": "خذ المصدر (lernen)، احذف ‎-en‎ ‏(lern-)، وأضف النهاية. إذا انتهى الجذر بـ t أو d ‏(arbeit-) نضيف e: ‏du arbeitest، er arbeitet."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "ending",
+            "lernen",
+            "arbeiten"
+          ],
+          [
+            "ich",
+            "-e",
+            "lerne",
+            "arbeite"
+          ],
+          [
+            "du",
+            "-st",
+            "lernst",
+            "arbeitest"
+          ],
+          [
+            "er / sie / es",
+            "-t",
+            "lernt",
+            "arbeitet"
+          ],
+          [
+            "wir",
+            "-en",
+            "lernen",
+            "arbeiten"
+          ],
+          [
+            "ihr",
+            "-t",
+            "lernt",
+            "arbeitet"
+          ],
+          [
+            "sie / Sie",
+            "-en",
+            "lernen",
+            "arbeiten"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "sein and haben are irregular — learn them by heart",
+        "ar": "sein و haben شاذّان — احفظهما"
+      },
+      "body": {
+        "en": "These two verbs are the most used in German.",
+        "ar": "هذان الفعلان هما الأكثر استعمالًا في الألمانية."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "sein",
+            "haben"
+          ],
+          [
+            "ich",
+            "bin",
+            "habe"
+          ],
+          [
+            "du",
+            "bist",
+            "hast"
+          ],
+          [
+            "er / sie / es",
+            "ist",
+            "hat"
+          ],
+          [
+            "wir",
+            "sind",
+            "haben"
+          ],
+          [
+            "ihr",
+            "seid",
+            "habt"
+          ],
+          [
+            "sie / Sie",
+            "sind",
+            "haben"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Don't mix up er and ihr",
+        "ar": "لا تخلط بين er و ihr"
+      },
+      "body": {
+        "en": "er = he (one man). ihr = you, talking to a group of friends. They sound different: er sounds like 'air', ihr like 'ear'.",
+        "ar": "er = هو (رجل واحد). ‏ihr = أنتم، عندما تخاطب مجموعة أصدقاء. نطقهما مختلف: er تُنطق «إيَر» و ihr تُنطق «إيير» بياء طويلة."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Ich ___ Lehrerin.",
+      "options": [
+        "bin",
+        "bist",
+        "ist"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "sein: ich bin.",
+        "ar": "sein: ‏ich bin."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Du ___ ein Buch.",
+      "options": [
+        "habe",
+        "hast",
+        "hat"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "haben: du hast.",
+        "ar": "haben: ‏du hast."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ihr ___ im Unterricht.",
+      "options": [
+        "seid",
+        "sind",
+        "ist"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ihr (you all) → seid. Don't confuse with sind (wir/sie).",
+        "ar": "ihr (أنتم) ← seid. لا تخلطها مع sind (wir/sie)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Er ___ in Oran. (arbeiten)",
+      "accept": [
+        "arbeitet"
+      ],
+      "explain": {
+        "en": "Stem arbeit- ends in t, so add an extra e: er arbeitet.",
+        "ar": "الجذر arbeit- ينتهي بـ t فنضيف e: ‏er arbeitet."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Wir ___ Deutsch. (lernen)",
+      "accept": [
+        "lernen"
+      ],
+      "explain": {
+        "en": "wir → -en: wir lernen.",
+        "ar": "wir ← ‎-en‎: ‏wir lernen."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Sara und Ali → ?",
+      "options": [
+        "er",
+        "ihr",
+        "sie"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Two people you talk ABOUT = sie (they).",
+        "ar": "شخصان تتحدّث عنهما = sie (هم)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Talking TO Sara and Ali: „___ seid nett.“",
+        "ar": "تخاطب سارة وعلي: «___ seid nett.»"
+      },
+      "options": [
+        "Sie",
+        "Ihr",
+        "Er"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Talking TO a group of friends = ihr.",
+        "ar": "عندما تخاطب مجموعة أصدقاء = ihr."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Was",
+        "machst",
+        "du",
+        "?"
+      ],
+      "translation": {
+        "en": "What are you doing?",
+        "ar": "ماذا تفعل؟"
+      },
+      "explain": {
+        "en": "W-question: question word, verb, person.",
+        "ar": "سؤال W: الأداة، الفعل، الشخص."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Marco ___ aus Italien. (kommen)",
+      "accept": [
+        "kommt"
+      ],
+      "explain": {
+        "en": "Marco = er → kommt.",
+        "ar": "Marco = er ← kommt."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "___ ihr auch Hunger? (haben)",
+      "accept": [
+        "Habt"
+      ],
+      "explain": {
+        "en": "ihr → habt. Yes/no question, so the verb is first.",
+        "ar": "ihr ← habt. سؤال نعم/لا فالفعل أولًا."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Was ___ du am Wochenende? (machen)",
+      "accept": [
+        "machst"
+      ],
+      "explain": {
+        "en": "du → -st: machst.",
+        "ar": "du ← ‎-st‎: machst."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Meine Oma ___ gern Bücher. (lesen)",
+      "accept": [
+        "liest"
+      ],
+      "explain": {
+        "en": "lesen is irregular: sie liest.",
+        "ar": "lesen شاذ: sie liest."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Er ___ einen Tee. (trinken)",
+      "accept": [
+        "trinkt"
+      ],
+      "explain": {
+        "en": "er → -t: trinkt.",
+        "ar": "er ← ‎-t‎: trinkt."
+      }
+    }
+  ]
+}
