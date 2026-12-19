@@ -111,7 +111,7 @@ Shared German rules (`src/domain/germanSpeech.ts`): German-only voices (`de-DE-*
 ## Class materials (videos + teacher's notes)
 * `private/class-private.js` holds the class videos and notes. It is git-ignored and only goes into `npm run build:private`.
 * Rebuild it from the teacher's folder with `python3 tools/make_private.py /path/to/GR private/class-private.js` (`pip install mammoth pillow`).
-* `public/class-locked.js` is the encrypted copy for the public site. Classmates unlock it in the app with the class code. To change the code, run `python3 tools/lock_class.py "new-code"` (`pip install cryptography`).
+* `public/class-locked.js` is the encrypted copy for the public site. Classmates unlock it in the app with the class code. To change the code, run `node tools/lock_class.mjs "new-code"` (no packages needed; `tools/lock_class.py` still works with `pip install cryptography`).
 
 ## Content & copyright
 Lessons are original material that follows a typical A1 course order. The book *Deutsch üben – Wortschatz & Grammatik A1* (Hueber) is referenced only by section and page. Don't upload the book or class recordings to the public site.

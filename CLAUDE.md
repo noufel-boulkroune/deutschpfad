@@ -34,7 +34,7 @@ A free German-learning website (A1 to start). It was built for Nawfel, a beginne
 | `e2e/`, `e2e-pwa/` | Playwright: `npm run e2e` (390/1280 × EN/AR, fake recogniser, fake TTS host), `npm run e2e:pwa` (service worker on a production build) |
 | `src/features/` | Screens. `speaking/SpeakCheck.tsx` is the "Say it" component |
 | `tools/audio/build-audio.ts` | Neural TTS → per-lesson audio packs in `public/audio/` |
-| `tools/make_private.py`, `tools/lock_class.py` | Class materials (private file / encrypted copy). Video links are read from `private/videos.json` |
+| `tools/make_private.py`, `tools/lock_class.mjs` (or `.py`) | Class materials (private file / encrypted copy). Video links are read from `private/videos.json` |
 | `tools/privacy/check-staged.cjs` | Privacy gate (`npm run privacy`): no class-video id/key in tracked or to-be-staged files |
 | `src/domain/aiPrompt.ts` + `src/features/ai/AskAI.tsx` | "Practise with your AI": lesson prompt (≤ 1,400 chars, ≤ 4,000 URL-encoded) + ChatGPT/Claude/Gemini buttons on the Done step |
 | `tools/content/load.ts`, `tools/content/markdown.ts` | Node content loader + Markdown (shared by study pages and the MCP server) |
