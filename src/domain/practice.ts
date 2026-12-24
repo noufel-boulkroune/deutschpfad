@@ -40,15 +40,37 @@ export function buildQueue(lesson: Lesson, opts: { speaking: boolean; pick?: (n:
   return items;
 }
 
+/** Exercises per practice block (about 5 minutes). */
+export const PRACTICE_PART_SIZE = 6;
+
+/** How many practice blocks a lesson's exercises make. */
+export const practiceParts = (lesson: Pick<Lesson, "exercises">) => Math.max(1, Math.ceil(lesson.exercises.length / PRACTICE_PART_SIZE));
+
+/**
+ * One practice block: exercises [6·part, 6·part + 6). The last block also gets the speaking
+ * drills, so every lesson still ends with speaking.
+ */
+export function buildPartQueue(lesson: Lesson, part: number, opts: { speaking: boolean; pick?: (n: number) => number } = { speaking: false }): QueueItem[] {
+  const parts = practiceParts(lesson);
+  const from = part * PRACTICE_PART_SIZE, to = from + PRACTICE_PART_SIZE;
+  const isLast = part >= parts - 1;
+  return buildQueue(lesson, opts).filter((q) => {
+    const n = Number(q.key.split("#")[1]);
+    return Number.isInteger(n) ? n >= from && n < to : isLast;
+  });
+}
+
 export interface SessionState {
   queue: QueueItem[];
   pos: number;
   /** First-attempt result per key (skips are not stored). */
   first: Record<string, boolean>;
   retried: Record<string, boolean>;
+  /** Wrong answers come back once at the end (off for the "Can I do this?" check). */
+  retry: boolean;
 }
 
-export const newSession = (queue: QueueItem[]): SessionState => ({ queue, pos: 0, first: {}, retried: {} });
+export const newSession = (queue: QueueItem[], opts: { retry?: boolean } = {}): SessionState => ({ queue, pos: 0, first: {}, retried: {}, retry: opts.retry ?? true });
 
 /** Record an answer. A wrong answer comes back once at the end. */
 export function answer(s: SessionState, ok: boolean, skipped = false): SessionState {
@@ -62,7 +84,7 @@ export function answer(s: SessionState, ok: boolean, skipped = false): SessionSt
     return { ...s, queue, first, retried };
   }
   if (!(item.key in first)) first[item.key] = ok;
-  if (!ok && !retried[item.key]) { retried[item.key] = true; queue = [...queue, item]; }
+  if (!ok && s.retry !== false && !retried[item.key]) { retried[item.key] = true; queue = [...queue, item]; }
   return { ...s, queue, first, retried };
 }
 

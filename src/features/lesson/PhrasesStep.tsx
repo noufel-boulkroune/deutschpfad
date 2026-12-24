@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import type { Lesson } from "../../content";
+import type { Entry, Lesson } from "../../content";
 import { shadowPause } from "../../domain/shadowing";
 import { targetWords } from "../../domain/speech";
 import { audio } from "../../services/audio";
@@ -18,7 +18,7 @@ type Shadow = { i: number; phase: "play" | "gap" } | null;
  * "Listen → repeat" (shadowing) plays each phrase, then waits for the learner
  * to say it back before moving on.
  */
-export function PhrasesStep({ lesson, nextHref }: { lesson: Lesson; nextHref: string }) {
+export function PhrasesStep({ lesson, nextHref, phrases = lesson.phrases, onNext }: { lesson: Lesson; nextHref?: string; phrases?: Entry[]; onNext?: () => void }) {
   const t = useT();
   const meaning = useMeaning();
   const [shadow, setShadow] = useState<Shadow>(null);
@@ -27,7 +27,7 @@ export function PhrasesStep({ lesson, nextHref }: { lesson: Lesson; nextHref: st
 
   const stop = () => { stopRef.current?.(); stopRef.current = null; setShadow(null); };
   const start = () => {
-    const items = lesson.phrases.map((p) => ({ text: p.de, gapAfterMs: shadowPause(audio.clipSeconds(p.de), targetWords(p.de).length) }));
+    const items = phrases.map((p) => ({ text: p.de, gapAfterMs: shadowPause(audio.clipSeconds(p.de), targetWords(p.de).length) }));
     stopRef.current = audio.playSequence(items, {
       onItem: (i, phase) => setShadow({ i, phase }),
       onDone: () => { stopRef.current = null; setShadow(null); },
@@ -46,9 +46,9 @@ export function PhrasesStep({ lesson, nextHref }: { lesson: Lesson; nextHref: st
 
   return (
     <>
-      {!lesson.words.length && <GoalBox lesson={lesson} />}
+      {!lesson.words.length && !onNext && <GoalBox lesson={lesson} />}
       <div className="phrases">
-        {lesson.phrases.map((p, i) => {
+        {phrases.map((p, i) => {
           const on = shadow?.i === i;
           return (
             <div className={`phrase ${on ? "on" : ""}`} key={p.de} ref={(el) => { cards.current[i] = el; }}>
@@ -63,12 +63,14 @@ export function PhrasesStep({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         })}
       </div>
       <ActionBar>
-        <p className="sr-only" aria-live="polite">{shadow ? `${shadow.i + 1}/${lesson.phrases.length} · ${shadow.phase === "play" ? t.listenNow : t.yourTurn}` : ""}</p>
+        <p className="sr-only" aria-live="polite">{shadow ? `${shadow.i + 1}/${phrases.length} · ${shadow.phase === "play" ? t.listenNow : t.yourTurn}` : ""}</p>
         <BarRow>
           <button type="button" className={`btn big ghost shadowbtn ${shadow ? "on" : ""}`} aria-pressed={!!shadow} onClick={shadow ? stop : start}>
             <Icon name={shadow ? "stop" : "play"} /> {shadow ? t.shadowStop : t.shadowStart}
           </button>
-          <Link className="btn big grow" to={nextHref}>{t.next} <Icon name="arrow" className="flip" /></Link>
+          {onNext
+            ? <button type="button" className="btn big grow" onClick={() => { stop(); onNext(); }}>{t.next} <Icon name="arrow" className="flip" /></button>
+            : <Link className="btn big grow" to={nextHref ?? "/"}>{t.next} <Icon name="arrow" className="flip" /></Link>}
         </BarRow>
       </ActionBar>
     </>

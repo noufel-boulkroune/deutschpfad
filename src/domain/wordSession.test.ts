@@ -27,7 +27,7 @@ function play(cards: Record<string, WordCard>, s: WordSession, wrong: (id: strin
     const st = current(s)!;
     if (st.kind === "match") { shown.push({ id: "", ex: "match" }); s = answerStep(s, { ok: true, stillDue: false }); continue; }
     const card = cards[st.id];
-    const ex: LadderExercise = st.meet || !card || card.stage === 0 ? "meet" : exerciseFor(card.stage, { style: "beginner", metToday: card.metOn === TODAY });
+    const ex: LadderExercise = st.meet || !card || card.stage === 0 ? "meet" : exerciseFor(card.stage, { metToday: card.metOn === TODAY });
     shown.push({ id: st.id, ex });
     let ok = true;
     if (ex === "meet") cards[st.id] = meet(card, TODAY, NOW);

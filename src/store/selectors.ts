@@ -1,12 +1,15 @@
 /** Derived data. Keep components thin: compute here, test here. */
-import { findEntry, getLessons, levelBank, type PlacedLesson } from "../content";
+import { findEntry, getLessons, getPacks, getTopics, lessonCardIds, type PlacedLesson } from "../content";
 import { cardText } from "../domain/cards";
-import { isDueWord, stageOf, type WordCard } from "../domain/ladder";
-import { currentStreak, dayKey } from "../domain/journey";
+import { dayKey } from "../domain/journey";
+import { isDueWord, type WordCard } from "../domain/ladder";
+import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState } from "../domain/path";
+import { daysAway, finishDate, minutesFor, newWordsPerBlock, suggestNewWords } from "../domain/plan";
+import { practiceParts } from "../domain/practice";
 import { strength } from "../domain/srs";
-import type { DayLog, PersistedData } from "./types";
+import { emptyDay, type DayLog, type PersistedData } from "./types";
 
-type S = Pick<PersistedData, "lessons" | "cards" | "days" | "streak" | "settings" | "mistakes"> & Partial<Pick<PersistedData, "units">>;
+type S = Pick<PersistedData, "lessons" | "cards" | "days" | "settings" | "mistakes"> & Partial<Pick<PersistedData, "units" | "packs" | "plan">>;
 
 export const isLessonDone = (s: S, id: string) => !!s.lessons[id]?.done;
 export const doneCount = (s: S) => getLessons().filter((l) => isLessonDone(s, l.lesson.id)).length;
@@ -23,45 +26,25 @@ export function liveCards(s: S): Record<string, WordCard> {
 }
 
 /**
- * Words to repeat — the ONE definition used by Home, the tab badge and Daily words:
- * met (stage ≥ 1), due now, still in the content. Stage 1–2 words stay due until they reach
- * the spaced-repetition stages; words not met yet are "new", never "to repeat".
+ * Words to repeat — the ONE definition used everywhere: met (stage ≥ 1), due now, still in the
+ * content. Ordered weakest / most urgent first, so a review block after a break starts with what matters.
  */
-export const dueCardIds = (s: S, now = Date.now()) =>
-  Object.keys(s.cards).filter((k) => isDueWord(s.cards[k], now) && isLiveCard(k));
-export const learnedCount = (s: S) => Object.keys(s.cards).length;
-const EMPTY_DAY: DayLog = { xp: 0, reviews: 0, lessons: 0, spoken: 0, newCards: 0, bonusNew: 0 };
-/** Today's log (older saved days may lack newer fields). */
-export const todayLog = (s: S): DayLog => ({ ...EMPTY_DAY, ...(s.days[dayKey()] as Partial<DayLog> | undefined) });
-
-/** New words still allowed today (Infinity when unlimited). */
-export function newLeftToday(s: S): number {
-  const t = todayLog(s);
-  if (s.settings.newPerDay == null) return Infinity;
-  return Math.max(0, s.settings.newPerDay + t.bonusNew - t.newCards);
+export function dueCardIds(s: S, now = Date.now()): string[] {
+  const ids = Object.keys(s.cards).filter((k) => isDueWord(s.cards[k], now) && isLiveCard(k));
+  return reviewOrder(ids, (id) => ({ strength: strength(s.cards[id], now), due: s.cards[id].due, stage: s.cards[id].stage }));
 }
 
-/**
- * Next new words to introduce, in order:
- * 1. words/phrases from finished lessons (already queued as unreviewed cards),
- * 2. then the rest of the level's word bank (vocabulary topics, then lesson items).
- */
-export function newCandidates(s: S, limit = 50): string[] {
-  const out: string[] = [];
-  for (const [id, c] of Object.entries(s.cards)) {
-    if (stageOf(c) === 0 && isLiveCard(id)) out.push(id);
-    if (out.length >= limit) return out;
-  }
-  for (const e of levelBank()) {
-    if (!s.cards[e.id]) out.push(e.id);
-    if (out.length >= limit) break;
-  }
-  return out;
+/** A word practised in the last few minutes isn't asked again in the next review block (spacing). */
+export const REVIEW_REST_MS = 10 * 60_000;
+
+/** Words to repeat in the next review block: due, and not practised in the last few minutes. */
+export function reviewReadyIds(s: S, now = Date.now()): string[] {
+  return dueCardIds(s, now).filter((id) => now - (s.cards[id].updatedAt ?? 0) >= REVIEW_REST_MS);
 }
 
-/** How many level words the learner hasn't started yet. */
-export const bankLeft = (s: S) => levelBank().filter((e) => !s.cards[e.id] || stageOf(s.cards[e.id]) === 0).length;
-export const streakNow = (s: S) => currentStreak(s.streak);
+/** Words and phrases met at least once. */
+export const learnedCount = (s: S) => Object.values(s.cards).filter((c) => c.stage >= 1).length;
+export const todayLog = (s: S): DayLog => ({ ...emptyDay(), ...(s.days[dayKey()] as Partial<DayLog> | undefined) });
 
 /** Cards the learner struggles with: lapsed, or likely forgotten. */
 export function weakCardIds(s: S, limit = 20, now = Date.now()): string[] {
@@ -72,39 +55,85 @@ export function weakCardIds(s: S, limit = 20, now = Date.now()): string[] {
     .map(([k]) => k);
 }
 
-/** Cards by how well they are known, for the journey page. */
-export function masteryBuckets(s: S, now = Date.now()) {
+/** Met words, weakest first (free practice when nothing is new or due). */
+export function knownCardIds(s: S, now = Date.now()): string[] {
+  return Object.entries(s.cards)
+    .filter(([id, c]) => c.stage >= 1 && isLiveCard(id))
+    .sort(([, a], [, b]) => strength(a, now) - strength(b, now) || a.stage - b.stage)
+    .map(([k]) => k);
+}
+
+/** Cards by how well they are known, for the progress page. */
+export function masteryBuckets(s: S) {
   const out = { new: 0, learning: 0, known: 0, mastered: 0 };
   for (const c of Object.values(s.cards)) {
-    if (c.reps === 0) out.new++;
-    else if (c.stability < 3) out.learning++;
+    if (c.stage === 0) out.new++;
+    else if (c.stage < 3 || c.stability < 3) out.learning++;
     else if (c.stability < 21) out.known++;
     else out.mastered++;
   }
-  void now;
   return out;
 }
 
-/** Last n days of XP, oldest first. */
-export function recentDays(s: S, n = 14) {
-  const out: { day: string; xp: number }[] = [];
-  const d = new Date();
-  for (let i = n - 1; i >= 0; i--) {
-    const k = dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - i));
-    out.push({ day: k, xp: s.days[k]?.xp ?? 0 });
-  }
-  return out;
+/** The suggestion from recent accuracy, and what the next learning block uses. */
+export function newWordsInfo(s: S): { suggested: number; accuracy: number | null; perBlock: number; auto: boolean } {
+  const { n, accuracy } = suggestNewWords(s.days, dueCardIds(s).length);
+  return { suggested: n, accuracy, perBlock: newWordsPerBlock(s.settings.newWords, n), auto: s.settings.newWords == null };
 }
 
-/** The Stunde to watch & practise now: the one of the lesson you're on (or the last one). */
-export function currentUnit(s: S) {
-  const nl = nextLesson(s);
-  const list = getLessons();
-  return (nl ?? list[list.length - 1])?.unit ?? null;
+/** The level's lessons as path input (built once; content doesn't change at runtime). */
+let pathLessons: PathLesson[] | null = null;
+function lessonsForPath(): PathLesson[] {
+  return (pathLessons ??= getLessons().map(({ lesson }) => {
+    const ids = lessonCardIds(lesson);
+    return { id: lesson.id, words: ids.words, phrases: ids.phrases, hasGrammar: lesson.grammar.length > 0, practiceParts: practiceParts(lesson) };
+  }));
+}
+let pathTopics: PathState["topics"] | null = null;
+const topicsForPath = () => (pathTopics ??= getTopics().map((t) => ({ id: t.id, words: [...new Set(t.words.flatMap((w) => findEntry(w.de)?.id ?? []))] })));
+let pathPacks: PathState["packs"] | null = null;
+const packsForPath = () => (pathPacks ??= getPacks().map((p) => ({ id: p.id, after: p.after })));
+
+/** The path input of one lesson. */
+export const pathLesson = (id: string) => lessonsForPath().find((l) => l.id === id);
+
+export function pathState(s: S, last: BlockKind | null = null): PathState {
+  return {
+    lessons: lessonsForPath(),
+    packs: packsForPath(),
+    topics: topicsForPath(),
+    progress: s.lessons,
+    packsDone: s.packs ?? {},
+    cards: liveCards(s),
+    due: reviewReadyIds(s),
+    known: knownCardIds(s),
+    batch: newWordsInfo(s).perBlock,
+    last,
+  };
 }
 
-/** Did the learner practise this Stunde today? */
-export const unitDoneToday = (s: S, unitId: string) => {
-  const t = s.units?.[unitId]?.practised;
-  return !!t && dayKey(t) === dayKey();
-};
+/** What the big "Continue" button does now. */
+export const nextBlockFor = (s: S, last: BlockKind | null = null): Block => nextBlock(pathState(s, last));
+
+/** Time left in the course and, with a plan, the estimated finish day. */
+export function estimate(s: S): { blocks: number; minutes: number; finish: string | null; share: number } {
+  const ps = pathState(s);
+  const blocks = remainingBlocks(ps);
+  const minutes = minutesFor(blocks);
+  return { blocks, minutes, finish: finishDate(minutes, s.plan ?? null), share: courseShare(ps) };
+}
+
+/** First goal: introduce yourself. Lessons that teach it, then the pack. */
+export const INTRO_GOAL_LESSONS = ["a11-02", "a11-04", "a11-05", "a11-06", "a11-08"] as const;
+export const INTRO_PACK = "pack-intro";
+export function introGoal(s: S): { done: number; total: number; complete: boolean } {
+  const done = INTRO_GOAL_LESSONS.filter((id) => isLessonDone(s, id)).length + (s.packs?.[INTRO_PACK]?.done ? 1 : 0);
+  const total = INTRO_GOAL_LESSONS.length + 1;
+  return { done, total, complete: done === total };
+}
+
+/** Minutes spent in learning blocks, all time (never resets, never "lost"). */
+export const studiedMinutes = (s: S) => Math.round(Object.values(s.days).reduce((a, d) => a + (d.seconds ?? 0), 0) / 60);
+
+/** Days since the learner was last here (null = new). */
+export const awayDays = (s: S) => daysAway(s.days);

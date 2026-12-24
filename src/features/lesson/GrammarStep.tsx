@@ -6,12 +6,23 @@ import { Icon } from "../../shared/ui/Icon";
 import { Rich } from "../../shared/ui/Rich";
 import { NextBar } from "./LessonPage";
 
-export function GrammarStep({ lesson, nextHref }: { lesson: Lesson; nextHref: string }) {
+export function GrammarStep({ lesson, nextHref, onNext, nextLabel }: { lesson: Pick<Lesson, "grammar" | "bookRef">; nextHref?: string; onNext?: () => void; nextLabel?: string }) {
   const t = useT();
+  return (
+    <>
+      <GrammarTables grammar={lesson.grammar} />
+      {lesson.bookRef && <p className="bookref"><Icon name="book" /> {t.inBook} <b dir="ltr">{lesson.bookRef}</b></p>}
+      <NextBar to={nextHref} onClick={onNext} label={nextLabel ?? t.step.practice} />
+    </>
+  );
+}
+
+/** Grammar sections: rule text and a table whose German cells play when tapped. */
+export function GrammarTables({ grammar }: { grammar: Lesson["grammar"] }) {
   const L = useL();
   return (
     <>
-      {lesson.grammar.map((g, gi) => (
+      {grammar.map((g, gi) => (
         <section className="card grammar" key={gi}>
           <h3><Rich text={L(g.heading)} /></h3>
           <p><Rich text={L(g.body)} /></p>
@@ -36,8 +47,6 @@ export function GrammarStep({ lesson, nextHref }: { lesson: Lesson; nextHref: st
           )}
         </section>
       ))}
-      {lesson.bookRef && <p className="bookref"><Icon name="book" /> {t.inBook} <b dir="ltr">{lesson.bookRef}</b></p>}
-      <NextBar to={nextHref} label={t.step.practice} />
     </>
   );
 }

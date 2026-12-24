@@ -1,20 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { addDays, currentStreak, stepsOf, touchStreak } from "./journey";
+import { addDays, dayKey, stepsOf } from "./journey";
 
-describe("streak", () => {
-  it("counts consecutive days and resets after a gap", () => {
-    let s = { last: "", count: 0 };
-    s = touchStreak(s, "2026-12-13");
-    s = touchStreak(s, "2026-12-14");
-    s = touchStreak(s, "2026-12-14");
-    expect(s.count).toBe(2);
-    expect(currentStreak(s, "2026-12-15")).toBe(2);
-    expect(currentStreak(s, "2026-12-16")).toBe(0);
-    expect(touchStreak(s, "2026-12-17").count).toBe(1);
-  });
-  it("adds days across months", () => {
+describe("days", () => {
+  it("adds days across months and years", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(addDays("2026-03-01", -1)).toBe("2026-02-28");
+  });
+  it("uses the local calendar day", () => {
+    expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05");
   });
 });
 

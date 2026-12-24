@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { answer, effectiveStyle, exerciseFor, isDueWord, meet, nextStage, stageFromHistory, type WordCard } from "./ladder";
+import { answer, exerciseFor, isDueWord, meet, nextStage, stageFromHistory, type WordCard } from "./ladder";
 import { initSrs } from "./srs";
 
 beforeAll(() => initSrs());
@@ -20,23 +20,12 @@ describe("ladder stages", () => {
 });
 
 describe("exercise for a stage", () => {
-  const b = { style: "beginner" as const, metToday: false };
-  it("beginner: meet → listen → read → choose German → build → recall", () => {
+  const b = { metToday: false };
+  it("meet → listen → read → choose German → build → recall", () => {
     expect([0, 1, 2, 3, 4, 5].map((s) => exerciseFor(s as 0, b))).toEqual(["meet", "listen", "read", "chooseDe", "build", "recall"]);
   });
   it("never recall on the day the word was met", () => {
     expect(exerciseFor(5, { ...b, metToday: true })).toBe("build");
-  });
-  it("advanced: meet, then recall first", () => {
-    expect(exerciseFor(0, { style: "advanced", metToday: false })).toBe("meet");
-    expect(exerciseFor(1, { style: "advanced", metToday: true })).toBe("recall");
-  });
-  it("style follows the level unless chosen", () => {
-    expect(effectiveStyle("auto", "A1.1")).toBe("beginner");
-    expect(effectiveStyle(undefined, "A2")).toBe("beginner");
-    expect(effectiveStyle("auto", "B1")).toBe("advanced");
-    expect(effectiveStyle("advanced", "A1.1")).toBe("advanced");
-    expect(effectiveStyle("beginner", "B2")).toBe("beginner");
   });
 });
 

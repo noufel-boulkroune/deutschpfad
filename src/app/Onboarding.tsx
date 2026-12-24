@@ -1,8 +1,7 @@
-/** First visit: language → new words per day → how it works → start lesson 1. */
+/** First visit: language → an optional plan (skippable) → how it works → Continue. */
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { getLessons } from "../content";
-import { DailyAmountPicker } from "../features/practice/DailyAmount";
+import { PlanEditor } from "../features/plan/PlanEditor";
 import { useApp } from "../store";
 import { useT } from "../shared/i18n";
 import { Dialog } from "../shared/ui/Dialog";
@@ -16,10 +15,10 @@ export function Onboarding() {
   const [step, setStep] = useState(0);
   const finish = (start: boolean) => {
     setSettings({ welcomed: true });
-    if (start) navigate(`/lesson/${getLessons()[0].lesson.id}`);
+    if (start) navigate("/continue");
   };
   return (
-    <Dialog title={[t.obWelcome, t.amountTitle, t.howTitle][step]}>
+    <Dialog title={[t.obWelcome, t.planTitle, t.howTitle][step]}>
       <div className="dots" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={i === step ? "on" : ""} />)}</div>
       {step === 0 && (
         <>
@@ -34,18 +33,17 @@ export function Onboarding() {
       )}
       {step === 1 && (
         <>
-          <p className="muted">{t.amountSub}</p>
-          <DailyAmountPicker onDone={() => setStep(2)} />
-          <p className="muted small">{t.amountLater}</p>
+          <p className="muted">{t.obPlan}</p>
+          <PlanEditor onSaved={() => setStep(2)} onSkip={() => setStep(2)} />
         </>
       )}
       {step === 2 && (
         <>
           <ul className="howlist">
+            <li><Icon name="home" /><span><b>{t.cont}</b><small>{t.obContinue}</small></span></li>
             <li><Icon name="path" /><span><b>{t.course}</b><small>{t.obLessons}</small></span></li>
-            <li><Icon name="cards" /><span><b>{t.practiceTitle}</b><small>{t.obPractice}</small></span></li>
-            <li><Icon name="video" /><span><b>{t.videos}</b><small>{t.obVideos}</small></span></li>
-            <li><Icon name="home" /><span><b>{t.home}</b><small>{t.obHome}</small></span></li>
+            <li><Icon name="cards" /><span><b>{t.practiceTab}</b><small>{t.obPractice}</small></span></li>
+            <li><Icon name="video" /><span><b>{t.classVideo}</b><small>{t.obVideos}</small></span></li>
           </ul>
           <button type="button" className="btn big" onClick={() => finish(true)}>{t.startCourse} <Icon name="arrow" className="flip" /></button>
           <button type="button" className="link" onClick={() => finish(false)}>{t.obLater}</button>

@@ -41,7 +41,6 @@ export interface Speech {
  * `profile`: "reading" (default — the German is on screen) or "recall" (answer from memory: more patience).
  */
 export function useSpeech(target: string, onResult?: (r: Result) => void, opts: { replayOnMiss?: boolean; profile?: ListenProfile } = {}): Speech {
-  const recordSpeech = useApp((s) => s.recordSpeech);
   const scoringOn = useApp((s) => s.settings.pronScoring === true);
   const assessAvailable = useAssess((s) => s.available);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -72,7 +71,6 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
 
   const finish = (r: Result) => {
     setResult(r); setPhase("done");
-    if (r.verdict !== "incomplete") recordSpeech(r.verdict === "great");
     if (opts.replayOnMiss && !replayed.current && (r.verdict === "close" || r.verdict === "retry")) {
       replayed.current = true;
       replayTimer.current = audio.later(600, () => void audio.play(target, { slow: true }));

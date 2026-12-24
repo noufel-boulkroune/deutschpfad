@@ -8,13 +8,13 @@ test.beforeEach(async ({ app: page }) => {
   await page.addInitScript(() => { (window as unknown as { __mediaMs: number }).__mediaMs = 6000; }); // a long phrase
 });
 
-test("Daily words: 'Got it' during the auto-play (normal, then slow) stops it for good", async ({ app: page, lang }) => {
+test("New words: 'Got it' during the auto-play (normal, then slow) stops it for good", async ({ app: page, lang }) => {
   await page.addInitScript((l) => {
     if (sessionStorage.getItem("seeded")) return;
     sessionStorage.setItem("seeded", "1");
     localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: l, welcomed: true, newPerDayChosen: true, sfx: false, newPerDay: 5 } }, version: 3 }));
   }, lang);
-  await page.goto("/#/practice");
+  await page.goto("/#/practice/topic/colors");
   await expect(page.locator(".flashcard.meet")).toBeVisible();
   const word = (await page.locator(".flashcard.meet .fc-de").innerText()).trim();
   await expect.poll(() => sounding(page)).not.toBeNull(); // the long clip is playing

@@ -632,3 +632,46 @@ table.qa th, table.qa td { padding: 6px 8px; }
   .badge.warn { background: #3a2a10; color: #f4d27a; }
 }
 .styles .amount { grid-template-columns: 1fr; }
+
+/* ---- Flexible pace (2026-12-24): Continue, blocks, plan, packs, class video, AI setup ---- */
+.sectionh { font-size: 1.05rem; margin: 22px 4px 8px; }
+.h3 { font-size: 1.1rem; margin: 0 0 6px; }
+.goalcard, .planline { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.goalcard > .ic:first-child, .planline > .ic:first-child { color: var(--accent-ink); width: 26px; height: 26px; flex: none; }
+.goalcard span, .planline span { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.goalcard small, .planline small { color: var(--muted); }
+.goalcard .go, .planline .go { color: var(--muted); width: 16px; height: 16px; flex: none; }
+.blockdone, .checkres { text-align: center; }
+.blockdone .upnext { margin: 14px 0 4px; }
+.blockdone .upnext small { display: block; color: var(--muted); }
+.checkask .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
+.checkask h2 { margin: 4px 0; }
+.form { display: grid; gap: 12px; margin: 10px 0; }
+.form label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+.form input:not([type="checkbox"]), .form select, .card select, .card > input { font: inherit; font-weight: 400; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); width: 100%; box-sizing: border-box; }
+.form fieldset, .planedit fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.form legend, .planedit legend { font-weight: 600; font-size: .95rem; margin-bottom: 6px; padding: 0; }
+.introtext { background: var(--good-bg); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.introtext p { margin: 2px 0; }
+.attachvideo h3 { display: flex; align-items: center; gap: 8px; }
+.filepick { margin-top: 10px; cursor: pointer; }
+.filepick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stoppedat { align-items: flex-end; }
+.stoppedat label { display: grid; gap: 4px; }
+.stoppedat input { flex: none; width: 7em; }
+video.player { display: block; height: auto; }
+.player.loading { display: block; }
+.okbox { background: var(--good-bg); color: var(--good); padding: 10px 12px; border-radius: 12px; font-size: .95rem; display: flex; gap: 8px; align-items: center; }
+.billing h3 { display: flex; align-items: center; gap: 8px; color: inherit; margin-top: 0; }
+.planest { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: #fff4cc; color: var(--accent-ink); }
+.menu.topics small { font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) {
+  .planest { background: #3a3110; color: #ffe08a; }
+  .introtext { background: #12301f; }
+  .goalcard > .ic:first-child, .planline > .ic:first-child, .checkask .eyebrow { color: var(--accent); }
+}
+/* Two choices in the bottom bar (Continue / Finish, Start learning / Check): the main one gets the room. */
+.barrow > .btn.big.ghost { flex: 0 1 auto; width: auto; }
+.barrow > .btn.big.grow { flex: 1 1 60%; }
+.form label.toggle { display: flex; font-weight: 400; }
+.styles .amount .pname { font-size: 1rem; }

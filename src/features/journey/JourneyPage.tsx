@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { findEntry, getLesson } from "../../content";
 import { useApp } from "../../store";
-import { masteryBuckets, recentDays, weakCardIds } from "../../store/selectors";
+import { masteryBuckets, studiedMinutes, weakCardIds } from "../../store/selectors";
 import { useMeaning, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
@@ -13,11 +13,9 @@ import { PlayButton } from "../../shared/ui/Say";
 export function JourneyPage() {
   const t = useT();
   const meaning = useMeaning();
-  const s = useApp(useShallow((st) => ({ lessons: st.lessons, cards: st.cards, days: st.days, streak: st.streak, settings: st.settings, mistakes: st.mistakes })));
+  const s = useApp(useShallow((st) => ({ lessons: st.lessons, cards: st.cards, days: st.days, settings: st.settings, mistakes: st.mistakes })));
   const m = masteryBuckets(s);
   const total = Math.max(1, m.new + m.learning + m.known + m.mastered);
-  const days = recentDays(s, 14);
-  const maxXp = Math.max(s.settings.dailyGoal, ...days.map((d) => d.xp));
   const weak = weakCardIds(s, 15);
   // Missed exercises, grouped by lesson.
   const byLesson = new Map<string, number>();
@@ -39,24 +37,13 @@ export function JourneyPage() {
           <span><i className="known" />{t.mKnown} <b>{m.known}</b></span>
           <span><i className="mastered" />{t.mMastered} <b>{m.mastered}</b></span>
         </div>
-      </section>
-
-      <section className="card">
-        <h3>{t.last14}</h3>
-        <div className="bars" dir="ltr">
-          {days.map((d) => (
-            <div key={d.day} className="barcol" title={`${d.day}: ${d.xp} XP`}>
-              <i className={d.xp >= s.settings.dailyGoal ? "met" : ""} style={{ height: Math.max(3, (d.xp / maxXp) * 100) + "%" }} />
-              <small>{Number(d.day.slice(8))}</small>
-            </div>
-          ))}
-        </div>
+        <p className="muted small">{t.minutesTotal(studiedMinutes(s))}</p>
       </section>
 
       <section className="card">
         <div className="row between">
           <h3>{t.weakWords}</h3>
-          {weak.length > 0 && <Link className="btn small" to="/practice">{t.practiceWeak}</Link>}
+          {weak.length > 0 && <Link className="btn small" to="/practice/review">{t.practiceWeak}</Link>}
         </div>
         {weak.length ? (
           <ul className="wlist flat">

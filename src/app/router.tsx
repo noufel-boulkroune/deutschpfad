@@ -2,7 +2,7 @@
  * Routes. Hash URLs (#/lesson/a11-02/words) work on any static host with no
  * server config and keep old bookmarks working. Pages load on demand.
  */
-import { createHashRouter, Link, useRouteError } from "react-router";
+import { createHashRouter, Link, Navigate, useRouteError } from "react-router";
 import { Layout } from "./Layout";
 import { HomePage } from "../features/home/HomePage";
 import { useT } from "../shared/i18n";
@@ -27,15 +27,21 @@ export const router = createHashRouter([
       { index: true, element: <HomePage /> },
       { path: "course", lazy: lazy(() => import("../features/course/CoursePage"), "CoursePage") },
       { path: "lesson/:id/:step?", lazy: lazy(() => import("../features/lesson/LessonPage"), "LessonPage") },
-      { path: "practice", lazy: lazy(() => import("../features/practice/PracticePage"), "PracticePage") },
-      { path: "review", lazy: lazy(() => import("../features/practice/PracticePage"), "PracticePage") },
+      { path: "continue", lazy: lazy(() => import("../features/study/StudyPage"), "StudyPage") },
+      { path: "practice", lazy: lazy(() => import("../features/practice/PracticeHub"), "PracticeHub") },
+      { path: "practice/:kind/:id?", lazy: lazy(() => import("../features/study/StudyPage"), "StartBlockPage") },
+      // old links (bookmarks from before 2026-12-24)
+      { path: "review", element: <Navigate to="/practice/review" replace /> },
+      { path: "videos", element: <Navigate to="/course" replace /> },
+      { path: "class/:unit", element: <Navigate to="/course" replace /> },
       { path: "session/:unit", lazy: lazy(() => import("../features/session/ClassSessionPage"), "ClassSessionPage") },
-      { path: "videos", lazy: lazy(() => import("../features/videos/VideosPage"), "VideosPage") },
+      { path: "plan", lazy: lazy(() => import("../features/plan/PlanPage"), "PlanPage") },
+      { path: "about", lazy: lazy(() => import("../features/about/AboutPage"), "AboutPage") },
       { path: "words", lazy: lazy(() => import("../features/words/WordsPage"), "WordsPage") },
       { path: "journey", lazy: lazy(() => import("../features/journey/JourneyPage"), "JourneyPage") },
       { path: "more", lazy: lazy(() => import("../features/more/MorePage"), "MorePage") },
       { path: "settings", lazy: lazy(() => import("../features/settings/SettingsPage"), "SettingsPage") },
-      { path: "class/:unit", lazy: lazy(() => import("../features/class/ClassPage"), "ClassPage") },
+      { path: "settings/ai", lazy: lazy(() => import("../features/tutor/AiSetupPage"), "AiSetupPage") },
       { path: "tutor", lazy: lazy(() => import("../features/tutor/TutorPage"), "TutorPage") },
       // German audio QA (roadmap 2.5): dev server and the owner's private build only.
       ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1"

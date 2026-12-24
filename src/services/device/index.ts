@@ -1,0 +1,78 @@
+/**
+ * Data that belongs to THIS DEVICE only. It is never exported, never sent to a server and never
+ * committed: class videos (private links or local files), where you stopped watching, the details
+ * for "introduce yourself", and the AI assistant settings (the API key itself lives in
+ * services/ai/keys.ts). Learning progress is NOT here (store/, which can move to an account later).
+ */
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { deleteVideoFile, saveVideoFile } from "./videoFiles";
+
+export type VideoRef =
+  | { kind: "link"; url: string; addedAt: number }
+  | { kind: "file"; name: string; size: number; type: string; addedAt: number };
+
+export interface IntroProfile {
+  name: string;
+  /** Index into INTRO_COUNTRIES (domain/intro.ts), or -1. */
+  country: number;
+  city: string;
+  languages: string[];
+  /** Index into INTRO_JOBS, or -1. */
+  job: number;
+}
+
+export type AiProvider = "claude" | "openai" | "gemini";
+
+export interface DeviceState {
+  videos: Record<string, VideoRef>;
+  /** Seconds watched per Stunde (resume). */
+  positions: Record<string, number>;
+  intro: IntroProfile | null;
+  ai: { provider: AiProvider | null; models: Partial<Record<AiProvider, string>> };
+}
+
+interface DeviceActions {
+  attachLink(unitId: string, url: string): void;
+  attachFile(unitId: string, file: File): Promise<void>;
+  removeVideo(unitId: string): Promise<void>;
+  setPosition(unitId: string, seconds: number): void;
+  setIntro(p: IntroProfile | null): void;
+  setAi(patch: Partial<DeviceState["ai"]>): void;
+}
+
+export const DEVICE_KEY = "deutschpfad.device";
+
+export const useDevice = create<DeviceState & DeviceActions>()(
+  persist(
+    (set, get) => ({
+      videos: {},
+      positions: {},
+      intro: null,
+      ai: { provider: null, models: {} },
+      attachLink: (unitId, url) => {
+        const had = get().videos[unitId];
+        if (had?.kind === "file") void deleteVideoFile(unitId).catch(() => undefined);
+        set((s) => ({ videos: { ...s.videos, [unitId]: { kind: "link", url, addedAt: Date.now() } }, positions: { ...s.positions, [unitId]: 0 } }));
+      },
+      attachFile: async (unitId, file) => {
+        await saveVideoFile(unitId, file);
+        set((s) => ({ videos: { ...s.videos, [unitId]: { kind: "file", name: file.name, size: file.size, type: file.type, addedAt: Date.now() } }, positions: { ...s.positions, [unitId]: 0 } }));
+      },
+      removeVideo: async (unitId) => {
+        if (get().videos[unitId]?.kind === "file") await deleteVideoFile(unitId).catch(() => undefined);
+        set((s) => {
+          const videos = { ...s.videos };
+          const positions = { ...s.positions };
+          delete videos[unitId];
+          delete positions[unitId];
+          return { videos, positions };
+        });
+      },
+      setPosition: (unitId, seconds) => set((s) => ({ positions: { ...s.positions, [unitId]: Math.max(0, Math.floor(seconds)) } })),
+      setIntro: (intro) => set({ intro }),
+      setAi: (patch) => set((s) => ({ ai: { ...s.ai, ...patch, models: { ...s.ai.models, ...(patch.models ?? {}) } } })),
+    }),
+    { name: DEVICE_KEY, version: 1 },
+  ),
+);
