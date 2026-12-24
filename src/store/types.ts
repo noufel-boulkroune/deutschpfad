@@ -91,7 +91,7 @@ export interface Meta {
 
 /**
  * Everything that is saved and exported. Bump STORE_VERSION and add a migration when this changes.
- * Device-only data (class videos, AI keys, the "introduce yourself" details) is NOT here: it lives in
+ * Device-only data (videos you attach yourself, AI keys, the "introduce yourself" details) is NOT here: it lives in
  * src/services/device and never leaves this device.
  */
 export interface PersistedData {
@@ -109,6 +109,8 @@ export interface PersistedData {
   /** Exercises answered wrong: "<lessonId>#<index>". */
   mistakes: Record<string, Mistake>;
   links: Link[];
+  /** Class code that unlocks the class videos + teacher's notes (public/class-locked.js). */
+  classCode: string | null;
 }
 
 export const STORE_VERSION = 4;
@@ -135,6 +137,7 @@ export const defaultData = (now = Date.now()): PersistedData => ({
   days: {},
   mistakes: {},
   links: [],
+  classCode: null,
 });
 
 export const emptyDay = (): DayLog => ({ blocks: 0, answers: 0, correct: 0, newCards: 0, seconds: 0 });

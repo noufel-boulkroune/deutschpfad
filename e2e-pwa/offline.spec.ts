@@ -68,5 +68,25 @@ test("production build: strict CSP, no CSP violations on the main screens, no cl
   await page.goto("/about/");
   await expect(page.locator("h1")).toContainText("Arabic and English speakers");
   expect(problems).toEqual([]);
-  expect(await (await page.request.get("/class-locked.js")).text()).not.toContain("CLASS_LOCKED");
+});
+
+test("visitors don't download the encrypted class file until they try a class code", async ({ page }) => {
+  const fetched: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("class-locked.js") || r.url().includes("class-private.js")) fetched.push(r.url()); });
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: "en", welcomed: true, sfx: false } }, version: 4 }));
+  });
+  await page.goto("/#/");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.goto("/#/videos");
+  // the units with class materials are known without the file…
+  await expect(page.locator(".unitvideo").first()).toBeVisible();
+  await expect(page.locator(".lockbox input")).toBeVisible();
+  expect(fetched).toEqual([]);
+  // …and a code attempt fetches it once
+  await page.locator(".lockbox input").fill("not-the-code");
+  await page.locator(".lockbox button").click();
+  await expect(page.locator(".lockbox .badtext")).toBeVisible({ timeout: 15_000 });
+  expect(fetched.filter((u) => u.includes("class-locked.js"))).toHaveLength(1);
+  expect(fetched.some((u) => u.includes("class-private.js"))).toBe(false);
 });

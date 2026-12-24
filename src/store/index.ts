@@ -51,6 +51,7 @@ interface Actions {
   completePack(packId: string, score: number): void;
   addLink(title: string, url: string): void;
   removeLink(index: number): void;
+  setClassCode(code: string | null): void;
   resetProgress(): void;
   importData(json: unknown): void;
   exportData(): string;
@@ -92,6 +93,7 @@ const dataOf = (s: AppState): PersistedData => ({
   days: s.days,
   mistakes: s.mistakes,
   links: s.links,
+  classCode: s.classCode,
 });
 
 let repository: ProgressRepository = localRepository();
@@ -218,11 +220,12 @@ export const useApp = create<AppState>()(
 
       addLink: (title, url) => set((s) => ({ links: [...s.links, { title, url }], ...touched(s) })),
       removeLink: (i) => set((s) => ({ links: s.links.filter((_, j) => j !== i), ...touched(s) })),
+      setClassCode: (classCode) => set((s) => ({ classCode, ...touched(s) })),
 
       resetProgress: () =>
         set((s) => {
           const fresh = defaultData();
-          return { ...fresh, meta: { ...s.meta, updatedAt: now() }, settings: { ...s.settings }, links: s.links };
+          return { ...fresh, meta: { ...s.meta, updatedAt: now() }, settings: { ...s.settings }, links: s.links, classCode: s.classCode };
         }),
 
       importData: (json) => set((s) => {

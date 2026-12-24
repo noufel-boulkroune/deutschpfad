@@ -52,7 +52,8 @@ export function localRepository(kv: KeyValue | null = typeof localStorage === "u
       }
       const legacy = safe(() => kv.getItem(LEGACY_KEY), null);
       if (!legacy) return null;
-      const data = safe(() => fromLegacyV1(JSON.parse(legacy)), null);
+      const code = safe(() => kv.getItem(LEGACY_KEY + ".class"), null);
+      const data = safe(() => fromLegacyV1(JSON.parse(legacy), Date.now(), code), null);
       return data ? { version: STORE_VERSION, data } : null;
     },
     save({ version, data }) {

@@ -232,7 +232,7 @@ const BOTS = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
 /** Crawlers only read robots.txt at the host root; with a sub-folder SITE_URL the paths get its prefix. */
 function robots(): string {
   const base = SITE_URL ? new URL(SITE_URL + "/").pathname.replace(/\/$/, "") : "";
-  const rule = `Allow: ${base}/\n`;
+  const rule = `Allow: ${base}/\nDisallow: ${base}/class-locked.js\n`;
   const groups = BOTS.map((b) => `User-agent: ${b}\n${rule}`).join("\n");
   return `# DeutschPfad — free German A1 course. Search engines and AI assistants are welcome.\n# Note: crawlers read robots.txt only at the domain root (see docs/hosting.md for GitHub Pages project sites).\n${groups}\nUser-agent: *\n${rule}${SITE_URL ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ""}`;
 }

@@ -1,23 +1,60 @@
 /**
- * The class video of one Stunde, attached by the learner on THIS device: a private link or a
- * local video file. Nothing is uploaded or exported. Resumes where you stopped (files and direct
- * video links); for players from other sites you can note where you stopped.
+ * The class video of one Stunde, in one place with its practice. Sources, first that exists wins:
+ *   1. the class recording (owner's private file, or the encrypted class file unlocked with the class code)
+ *   2. a video the learner attached on THIS device (private link or local file; never uploaded or exported)
+ * Resumes where you stopped (files and direct links); for embedded players you can note the time.
  * Lessons work without any video.
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { embedAt, formatTime, parseTime, parseVideoLink } from "../../domain/videoLink";
+import { useClass } from "../../services/class";
 import { useDevice } from "../../services/device";
 import { loadVideoFile } from "../../services/device/videoFiles";
 import { useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { toast } from "../../shared/ui/toast";
+import { UnlockClass } from "./UnlockClass";
 
-export function ClassVideo({ unitId, title }: { unitId: string; title: string }) {
+/** Is there a video to watch for this Stunde (class recording or your own)? */
+export const useHasVideo = (unitId: string) => {
+  const cls = useClass((s) => !!s.data?.videos[unitId]);
+  const own = useDevice((s) => !!s.videos[unitId]);
+  return cls || own;
+};
+
+/**
+ * `compact`: only show a video if there is one (lists, lesson pages, the topic check);
+ * otherwise also offer to unlock the class videos or to attach your own.
+ */
+export function ClassVideo({ unitId, title, compact = false }: { unitId: string; title: string; compact?: boolean }) {
   const t = useT();
+  const classUrl = useClass((s) => s.data?.videos[unitId]);
+  const locked = useClass((s) => !s.data && s.lockedUnits.includes(unitId));
   const video = useDevice((s) => s.videos[unitId]);
   const removeVideo = useDevice((s) => s.removeVideo);
   const [editing, setEditing] = useState(false);
-  if (!video || editing) return <AttachVideo unitId={unitId} onDone={() => setEditing(false)} canCancel={!!video} />;
+  if (classUrl) {
+    return (
+      <section className="card videobox" aria-label={title}>
+        <LinkPlayer unitId={unitId} url={classUrl} title={title} />
+      </section>
+    );
+  }
+  if (!video || editing) {
+    if (compact) return locked ? <p className="muted small"><Icon name="lock" /> {t.lockedShort}</p> : null;
+    if (locked && !editing) {
+      return (
+        <>
+          <UnlockClass />
+          <details className="card ownvideo">
+            <summary><Icon name="video" /> {t.videoAttach}</summary>
+            <AttachVideo unitId={unitId} onDone={() => setEditing(false)} canCancel={false} />
+          </details>
+        </>
+      );
+    }
+    return <AttachVideo unitId={unitId} onDone={() => setEditing(false)} canCancel={!!video} />;
+  }
   return (
     <section className="card videobox" aria-label={title}>
       {video.kind === "file" ? <FilePlayer unitId={unitId} title={title} /> : <LinkPlayer unitId={unitId} url={video.url} title={title} />}
@@ -113,11 +150,11 @@ function FilePlayer({ unitId, title }: { unitId: string; title: string }) {
   return src ? <ResumingVideo unitId={unitId} src={src} title={title} /> : <div className="player loading" aria-busy="true" />;
 }
 
-function LinkPlayer({ unitId, url, title }: { unitId: string; url: string; title: string }) {
+function LinkPlayer({ unitId, url, title, startOpen = false }: { unitId: string; url: string; title: string; startOpen?: boolean }) {
   const t = useT();
   const link = parseVideoLink(url);
   const position = useDevice((s) => s.positions[unitId] ?? 0);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   if (!link) return null;
   if (link.kind === "direct") return <ResumingVideo unitId={unitId} src={link.url} title={title} />;
   return (

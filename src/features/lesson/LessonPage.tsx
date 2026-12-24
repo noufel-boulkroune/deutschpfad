@@ -4,7 +4,6 @@ import { getLesson, type Lesson } from "../../content";
 import { collectAudioTexts } from "../../content/audioTexts";
 import { stepsOf, type Step } from "../../domain/journey";
 import { audio } from "../../services/audio";
-import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
@@ -16,7 +15,7 @@ import { PhrasesStep } from "./PhrasesStep";
 import { PracticeStep } from "./PracticeStep";
 import { WordsStep } from "./WordsStep";
 import { unitLabel } from "../course/unitLabel";
-import { ClassVideo } from "../videos/ClassVideo";
+import { ClassVideo, useHasVideo } from "../videos/ClassVideo";
 
 export function LessonPage() {
   const { id = "", step } = useParams();
@@ -25,7 +24,7 @@ export function LessonPage() {
   const reachStep = useApp((s) => s.reachStep);
   const t = useT();
   const L = useL();
-  const hasVideo = useDevice((s) => (placed ? !!s.videos[placed.unit.id] : false));
+  const hasVideo = useHasVideo(placed?.unit.id ?? "");
 
   const steps = placed ? stepsOf(placed.lesson) : [];
   const stored = progress?.step ?? 0;
@@ -66,7 +65,7 @@ export function LessonPage() {
         ))}
       </nav>
       {current !== "done" && <p className="hint"><Icon name="info" /> {t.stepHint[current]}</p>}
-      {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} />}
+      {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} compact />}
       <div id="stage">
         {current === "words" && <WordsStep lesson={lesson} nextHref={nextHref} />}
         {current === "phrases" && <PhrasesStep lesson={lesson} nextHref={nextHref} />}

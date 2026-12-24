@@ -6,12 +6,14 @@ import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { getLessons } from "../../content";
 import { useApp } from "../../store";
-import { awayDays, doneCount, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, nextBlockFor } from "../../store/selectors";
+import { awayDays, doneCount, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, nextBlockFor, nextLesson } from "../../store/selectors";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ProgressBar } from "../../shared/ui/Progress";
 import { blockLabel } from "../study/blockLabel";
 import { formatDay, formatDuration } from "../plan/format";
+import { unitLabel } from "../course/unitLabel";
+import { useHasVideo } from "../videos/ClassVideo";
 
 export function HomePage() {
   const t = useT();
@@ -24,6 +26,8 @@ export function HomePage() {
   const fresh = Object.keys(s.cards).length === 0 && doneCount(s) === 0;
   const est = estimate(s);
   const goal = introGoal(s);
+  const unit = nextLesson(s)?.unit ?? null;
+  const unitVideo = useHasVideo(unit?.id ?? "");
 
   return (
     <>
@@ -40,6 +44,14 @@ export function HomePage() {
         <Link className="btn big" to="/continue">{fresh ? t.startCourse : t.cont} <Icon name="arrow" className="flip" /></Link>
         <p className="muted small center">{t.blockHint}</p>
       </div>
+
+      {unit && unitVideo && (
+        <Link className="card goalcard" to={`/session/${unit.id}`}>
+          <Icon name="video" />
+          <span><b>{t.watchPractise}</b><small dir="auto">{unitLabel(unit, L)} · {L(unit.name)}</small></span>
+          <Icon name="arrow" className="flip go" />
+        </Link>
+      )}
 
       {!goal.complete && (
         <Link className="card goalcard" to={`/practice/pack/${INTRO_PACK}`}>

@@ -1,6 +1,6 @@
 /**
  * Bootstrap: start services, then render.
- *   store (zustand, saved through a ProgressRepository) → services (audio, tutor) → router → pages
+ *   store (zustand, saved through a ProgressRepository) → services (audio, class materials, tutor) → router → pages
  */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -13,6 +13,7 @@ import { audio, configureAudio, onAudioFailure } from "./services/audio";
 import { setSfx } from "./services/audio/sfx";
 import { messages } from "./shared/i18n";
 import { toast } from "./shared/ui/toast";
+import { initClass } from "./services/class";
 import { initAssess } from "./services/speech/assess";
 import { initTutor } from "./services/tutor";
 import { useApp } from "./store";
@@ -29,6 +30,7 @@ async function start() {
   // Dev-only test hook (stripped from production builds): e2e tests drive the audio service directly.
   if (import.meta.env.DEV) (window as unknown as { __dpAudio?: typeof audio }).__dpAudio = audio;
 
+  void initClass(useApp.getState().classCode);
   initAssess();
   void initTutor();
 

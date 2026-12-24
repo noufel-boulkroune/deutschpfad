@@ -224,5 +224,8 @@ export const en = {
   aboutPrivacyTitle: "Privacy", aboutPrivacy: "No account, no ads, no tracking. Your progress stays in this browser (export it any time). Class videos and AI keys never leave your device.",
   aboutFreeTitle: "Free and original", aboutFree: "DeutschPfad is free. The lessons are original and follow a typical A1 course order. The study pages work without JavaScript and can be printed.",
   aboutStudyPages: "Open the study pages",
+  // class materials (videos + teacher's notes, unlocked with the class code)
+  classMat: "Class materials", notes: "Teacher's notes", locked: "Class materials are for students of this class.", enterCode: "Enter the class code", unlock: "Unlock", wrongCode: "Wrong code. Ask your teacher or class admin.", lockedHow: "Ask your teacher or class admin for the class code, then type it here once.", lockedShort: "Unlock with the class code above.", noVideos: "No class videos on this copy of the site.", videosHint: "Your class recordings, in class order. Tap a video to watch it here.",
+  watchFirst: "New Stunde: watch your class video first (optional), then learn it here, step by step.",
 };
 export type Messages = typeof en;

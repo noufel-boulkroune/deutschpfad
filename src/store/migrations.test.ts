@@ -65,11 +65,12 @@ describe("v4: flexible pace, backend-ready", () => {
     expect(d.mistakes["a11-02#1"].count).toBe(2);
     expect(d.links).toEqual(v3.links);
   });
-  it("keeps the learner's settings, drops streak / XP / daily goal / daily limit / style / class code", () => {
+  it("keeps the learner's settings and class code, drops streak / XP / daily goal / daily limit / style", () => {
     expect(d.settings).toEqual({ lang: "ar", rate: 0.85, voice: "", welcomed: true, sfx: false, pronScoring: true, newWords: null });
-    for (const gone of ["streak", "classCode"]) expect(gone in d).toBe(false);
+    expect(d.classCode).toBe("secret-code");
+    expect("streak" in d).toBe(false);
     expect(d.days["2026-12-18"]).toEqual({ blocks: 0, answers: 0, correct: 0, newCards: 5, seconds: 0 });
-    expect("watched" in d.units.s1).toBe(false); // class videos are device-only now
+    expect("watched" in d.units.s1).toBe(false); // "watched" isn't used any more
   });
   it("adds meta for syncing later and is idempotent", () => {
     expect(d.meta).toMatchObject({ createdAt: 2_000_000_000_000 });

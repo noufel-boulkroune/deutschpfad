@@ -1,7 +1,7 @@
 /**
  * Turns any saved/exported data (old v1 site, or any older store version) into the current
  * PersistedData shape. Pure and unit tested. No progress is ever dropped: lessons, cards (with
- * their due dates), units, mistakes and links are kept; only streak/XP/goal fields go (v4).
+ * their due dates), units, mistakes, links and the class code are kept; only streak/XP/goal fields go (v4).
  */
 import { stageOf, type WordCard } from "../domain/ladder";
 import { fromLegacyBox, type SrsCard } from "../domain/srs";
@@ -19,7 +19,7 @@ interface LegacyV1 {
 }
 
 /** Old site (single object in localStorage "deutschpfad.v1"). */
-export function fromLegacyV1(old: LegacyV1, now = Date.now()): PersistedData {
+export function fromLegacyV1(old: LegacyV1, now = Date.now(), classCode: string | null = null): PersistedData {
   const d = defaultData(now);
   d.settings.lang = old.lang === "ar" ? "ar" : "en";
   if (typeof old.rate === "number") d.settings.rate = old.rate;
@@ -33,6 +33,7 @@ export function fromLegacyV1(old: LegacyV1, now = Date.now()): PersistedData {
     d.cards["w:" + word] = { ...card, stage: stageOf(card), updatedAt: now };
   }
   d.links = Array.isArray(old.links) ? old.links.filter((l) => l && l.url) : [];
+  d.classCode = classCode;
   return d;
 }
 
@@ -111,6 +112,7 @@ export function migrate(persisted: unknown, version: number, now = Date.now()): 
     days,
     mistakes: isObj(p.mistakes) ? (p.mistakes as PersistedData["mistakes"]) : base.mistakes,
     links: Array.isArray(p.links) ? (p.links as PersistedData["links"]).filter((l) => l && typeof l.url === "string") : [],
+    classCode: typeof p.classCode === "string" && p.classCode ? p.classCode : null,
   };
 }
 
