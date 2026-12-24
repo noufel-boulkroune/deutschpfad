@@ -48,7 +48,7 @@ describe("study pages", () => {
         if (/^(https?:|#)/.test(href) || href.includes("#/")) continue; // external links and app routes
         const target = resolve(dirname(f), href.split("#")[0]);
         const file = href.endsWith("/") || href.split("#")[0].endsWith("/") ? join(target, "index.html") : target;
-        if (/icons\//.test(href)) continue;
+        if (/icons\/|class-locked/.test(href)) continue;
         expect(existsSync(file), `${name} → ${href}`).toBe(true);
       }
     }
@@ -83,10 +83,10 @@ describe("study pages", () => {
 });
 
 describe("discovery files", () => {
-  it("robots.txt welcomes search engines and AI assistants and names the sitemap", () => {
+  it("robots.txt welcomes search engines and AI assistants, hides the class file, names the sitemap", () => {
     const r = readFileSync(join(out, "robots.txt"), "utf8");
     for (const bot of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) expect(r).toContain(`User-agent: ${bot}`);
-    expect(r).not.toContain("Disallow");
+    expect(r).toContain("Disallow: /class-locked.js");
     expect(r).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   });
   it("llms.txt follows the llms.txt format and lists every lesson", () => {
@@ -132,6 +132,7 @@ it("robots.txt paths follow a sub-folder SITE_URL", () => {
   const sub = mkdtempSync(join(tmpdir(), "dp-seo-sub-"));
   buildAll({ outDir: sub, siteUrl: "https://you.github.io/deutschpfad" });
   expect(readFileSync(join(sub, "robots.txt"), "utf8")).toContain("Allow: /deutschpfad/");
+  expect(readFileSync(join(sub, "robots.txt"), "utf8")).toContain("Disallow: /deutschpfad/class-locked.js");
 });
 
 it("study pages and the About page are safe under a strict CSP: no inline scripts or handlers", () => {

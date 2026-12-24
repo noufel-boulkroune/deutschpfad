@@ -85,7 +85,7 @@ Lesson ids (`a11-00` …) are progress keys in learners' saved data. **Never ren
 * **Natural audio:** neural German voice for every word, phrase, table cell and exercise, at normal and slow speed. Letters are spoken by their German names (A = "ah", J = "jott", V = "fau", W = "weh"). Never an English voice.
 * **Speaking:** "Say it" listens to you (Chrome, Edge, Safari) and marks each word green, orange or red. Tap a word to hear it slowly. "Excellent" means every word was right. Browsers without speech recognition get record-and-compare.
 * **Exercises** explain every answer. A missed question comes back at the end. A missing umlaut or capital letter gets a gentle note.
-* **Class video per Stunde, on your device:** paste the private link or pick a video file (kept in the browser's storage, never uploaded). Files and direct video links resume where you stopped; for other players you can note the time. Lessons work without video.
+* **Watch & practise in one place:** each Stunde page has the class video (unlocked with the class code), the teacher's notes, its lessons and its practice. You can also add your own video (link or file, kept in your browser). Lessons work without video.
 * **Thumb-friendly controls:** on practice screens every control sits in one bottom bar. Sentences always play before you build or say them. Keyboard: 1–4 choose, Space replays, Enter checks/continues.
 * **Progress page:** how well you know your words, minutes studied, and the words and exercises to work on. No streaks.
 * **Practise with your AI (no key needed):** "Copy prompt for my AI" and ChatGPT / Claude / Gemini buttons with a teacher prompt for your lesson and weak words.
@@ -109,8 +109,11 @@ Shared German rules (`src/domain/germanSpeech.ts`): German-only voices (`de-DE-*
 
 `npm run audio` voices every German text and packs one file per lesson/topic. With `AZURE_SPEECH_KEY` (env or `tts-worker/.dev.vars`) it uses the **official Azure Speech API** through the Worker's adapter (free tier: `AZURE_RPM` ≤ 20/min); without a key it uses the free, unofficial Edge read-aloud service. Clips are cached in `tools/audio/.cache`, so only new or changed text is synthesised. The content tests fail if any German text has no recording.
 
-## Class videos
-Class recordings are private. They are never in the repo or on the site. Each learner attaches their own class video per Stunde in the app (Course → a Stunde → Add your class video); it stays in that browser only.
+## Class materials (videos + teacher's notes)
+* **Videos** tab: every Stunde in class order. Tap one → the Stunde page: watch the recording, read the teacher's notes, open its lessons and "Practise this Stunde", all on one page. When Continue starts a new Stunde, its video is shown first; Home links to your current Stunde's video.
+* `private/class-private.js` holds the class videos and notes. It is git-ignored and only goes into `npm run dev` and `npm run build:private`. Rebuild it with `python3 tools/make_private.py /path/to/GR private/class-private.js` (`pip install mammoth pillow`).
+* `public/class-locked.js` is the encrypted copy for the public site. Classmates unlock it once with the class code. To change the code: `node tools/lock_class.mjs "new-code"`.
+* Anyone can also add their own video for a Stunde (a link or a file); it stays in that browser only.
 
 ## Content & copyright
 Lessons are original material that follows a typical A1 course order. The book *Deutsch üben – Wortschatz & Grammatik A1* (Hueber) is referenced only by section and page. Don't upload the book or class recordings to the public site.

@@ -36,9 +36,10 @@ export function Layout() {
     ["course", "/course", "path", "course"],
     ["practice", "/practice", "cards", "practiceTab"],
     ...(tutorReady ? [["tutor", "/tutor", "chat", "tutor"] as Tab] : []),
+    ["videos", "/videos", "video", "videos"],
     ["more", "/more", "more", "more"],
   ];
-  const SECTION_TAB: Record<string, string> = { lesson: "course", session: "course", continue: "home", plan: "home", review: "practice", words: "more", journey: "more", settings: "more", about: "more" };
+  const SECTION_TAB: Record<string, string> = { lesson: "course", class: "videos", session: "videos", continue: "home", plan: "home", review: "practice", words: "more", journey: "more", settings: "more", about: "more" };
   const active = SECTION_TAB[section] ?? section;
 
   return (

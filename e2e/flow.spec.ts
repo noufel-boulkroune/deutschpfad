@@ -78,8 +78,8 @@ test("optional plan → estimated finish date on Home; removable", async ({ app:
   await expect(page.locator(".planline b")).not.toContainText(/20\d\d/);
 });
 
-test("class video: attached by link on this device only — never in progress or exports", async ({ app: page }) => {
-  await page.goto("/#/session/s1");
+test("own class video: attached by link on this device only — never in progress or exports", async ({ app: page }) => {
+  await page.goto("/#/session/s3"); // Stunde 3 has no class recording
   await page.locator(".attachvideo input[type=url]").fill("https://www.youtube.com/watch?v=abcDEF12345");
   await page.locator(".attachvideo .addlink button").click();
   await expect(page.locator(".videothumb")).toBeVisible();

@@ -32,8 +32,8 @@ export const router = createHashRouter([
       { path: "practice/:kind/:id?", lazy: lazy(() => import("../features/study/StudyPage"), "StartBlockPage") },
       // old links (bookmarks from before 2026-12-24)
       { path: "review", element: <Navigate to="/practice/review" replace /> },
-      { path: "videos", element: <Navigate to="/course" replace /> },
-      { path: "class/:unit", element: <Navigate to="/course" replace /> },
+      { path: "videos", lazy: lazy(() => import("../features/videos/VideosPage"), "VideosPage") },
+      { path: "class/:unit", lazy: lazy(() => import("../features/class/ClassPage"), "ClassPage") },
       { path: "session/:unit", lazy: lazy(() => import("../features/session/ClassSessionPage"), "ClassSessionPage") },
       { path: "plan", lazy: lazy(() => import("../features/plan/PlanPage"), "PlanPage") },
       { path: "about", lazy: lazy(() => import("../features/about/AboutPage"), "AboutPage") },

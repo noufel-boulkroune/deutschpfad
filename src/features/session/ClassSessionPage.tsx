@@ -19,6 +19,7 @@ import { ActionBar } from "../exercises/ActionBar";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { usePractice } from "../lesson/practiceSession";
 import { unitLabel } from "../course/unitLabel";
+import { useClass } from "../../services/class";
 import { ClassVideo } from "../videos/ClassVideo";
 
 type Step = "overview" | "practise" | "done";
@@ -36,6 +37,7 @@ function ClassSession({ unitId }: { unitId: string }) {
   const completeUnit = useApp((s) => s.completeUnit);
   const lessons = useApp((s) => s.lessons);
   const reset = usePractice((s) => s.reset);
+  const notes = useClass((s) => s.data?.notes[unitId]?.length ?? 0);
   const [step, setStep] = useState<Step>("overview");
   const [score, setScore] = useState(0);
   if (!unit) return <Navigate to="/course" replace />;
@@ -45,7 +47,7 @@ function ClassSession({ unitId }: { unitId: string }) {
   if (step === "practise") {
     return (
       <>
-        <div className="lesson-top"><BackLink to="/course" label={t.course} /></div>
+        <div className="lesson-top"><BackLink to="/videos" label={t.videos} /></div>
         <div className="lt-title"><small>{title}</small><b>{t.practiseUnit}</b></div>
         <p className="hint"><Icon name="info" /> {t.practiseHint}</p>
         <ExerciseRunner
@@ -72,9 +74,10 @@ function ClassSession({ unitId }: { unitId: string }) {
   }
   return (
     <>
-      <BackLink to="/course" label={t.course} />
+      <BackLink to="/videos" label={t.videos} />
       <PageIntro title={title} hint={t.unitHint} />
       <ClassVideo unitId={unitId} title={title} />
+      {notes > 0 && <p><Link className="chip" to={`/class/${unitId}`}><Icon name="doc" /> {t.notes}</Link></p>}
       <ol className="lessons">
         {unit.lessons.map(({ id, label }) => {
           const p = getLesson(id);

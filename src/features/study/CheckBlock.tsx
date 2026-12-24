@@ -13,6 +13,8 @@ import { Rich } from "../../shared/ui/Rich";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { usePractice } from "../lesson/practiceSession";
+import { unitLabel } from "../course/unitLabel";
+import { ClassVideo, useHasVideo } from "../videos/ClassVideo";
 
 type Phase = "ask" | "quiz" | "result";
 
@@ -27,6 +29,9 @@ export function CheckBlock({ lessonId, onDone }: { lessonId: string; onDone: () 
   const key = `check:${lessonId}`;
   const items = lessonCardIds(placed.lesson).all;
   const passed = checkPassed(score);
+  // A new Stunde starts here: its class video comes first, on the same screen.
+  const firstOfUnit = placed.unit.lessons[0]?.id === lessonId;
+  const hasVideo = useHasVideo(placed.unit.id);
 
   if (phase === "quiz") {
     return (
@@ -53,6 +58,12 @@ export function CheckBlock({ lessonId, onDone }: { lessonId: string; onDone: () 
   }
   return (
     <>
+      {firstOfUnit && hasVideo && (
+        <>
+          <p className="hint"><Icon name="video" /> {t.watchFirst}</p>
+          <ClassVideo unitId={placed.unit.id} title={`${unitLabel(placed.unit, L)} · ${L(placed.unit.name)}`} compact />
+        </>
+      )}
       <section className="card checkask">
         <div className="eyebrow">{t.checkEyebrow}</div>
         <h2 lang="de" dir="ltr">{placed.lesson.title}</h2>
