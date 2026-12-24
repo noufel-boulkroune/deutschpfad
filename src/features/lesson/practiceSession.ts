@@ -7,7 +7,7 @@ import { advance, answer, newSession, type QueueItem, type SessionState } from "
 
 interface PracticeStore {
   sessions: Record<string, SessionState>;
-  ensure(key: string, build: () => QueueItem[]): void;
+  ensure(key: string, build: () => QueueItem[], opts?: { retry?: boolean }): void;
   answer(key: string, ok: boolean, skipped?: boolean): void;
   next(key: string): void;
   reset(key: string): void;
@@ -15,9 +15,9 @@ interface PracticeStore {
 
 export const usePractice = create<PracticeStore>((set, get) => ({
   sessions: {},
-  ensure(key, build) {
+  ensure(key, build, opts) {
     if (get().sessions[key]) return;
-    set((st) => ({ sessions: { ...st.sessions, [key]: newSession(build()) } }));
+    set((st) => ({ sessions: { ...st.sessions, [key]: newSession(build(), opts) } }));
   },
   answer: (key, ok, skipped) => set((st) => ({ sessions: { ...st.sessions, [key]: answer(st.sessions[key], ok, skipped) } })),
   next: (key) => set((st) => ({ sessions: { ...st.sessions, [key]: advance(st.sessions[key]) } })),

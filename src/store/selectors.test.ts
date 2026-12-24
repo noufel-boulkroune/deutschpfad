@@ -1,10 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { levelBank } from "../content";
-import { pickNext } from "../domain/session";
+import { getLessons, levelBank } from "../content";
 import { initSrs, newCard, review } from "../domain/srs";
 import type { WordCard } from "../domain/ladder";
-import { dueCardIds, liveCards, newCandidates, weakCardIds } from "./selectors";
-import type { PersistedData } from "./types";
+import { dueCardIds, estimate, introGoal, liveCards, nextBlockFor, weakCardIds } from "./selectors";
+import { defaultData, type PersistedData } from "./types";
 
 const now = Date.now();
 const real = levelBank()[0].id;
@@ -14,35 +13,57 @@ beforeAll(async () => {
   await initSrs();
   reviewedDue = { ...review(newCard(now - 864e5 * 30), "good", now - 864e5 * 30), due: now - 1000, stage: 3 };
 });
-function state(cards: PersistedData["cards"]) {
-  return { lessons: {}, cards, days: {}, streak: { days: [] }, settings: { newPerDay: 5 }, mistakes: {} } as unknown as PersistedData;
-}
+const state = (patch: Partial<PersistedData> = {}): PersistedData => ({ ...defaultData(now), ...patch });
 
-describe("Daily words selectors", () => {
-  it("only reviewed cards count as 'to repeat' — new words don't (Home and Daily words agree)", () => {
-    const s = state({ [real]: fresh(now - 1000) });
-    expect(dueCardIds(s, now)).toEqual([]);
-    expect(newCandidates(s)).toContain(real);
+describe("words to repeat", () => {
+  it("only met cards count as 'to repeat' — new words don't", () => {
+    expect(dueCardIds(state({ cards: { [real]: fresh(now - 1000) } }), now)).toEqual([]);
   });
   it("met words at stage 1–2 are 'to repeat' even before their first spaced review", () => {
-    const s = state({ [real]: { ...fresh(now - 1000), stage: 2, metOn: "2026-12-17" } });
-    expect(dueCardIds(s, now)).toEqual([real]);
-    expect(newCandidates(s)).not.toContain(real);
+    expect(dueCardIds(state({ cards: { [real]: { ...fresh(now - 1000), stage: 2, metOn: "2026-12-17" } } }), now)).toEqual([real]);
   });
   it("cards whose word left the content are never scheduled (no freeze, no stuck count)", () => {
-    const s = state({ "w:Gibtesnichtmehr": reviewedDue, "p:Auch weg.": fresh(now - 1000), [real]: reviewedDue });
+    const s = state({ cards: { "w:Gibtesnichtmehr": reviewedDue, "p:Auch weg.": fresh(now - 1000), [real]: reviewedDue } });
     expect(dueCardIds(s, now)).toEqual([real]);
-    expect(newCandidates(s)).not.toContain("p:Auch weg.");
     expect(Object.keys(liveCards(s))).toEqual([real]);
     expect(weakCardIds(s, 20, now)).not.toContain("w:Gibtesnichtmehr");
-    // The session never picks an orphan
-    let history: { id: string; kind: "review" | "new" | "check" | "practice" }[] = [];
-    for (let k = 0; k < 10; k++) {
-      const it = pickNext({ cards: liveCards(s), newCandidates: newCandidates(s), newLeft: 0, history, mode: "daily", now });
-      if (!it) break;
-      expect(it.id.startsWith("w:Gibt") || it.id === "p:Auch weg.").toBe(false);
-      history = [...history, it];
-      if (it.id === real) break;
-    }
+  });
+});
+
+describe("the Continue button", () => {
+  it("a new learner starts at the first topic's check, in the teacher's order", () => {
+    const first = getLessons()[0].lesson.id;
+    expect(nextBlockFor(state())).toEqual({ kind: "check", lessonId: first });
+  });
+  it("after the check: new words from that lesson, a few at a time", () => {
+    const first = getLessons()[0].lesson.id;
+    const b = nextBlockFor(state({ lessons: { [first]: { step: 0, done: false, best: 0, check: { at: 1, skipped: true } } } }));
+    expect(b.kind).toBe("learn");
+    if (b.kind === "learn") { expect(b.lessonId).toBe(first); expect(b.ids.length).toBe(4); }
+  });
+  it("estimates time left and, with a plan, a finish day", () => {
+    const e = estimate(state({ plan: { days: [1, 3, 5], minutes: 20, updatedAt: 0 } }));
+    expect(e.blocks).toBeGreaterThan(50);
+    expect(e.finish).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(estimate(state()).finish).toBeNull();
+  });
+  it("first goal: introduce yourself", () => {
+    expect(introGoal(state())).toMatchObject({ done: 0, complete: false });
+    const done = { step: 4, done: true, best: 90 };
+    const s = state({ lessons: { "a11-02": done, "a11-04": done, "a11-05": done, "a11-06": done, "a11-08": done }, packs: { "pack-intro": { done: true, best: 90 } } });
+    expect(introGoal(s).complete).toBe(true);
+  });
+});
+
+describe("spacing", () => {
+  it("a word practised minutes ago waits before the next review block; Continue moves on to new material", async () => {
+    const { reviewReadyIds } = await import("./selectors");
+    const first = getLessons()[0].lesson.id;
+    const justNow = { ...fresh(now), stage: 2 as const, metOn: "2026-12-24", updatedAt: now - 60_000 };
+    const s = state({ cards: { [real]: justNow }, lessons: { [first]: { step: 0, done: false, best: 0, check: { at: 1, skipped: true } } } });
+    expect(dueCardIds(s, now)).toEqual([real]);
+    expect(reviewReadyIds(s, now)).toEqual([]);
+    expect(reviewReadyIds(s, now + 11 * 60_000)).toEqual([real]);
+    expect(nextBlockFor(s).kind).toBe("learn");
   });
 });

@@ -1,0 +1,67 @@
+/**
+ * Practice whenever you like, outside the guided path: repeat words, the extra packs
+ * (W vs V, du/er/ihr, introduce yourself) and the extra word topics. Every item is one block
+ * of about 5 minutes; afterwards "Continue" carries on with the path.
+ */
+import { Link } from "react-router";
+import { useShallow } from "zustand/react/shallow";
+import { findEntry, getPacks, getTopics } from "../../content";
+import { useApp } from "../../store";
+import { dueCardIds, learnedCount } from "../../store/selectors";
+import { useL, useT } from "../../shared/i18n";
+import { Icon } from "../../shared/ui/Icon";
+import { PageIntro } from "../../shared/ui/PageIntro";
+
+export function PracticeHub() {
+  const t = useT();
+  const L = useL();
+  const s = useApp(useShallow((st) => ({ cards: st.cards, lessons: st.lessons, days: st.days, settings: st.settings, mistakes: st.mistakes, packs: st.packs })));
+  const due = dueCardIds(s).length;
+  const met = learnedCount(s);
+  return (
+    <>
+      <PageIntro title={t.practiceTitle} hint={t.practiceHint} />
+      <ul className="menu">
+        <li>
+          <Link to="/practice/review">
+            <Icon name="cards" />
+            <span><b>{t.repeatWords}</b><small>{due ? t.repeatWordsDue : met ? t.repeatWordsFree : t.repeatWordsNone}</small></span>
+            <Icon name="arrow" className="flip go" />
+          </Link>
+        </li>
+      </ul>
+
+      <h2 className="sectionh">{t.packsTitle}</h2>
+      <ul className="menu">
+        {getPacks().map((p) => (
+          <li key={p.id}>
+            <Link to={`/practice/pack/${p.id}`}>
+              <Icon name={s.packs[p.id]?.done ? "check" : "target"} />
+              <span><b lang="de" dir="ltr">{p.title}</b><small>{L(p.subtitle)}</small></span>
+              <Icon name="arrow" className="flip go" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="sectionh">{t.topicsTitle}</h2>
+      <p className="muted small">{t.topicsHint}</p>
+      <ul className="menu topics">
+        {getTopics().map((tp) => {
+          const ids = tp.words.flatMap((w) => findEntry(w.de)?.id ?? []);
+          const known = ids.filter((id) => (s.cards[id]?.stage ?? 0) >= 1).length;
+          return (
+            <li key={tp.id}>
+              <Link to={`/practice/topic/${tp.id}`}>
+                <Icon name="book" />
+                <span><b>{L(tp.name)}</b><small>{t.topicProgress(known, ids.length)}</small></span>
+                <Icon name="arrow" className="flip go" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="center"><Link className="link" to="/words">{t.words}</Link></p>
+    </>
+  );
+}

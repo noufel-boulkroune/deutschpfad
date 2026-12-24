@@ -20,7 +20,11 @@ import { ExerciseView } from "./ExerciseView";
 import { FeedbackSheet } from "./FeedbackSheet";
 import type { AnswerResult } from "./types";
 
-export function ExerciseRunner({ sessionKey, build, onFinish }: { sessionKey: string; build: () => QueueItem[]; onFinish: (score: number) => void }) {
+/**
+ * `retry: false` = wrong answers don't come back (the "Can I do this?" check);
+ * `mistakes: false` = answers don't go to "Exercises you missed".
+ */
+export function ExerciseRunner({ sessionKey, build, onFinish, retry = true, mistakes = true }: { sessionKey: string; build: () => QueueItem[]; onFinish: (score: number) => void; retry?: boolean; mistakes?: boolean }) {
   const t = useT();
   const L = useL();
   const navigate = useNavigate();
@@ -35,7 +39,7 @@ export function ExerciseRunner({ sessionKey, build, onFinish }: { sessionKey: st
   const finishRef = useRef(onFinish);
   useEffect(() => { buildRef.current = build; finishRef.current = onFinish; });
 
-  useEffect(() => { ensure(sessionKey, () => buildRef.current()); }, [ensure, sessionKey]);
+  useEffect(() => { ensure(sessionKey, () => buildRef.current(), { retry }); }, [ensure, sessionKey, retry]);
   useEffect(() => { if (session && isFinished(session)) finishRef.current(score(session)); }, [session]);
 
   if (!session || isFinished(session)) return null;
@@ -48,7 +52,7 @@ export function ExerciseRunner({ sessionKey, build, onFinish }: { sessionKey: st
   const onAnswer = (r: AnswerResult) => {
     if (r.skipped) { answerQ(sessionKey, true, true); next(); return; }
     setResult(r);
-    if (!(item.key in session.first)) recordExercise(item.key, r.ok);
+    if (!(item.key in session.first)) recordExercise(item.key, r.ok, { mistake: mistakes });
     answerQ(sessionKey, r.ok);
     (r.ok ? sfx.right : sfx.wrong)();
     if ((ex.type === "fill" || ex.type === "order") && r.solution) audio.later(250, () => void audio.play(r.solution!)); // cancelled by Continue

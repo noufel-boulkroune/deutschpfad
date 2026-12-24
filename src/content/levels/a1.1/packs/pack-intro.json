@@ -1,0 +1,30 @@
+{
+  "id": "pack-intro",
+  "after": "a11-08",
+  "title": "Ich stelle mich vor",
+  "subtitle": { "en": "First goal: introduce yourself", "ar": "الهدف الأول: قدّم نفسك" },
+  "goal": { "en": "Say your name, where you come from, where you live, which languages you speak and what you do.", "ar": "قل اسمك، ومن أين أنت، وأين تسكن، وما اللغات التي تتكلّمها، وماذا تفعل." },
+  "words": [],
+  "phrases": [
+    { "de": "Hallo! Ich heiße Karim.", "en": "Hello! My name is Karim.", "ar": "مرحبًا! اسمي كريم." },
+    { "de": "Ich komme aus Algerien.", "en": "I come from Algeria.", "ar": "أنا من الجزائر." },
+    { "de": "Ich wohne in Berlin.", "en": "I live in Berlin.", "ar": "أسكن في برلين." },
+    { "de": "Ich spreche Arabisch, Französisch und ein bisschen Deutsch.", "en": "I speak Arabic, French and a little German.", "ar": "أتكلّم العربية والفرنسية وقليلًا من الألمانية." },
+    { "de": "Ich bin Student.", "en": "I am a student.", "ar": "أنا طالب." },
+    { "de": "Und wie heißt du?", "en": "And what's your name?", "ar": "وما اسمك أنت؟" }
+  ],
+  "grammar": [],
+  "exercises": [
+    { "type": "choice", "prompt": "Wie heißt du?", "options": ["Ich heiße Karim.", "Ich komme aus Algerien.", "Ich wohne in Berlin."], "answer": 0, "translation": { "en": "What's your name?", "ar": "ما اسمك؟" }, "explain": { "en": "Wie heißt du? → Ich heiße …", "ar": "‏Wie heißt du? ← ‏Ich heiße …" } },
+    { "type": "choice", "prompt": "Woher kommst du?", "options": ["Ich wohne in Berlin.", "Ich komme aus Algerien.", "Ich bin Student."], "answer": 1, "translation": { "en": "Where are you from?", "ar": "من أين أنت؟" }, "explain": { "en": "Woher kommst du? → Ich komme aus …", "ar": "‏Woher kommst du? ← ‏Ich komme aus …" } },
+    { "type": "choice", "prompt": "Wo wohnst du?", "options": ["Ich heiße Karim.", "Ich spreche Arabisch.", "Ich wohne in Berlin."], "answer": 2, "translation": { "en": "Where do you live?", "ar": "أين تسكن؟" }, "explain": { "en": "Wo wohnst du? → Ich wohne in …", "ar": "‏Wo wohnst du? ← ‏Ich wohne in …" } },
+    { "type": "choice", "prompt": "Welche Sprachen sprichst du?", "options": ["Ich spreche Arabisch und Französisch.", "Ich komme aus Algerien.", "Ich bin Student."], "answer": 0, "translation": { "en": "Which languages do you speak?", "ar": "ما اللغات التي تتكلّمها؟" }, "explain": { "en": "Welche Sprachen? → Ich spreche …", "ar": "‏Welche Sprachen? ← ‏Ich spreche …" } },
+    { "type": "fill", "prompt": "Ich ___ Karim. (heißen)", "accept": ["heiße", "heisse"], "explain": { "en": "ich → -e: ich heiße.", "ar": "‏ich ← ‎-e‎: ‏ich heiße." } },
+    { "type": "fill", "prompt": "Ich ___ aus Algerien. (kommen)", "accept": ["komme"], "explain": { "en": "ich → -e: ich komme.", "ar": "‏ich ← ‎-e‎: ‏ich komme." } },
+    { "type": "order", "words": ["Ich", "wohne", "in", "Berlin", "."], "translation": { "en": "I live in Berlin.", "ar": "أسكن في برلين." }, "explain": { "en": "Statement: person, verb, then the place.", "ar": "جملة خبرية: الشخص، الفعل، ثم المكان." } },
+    { "type": "order", "words": ["Woher", "kommst", "du", "?"], "translation": { "en": "Where are you from?", "ar": "من أين أنت؟" }, "explain": { "en": "W-question: question word, verb, person.", "ar": "سؤال W: الأداة، الفعل، الشخص." } },
+    { "type": "speak", "text": "Hallo! Ich heiße Karim.", "translation": { "en": "Hello! My name is Karim.", "ar": "مرحبًا! اسمي كريم." }, "explain": { "en": "heiße: the ß is a sharp s.", "ar": "‏heiße: ‏ß صوت s حادّ." } },
+    { "type": "speak", "text": "Ich komme aus Algerien.", "translation": { "en": "I come from Algeria.", "ar": "أنا من الجزائر." }, "explain": { "en": "Algerien: stress on -ge-, the -ien sounds like \"i-en\".", "ar": "‏Algerien: النبرة على ‎-ge-‎، و ‎-ien‎ تُنطق «إي-إن»." } },
+    { "type": "speak", "text": "Ich wohne in Berlin.", "translation": { "en": "I live in Berlin.", "ar": "أسكن في برلين." }, "explain": { "en": "wohne starts with a V sound.", "ar": "‏wohne تبدأ بصوت V." } }
+  ]
+}

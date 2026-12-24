@@ -1,4 +1,5 @@
 /** Tiny HTML helpers for the static study pages (everything is escaped). */
+import { contentSecurityPolicy, cspMeta } from "./csp";
 export const esc = (s: string) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -25,7 +26,7 @@ h1{font-size:1.7rem;line-height:1.25;margin:.3em 0}h2{margin-top:1.6em;font-size
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}td:first-child{font-weight:600}
 td[lang=ar]{text-align:right}details{margin:6px 0}summary{cursor:pointer;color:var(--good);font-weight:600}
 ol.practice li{margin:10px 0}.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0}
-ul.lessons{padding-inline-start:20px}ul.lessons li{margin:4px 0}footer{max-width:860px;margin:30px auto;padding:0 16px;color:var(--muted);font-size:.9rem}
+textarea{width:100%;font:inherit;font-size:16px}ul.lessons{padding-inline-start:20px}ul.lessons li{margin:4px 0}footer{max-width:860px;margin:30px auto;padding:0 16px;color:var(--muted);font-size:.9rem}
 @media print{:root{--ink:#000;--muted:#444;--line:#bbb;--bg:#fff;--card:#fff;--good:#000}header.site,.actions,.pager,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}details::details-content{content-visibility:visible;display:block}summary{color:#000}}
 `;
 
@@ -35,6 +36,7 @@ export function page(o: { title: string; description: string; canonical?: string
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${cspMeta(contentSecurityPolicy({ kind: "study" }))}
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 ${o.canonical ? `<link rel="canonical" href="${esc(o.canonical)}">` : ""}
@@ -55,8 +57,8 @@ ${o.jsonLd.map(jsonLd).join("\n")}
 <main>
 ${o.body}
 </main>
-<script>addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})</script>
-<footer>DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic. <a href="${o.root}llms.txt">llms.txt</a></footer>
+<script src="${o.root}learn/study.js" defer></script>
+<footer>DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic. <a href="${o.root}about/">About</a> · <a href="${o.root}llms.txt">llms.txt</a></footer>
 </body>
 </html>
 `;

@@ -65,7 +65,7 @@ test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic st
     sessionStorage.setItem("seeded", "1");
     localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: l, welcomed: true, newPerDayChosen: true, sfx: false, newPerDay: 0 }, cards: { "p:Hallo! Ich heiße Karim.": c } }, version: 3 }));
   }, [lang, card5] as const);
-  await page.goto("/#/practice");
+  await page.goto("/#/practice/review");
   await expect(page.locator(".flashcard .fc-m.big")).toBeVisible();
   await expect(page.locator(".flashcard .fc-de")).toHaveCount(0); // recall: the German is not shown
   await script(page, [

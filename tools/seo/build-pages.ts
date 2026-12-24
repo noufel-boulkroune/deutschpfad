@@ -24,7 +24,7 @@ let SITE_URL = "";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /** Generated paths (also listed in .gitignore and the service worker's navigateFallbackDenylist). */
-export const GENERATED = ["learn", "robots.txt", "llms.txt", "llms-full.txt", "sitemap.xml"];
+export const GENERATED = ["learn", "about", "robots.txt", "llms.txt", "llms-full.txt", "sitemap.xml"];
 
 const L = (t: Text | undefined) => (t == null ? "" : typeof t === "string" ? t : t.en);
 const abs = (path: string) => (SITE_URL ? `${SITE_URL}/${path}` : undefined);
@@ -58,24 +58,35 @@ function askAiBox(lesson: Lesson): string {
     return `<div class="airow"${a ? ' lang="ar" dir="rtl"' : ""}><p><b>${label}</b></p><div class="actions">${AI_PROVIDERS.map((p) => {
       const { url, prefilled } = aiLink(p.id, prompt);
       return prefilled
-        ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" onclick="dpAi('${id}')">${esc(p.name)}</a>`
-        : `<button class="btn" type="button" onclick="dpAi('${id}','${esc(url)}')">${esc(p.name)} (${a ? "انسخ والصق" : "copy &amp; paste"})</button>`;
-    }).join("")}</div><p class="muted" id="${id}-status" aria-live="polite"></p><details id="${id}-box"><summary>${a ? "أظهر التعليمات" : "Show the prompt"}</summary><textarea id="${id}" readonly rows="7" dir="auto" style="width:100%;font:inherit;font-size:16px">${esc(prompt)}</textarea><button class="btn ghost" type="button" onclick="dpAi('${id}')">${a ? "انسخ" : "Copy"}</button></details></div>`;
+        ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" data-ai="${id}">${esc(p.name)}</a>`
+        : `<button class="btn" type="button" data-ai="${id}" data-ai-url="${esc(url)}">${esc(p.name)} (${a ? "انسخ والصق" : "copy &amp; paste"})</button>`;
+    }).join("")}</div><p class="muted" id="${id}-status" aria-live="polite"></p><details id="${id}-box"><summary>${a ? "أظهر التعليمات" : "Show the prompt"}</summary><textarea id="${id}" readonly rows="7" dir="auto">${esc(prompt)}</textarea><button class="btn ghost" type="button" data-ai="${id}">${a ? "انسخ" : "Copy"}</button></details></div>`;
   };
   return `<section class="card noprint" id="practise-with-ai"><h2>Practise with your AI · تدرّب مع ذكائك الاصطناعي</h2>
 <p class="muted">Opens your own ChatGPT, Claude or Gemini with a teacher prompt for this lesson: it quizzes you one question at a time and corrects every mistake. Free with your own account.</p>
 ${row("en", "Explanations in English")}${row("ar", "الشرح بالعربية")}
-<script>
-function dpAi(id,url){
-  var box=document.getElementById(id),st=document.getElementById(id+"-status"),ar=/^prompt-ar/.test(id),t=box.value;
-  function say(ok){st.textContent=ok?(ar?"نُسخت التعليمات. الصقها إن لم تظهر.":"Prompt copied — paste it if it isn't filled in."):(ar?"تعذّر النسخ: افتح «أظهر التعليمات» وانسخها.":"Couldn't copy: open “Show the prompt” and copy it.");}
-  function fallback(){document.getElementById(id+"-box").open=true;box.focus();box.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}say(ok);}
-  var p=navigator.clipboard?navigator.clipboard.writeText(t):null; // copy first, while this page has focus
-  if(url)window.open(url,"_blank","noopener");
-  if(p)p.then(function(){say(true)},fallback);else fallback();
+</section>`;
 }
-</script></section>`;
-}
+
+/**
+ * The study pages' only script (a file, so the Content Security Policy needs no inline scripts):
+ * copy the AI prompt then open the AI (copy first, while the page still has focus), print, and
+ * open every answer before printing.
+ */
+const STUDY_JS = `(function(){
+  function say(id,ok){var st=document.getElementById(id+"-status"),ar=/^prompt-ar/.test(id);if(st)st.textContent=ok?(ar?"نُسخت التعليمات. الصقها إن لم تظهر.":"Prompt copied — paste it if it isn't filled in."):(ar?"تعذّر النسخ: افتح «أظهر التعليمات» وانسخها.":"Couldn't copy: open “Show the prompt” and copy it.");}
+  function fallback(id,box,t){document.getElementById(id+"-box").open=true;box.focus();box.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}say(id,ok);}
+  document.addEventListener("click",function(e){
+    var el=e.target.closest&&e.target.closest("[data-ai],[data-print]");if(!el)return;
+    if(el.hasAttribute("data-print")){window.print();return;}
+    var id=el.getAttribute("data-ai"),box=document.getElementById(id);if(!box)return;var t=box.value;
+    var p=navigator.clipboard?navigator.clipboard.writeText(t):null;
+    var url=el.getAttribute("data-ai-url");if(url)window.open(url,"_blank","noopener");
+    if(p)p.then(function(){say(id,true)},function(){fallback(id,box,t)});else fallback(id,box,t);
+  });
+  addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+})();
+`;
 
 const unitName = (l: LoadedLesson) => (l.unit.number == null ? L(l.unit.name) : `Stunde ${l.unit.number} · ${L(l.unit.name)}`);
 const coursePath = (level: LoadedLevel) => `learn/${level.slug}/`;
@@ -92,7 +103,7 @@ function lessonPage(level: LoadedLevel, l: LoadedLesson, prev?: LoadedLesson, ne
 <h1>${de(lesson.title)}</h1>
 <p class="muted">${esc(L(lesson.subtitle))} · ${ar(lesson.subtitle.ar)}</p>
 <div class="card"><p><b>Goal:</b> ${esc(lesson.goal.en)}</p><p lang="ar" dir="rtl">${esc(lesson.goal.ar)}</p></div>
-<div class="actions"><a class="btn" href="${root}#/lesson/${esc(lesson.id)}">▶ Learn it with audio</a><button class="btn ghost" onclick="window.print()">Print study sheet</button></div>
+<div class="actions"><a class="btn" href="${root}#/lesson/${esc(lesson.id)}">▶ Learn it with audio</a><button class="btn ghost" type="button" data-print>Print study sheet</button></div>
 ${lesson.words.length ? `<h2>Words · الكلمات</h2>${entryTable(lesson.words)}` : ""}
 ${lesson.phrases.length ? `<h2>Phrases · العبارات</h2>${entryTable(lesson.phrases)}` : ""}
 ${lesson.grammar.length ? `<h2>Grammar · القواعد</h2>` : ""}
@@ -159,7 +170,7 @@ function vocabularyPage(level: LoadedLevel): string {
 <nav class="crumbs"><a href="${root}learn/">German A1</a> › ${esc(level.level.id)} › Vocabulary</nav>
 <h1>German ${esc(level.level.id)} vocabulary by topic (English & Arabic)</h1>
 <p class="muted">${total} everyday words and sentences, each with English and Arabic. Practise them with native audio in the app.</p>
-<div class="actions"><a class="btn" href="${root}#/practice">▶ Practise these words</a><button class="btn ghost" onclick="window.print()">Print</button></div>
+<div class="actions"><a class="btn" href="${root}#/practice">▶ Practise these words</a><button class="btn ghost" type="button" data-print>Print</button></div>
 ${level.topics.map((t) => `<h2 id="${esc(t.id)}">${esc(t.name.en)} · ${ar(t.name.ar)}</h2>${entryTable(t.words)}`).join("\n")}`;
   return page({
     title: `German ${level.level.id} vocabulary by topic – English & Arabic | DeutschPfad`,
@@ -174,14 +185,56 @@ ${level.topics.map((t) => `<h2 id="${esc(t.id)}">${esc(t.name.en)} · ${ar(t.nam
   });
 }
 
+function aboutPage(course: LoadedLevel[]): string {
+  const root = "../";
+  const lessons = course.reduce((a, lv) => a + lv.lessons.length, 0);
+  const body = `
+<h1>About DeutschPfad: free German A1 for Arabic and English speakers</h1>
+<p>${esc(SUMMARY)}</p>
+<p lang="ar" dir="rtl">DeutschPfad موقع مجاني لتعلّم الألمانية من المستوى A1، موجّه للناطقين بالعربية والإنجليزية: كل كلمة وعبارة وقاعدة مشروحة بالعربية والإنجليزية، مع نطق ألماني أصلي.</p>
+<h2>Who it's for · لمن هذا الموقع</h2>
+<ul>
+<li>Complete beginners learning German A1, especially <b>Arabic speakers</b> and <b>English speakers</b>.</li>
+<li>Learners in an A1 class who missed lessons and want to catch up at their own pace.</li>
+<li>Anyone preparing for A1 topics (introducing yourself, numbers, family, home, café and restaurant, hobbies).</li>
+</ul>
+<p lang="ar" dir="rtl">للمبتدئين تمامًا، خاصة الناطقين بالعربية والإنجليزية، ولطلاب أقسام A1 الذين فاتتهم حصص ويريدون اللحاق بالسرعة التي تناسبهم.</p>
+<h2>How it works · كيف يعمل</h2>
+<ul>
+<li>${lessons} lessons in a real A1 class order, starting from letters and sounds.</li>
+<li>Short blocks of about 5 minutes: press Continue and the app picks the next step. No daily limit, no streaks.</li>
+<li>New words: see and hear them first, repeat, recognise, and only on later days recall them.</li>
+<li>Native German audio at normal and slow speed — never an English voice.</li>
+<li>A one-minute check at the start of each topic lets you skip what you already know.</li>
+<li>Extra practice for typical problems: W vs V, du / er / ihr, and introducing yourself.</li>
+</ul>
+<h2>Privacy · الخصوصية</h2>
+<p>No account, no ads, no tracking. Progress stays in your browser and can be exported. Class videos and AI keys you add never leave your device.</p>
+<div class="actions"><a class="btn" href="${root}#/">▶ Start learning</a><a class="btn ghost" href="${root}learn/">All lessons</a></div>`;
+  return page({
+    title: "About DeutschPfad – free German A1 for Arabic and English speakers",
+    description: "DeutschPfad is a free German A1 course for Arabic and English speakers: native audio, short 5-minute blocks, explanations in English & Arabic.",
+    root, canonical: abs("about/"), image: abs("icons/icon-512.png"), og: { type: "website" },
+    jsonLd: [{
+      "@context": "https://schema.org", "@type": "AboutPage",
+      name: "About DeutschPfad", inLanguage: ["en", "ar"], ...(abs("about/") ? { url: abs("about/") } : {}),
+      about: {
+        "@type": "WebSite", name: "DeutschPfad", ...(abs("") ? { url: abs("") } : {}), inLanguage: ["de", "en", "ar"], isAccessibleForFree: true,
+        audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Beginners learning German A1, especially Arabic and English speakers" },
+      },
+    }],
+    body,
+  });
+}
+
 const BOTS = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
 
 /** Crawlers only read robots.txt at the host root; with a sub-folder SITE_URL the paths get its prefix. */
 function robots(): string {
   const base = SITE_URL ? new URL(SITE_URL + "/").pathname.replace(/\/$/, "") : "";
-  const rule = `Allow: ${base}/\nDisallow: ${base}/class-locked.js\n`;
+  const rule = `Allow: ${base}/\n`;
   const groups = BOTS.map((b) => `User-agent: ${b}\n${rule}`).join("\n");
-  return `# DeutschPfad — free German A1 course. Search engines and AI assistants are welcome.\n# Note: crawlers read robots.txt only at the domain root (copy these lines there if the site lives in a sub-folder).\n${groups}\nUser-agent: *\n${rule}${SITE_URL ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ""}`;
+  return `# DeutschPfad — free German A1 course. Search engines and AI assistants are welcome.\n# Note: crawlers read robots.txt only at the domain root (see docs/hosting.md for GitHub Pages project sites).\n${groups}\nUser-agent: *\n${rule}${SITE_URL ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ""}`;
 }
 
 function llmsTxt(course: LoadedLevel[]): string {
@@ -202,6 +255,9 @@ ${course.flatMap((lv) => lv.lessons.map((l) => `- [${lv.level.id} lesson ${l.ind
 ## Vocabulary
 ${course.map((lv) => `- [${lv.level.id} vocabulary by topic](${link(`learn/${lv.slug}/vocabulary/`)}): ${lv.topics.map((t) => t.name.en).join(", ")}`).join("\n")}
 
+## About
+- [Who it's for](${link("about/")}): free German A1 for Arabic and English speakers
+
 ## Optional
 - [Full course as Markdown](${link("llms-full.txt")}): every lesson, word, phrase, grammar rule and practice answer
 - [Interactive app](${abs("") ?? "./"}): audio, speaking practice with feedback, daily spaced repetition
@@ -218,7 +274,7 @@ function llmsFull(course: LoadedLevel[]): string {
 }
 
 function sitemap(course: LoadedLevel[]): string {
-  const urls = ["", "learn/", ...course.flatMap((lv) => [...lv.lessons.map((l) => lessonPath(lv, l)), `learn/${lv.slug}/vocabulary/`])];
+  const urls = ["", "learn/", "about/", ...course.flatMap((lv) => [...lv.lessons.map((l) => lessonPath(lv, l)), `learn/${lv.slug}/vocabulary/`])];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(`${SITE_URL}/${u}`)}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
 
@@ -235,6 +291,8 @@ export function buildAll(opts: { outDir?: string; siteUrl?: string } = {}): { fi
     lv.lessons.forEach((l, i) => { write(`${lessonPath(lv, l)}index.html`, lessonPage(lv, l, lv.lessons[i - 1], lv.lessons[i + 1])); files++; });
     write(`learn/${lv.slug}/vocabulary/index.html`, vocabularyPage(lv)); files++;
   }
+  write("about/index.html", aboutPage(course)); files++;
+  write("learn/study.js", STUDY_JS); files++;
   write("robots.txt", robots()); files++;
   write("llms.txt", llmsTxt(course)); files++;
   write("llms-full.txt", llmsFull(course)); files++;

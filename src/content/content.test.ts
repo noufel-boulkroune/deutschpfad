@@ -3,7 +3,7 @@
  * lesson file never reaches learners.
  */
 import { describe, expect, it } from "vitest";
-import { getLessons, getLevel, getTopics, LEVELS } from ".";
+import { getLessons, getLevel, getPacks, getTopics, LEVELS } from ".";
 import { numberToGerman } from "../domain/german";
 import type { Entry } from "./types";
 import { manifest } from "../services/audio/manifest";
@@ -24,7 +24,17 @@ describe("course content", () => {
     }
   });
 
-  it.each(lessons.map((l) => [l.lesson.id, l.lesson] as const))("%s is well-formed", (_, lesson) => {
+  it("extra packs follow a real lesson, have unique ids and every exercise explains itself", () => {
+    const packs = getPacks();
+    expect(packs.map((p) => p.id).sort()).toEqual(["pack-du-er-ihr", "pack-intro", "pack-wv"]);
+    for (const p of packs) {
+      expect(lessons.some((l) => l.lesson.id === p.after), p.id).toBe(true);
+      expect(lessons.some((l) => l.lesson.id === p.id), "pack ids must not clash with lesson ids").toBe(false);
+      for (const ex of p.exercises) expect(ex.explain, p.id).toBeDefined();
+    }
+  });
+
+  it.each([...lessons.map((l) => [l.lesson.id, l.lesson] as const), ...getPacks().map((p) => [p.id, p] as const)])("%s is well-formed", (_, lesson) => {
     expect(lesson.title).toBeTruthy();
     expect(lesson.goal.en && lesson.goal.ar).toBeTruthy();
     for (const e of [...lesson.words, ...lesson.phrases]) expect(e.de && e.en && e.ar, e.de).toBeTruthy();
@@ -108,7 +118,7 @@ describe("course content", () => {
 
   it("every German text has natural recorded audio", () => {
     if (!Object.keys(manifest.clips).length) return; // audio not generated yet
-    const missing = collectAudioTexts(lessons.map((l) => l.lesson), getTopics()).filter((x) => !manifest.clips[x.text]).map((x) => x.text);
+    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks()], getTopics()).filter((x) => !manifest.clips[x.text]).map((x) => x.text);
     expect(missing, "run `npm run audio`").toEqual([]);
   });
 });

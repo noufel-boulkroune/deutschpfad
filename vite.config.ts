@@ -1,42 +1,22 @@
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
+import { contentSecurityPolicy, cspMeta } from "./tools/seo/csp";
 import { VitePWA } from "vite-plugin-pwa";
 
-const PRIVATE_FILE = resolve(import.meta.dirname, "private/class-private.js");
-const LOCKED_FILE = resolve(import.meta.dirname, "public/class-locked.js");
-
 /**
- * Which Stunden have class materials, read from the encrypted file at build time. The app knows
- * where to show "Watch & practise" without downloading the 1.26 MB file; that file is fetched only
- * when a learner has (or enters) the class code. The list holds unit ids only — nothing private.
+ * Strict Content Security Policy for the public build (tools/seo/csp.ts). Not in dev (Vite's dev
+ * server injects inline scripts) and not in the owner's Claude-hosted copy (the host adds its own).
  */
-function lockedUnits(): string[] {
-  if (!existsSync(LOCKED_FILE)) return [];
-  const m = readFileSync(LOCKED_FILE, "utf8").match(/"units":\s*(\[[^\]]*\])/);
-  return m ? (JSON.parse(m[1]) as string[]) : [];
-}
-
-/**
- * The teacher's private class file is never in public/.
- * - dev server: served at /class-private.js so the owner sees everything locally
- * - `npm run build:private`: copied into dist-private/ (owner's Claude-hosted copy)
- * - `npm run build`: left out (public site uses the encrypted class-locked.js)
- */
-function privateClassFile(): Plugin {
+function contentSecurity(): Plugin {
   return {
-    name: "private-class-file",
-    configureServer(server) {
-      server.middlewares.use("/class-private.js", (_req, res, next) => {
-        if (!existsSync(PRIVATE_FILE)) return next();
-        res.setHeader("Content-Type", "text/javascript");
-        res.end(readFileSync(PRIVATE_FILE));
-      });
-    },
-    writeBundle(opts) {
-      if (process.env.PRIVATE && existsSync(PRIVATE_FILE)) copyFileSync(PRIVATE_FILE, resolve(opts.dir!, "class-private.js"));
+    name: "content-security-policy",
+    apply: "build",
+    transformIndexHtml(html) {
+      if (process.env.PRIVATE) return html;
+      return html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    ${cspMeta(contentSecurityPolicy({ kind: "app", ttsUrl: process.env.VITE_TTS_URL }))}`);
     },
   };
 }
@@ -63,7 +43,7 @@ function studyPages(): Plugin {
   const serve = (root: string) => (req: { url?: string }, res: { setHeader(k: string, v: string): void; end(b: Buffer): void }, next: () => void) => {
     let path: string;
     try { path = decodeURIComponent((req.url ?? "").split("?")[0]); } catch { return next(); }
-    if (!path.startsWith("/learn")) return next();
+    if (!path.startsWith("/learn") && !path.startsWith("/about")) return next();
     const file = resolve(root, "." + path, path.endsWith("/") ? "index.html" : "");
     if (!file.startsWith(resolve(root) + sep) || !file.endsWith(".html") || !existsSync(file)) return next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -77,12 +57,11 @@ function studyPages(): Plugin {
 }
 
 export default defineConfig({
-  define: { __CLASS_UNITS__: JSON.stringify(lockedUnits()) },
   // Relative base: works at a domain root, in a GitHub Pages sub-folder, or inside Claude.
   base: "./",
   plugins: [
     react(),
-    privateClassFile(),
+    contentSecurity(),
     studyPages(),
     siteUrlTags(),
     VitePWA({
@@ -107,17 +86,11 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,json}"],
         cleanupOutdatedCaches: true,
         // Study pages and discovery files are real pages, not the app: never answer them with the app shell.
-        navigateFallbackDenylist: [/\/learn(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
-        // class files are not pre-downloaded by every visitor (see lockedUnits)
-        globIgnores: ["class-private.js", "class-locked.js"],
+        navigateFallbackDenylist: [/\/(learn|about)(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
+        // The Anthropic SDK (~480 KB) loads only for learners who use their own Claude key: not pre-downloaded by everyone.
+        globIgnores: ["**/sdk-*.js"],
         // Audio packs: downloaded the first time a lesson is opened, then kept offline.
         runtimeCaching: [
-          // Encrypted class materials: fetched once a classmate unlocks them, then kept offline.
-          {
-            urlPattern: ({ url }) => url.pathname.endsWith("/class-locked.js"),
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "class-materials", cacheableResponse: { statuses: [200] } },
-          },
           {
             urlPattern: ({ url }) => url.pathname.includes("/audio/"),
             handler: "CacheFirst",

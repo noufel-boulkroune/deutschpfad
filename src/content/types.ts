@@ -118,6 +118,15 @@ export interface Lesson {
   exercises: Exercise[];
 }
 
+/**
+ * An extra practice pack (W vs V, ihr/er/du, introduce yourself). Same shape as a lesson, plus
+ * the lesson it follows on the guided path. Packs are not part of the word bank.
+ */
+export interface Pack extends Lesson {
+  /** Offered on the guided path once this lesson is done (still open any time from Practice). */
+  after: string;
+}
+
 /** A Stunde (class session) in the teacher's order. */
 export interface Unit {
   id: string;

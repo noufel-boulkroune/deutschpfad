@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { initSrs, newCard } from "../domain/srs";
 import { exportEnvelope, fromLegacyV1, importAny, migrate } from "./migrations";
-import { defaultData } from "./types";
+import { defaultData, STORE_VERSION } from "./types";
 
 beforeAll(() => initSrs());
 
@@ -14,20 +14,22 @@ const OLD = {
 };
 
 describe("migrations", () => {
-  it("keeps everything from the old site", () => {
-    const d = fromLegacyV1(OLD, "secret");
+  it("keeps everything from the old site (v1)", () => {
+    const d = fromLegacyV1(OLD, 1_000);
     expect(d.settings).toMatchObject({ lang: "ar", rate: 0.8, voice: "Anna", welcomed: true });
-    expect(d.lessons["a11-00"]).toEqual({ step: 4, done: true, best: 90 });
+    expect(d.lessons["a11-00"]).toMatchObject({ step: 4, done: true, best: 90 });
     expect(Object.keys(d.cards).sort()).toEqual(["w:Hallo!", "w:ja"]);
     expect(d.cards["w:Hallo!"].reps).toBe(3);
-    expect(d.streak).toEqual({ last: "2026-12-14", count: 5 });
     expect(d.links).toHaveLength(1);
-    expect(d.classCode).toBe("secret");
+    expect(d.meta.deviceId).toBeTruthy();
+    expect("streak" in d).toBe(false);
   });
   it("imports both old exports and new exports", () => {
     expect(importAny(OLD).lessons["a11-00"].done).toBe(true);
     const data = { ...defaultData(), lessons: { x: { step: 1, done: false, best: 0 } } };
-    expect(importAny(JSON.parse(JSON.stringify(exportEnvelope(data)))).lessons.x.step).toBe(1);
+    const back = importAny(JSON.parse(JSON.stringify(exportEnvelope(data))));
+    expect(back.lessons.x.step).toBe(1);
+    expect(back.meta.deviceId).toBe(data.meta.deviceId);
   });
   it("refuses files that aren't DeutschPfad progress (would wipe progress)", () => {
     for (const bad of [{}, [], null, 42, "x", { app: "other" }, { app: "deutschpfad", version: 2 }, { lessons: [] }]) {
@@ -36,7 +38,42 @@ describe("migrations", () => {
   });
   it("fills in new settings for older saved data", () => {
     const d = migrate({ settings: { lang: "en" } }, 2);
-    expect(d.settings.dailyGoal).toBe(30);
+    expect(d.settings.newWords).toBeNull();
+    expect(d.plan).toBeNull();
+    expect(d.packs).toEqual({});
+  });
+});
+
+describe("v4: flexible pace, backend-ready", () => {
+  const v3 = {
+    settings: { lang: "ar", rate: 0.85, voice: "", welcomed: true, sfx: false, pronScoring: true, dailyGoal: 50, newPerDay: 8, newPerDayChosen: true, learningStyle: "advanced" },
+    lessons: { "a11-02": { step: 4, done: true, best: 88, completedAt: 1_700_000_000_000 } },
+    units: { s1: { watched: 1_700_000_000_000, practised: 1_700_000_100_000, best: 70, sessions: 2 } },
+    cards: { "w:rot": { ...newCard(0), reps: 3, lapses: 0, due: 1_900_000_000_000, state: 2, stage: 4, metOn: "2026-12-18" } },
+    days: { "2026-12-18": { xp: 40, reviews: 12, lessons: 1, spoken: 2, newCards: 5, bonusNew: 5 } },
+    streak: { last: "2026-12-18", count: 3 },
+    mistakes: { "a11-02#1": { count: 2, last: 5 } },
+    links: [{ title: "Notes", url: "https://example.com/n" }],
+    classCode: "secret-code",
+  };
+  const d = migrate(JSON.parse(JSON.stringify(v3)), 3, 2_000_000_000_000);
+
+  it("keeps all progress: lessons, cards (stage + due), Stunde practice, mistakes, links", () => {
+    expect(d.lessons["a11-02"]).toMatchObject({ done: true, best: 88, completedAt: 1_700_000_000_000, updatedAt: 1_700_000_000_000 });
+    expect(d.cards["w:rot"]).toMatchObject({ stage: 4, due: 1_900_000_000_000, metOn: "2026-12-18" });
+    expect(d.units.s1).toMatchObject({ practised: 1_700_000_100_000, best: 70, sessions: 2 });
+    expect(d.mistakes["a11-02#1"].count).toBe(2);
+    expect(d.links).toEqual(v3.links);
+  });
+  it("keeps the learner's settings, drops streak / XP / daily goal / daily limit / style / class code", () => {
+    expect(d.settings).toEqual({ lang: "ar", rate: 0.85, voice: "", welcomed: true, sfx: false, pronScoring: true, newWords: null });
+    for (const gone of ["streak", "classCode"]) expect(gone in d).toBe(false);
+    expect(d.days["2026-12-18"]).toEqual({ blocks: 0, answers: 0, correct: 0, newCards: 5, seconds: 0 });
+    expect("watched" in d.units.s1).toBe(false); // class videos are device-only now
+  });
+  it("adds meta for syncing later and is idempotent", () => {
+    expect(d.meta).toMatchObject({ createdAt: 2_000_000_000_000 });
+    expect(migrate(JSON.parse(JSON.stringify(d)), STORE_VERSION)).toEqual(d);
   });
 });
 
@@ -50,7 +87,6 @@ describe("v3: learning ladder stages", () => {
     expect(d.cards["w:blau"].stage).toBe(1);
     expect(d.cards["w:grün"].stage).toBe(1);
     expect(d.cards["w:gelb"].stage).toBe(0);
-    expect(d.settings.learningStyle).toBe("auto");
   });
   it("is idempotent and keeps stages that already exist", () => {
     const v3 = { ...defaultData(), cards: { "w:rot": { ...card(0, 0), stage: 2, metOn: "2026-12-18" } } };

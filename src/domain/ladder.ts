@@ -21,14 +21,14 @@ export const MAX_STAGE: Stage = 5;
 export const SRS_FROM: Stage = 3;
 
 export type LadderExercise = "meet" | "listen" | "read" | "chooseDe" | "build" | "recall";
-export type LearningStyle = "beginner" | "advanced";
-export type LearningStyleSetting = "auto" | LearningStyle;
 
 /** A review card plus its place on the ladder. */
 export interface WordCard extends SrsCard {
   stage: Stage;
   /** Day key (YYYY-MM-DD) the word was first met; absent for cards from before the ladder. */
   metOn?: string;
+  /** Last change (epoch ms), for syncing with an account later. */
+  updatedAt?: number;
 }
 
 const clamp = (n: number): Stage => Math.max(0, Math.min(MAX_STAGE, n)) as Stage;
@@ -42,23 +42,16 @@ export function nextStage(stage: Stage, ok: boolean): Stage {
 const LADDER: LadderExercise[] = ["meet", "listen", "read", "chooseDe", "build", "recall"];
 
 /**
- * Which exercise a card gets. Beginner: the ladder; recall only at stage 5 and never on the
- * day the word was met (then it builds instead). Advanced: meet once, then recall.
+ * Which exercise a card gets: the ladder. Recall only at stage 5 and never on the day the word
+ * was met (then it builds instead).
  */
-export function exerciseFor(stage: Stage, opts: { metToday: boolean; style: LearningStyle }): LadderExercise {
+export function exerciseFor(stage: Stage, opts: { metToday: boolean }): LadderExercise {
   if (stage === 0) return "meet";
-  if (opts.style === "advanced") return "recall";
   if (stage === 5 && opts.metToday) return "build";
   return LADDER[stage];
 }
 
 export const countsForSrs = (stage: Stage) => stage >= SRS_FROM;
-
-/** Beginner for A1.1, A1.2 and A2; advanced from B1 — unless the learner chose. */
-export function effectiveStyle(setting: LearningStyleSetting | undefined, levelId: string): LearningStyle {
-  if (setting === "beginner" || setting === "advanced") return setting;
-  return /^(A1|A2)/i.test(levelId) ? "beginner" : "advanced";
-}
 
 /**
  * Stage for a card saved before the ladder existed. There is no grade log, so "≥ 2 good reviews"

@@ -43,18 +43,73 @@ async function playPractice(page: Page) {
   throw new Error("practice did not finish");
 }
 
-test("new learner: onboarding → lesson (listen, speak, grammar, practice) → done → AI practice", async ({ app: page, lang }, info) => {
+/** Answer any word card (MEET, choice, build, match) — right or wrong — and go on. */
+async function playWordCard(page: Page) {
+  const card = page.locator(".flashcard");
+  await expect(page.locator(".flashcard, .blockdone").first()).toBeVisible();
+  if (await page.locator(".blockdone").isVisible()) return;
+  const cls = (await card.first().getAttribute("class")) ?? "";
+  if (cls.includes("matchgame")) {
+    const left = page.locator(".match .mcol").first().locator(".mitem");
+    for (let k = 0; k < (await left.count()); k++) {
+      if (await left.nth(k).isDisabled()) continue;
+      for (const r of await page.locator(".match .mcol").last().locator(".mitem:not(:disabled)").all()) { await left.nth(k).click(); await r.click(); if (await left.nth(k).isDisabled()) break; }
+    }
+  } else if (cls.includes("build")) {
+    const tiles = page.locator(".flashcard .chips .wchip:not(.used)");
+    while (await tiles.count()) await tiles.first().click();
+    const check = page.locator(".actionbar .btn.grow");
+    if (await check.isVisible()) await check.click();
+  } else if (!cls.includes("meet")) {
+    await page.locator(".opts .opt").first().click();
+  }
+  await page.locator(".actionbar .btn.big").last().click();
+}
+
+test("new learner: onboarding (plan skipped) → Continue → topic check → new words → block done → Finish", async ({ app: page, lang }, info) => {
   test.setTimeout(120_000);
   await freshLearner(page);
   await page.goto("/");
-  // Onboarding: language, words per day, start
+  // Onboarding: language → optional plan (skip) → how it works → start
   await expect(page.locator(".dialog")).toBeVisible();
   await page.locator(".langpick .amount").nth(lang === "ar" ? 1 : 0).click();
   await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   await page.locator(".dialog .btn.big").click();
-  await page.locator(".amounts .amount").nth(2).click(); // 10 a day
-  await page.locator(".dialog .btn.big").click(); // Start the course
-  await expect(page).toHaveURL(/#\/lesson\/a11-00/);
+  await page.locator(".dialog .planedit .link").click(); // skip the plan
+  await page.locator(".dialog .btn.big").click(); // Start
+  await expect(page).toHaveURL(/#\/continue/);
+
+  // The first topic starts with "Can I do this?" — the obvious step is "Start learning"
+  await expect(page.locator(".checkask h2")).toContainText("Das Alphabet");
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-check.png` });
+  await page.locator(".actionbar .btn.grow").click();
+
+  // A learning block: new words, seen + heard first
+  await expect(page.locator(".flashcard.meet")).toBeVisible();
+  for (let i = 0; i < 60 && !(await page.locator(".blockdone").isVisible()); i++) await playWordCard(page);
+  await expect(page.locator(".blockdone h2")).toBeVisible();
+  await expect(page.locator(".blockdone .upnext")).toBeVisible();
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-blockdone.png` });
+
+  // Continue → another block; Finish → Home with the big Continue button
+  await page.locator(".actionbar .btn.grow").click();
+  await expect(page.locator(".flashcard").first()).toBeVisible();
+  await page.locator(".lesson-top .backbtn").click();
+  await expect(page.locator(".hero-card .btn.big")).toBeVisible();
+  // saved: the alphabet's first letters were met, the check was answered
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
+  expect(saved.lessons["a11-00"].check.skipped).toBe(true);
+  expect(Object.values(saved.cards as Record<string, { stage: number }>).filter((c) => c.stage >= 1).length).toBeGreaterThanOrEqual(4);
+  expect(saved.days[Object.keys(saved.days)[0]].blocks).toBeGreaterThanOrEqual(1);
+});
+
+test("free browsing: a whole lesson (listen, speak, grammar, practice) → done → AI practice", async ({ app: page }, info) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => {
+    (window as unknown as { __opened: string[] }).__opened = [];
+    window.open = ((url: string) => { (window as unknown as { __opened: string[] }).__opened.push(url); return null; }) as typeof window.open;
+  });
+  await page.goto("/#/lesson/a11-00");
 
   // Words → Phrases (speak a sentence) → Grammar → Practice
   await page.locator(".word").first().click();
@@ -82,7 +137,7 @@ test("new learner: onboarding → lesson (listen, speak, grammar, practice) → 
   await page.goto("/#/course");
   await page.reload();
   await expect(page.locator(".lesson.done").first()).toBeVisible();
-  // and Daily words now has the lesson's words to learn
-  await page.goto("/#/practice");
-  await expect(page.locator(".flashcard")).toBeVisible();
+  // and Continue now teaches the lesson's words not met yet
+  await page.goto("/#/continue");
+  await expect(page.locator(".flashcard.meet")).toBeVisible();
 });

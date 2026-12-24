@@ -12,7 +12,7 @@ export function Fill({ ex, locked, onAnswer }: ExerciseProps<FillExercise>) {
   const [value, setValue] = useState("");
   const [state, setState] = useState<"" | "right" | "bad">("");
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => input.current?.focus(), [ex]);
+  useEffect(() => { input.current?.focus(); }, [ex]);
 
   const insert = (c: string) => {
     const el = input.current;

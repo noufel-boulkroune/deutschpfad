@@ -4,7 +4,7 @@ import { getLesson, type Lesson } from "../../content";
 import { collectAudioTexts } from "../../content/audioTexts";
 import { stepsOf, type Step } from "../../domain/journey";
 import { audio } from "../../services/audio";
-import { hasClassMaterials, useClass } from "../../services/class";
+import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
@@ -25,8 +25,7 @@ export function LessonPage() {
   const reachStep = useApp((s) => s.reachStep);
   const t = useT();
   const L = useL();
-  const classOk = useClass((s) => (placed ? hasClassMaterials(s, placed.unit.id) : false));
-  const video = useClass((s) => (placed ? s.data?.videos[placed.unit.id] : undefined));
+  const hasVideo = useDevice((s) => (placed ? !!s.videos[placed.unit.id] : false));
 
   const steps = placed ? stepsOf(placed.lesson) : [];
   const stored = progress?.step ?? 0;
@@ -53,7 +52,7 @@ export function LessonPage() {
     <>
       <div className="lesson-top">
         <Link className="backbtn" to="/course"><Icon name="back" className="flip-rtl" /> {t.course}</Link>
-        {classOk && <Link className="iconbtn push" to={`/class/${unit.id}`} aria-label={t.classVideo}><Icon name="video" /></Link>}
+        <Link className="iconbtn push" to={`/session/${unit.id}`} aria-label={hasVideo ? t.classVideo : t.videoAttach}><Icon name="video" /></Link>
       </div>
       <div className="lt-title">
         <small>{unitLabel(unit, L)} · {label}</small>
@@ -67,7 +66,7 @@ export function LessonPage() {
         ))}
       </nav>
       {current !== "done" && <p className="hint"><Icon name="info" /> {t.stepHint[current]}</p>}
-      {video && si === 0 && isFirstInUnit && <ClassVideo url={video} title={`${t.classVideo} · ${unitLabel(unit, L)}`} />}
+      {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} />}
       <div id="stage">
         {current === "words" && <WordsStep lesson={lesson} nextHref={nextHref} />}
         {current === "phrases" && <PhrasesStep lesson={lesson} nextHref={nextHref} />}
@@ -90,11 +89,13 @@ export function GoalBox({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function NextBar({ to, label }: { to: string; label?: string }) {
+/** The one "Next" button at the bottom: a link (free browsing) or a callback (guided blocks). */
+export function NextBar({ to, onClick, label }: { to?: string; onClick?: () => void; label?: string }) {
   const t = useT();
+  const text = <>{label ?? t.next} <Icon name="arrow" className="flip" /></>;
   return (
     <ActionBar>
-      <Link className="btn big" to={to}>{label ?? t.next} <Icon name="arrow" className="flip" /></Link>
+      {onClick ? <button type="button" className="btn big" onClick={() => { audio.stop(); onClick(); }}>{text}</button> : <Link className="btn big" to={to ?? "/"}>{text}</Link>}
     </ActionBar>
   );
 }

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { DEFAULT_LEVEL, getLesson, getLevel, LEVELS } from "../../content";
-import { hasClassMaterials, useClass } from "../../services/class";
+import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { nextLesson } from "../../store/selectors";
 import { useL, useT } from "../../shared/i18n";
@@ -13,7 +13,7 @@ export function CoursePage() {
   const L = useL();
   const lessons = useApp((s) => s.lessons);
   const nl = useApp((s) => nextLesson(s));
-  const cls = useClass();
+  const videos = useDevice((s) => s.videos);
   const level = getLevel(DEFAULT_LEVEL)!;
   return (
     <>
@@ -30,7 +30,7 @@ export function CoursePage() {
         <section className="unit" key={u.id}>
           <div className="unit-head">
             <div><span className="unum">{unitLabel(u, L)}</span><b>{u.number == null ? "" : L(u.name)}</b></div>
-            {hasClassMaterials(cls, u.id) && <Link className="btn small videobtn" to={`/session/${u.id}`}><Icon name="video" /> {t.watchPractise}</Link>}
+            <Link className="btn small videobtn" to={`/session/${u.id}`}><Icon name={videos[u.id] ? "video" : "mic"} /> {videos[u.id] ? t.watchPractise : t.practiseUnitShort}</Link>
           </div>
           <ol className="lessons">
             {u.lessons.map(({ id }) => {

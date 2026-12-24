@@ -63,6 +63,14 @@ function loadLessons(): Lesson[] {
   return out;
 }
 
+/** Extra practice packs (W vs V, du/er/ihr, introduce yourself): one audio pack each. */
+function loadPacks(): Lesson[] {
+  const levelsDir = join(ROOT, "src/content/levels");
+  return readdirSync(levelsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(levelsDir, d.name, "packs")))
+    .flatMap((d) => readdirSync(join(levelsDir, d.name, "packs")).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(levelsDir, d.name, "packs", f), "utf8")) as Lesson));
+}
+
 const sha = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 16);
 const cachePath = (spoken: string, slow: boolean) => join(CACHE, `${sha(cacheMaterial(BACKEND, slow, spoken))}.mp3`);
 
@@ -158,7 +166,7 @@ function buildPack(pack: string, items: AudioText[], clips: Record<string, [stri
 }
 
 async function main() {
-  const texts = collectAudioTexts(loadLessons(), loadTopics());
+  const texts = collectAudioTexts([...loadLessons(), ...loadPacks()], loadTopics());
   console.log(`${texts.length} German texts to voice.`);
   const jobs = texts.flatMap((t) => [{ spoken: clipInput(BACKEND, t.text), slow: false }, { spoken: clipInput(BACKEND, t.text), slow: true }]);
   await synthesise(jobs);

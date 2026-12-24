@@ -1,26 +1,151 @@
-import { useState } from "react";
-import { embedUrl } from "../../services/class";
+/**
+ * The class video of one Stunde, attached by the learner on THIS device: a private link or a
+ * local video file. Nothing is uploaded or exported. Resumes where you stopped (files and direct
+ * video links); for players from other sites you can note where you stopped.
+ * Lessons work without any video.
+ */
+import { useEffect, useId, useRef, useState } from "react";
+import { embedAt, formatTime, parseTime, parseVideoLink } from "../../domain/videoLink";
+import { useDevice } from "../../services/device";
+import { loadVideoFile } from "../../services/device/videoFiles";
 import { useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
+import { toast } from "../../shared/ui/toast";
 
-/** The class recording, playable inside the page. The player loads only when tapped. */
-export function ClassVideo({ url, title, open: startOpen = false }: { url: string; title: string; open?: boolean }) {
+export function ClassVideo({ unitId, title }: { unitId: string; title: string }) {
   const t = useT();
-  const [open, setOpen] = useState(startOpen);
-  const src = embedUrl(url);
+  const video = useDevice((s) => s.videos[unitId]);
+  const removeVideo = useDevice((s) => s.removeVideo);
+  const [editing, setEditing] = useState(false);
+  if (!video || editing) return <AttachVideo unitId={unitId} onDone={() => setEditing(false)} canCancel={!!video} />;
   return (
-    <div className="videobox">
-      {open && src ? (
-        <div className="player">
-          <iframe src={src} title={title} allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
-        </div>
-      ) : (
-        <button type="button" className="videothumb" onClick={() => (src ? setOpen(true) : window.open(url, "_blank", "noopener"))}>
+    <section className="card videobox" aria-label={title}>
+      {video.kind === "file" ? <FilePlayer unitId={unitId} title={title} /> : <LinkPlayer unitId={unitId} url={video.url} title={title} />}
+      <div className="row gap wrap">
+        <button type="button" className="btn ghost small" onClick={() => setEditing(true)}><Icon name="link" /> {t.videoChange}</button>
+        <button type="button" className="btn ghost small" onClick={() => void removeVideo(unitId).then(() => toast(t.videoRemoved))}><Icon name="trash" /> {t.videoRemove}</button>
+      </div>
+      <p className="muted small"><Icon name="lock" /> {t.videoPrivate}</p>
+    </section>
+  );
+}
+
+function AttachVideo({ unitId, onDone, canCancel }: { unitId: string; onDone: () => void; canCancel: boolean }) {
+  const t = useT();
+  const id = useId();
+  const attachLink = useDevice((s) => s.attachLink);
+  const attachFile = useDevice((s) => s.attachFile);
+  const [url, setUrl] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!parseVideoLink(url)) { setErr(t.videoBadLink); return; }
+    attachLink(unitId, url.trim());
+    setUrl(""); setErr(""); onDone();
+  };
+  const pick = async (f: File | undefined) => {
+    if (!f) return;
+    if (!f.type.startsWith("video/")) { setErr(t.videoBadFile); return; }
+    setBusy(true);
+    try { await attachFile(unitId, f); setErr(""); onDone(); } catch { setErr(t.videoSaveFailed); } finally { setBusy(false); }
+  };
+  return (
+    <section className="card attachvideo" aria-labelledby={`${id}-h`}>
+      <h3 id={`${id}-h`}><Icon name="video" /> {t.videoAttach}</h3>
+      <p className="muted small">{t.videoAttachHint}</p>
+      <form className="addlink" onSubmit={submit}>
+        <input value={url} onChange={(e) => setUrl(e.target.value)} type="url" inputMode="url" placeholder="https://…" aria-label={t.videoLink} dir="ltr" autoComplete="off" />
+        <button className="btn small">{t.add}</button>
+      </form>
+      <label className="btn ghost small filepick">
+        <Icon name="video" /> {busy ? t.videoSaving : t.videoFile}
+        <input type="file" accept="video/*" className="sr-only" disabled={busy} onChange={(e) => void pick(e.target.files?.[0])} />
+      </label>
+      {err && <p className="badtext small" role="alert">{err}</p>}
+      {canCancel && <button type="button" className="link small" onClick={onDone}>{t.cancel}</button>}
+      <p className="muted small"><Icon name="lock" /> {t.videoPrivate}</p>
+    </section>
+  );
+}
+
+/** <video> that resumes where you stopped and remembers it (every few seconds and on pause). */
+function ResumingVideo({ unitId, src, title }: { unitId: string; src: string; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const setPosition = useDevice((s) => s.setPosition);
+  const lastSaved = useRef(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const start = useDevice.getState().positions[unitId] ?? 0;
+    const seek = () => { if (start > 0 && start < (el.duration || Infinity) - 3) el.currentTime = start; };
+    el.addEventListener("loadedmetadata", seek, { once: true });
+    const save = () => { setPosition(unitId, el.currentTime); lastSaved.current = Date.now(); };
+    const tick = () => { if (Date.now() - lastSaved.current > 5000) save(); };
+    el.addEventListener("timeupdate", tick);
+    el.addEventListener("pause", save);
+    const ended = () => setPosition(unitId, 0);
+    el.addEventListener("ended", ended);
+    return () => {
+      el.removeEventListener("timeupdate", tick); el.removeEventListener("pause", save); el.removeEventListener("ended", ended);
+      if (el.currentTime > 0 && !el.ended) save();
+    };
+  }, [unitId, src, setPosition]);
+  return <video ref={ref} className="player" src={src} controls playsInline preload="metadata" title={title} />;
+}
+
+function FilePlayer({ unitId, title }: { unitId: string; title: string }) {
+  const t = useT();
+  const [src, setSrc] = useState<string | null>(null);
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    let url: string | null = null;
+    let alive = true;
+    loadVideoFile(unitId).then((blob) => {
+      if (!alive) return;
+      if (!blob) { setMissing(true); return; }
+      url = URL.createObjectURL(blob);
+      setSrc(url);
+    }, () => alive && setMissing(true));
+    return () => { alive = false; if (url) URL.revokeObjectURL(url); };
+  }, [unitId]);
+  if (missing) return <p className="badtext small">{t.videoFileMissing}</p>;
+  return src ? <ResumingVideo unitId={unitId} src={src} title={title} /> : <div className="player loading" aria-busy="true" />;
+}
+
+function LinkPlayer({ unitId, url, title }: { unitId: string; url: string; title: string }) {
+  const t = useT();
+  const link = parseVideoLink(url);
+  const position = useDevice((s) => s.positions[unitId] ?? 0);
+  const [open, setOpen] = useState(false);
+  if (!link) return null;
+  if (link.kind === "direct") return <ResumingVideo unitId={unitId} src={link.url} title={title} />;
+  return (
+    <>
+      {link.kind === "embed" && open ? (
+        <div className="player"><iframe src={embedAt(link, position)} title={title} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>
+      ) : link.kind === "embed" ? (
+        <button type="button" className="videothumb" onClick={() => setOpen(true)}>
           <span className="playcircle"><Icon name="play" /></span>
-          <span><b>{title}</b><small>{t.tapToWatch}</small></span>
+          <span><b>{title}</b><small>{position ? t.videoResumeAt(formatTime(position)) : t.tapToWatch}</small></span>
         </button>
-      )}
-      <a className="link small" href={url} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {t.openNewTab}</a>
-    </div>
+      ) : null}
+      <a className="link small" href={link.url} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {t.openNewTab}</a>
+      <StoppedAt unitId={unitId} />
+    </>
+  );
+}
+
+/** For players we can't read: "I stopped at 12:30". */
+function StoppedAt({ unitId }: { unitId: string }) {
+  const t = useT();
+  const position = useDevice((s) => s.positions[unitId] ?? 0);
+  const setPosition = useDevice((s) => s.setPosition);
+  const [text, setText] = useState(position ? formatTime(position) : "");
+  return (
+    <form className="addlink stoppedat" onSubmit={(e) => { e.preventDefault(); const s = parseTime(text); if (s != null) { setPosition(unitId, s); toast(t.videoSavedAt(formatTime(s))); } }}>
+      <label className="small">{t.videoStoppedAt}<input value={text} onChange={(e) => setText(e.target.value)} placeholder="12:30" inputMode="numeric" dir="ltr" size={7} /></label>
+      <button className="btn ghost small">{t.save}</button>
+    </form>
   );
 }

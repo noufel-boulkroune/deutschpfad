@@ -4,7 +4,7 @@
  * and the pack index. The audio itself is compared by `npm run audio:check`.
  */
 import { describe, expect, it } from "vitest";
-import { getLessons, getTopics } from ".";
+import { getLessons, getPacks, getTopics } from ".";
 import { LETTER_NAMES, numberToGerman, spokenForm } from "../domain/german";
 import { germanize } from "../domain/germanSpeech";
 import { manifest } from "../services/audio/manifest";
@@ -20,7 +20,7 @@ const EXPECTED: Record<string, string> = {
 const ROMAN = /^(?=[MDCLXVI])M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/i;
 const capitalisedRoman = (s: string) => s.split(/[^\p{L}]+/u).filter((t) => t && t[0] === t[0].toUpperCase() && ROMAN.test(t));
 
-const items = collectAudioTexts(getLessons().map((l) => l.lesson), getTopics()).map((x) => x.text);
+const items = collectAudioTexts([...getLessons().map((l) => l.lesson), ...getPacks()], getTopics()).map((x) => x.text);
 
 describe("every playable item says what is displayed", () => {
   it("letters A–Z, Ä Ö Ü ß are spoken by their German names, by every provider", () => {

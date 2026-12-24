@@ -8,6 +8,7 @@ import type { Text } from "../../content/types";
 import { ar } from "./ar";
 import { en, type Messages } from "./en";
 
+export type { Messages };
 const dict: Record<Lang, Messages> = { en, ar };
 
 export const messages = (lang: Lang) => dict[lang];
