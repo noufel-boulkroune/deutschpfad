@@ -36,3 +36,20 @@ test("demo scoring is clearly labelled", async ({ app: page }) => {
   await expect(page.locator(".badge.demo")).toBeVisible();
   await expect(page.locator(".pron-score b")).toHaveText(/9\d/);
 });
+
+test("recordings from a drill can be picked and downloaded for the teacher", async ({ app: page }) => {
+  await page.goto("/#/speak");
+  await page.locator(".drillchip").first().click();
+  await expect(page.locator(".pron-status")).toHaveText(/Your turn|دورك/, { timeout: 15_000 });
+  const text = await target(page);
+  await say(page, text.toLowerCase());
+  await expect(page.locator(".pron-status")).toHaveText(/Good|أحسنت/);
+  await page.goto("/#/recordings");
+  const item = page.locator(".reclist li").first();
+  await expect(item).toContainText(text.split(" ")[0]);
+  await item.locator("input[type=checkbox]").check();
+  await expect(page.locator(".actionbar .barhint")).toContainText("1");
+  const dl = page.waitForEvent("download");
+  await page.locator(".actionbar .btn.grow").click();
+  expect((await dl).suggestedFilename()).toMatch(/^deutschpfad-\d{4}-\d{2}-\d{2}-.+\.(webm|ogg|m4a|wav)$/);
+});
