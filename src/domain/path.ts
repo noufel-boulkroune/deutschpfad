@@ -190,3 +190,16 @@ export function lessonBlockIds(l: PathLesson): string[] {
 /** Would finishing `block` complete the lesson's guided path? */
 export const completesLesson = (l: PathLesson, done: readonly string[] | undefined, block: string) =>
   lessonBlockIds(l).every((b) => b === block || !!done?.includes(b));
+
+/**
+ * "Step x of y" for Today's main card. Learning the words counts as one step, then every guided block
+ * (phrases parts, grammar, practice parts). x = the step the learner is on (1-based, never past y).
+ */
+export function lessonStep(l: PathLesson, p: PathProgress | undefined, isMet: (cardId: string) => boolean): { step: number; of: number; started: boolean } {
+  const blocks = lessonBlockIds(l);
+  const wordsMet = l.words.filter(isMet).length;
+  const hasWords = l.words.length > 0 ? 1 : 0;
+  const of = Math.max(1, blocks.length + hasWords);
+  const done = blocks.filter((b) => p?.blocks?.includes(b)).length + (hasWords && wordsMet === l.words.length ? 1 : 0);
+  return { step: Math.min(of, done + 1), of, started: done > 0 || wordsMet > 0 || !!p?.check };
+}

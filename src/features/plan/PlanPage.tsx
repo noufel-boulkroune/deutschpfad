@@ -21,7 +21,7 @@ export function PlanPage() {
       <BackLink to="/me/progress" label={t.meProgress} />
       <PageIntro title={t.planTitle} hint={t.planHint} />
       <section className="card">
-        <PlanEditor onSaved={() => navigate("/")} />
+        <PlanEditor onSaved={() => navigate("/me/progress")} />
       </section>
       {plan && (
         <p className="center">

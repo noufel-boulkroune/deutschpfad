@@ -11,6 +11,28 @@ import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
 import { bestSkills, weakSounds } from "../../domain/skills";
 import { PlayButton } from "../../shared/ui/Say";
+import { estimate } from "../../store/selectors";
+import { formatDay, formatDuration } from "../plan/format";
+import { useLang } from "../../shared/i18n";
+
+/** The optional plan (moved here from Home, Phase UX): finish date, or "Make a plan". */
+function PlanLine() {
+  const t = useT();
+  const lang = useLang();
+  const s = useApp(useShallow((st) => ({ lessons: st.lessons, units: st.units, packs: st.packs, cards: st.cards, days: st.days, settings: st.settings, mistakes: st.mistakes, plan: st.plan })));
+  const est = estimate(s);
+  return (
+    <Link className="card planline" to="/plan">
+      <Icon name="chart" />
+      <span>
+        {s.plan && est.finish
+          ? <><b>{t.planFinish(formatDay(est.finish, lang))}</b><small>{t.planSummary(s.plan.days.length, s.plan.minutes)}</small></>
+          : <><b>{t.planMake}</b><small>{t.timeLeft(formatDuration(est.minutes, t))}</small></>}
+      </span>
+      <Icon name="arrow" className="flip go" />
+    </Link>
+  );
+}
 
 /** Where the learner is: card mastery, activity, weak words, missed exercises. */
 export function JourneyPage() {
@@ -32,7 +54,8 @@ export function JourneyPage() {
   return (
     <>
       <BackLink to="/me" label={t.meTitle} />
-      <PageIntro title={t.journeyTitle} hint={t.journeyHint} />
+      <PageIntro title={t.meProgress} hint={t.journeyHint} />
+      <PlanLine />
       <section className="card progressstats">
         <div className="pstats">
           <div><b>{learnedCount(s)}</b><span>{t.wordsLearned}</span></div>

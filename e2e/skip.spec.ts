@@ -96,7 +96,7 @@ test("new learner: onboarding 'start at Stunde 3' → Continue opens the first S
 
   // Home and Course show the same count; skipped lessons have their own badge
   await page.goto("/#/");
-  await expect(page.locator(".stats .stat").first().locator("b")).toHaveText(/^15\//);
+  await expect(page.locator(".statsline")).toContainText(/^15\//);
   await page.goto("/#/course");
   await expect(page.locator("button.badge.skipped")).toHaveCount(15);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-course-skipped.png`, fullPage: true });

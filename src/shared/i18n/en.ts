@@ -56,7 +56,7 @@ export const en = {
   updateReady: "A new version is ready.", reload: "Update",
   // navigation & guidance
   practiceTab: "Practice", videos: "Videos", topic: "Topic",
-  homeHint: "Press Continue. The site picks your next step. Do one block or twenty, and stop any time.",
+  homeHint: "Tap the big button: the site picks your next step. Do one block or twenty, and stop any time.",
   nextStep: "Your next step", continueLesson: "Continue the lesson", startLesson: "Start the lesson",
   courseHint: "Every lesson, in your class order. Open any lesson to study it freely, or press Continue on Home.",
   stepHint: {
@@ -325,6 +325,5 @@ export const en = {
   todo: "to do", doneLabel: "done", classVideoLink: "Class video",
   statsLine: (l: number, n: number, w: number, m: number) => `${l}/${n} lessons · ${w} words · ${m} min`,
   quickCheck: "Quick check", skipUnitClear: "I know this — skip", speakingPractice: "Speaking practice", unitProgress: (d: number, n: number) => `${d} of ${n} lessons done`,
-  planCardMake: "Make a plan (optional)",
 };
 export type Messages = typeof en;

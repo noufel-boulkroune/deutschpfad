@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completesLesson, courseShare, lessonBlockIds, nextBlock, remainingBlocks, reviewOrder, type PathLesson, type PathState } from "./path";
+import { completesLesson, courseShare, lessonBlockIds, lessonStep, nextBlock, remainingBlocks, reviewOrder, type PathLesson, type PathState } from "./path";
 
 const L1: PathLesson = { id: "l1", words: ["w:a", "w:b", "w:c", "w:d", "w:e", "w:f"], phrases: ["p:A.", "p:B.", "p:C.", "p:D."], hasGrammar: true, practiceParts: 2 };
 const L2: PathLesson = { id: "l2", words: ["w:x"], phrases: [], hasGrammar: false, practiceParts: 1 };
@@ -90,5 +90,20 @@ describe("estimate", () => {
   it("a skipped lesson studied later is simply done (done wins)", () => {
     const cards = met(...L1.words, ...L1.phrases);
     expect(nextBlock(base({ progress: { l1: { skipped: 1, done: true } }, cards }))).toEqual({ kind: "pack", packId: "pack" });
+  });
+});
+
+describe("lessonStep (Today: step x of y)", () => {
+  const l = { id: "x", words: ["w:a", "w:b"], phrases: ["p:1", "p:2", "p:3", "p:4"], hasGrammar: true, practiceParts: 2 };
+  it("a new lesson is step 1 of words + phrase parts + grammar + practice parts", () => {
+    expect(lessonStep(l, undefined, () => false)).toEqual({ step: 1, of: 6, started: false });
+  });
+  it("counts the words once all are met, then every finished block", () => {
+    expect(lessonStep(l, undefined, (id) => id === "w:a")).toEqual({ step: 1, of: 6, started: true });
+    expect(lessonStep(l, { blocks: ["phrases:0"] }, () => true)).toEqual({ step: 3, of: 6, started: true });
+  });
+  it("never goes past the last step", () => {
+    const all = ["phrases:0", "phrases:1", "grammar", "practice:0", "practice:1"];
+    expect(lessonStep(l, { blocks: all }, () => true).step).toBe(6);
   });
 });
