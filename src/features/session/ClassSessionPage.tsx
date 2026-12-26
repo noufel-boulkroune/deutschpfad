@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
-import { getLesson, getUnit } from "../../content";
+import { getLesson, getListening, getUnit } from "../../content";
 import { buildUnitQueue } from "../../domain/unitPractice";
 import { mixedReview } from "../../domain/exercisePool";
 import { itemWeight } from "../../domain/skills";
@@ -87,7 +87,10 @@ function ClassSession({ unitId }: { unitId: string }) {
       <PageIntro title={title} hint={t.unitHint} />
       <ClassVideo unitId={unitId} title={title} />
       {notes > 0 && <p><Link className="chip" to={`/class/${unitId}`}><Icon name="doc" /> {t.notes}</Link></p>}
-      <div className="row"><SkipUnitButton unitId={unitId} /></div>
+      <div className="row gap wrap">
+        {getListening(unitId) && <Link className="btn small ghost" to={`/listen/${unitId}`}><Icon name="play" /> {t.listenTitle}</Link>}
+        <SkipUnitButton unitId={unitId} />
+      </div>
       <ol className="lessons">
         {unit.lessons.map(({ id, label }) => {
           const p = getLesson(id);

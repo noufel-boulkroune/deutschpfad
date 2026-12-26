@@ -69,7 +69,7 @@ export function similarity(a: number[], b: number[]): number {
   return aa && bb ? ab / Math.sqrt(aa * bb) : 0;
 }
 export const SAME = 0.98;
-const same = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const same = (t: string) => t.replace(/^m:/, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Real German homophones: they SHOULD sound the same. Anything else that matches is a misread. */
 export const HOMOPHONES: [string, string, string][] = [
@@ -79,6 +79,7 @@ export const HOMOPHONES: [string, string, string][] = [
   ["T", "Tee", "letter T is named \"Teh\", like Tee"],
   ["wi", "wie", "the syllable wi and the word wie are both [viː]"],
   ["man", "Mann", "man and Mann are pronounced the same"],
+  ["Kaffee", "Café", "only the stress differs (KAffee / CaFÉ); a voice may make them sound alike"],
 ];
 const allowed = (a: string, b: string) => HOMOPHONES.some(([x, y]) => (same(a) === same(x) && same(b) === same(y)) || (same(a) === same(y) && same(b) === same(x)));
 

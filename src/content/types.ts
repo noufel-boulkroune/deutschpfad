@@ -194,3 +194,27 @@ export interface VocabTopic {
 export interface Vocabulary {
   topics: VocabTopic[];
 }
+
+/** Listening & reading per Stunde (U5): `levels/<level>/listening/*.json`. */
+export interface Question { prompt: Localized; options: Localized[]; answer: number }
+export interface ListeningUnit {
+  unitId: string;
+  dialogue: {
+    title: Localized;
+    /** A = a woman (female German voice), B = a man (male German voice). */
+    names: { A: string; B: string };
+    lines: { speaker: "A" | "B"; de: string; en: string; ar: string }[];
+    /** Line indices to write down (dictation). */
+    dictation: number[];
+    questions: Question[];
+  };
+  story: {
+    title: string;
+    titleTr: Localized;
+    sentences: { de: string; en: string; ar: string }[];
+    /** Every word form of the story (lower-case) → meaning in context. */
+    glossary: Record<string, Localized>;
+    questions: Question[];
+  };
+}
+export interface ListeningFile { units: ListeningUnit[] }

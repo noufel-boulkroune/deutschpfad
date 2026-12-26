@@ -4,11 +4,11 @@
  * and the pack index. The audio itself is compared by `npm run audio:check`.
  */
 import { describe, expect, it } from "vitest";
-import { getLessons, getPacks, getTopics } from ".";
+import { allListening, getLessons, getPacks, getTopics } from ".";
 import { LETTER_NAMES, numberToGerman, spokenForm } from "../domain/german";
 import { germanize } from "../domain/germanSpeech";
 import { manifest } from "../services/audio/manifest";
-import { collectAudioTexts } from "./audioTexts";
+import { audioKey, collectAudioTexts } from "./audioTexts";
 
 /** German letter names, as a German voice must read them (X → "iks", J → "jott", V → "fau", W → "weh", Y → "üpsilon", Z → "tsett"). */
 const EXPECTED: Record<string, string> = {
@@ -20,7 +20,8 @@ const EXPECTED: Record<string, string> = {
 const ROMAN = /^(?=[MDCLXVI])M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/i;
 const capitalisedRoman = (s: string) => s.split(/[^\p{L}]+/u).filter((t) => t && t[0] === t[0].toUpperCase() && ROMAN.test(t));
 
-const items = collectAudioTexts([...getLessons().map((l) => l.lesson), ...getPacks()], getTopics()).map((x) => x.text);
+const all = collectAudioTexts([...getLessons().map((l) => l.lesson), ...getPacks()], getTopics(), allListening());
+const items = [...new Set(all.map((x) => x.text))];
 
 describe("every playable item says what is displayed", () => {
   it("letters A–Z, Ä Ö Ü ß are spoken by their German names, by every provider", () => {
@@ -49,7 +50,7 @@ describe("every playable item says what is displayed", () => {
   });
   it("every item has its own recording, looked up by exactly the displayed text", () => {
     if (!Object.keys(manifest.clips).length) return; // audio not generated yet
-    for (const t of items) expect(manifest.clips[t], t).toBeDefined();
+    for (const t of all) expect(manifest.clips[audioKey(t)], audioKey(t)).toBeDefined();
     // no two displayed items share one clip, and clips in a pack never overlap
     const byPack = new Map<string, [string, number, number][]>();
     for (const [text, [pack, start, dur, sStart, sDur]] of Object.entries(manifest.clips)) {

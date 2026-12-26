@@ -70,6 +70,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
   }, [target]);
 
   const finish = (r: Result) => {
+    useApp.getState().logActivity({ spoken: 1 }); // progress: sentences spoken
     setResult(r); setPhase("done");
     if (opts.replayOnMiss && !replayed.current && (r.verdict === "close" || r.verdict === "retry")) {
       replayed.current = true;

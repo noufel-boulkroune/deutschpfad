@@ -70,7 +70,7 @@ function settingsOf(raw: unknown): Settings {
 /** v1–v3 day logs (xp, reviews, lessons, spoken, newCards, bonusNew) → v4. Old answers weren't split into right/wrong, so they don't feed the accuracy. */
 function dayOf(raw: unknown): DayLog {
   const d = isObj(raw) ? raw : {};
-  if ("answers" in d) return { ...emptyDay(), blocks: num(d.blocks), answers: num(d.answers), correct: num(d.correct), newCards: num(d.newCards), seconds: num(d.seconds), ...(d.updatedAt ? { updatedAt: num(d.updatedAt) } : {}) };
+  if ("answers" in d) return { ...emptyDay(), blocks: num(d.blocks), answers: num(d.answers), correct: num(d.correct), newCards: num(d.newCards), seconds: num(d.seconds), ...(d.listened ? { listened: num(d.listened) } : {}), ...(d.spoken ? { spoken: num(d.spoken) } : {}), ...(d.updatedAt ? { updatedAt: num(d.updatedAt) } : {}) };
   return { ...emptyDay(), newCards: num(d.newCards) };
 }
 

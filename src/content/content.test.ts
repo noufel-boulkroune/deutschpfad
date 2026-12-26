@@ -3,11 +3,11 @@
  * lesson file never reaches learners.
  */
 import { describe, expect, it } from "vitest";
-import { getLessons, getLevel, getPacks, getTopics, LEVELS } from ".";
+import { allListening, getLessons, getLevel, getPacks, getTopics, LEVELS } from ".";
 import { numberToGerman } from "../domain/german";
 import type { Entry } from "./types";
 import { manifest } from "../services/audio/manifest";
-import { collectAudioTexts } from "./audioTexts";
+import { audioKey, collectAudioTexts } from "./audioTexts";
 import type { Text } from "./types";
 
 const lessons = getLessons();
@@ -118,7 +118,7 @@ describe("course content", () => {
 
   it("every German text has natural recorded audio", () => {
     if (!Object.keys(manifest.clips).length) return; // audio not generated yet
-    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks()], getTopics()).filter((x) => !manifest.clips[x.text]).map((x) => x.text);
+    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks()], getTopics(), allListening()).filter((x) => !manifest.clips[audioKey(x)]).map((x) => audioKey(x));
     expect(missing, "run `npm run audio`").toEqual([]);
   });
 });

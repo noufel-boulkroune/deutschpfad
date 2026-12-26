@@ -5,13 +5,14 @@
 import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { useApp } from "../../store";
-import { awayDays, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, lessonProgress, nextBlockFor, nextLesson } from "../../store/selectors";
+import { awayDays, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, lessonProgress, nextBlockFor, nextLesson, todayPlanFor } from "../../store/selectors";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ProgressBar } from "../../shared/ui/Progress";
 import { blockLabel } from "../study/blockLabel";
 import { formatDay, formatDuration } from "../plan/format";
 import { unitLabel } from "../course/unitLabel";
+import { nextPlanStep, planMinutes } from "../../domain/progress";
 import { useHasVideo } from "../videos/ClassVideo";
 
 export function HomePage() {
@@ -25,6 +26,8 @@ export function HomePage() {
   const counts = lessonProgress(s);
   const fresh = Object.keys(s.cards).length === 0 && counts.finished - counts.skipped === 0;
   const est = estimate(s);
+  const plan = todayPlanFor(s);
+  const nextStep = nextPlanStep(plan);
   const goal = introGoal(s);
   const unit = nextLesson(s)?.unit ?? null;
   const unitVideo = useHasVideo(unit?.id ?? "");
@@ -44,6 +47,21 @@ export function HomePage() {
         <Link className="btn big" to="/continue">{fresh ? t.startCourse : t.cont} <Icon name="arrow" className="flip" /></Link>
         <p className="muted small center">{t.blockHint}</p>
       </div>
+
+      <section className="card todayplan" aria-labelledby="plan-h">
+        <h3 id="plan-h">{t.planToday(planMinutes(plan))}</h3>
+        {!nextStep && <p className="small good">{t.planDoneAll}</p>}
+        <ol className="plansteps">
+          {plan.map((st) => (
+            <li key={st.id} className={`${st.done ? "done" : ""} ${nextStep?.id === st.id ? "next" : ""}`}>
+              <Link to={st.href}>
+                <Icon name={st.done ? "check" : st.id === "learn" ? "path" : st.id === "listen" ? "play" : st.id === "speak" ? "mic" : "cards"} />
+                <span><b>{t.planStep[st.id]}</b><small>{t.planStepSub[st.id]} · {st.minutes} min</small></span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {unit && unitVideo && (
         <Link className="card goalcard" to={`/session/${unit.id}`}>

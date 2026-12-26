@@ -280,5 +280,21 @@ export const en = {
   recHint: "Your recordings from the pronunciation drills stay on this device. Pick up to 3, then share them (e.g. WhatsApp, e-mail) or download them. Nothing is uploaded by DeutschPfad.",
   recNone: "No recordings yet. Do a pronunciation drill first.", recPicked: (n: number, max: number) => `${n} of ${max} picked`,
   recShare: "Share", recDownload: "Download", recCopyNote: "Copy a note for my teacher", recDelete: "Delete", recNoteCopied: "Note copied",
+  // Listen & read (U5.1/5.2)
+  listenTitle: "Listen & read", listenMenuSub: "A dialogue and a mini story with words from your Stunde.",
+  listenHint: "Listen first, then read along, then answer. Tap any word in the story to hear it and see what it means.",
+  dialogueTab: "Dialogue", storyTab: "Story", listenPlay: "Play", listenSlow: "Slow", lineByLine: "Line by line", nextLine: "Next line",
+  showText: "Show the text", dictTitle: "Write what you hear", questionsTitle: "Questions", allRight: "All right!", someWrong: (n: number, total: number) => `${n} of ${total} right`,
+  listenNone: "No dialogue for this Stunde yet.", tapWord: "tap a word", translationLabel: "Translation", listenOther: "Other Stunden",
+  // Progress (U5.3)
+  statWords: "words & phrases known", statMinutes: "minutes studied", statListened: "minutes listened", statSpoken: "sentences spoken",
+  statWeek: (n: number) => (n === 1 ? "1 day studied this week" : `${n} days studied this week`), statLongest: (n: number) => (n === 1 ? "Longest run: 1 day" : `Longest run: ${n} days`),
+  statLessons: (finished: number, total: number, skipped: number) => `${finished} of ${total} lessons finished${skipped ? ` (${skipped} skipped)` : ""}`, bestSoundsTitle: "Sounds you say well",
+  // Today's plan (U5.4)
+  planToday: (min: number) => `Today's plan · about ${min} min`, planDoneAll: "Today's plan is done. Great work! You can keep going any time.",
+  planStep: { learn: "Learn", listen: "Listen", speak: "Speak", review: "Review" },
+  planStepSub: { learn: "Your next block on the path", listen: "Dialogue and story of your Stunde", speak: "A short pronunciation drill", review: "Repeat words and missed exercises" },
+  /** Short names of the sounds (domain/sounds.ts SoundId). */
+  drillSound: { w: "W", v: "V", ei: "ei", ie: "ie", eu: "eu", ue: "ü", oe: "ö", ae: "ä", ch_ich: "ch (ich)", ch_ach: "ch (ach)", ig: "-ig", sch: "sch", sp: "sp", st: "st", z: "z", ss: "ß / ss", j: "j", chs: "chs" },
 };
 export type Messages = typeof en;
