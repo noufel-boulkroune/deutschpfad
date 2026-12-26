@@ -80,6 +80,23 @@ export async function tutorBackend(): Promise<TutorBackend | null> {
   return { kind: "key", provider, model: models[provider] || AI_PROVIDER_INFO[provider].defaultModel };
 }
 
+/**
+ * One AI reply with any backend: Claude in the private copy (`sample`), else the learner's own key.
+ * Used by the tutor and by "Explain this". Throws AiError when no backend / key is usable.
+ */
+export async function aiComplete(system: string, history: ChatMessage[], opts: { onText?: (t: string) => void; signal?: AbortSignal } = {}): Promise<string> {
+  const backend = await tutorBackend();
+  if (!backend) throw new AiError("auth");
+  if (backend.kind === "builtin") {
+    const sample = (await getSample())!;
+    const convo: SampleMessage[] = [{ role: "user", content: system + "\n\nReply only with 'OK' to confirm." }, { role: "assistant", content: "OK" }, ...history];
+    return (await sample(convo, { cache: false, onText: opts.onText ? ({ text: t }) => opts.onText!(t) : undefined })).text;
+  }
+  const key = getKey(backend.provider);
+  if (!key) throw new AiError("auth");
+  return chat(backend.provider, key, { model: backend.model, system, messages: history, signal: opts.signal, onText: opts.onText });
+}
+
 /** Max earlier messages sent along (keeps costs predictable). */
 const HISTORY = 30;
 
@@ -98,16 +115,7 @@ export async function sendToTutor(text: string, ctx: LearnerContext, opts: { hid
   const system = tutorInstructions(mode, ctx);
   controller = new AbortController();
   try {
-    let reply: string;
-    if (backend.kind === "builtin") {
-      const sample = (await getSample())!;
-      const convo: SampleMessage[] = [{ role: "user", content: system + "\n\nReply only with 'OK' to confirm." }, { role: "assistant", content: "OK" }, ...history];
-      reply = (await sample(convo, { cache: false, onText: ({ text: t }) => setLast({ role: "assistant", content: t }) })).text;
-    } else {
-      const key = getKey(backend.provider);
-      if (!key) throw new AiError("auth");
-      reply = await chat(backend.provider, key, { model: backend.model, system, messages: history, signal: controller.signal, onText: (t) => setLast({ role: "assistant", content: t }) });
-    }
+    const reply = await aiComplete(system, history, { signal: controller.signal, onText: (t) => setLast({ role: "assistant", content: t }) });
     setLast({ role: "assistant", content: reply });
     return reply;
   } catch (e) {

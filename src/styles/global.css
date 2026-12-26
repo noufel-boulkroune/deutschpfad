@@ -687,3 +687,20 @@ button.badge.skipped { background: transparent; border: 1.5px dashed var(--muted
 .offer { display: flex; flex-direction: column; gap: 8px; }
 .offer .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .startlist { display: flex; flex-direction: column; gap: 6px; max-height: 44vh; overflow: auto; padding: 2px; }
+
+/* "Explain this" (U2.2) */
+.wordcell { position: relative; display: flex; }
+.wordcell > .word { flex: 1; min-width: 0; }
+.wordcell > .explainbtn { position: absolute; top: 4px; inset-inline-end: 4px; }
+.grammar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.grammar-head h3 { margin-top: 0; }
+.explainbtn { flex: none; }
+.explain-static p { margin: 6px 0; }
+.explain-de { display: flex; align-items: center; gap: 8px; font-size: 1.3rem; }
+.explain-ai { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.explain-ai h3 { margin: 0; }
+.explain-msg { white-space: pre-wrap; margin: 0; padding: 8px 10px; border-radius: 12px; }
+.explain-msg.assistant { background: var(--good-bg); color: var(--ink); }
+.explain-msg.user { background: transparent; border: 1px solid var(--line); align-self: flex-end; }
+.explain-ask { display: flex; gap: 8px; }
+.explain-ask input { flex: 1; min-width: 0; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }

@@ -9,6 +9,7 @@ import { Icon } from "../../shared/ui/Icon";
 import { ListenButtons } from "../../shared/ui/Say";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { SpeakCheck } from "../speaking/SpeakCheck";
+import { ExplainButton } from "../explain/Explain";
 import { GoalBox } from "./LessonPage";
 
 type Shadow = { i: number; phase: "play" | "gap" } | null;
@@ -56,6 +57,7 @@ export function PhrasesStep({ lesson, nextHref, phrases = lesson.phrases, onNext
               <div className="ptext"><b lang="de" dir="ltr">{p.de}</b><span>{meaning(p)}</span></div>
               <div className="pbtns">
                 <ListenButtons text={p.de} />
+                <ExplainButton target={{ kind: "entry", entry: p }} lessonId={lesson.id} compact />
               </div>
               <SpeakCheck target={p.de} />
             </div>
