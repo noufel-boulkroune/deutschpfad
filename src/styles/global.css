@@ -819,3 +819,14 @@ table.conj td { padding: 4px 8px; }
 .authgate .brand.big { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; color: var(--ink); }
 .authgate h1 { margin: 6px 0 0; }
 .gate-skip { width: 100%; }
+
+/* ── Phase UX (2026-12-27): Me page ── */
+.mehead { display: flex; align-items: center; gap: 14px; margin: 4px 0 6px; }
+.mehead h1 { margin: 0; overflow-wrap: anywhere; }
+.mehead p { margin: 0; overflow-wrap: anywhere; }
+.avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--brand); font-size: 1.5rem; font-weight: 800; }
+.avatar .ic { width: 28px; height: 28px; }
+.accountcard h2 { display: flex; align-items: center; gap: 8px; }
+.accountcard h2 .ic { color: var(--good); }
+.accountcard .syncstate { display: flex; align-items: center; gap: 6px; }
+.accountcard .btn:not(.small) { margin-top: 6px; }

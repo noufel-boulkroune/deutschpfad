@@ -125,9 +125,11 @@ test("AI tutor with your own Claude key: session-only by default, sent only to A
     return route.fulfill({ status: 200, headers: { ...cors, "Content-Type": "text/event-stream" }, body });
   });
 
-  // No key yet: the tutor tab is hidden, the site works without AI
-  await page.goto("/#/settings/ai");
-  await expect(page.locator('.tab[href="#/tutor"]')).toHaveCount(0);
+  // No key yet: the tutor isn't offered in Practice, the site works without AI
+  await page.goto("/#/practice");
+  await expect(page.locator('.menu a[href="#/tutor"]')).toHaveCount(0);
+  await page.goto("/#/settings/ai"); // old link → Me → AI tutor
+  await expect(page).toHaveURL(/#\/me\/ai$/);
   await expect(page.locator(".billing")).toBeVisible(); // billed separately + spending limit
   await page.locator("input[type=password]").fill(key);
   await page.locator("form.form .btn").click();
@@ -138,7 +140,8 @@ test("AI tutor with your own Claude key: session-only by default, sent only to A
   await expect(page.locator("select[aria-label]")).toHaveValue("claude-opus-5-6"); // picked from the account's models
 
   // Chat: knows the lesson, streams the reply as plain text
-  await page.locator('.tab[href="#/tutor"]').click();
+  await page.goto("/#/practice");
+  await page.locator('.menu a[href="#/tutor"]').click();
   await page.locator(".modes .mode").first().click();
   await expect(page.locator(".msg.bot .de-line")).toContainText("Wie heißt du?");
   expect(sent!.headers.authorization ?? `Bearer ${sent!.headers["x-api-key"]}`).toBe(`Bearer ${key}`); // the current SDK sends the key as a bearer token
@@ -148,11 +151,12 @@ test("AI tutor with your own Claude key: session-only by default, sent only to A
   expect(sent!.body.system).toContain("Current lesson");
   expect([...hostsWithKey]).toEqual(["api.anthropic.com"]);
 
-  // Delete the key: gone everywhere, tutor tab hidden again
-  await page.goto("/#/settings/ai");
+  // Delete the key: gone everywhere, the tutor isn't offered again
+  await page.goto("/#/me/ai");
   await page.locator("main .btn.bad").click();
   expect(await page.evaluate((k) => JSON.stringify(sessionStorage).includes(k) || JSON.stringify(localStorage).includes(k), key)).toBe(false);
-  await expect(page.locator('.tab[href="#/tutor"]')).toHaveCount(0);
+  await page.goto("/#/practice");
+  await expect(page.locator('.menu a[href="#/tutor"]')).toHaveCount(0);
 });
 
 test("extra packs: W vs V — hear the pairs first, then practise; the pack is marked done", async ({ app: page }) => {

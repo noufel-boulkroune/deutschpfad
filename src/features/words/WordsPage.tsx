@@ -22,7 +22,7 @@ export function WordsPage() {
   ].filter((g) => g.words.length);
   return (
     <>
-      <BackLink to="/more" label={t.more} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.words} hint={t.wordsHint} />
       <label className="search">
         <Icon name="search" />

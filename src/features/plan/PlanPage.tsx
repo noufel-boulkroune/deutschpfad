@@ -18,7 +18,7 @@ export function PlanPage() {
   const setPlan = useApp((s) => s.setPlan);
   return (
     <>
-      <BackLink to="/" label={t.home} />
+      <BackLink to="/me/progress" label={t.meProgress} />
       <PageIntro title={t.planTitle} hint={t.planHint} />
       <section className="card">
         <PlanEditor onSaved={() => navigate("/")} />

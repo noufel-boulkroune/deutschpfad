@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { audio } from "../services/audio";
-import { useTutorReady } from "../services/tutor";
 import { useApp } from "../store";
 import { useT } from "../shared/i18n";
 import { Icon, type IconName } from "../shared/ui/Icon";
@@ -16,7 +15,6 @@ export function Layout() {
   const { pathname } = useLocation();
   const lang = useApp((s) => s.settings.lang);
   const toggleLang = useApp((s) => s.toggleLang);
-  const tutorReady = useTutorReady((s) => s.ready);
   const welcomed = useApp((s) => s.settings.welcomed);
   const signedIn = useSync((s) => !!s.email);
   const gateSkipped = useSync((s) => s.gateSkipped);
@@ -34,16 +32,19 @@ export function Layout() {
   useLayoutEffect(() => { audio.stop(); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => { document.body.classList.toggle("in-lesson", inLesson); }, [inLesson]);
 
+  // Four labelled tabs (Phase UX, 2026-12-27): Today · Learn · Practice · Me. Everything else lives inside one of them.
   type Tab = [string, string, IconName, keyof typeof t];
   const tabs: Tab[] = [
-    ["home", "/", "home", "home"],
-    ["course", "/course", "path", "course"],
+    ["home", "/", "home", "tabToday"],
+    ["course", "/course", "path", "tabLearn"],
     ["practice", "/practice", "cards", "practiceTab"],
-    ...(tutorReady ? [["tutor", "/tutor", "chat", "tutor"] as Tab] : []),
-    ["videos", "/videos", "video", "videos"],
-    ["more", "/more", "more", "more"],
+    ["me", "/me", "user", "tabMe"],
   ];
-  const SECTION_TAB: Record<string, string> = { lesson: "course", class: "videos", session: "videos", continue: "home", plan: "home", review: "practice", words: "more", journey: "more", settings: "more", about: "more" };
+  const SECTION_TAB: Record<string, string> = {
+    continue: "home", lesson: "course", quick: "course", session: "course",
+    review: "practice", listen: "practice", speak: "practice", talk: "practice", recordings: "practice", test: "practice", tutor: "practice",
+    plan: "me", words: "me", about: "me", account: "me", class: "me", dev: "me",
+  };
   const active = SECTION_TAB[section] ?? section;
 
   // Start screen (accounts configured, not signed in, not skipped on this device). The Account page itself
@@ -66,7 +67,6 @@ export function Layout() {
           <div className="tools">
             <Link to="/search" className={`iconbtn ${section === "search" ? "on" : ""}`} aria-label={t.searchTitle}><Icon name="search" /></Link>
             <button type="button" className="langbtn" onClick={toggleLang} aria-label={t.switchLanguage}>{lang === "ar" ? "EN" : "عربي"}</button>
-            <Link to="/settings" className={`iconbtn ${section === "settings" ? "on" : ""}`} aria-label={t.settings}><Icon name="gear" /></Link>
           </div>
         </div>
       </header>

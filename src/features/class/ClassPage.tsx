@@ -29,7 +29,7 @@ export function ClassPage() {
   return (
     <>
       <div className="lesson-top">
-        <Link className="backbtn" to="/videos"><Icon name="back" className="flip-rtl" /> {t.videos}</Link>
+        <Link className="backbtn" to="/me/class"><Icon name="back" className="flip-rtl" /> {t.meClass}</Link>
         <div className="lt-title"><small>{t.classMat}</small><b>{unitLabel(u, L)} · {L(u.name)}</b></div>
       </div>
       <div className="row gap wrap section">

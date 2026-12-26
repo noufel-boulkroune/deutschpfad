@@ -30,7 +30,11 @@ export interface DeviceState {
   positions: Record<string, number>;
   intro: IntroProfile | null;
   ai: { provider: AiProvider | null; models: Partial<Record<AiProvider, string>> };
+  /** Look of the site on this device (not synced: a phone can be dark and a laptop light). */
+  theme: ThemeChoice;
 }
+
+export type ThemeChoice = "system" | "light" | "dark";
 
 interface DeviceActions {
   attachLink(unitId: string, url: string): void;
@@ -39,6 +43,7 @@ interface DeviceActions {
   setPosition(unitId: string, seconds: number): void;
   setIntro(p: IntroProfile | null): void;
   setAi(patch: Partial<DeviceState["ai"]>): void;
+  setTheme(theme: ThemeChoice): void;
 }
 
 export const DEVICE_KEY = "deutschpfad.device";
@@ -50,6 +55,7 @@ export const useDevice = create<DeviceState & DeviceActions>()(
       positions: {},
       intro: null,
       ai: { provider: null, models: {} },
+      theme: "system",
       attachLink: (unitId, url) => {
         const had = get().videos[unitId];
         if (had?.kind === "file") void deleteVideoFile(unitId).catch(() => undefined);
@@ -71,6 +77,7 @@ export const useDevice = create<DeviceState & DeviceActions>()(
       },
       setPosition: (unitId, seconds) => set((s) => ({ positions: { ...s.positions, [unitId]: Math.max(0, Math.floor(seconds)) } })),
       setIntro: (intro) => set({ intro }),
+      setTheme: (theme) => set({ theme }),
       setAi: (patch) => set((s) => ({ ai: { ...s.ai, ...patch, models: { ...s.ai.models, ...(patch.models ?? {}) } } })),
     }),
     { name: DEVICE_KEY, version: 1 },

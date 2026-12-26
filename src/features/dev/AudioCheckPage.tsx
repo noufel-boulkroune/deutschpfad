@@ -44,7 +44,7 @@ export function AudioCheckPage() {
 
   return (
     <>
-      <div className="lesson-top"><BackLink to="/more" label={t.more} /></div>
+      <div className="lesson-top"><BackLink to="/me" label={t.meTitle} /></div>
       <PageIntro title={t.qa.title} hint={t.qa.hint} />
       <section className="card qa-status">
         <p><b>{t.qa.worker}:</b> <span dir="ltr">{TTS_URL || t.qa.notConfigured}</span></p>

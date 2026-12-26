@@ -31,7 +31,7 @@ export function JourneyPage() {
 
   return (
     <>
-      <BackLink to="/more" label={t.more} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.journeyTitle} hint={t.journeyHint} />
       <section className="card progressstats">
         <div className="pstats">

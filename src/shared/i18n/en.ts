@@ -311,5 +311,20 @@ export const en = {
   lastSynced: (time: string) => `Last synced: ${time}`, newPassword: "Choose a new password", savePassword: "Save password", passwordSaved: "Password saved.",
   authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
   gateTitle: "Welcome to DeutschPfad", gateHint: "Free German A1 with English and Arabic. Sign in to keep your progress on all your devices — or start right away without an account.",
+  // Phase UX (2026-12-27)
+  tabToday: "Today", tabLearn: "Learn", tabMe: "Me",
+  meTitle: "Me", meHint: "Your account, progress, words, class and settings — all in one place.", meGuest: "Learner",
+  localSaved: "Your progress is saved on this device.", localSavedSub: "Export a backup file to keep it safe or move it to another device.",
+  accountCta: "Sign in or create an account", accountCardSub: "Optional: keep your progress on all your devices.", accountManage: "Account",
+  meProgress: "My progress", meProgressSub: "Words, minutes, weak words and your plan", meWords: "My words", meWordsSub: "Every word and phrase you met, with audio",
+  meClass: "Class", meClassSub: "Class code, class videos and your class links", classHint: "Unlock your class recordings with the class code, or attach your own video per Stunde. Your links stay on this device.",
+  meSettingsSub: "Language, theme, audio speed, new words, backup",
+  appearance: "Appearance", themeSystem: "Follow system", themeLight: "Light", themeDark: "Dark",
+  actionContinue: (what: string) => `Continue: ${what}`, actionStart: (what: string) => `Start: ${what}`, stepOf: (x: number, y: number) => `Step ${x} of ${y}`,
+  goalLine: (d: number, n: number) => `First goal: introduce yourself · ${d}/${n}`, alsoToday: "Also today", alsoTodayDone: "All done for today. You can keep going any time.",
+  todo: "to do", doneLabel: "done", classVideoLink: "Class video",
+  statsLine: (l: number, n: number, w: number, m: number) => `${l}/${n} lessons · ${w} words · ${m} min`,
+  quickCheck: "Quick check", skipUnitClear: "I know this — skip", speakingPractice: "Speaking practice", unitProgress: (d: number, n: number) => `${d} of ${n} lessons done`,
+  planCardMake: "Make a plan (optional)",
 };
 export type Messages = typeof en;

@@ -2,12 +2,12 @@ import { defineConfig } from "@playwright/test";
 
 /**
  * Browser tests. Own dev server on :4180 (the owner's dev server uses :5173).
- * Every test runs at phone (390×844) and desktop (1280×800) size, in English and Arabic.
+ * Every test runs at phone (375×812) and desktop (1280×800) size, in English and Arabic.
  *   npm run e2e
  */
 /** E2E_PORT lets two test runs (e.g. a reviewer and you) run side by side. */
 const PORT = Number(process.env.E2E_PORT ?? 4180);
-const sizes = { mobile: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } } as const;
+const sizes = { mobile: { width: 375, height: 812 }, desktop: { width: 1280, height: 800 } } as const;
 
 export default defineConfig({
   testDir: "e2e",
