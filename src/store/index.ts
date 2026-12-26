@@ -15,6 +15,7 @@ import { cardId } from "../domain/cards";
 import { dayKey } from "../domain/journey";
 import { answer, meet, type WordCard } from "../domain/ladder";
 import type { StudyPlan } from "../domain/plan";
+import { recordItem, recordSkills } from "../domain/skills";
 import { newCard, type Grade } from "../domain/srs";
 import { exportEnvelope, importAny, migrate, withStages } from "./migrations";
 import { localRepository, persistStorage, type ProgressRepository } from "./repository";
@@ -33,7 +34,7 @@ interface Actions {
   /** Free browsing: lesson practice finished. Queues the lesson's words and phrases. Returns how many cards were added. */
   completeLesson(lessonId: string, score: number, lastStep: number, items: LessonItems): number;
   /** One exercise answered (first attempt). `mistake: false` = the topic check: not kept in "Exercises you missed" and not counted in the accuracy (it tests what hasn't been taught yet). */
-  recordExercise(key: string, ok: boolean, opts?: { mistake?: boolean }): void;
+  recordExercise(key: string, ok: boolean, opts?: { mistake?: boolean; tags?: readonly string[] }): void;
   /** Learning ladder: the learner met a word (MEET card). The first meeting counts as a new word. */
   meetCard(id: string): void;
   /** Learning ladder: one answer (`again` = mistake). Moves the stage; from stage 3 also an FSRS review. */
@@ -103,6 +104,7 @@ const dataOf = (s: AppState): PersistedData => ({
   cards: s.cards,
   days: s.days,
   mistakes: s.mistakes,
+  skills: s.skills,
   links: s.links,
   classCode: s.classCode,
 });
@@ -144,10 +146,14 @@ export const useApp = create<AppState>()(
       recordExercise: (key, ok, opts) =>
         set((s) => {
           if (opts?.mistake === false) return touched(s);
-          const log = logDay(s, { answers: 1, correct: ok ? 1 : 0 });
-          if (ok) return { ...log, ...touched(s) };
-          const m = s.mistakes[key];
-          return { ...log, mistakes: { ...s.mistakes, [key]: { count: (m?.count ?? 0) + 1, last: now() } }, ...touched(s) };
+          const t = now();
+          // U3.4: every answer goes into the item and skill log (wrong → back sooner, right in a row → mastered).
+          return {
+            ...logDay(s, { answers: 1, correct: ok ? 1 : 0 }),
+            mistakes: { ...s.mistakes, [key]: recordItem(s.mistakes[key], ok, t) },
+            ...(opts?.tags?.length ? { skills: recordSkills(s.skills, opts.tags, ok, t) } : {}),
+            ...touched(s),
+          };
         }),
 
       meetCard: (id) =>

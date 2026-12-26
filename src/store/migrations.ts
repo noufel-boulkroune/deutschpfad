@@ -132,6 +132,8 @@ function migrateData(persisted: unknown, version: number, now: number): Persiste
     cards: withStages((isObj(p.cards) ? p.cards : {}) as Record<string, WordCard>),
     days,
     mistakes: isObj(p.mistakes) ? (p.mistakes as PersistedData["mistakes"]) : base.mistakes,
+    // v7: skill log (sounds, grammar points). Older data starts empty.
+    skills: isObj(p.skills) ? (p.skills as PersistedData["skills"]) : {},
     links: Array.isArray(p.links) ? (p.links as PersistedData["links"]).filter((l) => l && typeof l.url === "string") : [],
     classCode: typeof p.classCode === "string" && p.classCode ? p.classCode : null,
   };

@@ -7,6 +7,7 @@ import { useMeaning, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+import { weakSounds } from "../../domain/skills";
 import { PlayButton } from "../../shared/ui/Say";
 
 /** Where the learner is: card mastery, activity, weak words, missed exercises. */
@@ -14,12 +15,14 @@ export function JourneyPage() {
   const t = useT();
   const meaning = useMeaning();
   const s = useApp(useShallow((st) => ({ lessons: st.lessons, cards: st.cards, days: st.days, settings: st.settings, mistakes: st.mistakes })));
+  const skills = useApp((st) => st.skills);
   const m = masteryBuckets(s);
   const total = Math.max(1, m.new + m.learning + m.known + m.mastered);
   const weak = weakCardIds(s, 15);
   // Missed exercises, grouped by lesson.
   const byLesson = new Map<string, number>();
-  for (const [key, v] of Object.entries(s.mistakes)) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
+  for (const [key, v] of Object.entries(s.mistakes)) if (v.count > 0) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
+  const sounds = weakSounds(skills);
   const missed = [...byLesson].sort((a, b) => b[1] - a[1]).slice(0, 8);
 
   return (
@@ -62,6 +65,12 @@ export function JourneyPage() {
         ) : <p className="muted">{t.noWeak}</p>}
       </section>
 
+      {sounds.length > 0 && (
+        <section className="card">
+          <h3>{t.weakSoundsTitle}</h3>
+          <ul className="small">{sounds.map((id) => <li key={id}>{t.sound[id]}</li>)}</ul>
+        </section>
+      )}
       {missed.length > 0 && (
         <section className="card">
           <h3>{t.mistakes}</h3>

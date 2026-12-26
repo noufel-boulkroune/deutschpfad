@@ -246,4 +246,5 @@ export const ar: Messages = {
   playDialogue: "شغّل الحوار", dialogueCheck: "تحقّق من الإجابات", speakerA: "A", speakerB: "B",
   writeAi: "صحّح نصّي", writeModel: "اعرض الإجابة النموذجية", writeSelf: "قارن مع النموذج. هل نجحت؟", writeDone: "نعم، نجحت", writeNotYet: "ليس بعد",
   writeCheckList: "راجع نصّك:", writeEmpty: "اكتب بعض الجمل أولًا.",
+  weakSoundsTitle: "أصوات تحتاج إلى تدريب (تخطئ فيها كثيرًا)",
 };

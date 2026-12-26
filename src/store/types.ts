@@ -1,5 +1,6 @@
 import type { WordCard } from "../domain/ladder";
 import type { StudyPlan } from "../domain/plan";
+import type { SkillStat } from "../domain/skills";
 
 export type Lang = "en" | "ar";
 
@@ -57,9 +58,12 @@ export interface DayLog {
   updatedAt?: number;
 }
 
+/** One exercise item's history (U3.4). `count` = mistakes; `right` / `streak` since v7 (right answers are logged too). */
 export interface Mistake {
   count: number;
   last: number;
+  right?: number;
+  streak?: number;
 }
 
 /** A Stunde (class session) practised as a whole. */
@@ -110,14 +114,16 @@ export interface PersistedData {
   cards: Record<string, WordCard>;
   /** Activity per local day ("YYYY-MM-DD"). */
   days: Record<string, DayLog>;
-  /** Exercises answered wrong: "<lessonId>#<index>". */
+  /** Exercise items answered (wrong or right): "<lessonId>#<index>" / "<lessonId>#gen:…". Mistakes have count > 0. */
   mistakes: Record<string, Mistake>;
+  /** Right/wrong per skill tag ("sound:w", "grammar:akkusativ", "type:dictation"): domain/skills.ts. v7. */
+  skills: Record<string, SkillStat>;
   links: Link[];
   /** Class code that unlocks the class videos + teacher's notes (public/class-locked.js). */
   classCode: string | null;
 }
 
-export const STORE_VERSION = 6;
+export const STORE_VERSION = 7;
 
 /** The "Grundlagen" mini-lessons (unit g0, before Stunde 0). v6: learners who already had progress get them as skipped. */
 export const FOUNDATION_LESSON_IDS = Array.from({ length: 10 }, (_, i) => `a11-g${String(i + 1).padStart(2, "0")}`);
@@ -143,6 +149,7 @@ export const defaultData = (now = Date.now()): PersistedData => ({
   cards: {},
   days: {},
   mistakes: {},
+  skills: {},
   links: [],
   classCode: null,
 });

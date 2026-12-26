@@ -23,7 +23,7 @@ Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per
 - [x] U3.1 20–30 practice items per lesson, drawn and rotated from a larger pool generated with the existing types from the lesson content (German reviewed); hand-written exercises first
 - [x] U3.2 New exercise types (pure, tested, explanations + audio): dictation (umlaut keys, gentle grading) · minimal pairs (vier/wir, schon/schön, Mutter/Mütter, Stadt/Staat, Bier/bitte) · der/die/das sorting with gender colours (der blue, die red, das green) · find the mistake · conjugation table · picture/visual → word · short dialogue + comprehension questions · writing task with AI correction (private) / self-check against a model answer (public)
 - [ ] U3.3 Mixed review per Stunde (all its lessons) + weekly cumulative test (everything so far, weighted toward the learner's mistakes)
-- [ ] U3.4 Adaptive practice: mistakes log (items + sounds/grammar points); wrong items sooner, mastered ones less often; feeds U4 weak-sound drills
+- [x] U3.4 Adaptive practice: mistakes log (items + sounds/grammar points); wrong items sooner, mastered ones less often; feeds U4 weak-sound drills
 - [ ] U3.R Reviewer → fixes → report
 
 ### U4 — Speaking and pronunciation
