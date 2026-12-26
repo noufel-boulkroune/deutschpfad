@@ -259,5 +259,14 @@ export const en = {
   // Weekly test (U3.3)
   weeklyTest: "Weekly test", weeklyTestSub: "Everything you've finished, with more of what you got wrong. About 20 questions.", weeklyTestHint: "Answer each question once. Mistakes are saved, so they come back in your practice.",
   weeklyTestLast: (date: string, score: number) => `Last test: ${date} · ${score} %`, weeklyTestNone: "Finish a lesson first, then test yourself here.", weeklyTestDone: "Test finished",
+  // Pronunciation loop + drills (U4.1)
+  pronTitle: "Pronunciation", pronHint: "Hear it (normal, then slow), say it, then hear your voice next to the native one. It counts when the key sounds are right.",
+  pronMenuSub: "Short drills for the sounds you find hard.", pronToday: "Today: your hardest sound", pronPick: "Choose a sound to practise",
+  drill: { w_v: "W and V", ei_ie: "ei and ie", ue: "ü", oe: "ö", ae: "ä", ch: "ch", r: "r (from the throat)", sp_st: "sp and st" },
+  loopListen: "Listen…", loopYourTurn: "Your turn: tap the microphone and say it.", loopBoth: "Your voice, then the native one",
+  loopGood: "Good — the key sounds are right!", loopAgain: "Not yet. Listen slowly and try again.", loopMoveOn: "Good effort. Let's move on; this sound comes back.",
+  loopTry: "Try again", loopNext: "Next", loopTries: (n: number, max: number) => `Try ${n} of ${max}`, demoScore: "Demo score — not a real measurement yet",
+  coachMe: "Coach me", loopNoMic: "Your browser can't check speech here. Record yourself, compare, then judge:", loopSame: "Sounded the same", loopNotSame: "Not yet",
+  drillDone: "Drill finished", drillAgain: "Another sound", keySound: "Key sound",
 };
 export type Messages = typeof en;

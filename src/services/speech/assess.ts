@@ -6,14 +6,20 @@
  * Without it, the browser's speech check is used as before.
  */
 import { create } from "zustand";
-import type { Assessment } from "../../domain/assessment";
+import { mockAssessment, type Assessment } from "../../domain/assessment";
+import type { SpeechResult } from "../../domain/speech";
 import { TTS_URL } from "../audio/providers";
 import { encodeWav } from "../audio/wav";
 
-export const useAssess = create<{ available: boolean }>(() => ({ available: false }));
+/** `demo` = no Azure yet: scores come from mockAssessment and are labelled "Demo score". */
+export const useAssess = create<{ available: boolean; demo: boolean }>(() => ({ available: false, demo: false }));
 
-/** Ask the Worker once whether it can score pronunciation. */
+/** Demo scoring: build flag VITE_ASSESS_MOCK=1, or (dev only, for tests) localStorage "dp.assessMock" = "1". */
+export const assessDemo = () => import.meta.env.VITE_ASSESS_MOCK === "1" || (import.meta.env.DEV && typeof localStorage !== "undefined" && localStorage.getItem("dp.assessMock") === "1");
+
+/** Ask the Worker once whether it can score pronunciation (or switch on the labelled demo). */
 export function initAssess(): void {
+  if (assessDemo()) { useAssess.setState({ available: true, demo: true }); return; }
   if (!TTS_URL) return;
   fetch(`${TTS_URL}/health`).then((r) => r.json()).then((j: { assess?: boolean }) => useAssess.setState({ available: !!j.assess })).catch(() => {});
 }
@@ -36,7 +42,8 @@ export async function toWav16k(blob: Blob): Promise<ArrayBuffer> {
 }
 
 /** Score a recording against the German sentence. Resolves null when scoring isn't possible. */
-export async function assessPronunciation(blob: Blob, reference: string, timeoutMs = 8000): Promise<Assessment | null> {
+export async function assessPronunciation(blob: Blob, reference: string, timeoutMs = 8000, browser?: SpeechResult): Promise<Assessment | null> {
+  if (useAssess.getState().demo) return browser ? mockAssessment(reference, browser) : null;
   if (!TTS_URL) return null;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
