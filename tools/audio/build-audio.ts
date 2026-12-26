@@ -21,7 +21,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { join, resolve } from "node:path";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 import { collectAudioTexts, type AudioText } from "../../src/content/audioTexts";
-import type { Lesson, Level, VocabTopic, Vocabulary } from "../../src/content/types";
+import { extrasByLesson, withExtras } from "../../src/content/extras";
+import type { ExtraFile, Lesson, Level, VocabTopic, Vocabulary } from "../../src/content/types";
 import { azureProvider, ProviderError } from "../../tts-worker/src/providers";
 import { cacheMaterial, chooseBackend, clipInput, parseDevVars, type Backend } from "./backend";
 
@@ -55,9 +56,11 @@ function loadLessons(): Lesson[] {
   const out: Lesson[] = [];
   for (const dir of readdirSync(levelsDir, { withFileTypes: true }).filter((d) => d.isDirectory())) {
     const level = JSON.parse(readFileSync(join(levelsDir, dir.name, "level.json"), "utf8")) as Level;
+    const extraDir = join(levelsDir, dir.name, "extra");
+    const extras = extrasByLesson(existsSync(extraDir) ? readdirSync(extraDir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(extraDir, f), "utf8")) as ExtraFile) : []);
     for (const u of level.units) for (const { id } of u.lessons) {
       const f = join(levelsDir, dir.name, "lessons", id + ".json");
-      if (existsSync(f)) out.push(JSON.parse(readFileSync(f, "utf8")));
+      if (existsSync(f)) out.push(withExtras(JSON.parse(readFileSync(f, "utf8")) as Lesson, extras));
     }
   }
   return out;

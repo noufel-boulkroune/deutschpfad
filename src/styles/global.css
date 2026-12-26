@@ -713,3 +713,32 @@ button.badge.skipped { background: transparent; border: 1.5px dashed var(--muted
 .result .rt { display: flex; flex-direction: column; min-width: 0; }
 .result .rt span { color: var(--muted); }
 .askteacher h3 { display: flex; align-items: center; gap: 6px; margin-top: 0; }
+
+/* U3.2 exercise types */
+.dictmarks .dm.ok { color: var(--good); } .dictmarks .dm.close { color: #b26b00; } .dictmarks .dm.wrong, .dictmarks .dm.missing { color: #c0392b; text-decoration: underline; }
+.sortbins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.sortbin { min-height: 110px; border-radius: 14px; border: 2px solid; background: var(--card); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; }
+.sortbin b { font-size: 1.1rem; }
+.sortbin.g-der { border-color: #2f6fdb; } .sortbin.g-der b { color: #2f6fdb; }
+.sortbin.g-die { border-color: #d64545; } .sortbin.g-die b { color: #d64545; }
+.sortbin.g-das { border-color: #2e9e44; } .sortbin.g-das b { color: #2e9e44; }
+.sortbin .sorted { font-size: .9rem; } .sortbin .sorted.right { color: var(--good); } .sortbin .sorted.bad { color: #c0392b; text-decoration: line-through; }
+.wchip.sel { outline: 3px solid var(--accent); }
+.chips.mistake { align-items: center; } .chips.mistake .punct { font-size: 1.2rem; }
+.conjverb { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
+table.conj { border-collapse: collapse; width: 100%; max-width: 420px; }
+table.conj th { text-align: start; padding: 6px 8px; font-weight: 600; width: 40%; }
+table.conj td { padding: 4px 8px; }
+.fill.sm { width: 100%; max-width: 200px; padding: 8px 10px; font-size: 1rem; }
+.picture { font-size: 4rem; margin: 8px auto; }
+.dialogue { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dialogue .dl { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 12px; background: var(--card); }
+.dialogue .dl.B { flex-direction: row-reverse; text-align: end; }
+.dialogue .dl.on { outline: 2px solid var(--accent); }
+.dialogue .who { font-weight: 700; color: var(--muted); }
+.dialogue .dl span:last-child { display: flex; flex-direction: column; }
+.dq { border: 0; padding: 0; margin: 10px 0 0; } .dq legend { font-weight: 600; margin-bottom: 6px; }
+.opt.sel { outline: 3px solid var(--accent); }
+.writetask { font-weight: 600; }
+.writebox { width: 100%; min-height: 110px; resize: vertical; font-family: inherit; }
+.writemodel ul { padding-inline-start: 18px; margin: 4px 0; }

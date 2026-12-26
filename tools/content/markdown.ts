@@ -22,6 +22,14 @@ export function exerciseText(ex: Exercise): { question: string; answer: string }
     case "order": return { question: `Put in order: ${ex.words.filter((w) => !/^[.?!,;:]$/.test(w)).sort().join(" · ")}${ex.translation ? ` (${ex.translation.en})` : ""}`, answer: ex.words.join(" ").replace(/ ([.?!,])/g, "$1") };
     case "match": return { question: `Match: ${ex.pairs.map((p) => p.de).join(", ")}`, answer: ex.pairs.map((p) => `${p.de} = ${p.en}`).join("; ") };
     case "speak": return { question: `Say: ${ex.text}`, answer: ex.translation?.en ?? "" };
+    case "dictation": return { question: "Listen and write the sentence.", answer: ex.text };
+    case "pairs": return { question: `Listen: which word do you hear? ${ex.options.join(" / ")}`, answer: ex.options[ex.answer] };
+    case "sort": return { question: `Sort into der / die / das: ${ex.nouns.map((n) => n.replace(/^(der|die|das)\s+/, "")).join(", ")}`, answer: ex.nouns.join(", ") };
+    case "mistake": return { question: `Find the mistake: ${ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1")}`, answer: ex.correct };
+    case "conjugate": return { question: `Conjugate: ${ex.verb}`, answer: ex.rows.map((r) => `${r.person} ${r.form}`).join(", ") };
+    case "picture": return { question: `${ex.visual.value} — ${ex.options.join(" / ")}`, answer: ex.options[ex.answer] };
+    case "dialogue": return { question: `Dialogue: ${ex.lines.map((l) => `${l.speaker}: ${l.de}`).join(" ")} — ${ex.questions.map((q) => L(q.prompt)).join(" ")}`, answer: ex.questions.map((q) => L(q.options[q.answer])).join("; ") };
+    case "write": return { question: `Write: ${L(ex.task)}`, answer: ex.model };
   }
 }
 

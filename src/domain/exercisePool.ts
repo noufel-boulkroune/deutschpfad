@@ -9,6 +9,7 @@
  * Keys are stable ("<lessonId>#gen:<kind>:<German>") so mistakes can be tracked per item.
  */
 import type { Entry, Exercise, Lesson, Localized } from "../content/types";
+import { conjugate, PERSONS } from "./conjugation";
 import { headWord, isRealSentence } from "./examples";
 import { buildQueue, type QueueItem } from "./practice";
 
@@ -96,15 +97,74 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
     }
   }
 
-  extra.forEach((ex, i) => out.push({ key: key(ex.type, String(i)), ex }));
+  // U3.2 — dictation: short real sentences (heard first, then typed).
+  for (const p of sentences) {
+    const n = p.de.split(/\s+/).length;
+    if (n >= 2 && n <= 7) out.push({ key: key("dictation", p.de), ex: { type: "dictation", text: p.de, translation: meaning(p), explain: eq(p) } });
+  }
+
+  // der / die / das sorting: singular nouns with one article (no plural-only words like die Kinder / die Haare).
+  const nouns = words.filter((w) => /^(der|die|das) [A-ZÄÖÜ][\p{L}-]+$/u.test(w.de) && !PLURAL_LIKE.test(w.en) && !PLURAL_DE.has(headWord(w.de)));
+  for (let i = 0; i + 4 <= nouns.length && i < 12; i += 6) {
+    const group = nouns.slice(i, i + 6);
+    if (new Set(group.map((n) => n.de.split(" ")[0])).size < 2) continue; // all one gender = no sorting
+    out.push({ key: key("sort", group.map((n) => n.de).join("|")), ex: { type: "sort", nouns: group.map((n) => n.de), explain: { en: group.map((n) => n.de).join(" · "), ar: RLM + group.map((n) => n.de).join(" · ") } } });
+  }
+
+  // Find the mistake: a lesson sentence with one article swapped. Only where the sentence uses the noun's own
+  // article (der/die/das) right before it, so the changed article is certainly wrong.
+  for (const p of sentences) {
+    const tokens = p.de.replace(/([.,!?;:])/g, " $1").split(/\s+/).filter(Boolean);
+    for (const w of words) {
+      const m = /^(der|die|das) ([A-ZÄÖÜ][\p{L}-]+)$/u.exec(w.de);
+      if (!m) continue;
+      const i = tokens.findIndex((t, k) => k > 0 ? t === m[1] && tokens[k + 1] === m[2] : t.toLowerCase() === m[1] && tokens[k + 1] === m[2]);
+      if (i < 0) continue;
+      const art = tokens[i];
+      const others = ARTICLE_LIST.filter((a) => a !== m[1]);
+      const swapped = others[Math.floor(rnd() * others.length)];
+      const wrong = i === 0 ? swapped[0].toUpperCase() + swapped.slice(1) : swapped;
+      const words2 = tokens.slice(); words2[i] = wrong;
+      out.push({ key: key("mistake", p.de), ex: { type: "mistake", words: words2, wrong: i, fix: art, correct: p.de, explain: { en: `${w.de} (${w.en}) → ${art} ${m[2]}`, ar: `${RLM}${w.de} (${w.ar}) ← ${art} ${m[2]}` } } });
+      break;
+    }
+  }
+
+  // Conjugation tables for the lesson's verbs we know (3 blanks, the rest shown).
+  for (const w of words) {
+    const forms = conjugate(w.de);
+    if (!forms) continue;
+    const blanks = shuffle([0, 1, 2, 3, 4, 5], rnd).slice(0, 3);
+    out.push({ key: key("conjugate", w.de), ex: { type: "conjugate", verb: w.de, rows: PERSONS.map((person, i) => ({ person, form: forms[i], given: !blanks.includes(i) })), explain: { en: `${w.de} = ${w.en}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join(", ")}`, ar: `${RLM}${w.de} = ${w.ar}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join("، ")}` } } });
+  }
+
+  // Picture → word: words with a visual cue (unique inside a lesson, see the content test).
+  const pictured = words.filter((w) => w.visual);
+  if (pictured.length >= 4) {
+    for (const w of pictured) {
+      const c = options(w.de, pictured.filter((x) => x !== w).map((x) => x.de), rnd);
+      out.push({ key: key("picture", w.de), ex: { type: "picture", visual: w.visual!, options: c.options, answer: c.answer, explain: eq(w) } });
+    }
+  }
+
+  // Extras from extra/*.json (dialogue, writing, minimal pairs) + any passed in. Minimal pairs: which word is heard is random.
+  [...(lesson.extra ?? []), ...extra].forEach((ex, i) => {
+    const e: Exercise = ex.type === "pairs" ? { ...ex, answer: rnd() < 0.5 ? 0 : 1 } : ex;
+    out.push({ key: key(ex.type, ex.type === "pairs" ? ex.options.join("|") : String(i)), ex: e });
+  });
   return out;
 }
+
+const ARTICLE_LIST = ["der", "die", "das"] as const;
+/** Meanings that are plural in English → the German is likely plural too (die Kinder, die Eltern, die Schuhe). */
+const PLURAL_LIKE = /(s|children|people)$/i;
+const PLURAL_DE = new Set(["Haare", "Leute", "Kinder", "Eltern", "Geschwister", "Großeltern"]);
 
 /** Practice session size for a lesson's Practice step (hand-written + pool). */
 export const PRACTICE_SET_SIZE = 24;
 
 /** Order in which generated kinds appear: recognise first, produce last. */
-const ORDER: Exercise["type"][] = ["listen", "match", "choice", "fill", "order", "speak"];
+const ORDER: Exercise["type"][] = ["listen", "picture", "pairs", "match", "choice", "sort", "dialogue", "fill", "mistake", "conjugate", "dictation", "order", "write", "speak"];
 const rank = (ex: Exercise) => { const i = ORDER.indexOf(ex.type); return i < 0 ? ORDER.length - 1 : i; };
 
 /**

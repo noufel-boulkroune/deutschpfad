@@ -9,7 +9,8 @@ import { cardId, kindOf, type CardKind } from "../domain/cards";
 import { exampleFor } from "../domain/examples";
 import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
-import type { Entry, Lesson, Level, LevelInfo, Pack, Unit, VocabTopic, Vocabulary } from "./types";
+import { extrasByLesson, withExtras } from "./extras";
+import type { Entry, ExtraFile, Lesson, Level, LevelInfo, Pack, Unit, VocabTopic, Vocabulary } from "./types";
 import levelsJson from "./levels/levels.json";
 import syllableTable from "./syllables.json";
 
@@ -17,6 +18,8 @@ const levelFiles = import.meta.glob<Level>("./levels/*/level.json", { eager: tru
 const lessonFiles = import.meta.glob<Lesson>("./levels/*/lessons/*.json", { eager: true, import: "default" });
 const vocabFiles = import.meta.glob<Vocabulary>("./levels/*/vocabulary.json", { eager: true, import: "default" });
 const packFiles = import.meta.glob<Pack>("./levels/*/packs/*.json", { eager: true, import: "default" });
+const extraFiles = import.meta.glob<ExtraFile>("./levels/*/extra/*.json", { eager: true, import: "default" });
+const extras = extrasByLesson(Object.values(extraFiles));
 
 export const LEVELS: LevelInfo[] = levelsJson;
 
@@ -37,7 +40,7 @@ const placed = new Map<string, PlacedLesson>();
 
 for (const [file, lesson] of Object.entries(lessonFiles)) {
   if (lessonsById.has(lesson.id)) throw new Error(`Duplicate lesson id ${lesson.id} (${file})`);
-  lessonsById.set(lesson.id, lesson);
+  lessonsById.set(lesson.id, withExtras(lesson, extras));
 }
 for (const level of Object.values(levelFiles)) {
   byLevel.set(level.id, level);

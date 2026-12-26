@@ -5,7 +5,8 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { Lesson, Level, LevelInfo, Unit, VocabTopic, Vocabulary } from "../../src/content/types";
+import { extrasByLesson, withExtras } from "../../src/content/extras";
+import type { ExtraFile, Lesson, Level, LevelInfo, Unit, VocabTopic, Vocabulary } from "../../src/content/types";
 import { levelSlug, uniqueSlugs } from "../../src/domain/slug";
 
 /** Repo root. The MCP bundle (mcp/dist) resolves to the same place; DEUTSCHPFAD_ROOT overrides it. */
@@ -42,11 +43,13 @@ export function loadCourse(): LoadedLevel[] {
     const level = readJson<Level>(join(base, "level.json"));
     const info = infos.find((i) => i.id === level.id);
     if (!info?.ready) continue;
+    const extraDir = join(base, "extra");
+    const extras = extrasByLesson(existsSync(extraDir) ? readdirSync(extraDir).filter((f) => f.endsWith(".json")).sort().map((f) => readJson<ExtraFile>(join(extraDir, f))) : []);
     const placed: Omit<LoadedLesson, "slug">[] = [];
     for (const unit of level.units) {
       for (const { id, label } of unit.lessons) {
         const f = join(base, "lessons", `${id}.json`);
-        if (existsSync(f)) placed.push({ lesson: readJson<Lesson>(f), unit, label, index: placed.length + 1 });
+        if (existsSync(f)) placed.push({ lesson: withExtras(readJson<Lesson>(f), extras), unit, label, index: placed.length + 1 });
       }
     }
     const slugs = uniqueSlugs(placed.map((p) => p.lesson.title));
