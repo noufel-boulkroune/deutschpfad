@@ -100,5 +100,5 @@ test("without accounts (no Supabase in the build), Me says progress is saved on 
   await expect(card).toBeVisible();
   await expect(card).toContainText("saved on this device");
   await expect(card.locator("button", { hasText: /Export/ })).toBeVisible();
-  await expect(card.locator("label", { hasText: /Import/ })).toBeVisible();
+  await expect(card.locator("button", { hasText: /Import/ })).toBeVisible();
 });

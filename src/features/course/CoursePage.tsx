@@ -26,7 +26,8 @@ export function CoursePage() {
   const cls = useClass();
   const level = getLevel(DEFAULT_LEVEL)!;
   const current = nl?.unit.id ?? level.units.find((u) => u.lessons.some((l) => !isFinished(lessons[l.id])))?.id;
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<{ at?: string; m: Record<string, boolean> }>({ m: {} });
+  const manual = open.at === current ? open.m : {}; // the learner's own open/close choices last until Continue moves on
   return (
     <>
       <div className="pageintro"><h1>{t.tabLearn}</h1></div>
@@ -40,11 +41,11 @@ export function CoursePage() {
       <p className="muted">{L(level.name)} · <b>{counts.finished}/{counts.total}</b> {t.lessonsDone}{counts.skipped > 0 && <> · {t.skippedCount(counts.skipped)}</>}</p>
       {level.units.map((u) => {
         const done = u.lessons.filter((l) => isFinished(lessons[l.id])).length;
-        const isOpen = open[u.id] ?? u.id === current;
+        const isOpen = manual[u.id] ?? u.id === current;
         const hasVideo = !!videos[u.id] || hasClassMaterials(cls, u.id);
         return (
           <section className={`unit ${u.id === current ? "current" : ""}`} key={u.id}>
-            <details open={isOpen} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== isOpen) setOpen((m) => ({ ...m, [u.id]: o })); }}>
+            <details open={isOpen} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== isOpen) setOpen({ at: current, m: { ...manual, [u.id]: o } }); }}>
               <summary className="unit-head">
                 <Ring done={done} total={u.lessons.length} />
                 <span className="uname">
@@ -55,7 +56,7 @@ export function CoursePage() {
                 <Icon name="back" className="chev" />
               </summary>
               <div className="unit-actions">
-                <Link className="btn small" to={`/session/${u.id}`}><Icon name="mic" /> {t.practiseUnit}</Link>
+                <Link className="btn small" to={`/session/${u.id}?step=practise`}><Icon name="mic" /> {t.practiseUnit}</Link>
                 {hasVideo && <Link className="btn small ghost" to={`/session/${u.id}`}><Icon name="video" /> {t.classVideoLink}</Link>}
                 <SkipUnitButton unitId={u.id} />
               </div>

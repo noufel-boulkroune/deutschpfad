@@ -58,7 +58,7 @@ export const en = {
   practiceTab: "Practice", videos: "Videos", topic: "Topic",
   homeHint: "Tap the big button: the site picks your next step. Do one block or twenty, and stop any time.",
   nextStep: "Your next step", continueLesson: "Continue the lesson", startLesson: "Start the lesson",
-  courseHint: "Every lesson, in your class order. Open any lesson to study it freely, or press Continue on Home.",
+ 
   stepHint: {
     words: "Tap each card to hear the word. Then press Next at the bottom.",
     phrases: "Press Listen, then Say it and repeat out loud. Then press Next.",

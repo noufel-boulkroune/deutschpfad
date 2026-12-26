@@ -4,7 +4,7 @@
  * building from all its lessons. Works without a video.
  */
 import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router";
+import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import { getLesson, getListening, getUnit } from "../../content";
 import { buildUnitQueue } from "../../domain/unitPractice";
 import { mixedReview } from "../../domain/exercisePool";
@@ -42,7 +42,8 @@ function ClassSession({ unitId }: { unitId: string }) {
   const lessons = useApp((s) => s.lessons);
   const reset = usePractice((s) => s.reset);
   const notes = useClass((s) => s.data?.notes[unitId]?.length ?? 0);
-  const [step, setStep] = useState<Step>("overview");
+  const [params] = useSearchParams();
+  const [step, setStep] = useState<Step>(params.get("step") === "practise" ? "practise" : "overview");
   const [score, setScore] = useState(0);
   if (!unit) return <Navigate to="/course" replace />;
   const key = `unit:${unitId}`;
