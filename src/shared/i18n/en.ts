@@ -296,5 +296,17 @@ export const en = {
   planStepSub: { learn: "Your next block on the path", listen: "Dialogue and story of your Stunde", speak: "A short pronunciation drill", review: "Repeat words and missed exercises" },
   /** Short names of the sounds (domain/sounds.ts SoundId). */
   drillSound: { w: "W", v: "V", ei: "ei", ie: "ie", eu: "eu", ue: "ü", oe: "ö", ae: "ä", ch_ich: "ch (ich)", ch_ach: "ch (ach)", ig: "-ig", sch: "sch", sp: "sp", st: "st", z: "z", ss: "ß / ss", j: "j", chs: "chs" },
+  // Account & sync (U6)
+  account: "Account & sync", accountMenuSub: "Keep your progress on all your devices (optional).",
+  accountHint: "Optional. With an account your progress is saved online and is the same on your phone and laptop. Without one, everything stays on this device.",
+  accountOff: "Accounts aren't set up on this copy of the site. Your progress stays on this device (use Export in Settings to move it).",
+  accountPrivacy: "We store only your learning progress and your e-mail. Class videos, AI keys and recordings stay on this device.",
+  signIn: "Sign in", signUp: "Create account", emailLabel: "E-mail", passwordLabel: "Password", passwordHint: "At least 6 characters.",
+  magicLink: "E-mail me a sign-in link instead", forgotPassword: "Forgot your password?", sendReset: "Send a reset link", continueWithout: "Continue without an account",
+  checkEmail: "Check your e-mail and tap the link to confirm. Then you're signed in.", linkSent: "Link sent. Check your e-mail.",
+  signedInAs: (email: string) => `Signed in as ${email}`, syncNow: "Sync now", signOut: "Sign out", signOutNote: "Your progress stays on this device and in your account.",
+  syncState: { off: "", signedOut: "", syncing: "Syncing…", synced: "Up to date", offline: "Offline — your changes sync when you're back online.", error: "Sync failed. It will try again." },
+  lastSynced: (time: string) => `Last synced: ${time}`, newPassword: "Choose a new password", savePassword: "Save password", passwordSaved: "Password saved.",
+  authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
 };
 export type Messages = typeof en;

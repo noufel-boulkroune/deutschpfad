@@ -798,3 +798,17 @@ table.conj td { padding: 4px 8px; }
 .plansteps li.next a { border-color: var(--accent); }
 .plansteps li.done a { opacity: .6; } .plansteps li.done svg { color: var(--good); }
 .small.good { color: var(--good); }
+
+/* Account (U6.2) */
+.authcard .form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.authcard .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.authcard .form input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--card); color: var(--ink); }
+.autherr { color: #c0392b; margin: 0; } .authnote { color: var(--good); margin: 0; }
+.authlinks { align-items: flex-start; gap: 6px; margin-top: 10px; }
+
+/* Account (U6.2) */
+.authcard .form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.authcard .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.authcard .form input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--card); color: var(--ink); }
+.autherr { color: #c0392b; margin: 0; } .authnote { color: var(--good); margin: 0; }
+.authlinks { align-items: flex-start; gap: 6px; margin-top: 10px; }

@@ -67,6 +67,8 @@ interface Actions {
   removeLink(index: number): void;
   setClassCode(code: string | null): void;
   resetProgress(): void;
+  /** U6 sync: replace progress with the merged copy (this device keeps its id; settings merged too). */
+  applySync(data: PersistedData): void;
   importData(json: unknown): void;
   exportData(): string;
 }
@@ -266,6 +268,8 @@ export const useApp = create<AppState>()(
           const fresh = defaultData();
           return { ...fresh, meta: { ...s.meta, updatedAt: now() }, settings: { ...s.settings }, links: s.links, classCode: s.classCode };
         }),
+
+      applySync: (data) => set((s) => ({ ...data, meta: { ...data.meta, deviceId: s.meta.deviceId } })),
 
       importData: (json) => set((s) => {
         const d = importAny(json);

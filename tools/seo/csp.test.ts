@@ -15,3 +15,8 @@ it("study page CSP: no network or frames beyond the site", () => {
   expect(p).toContain("connect-src 'self';");
   expect(p).toContain("frame-src 'none';");
 });
+
+it("app CSP allows the Supabase project only when configured", () => {
+  expect(contentSecurityPolicy({ kind: "app", supabaseUrl: "https://abcd.supabase.co" })).toContain("connect-src 'self' https://abcd.supabase.co ");
+  expect(contentSecurityPolicy({ kind: "app" })).not.toContain("supabase");
+});
