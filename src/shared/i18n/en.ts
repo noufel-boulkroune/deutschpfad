@@ -256,5 +256,8 @@ export const en = {
   writeAi: "Correct my text", writeModel: "Show the model answer", writeSelf: "Compare with the model. Did you manage it?", writeDone: "Yes, I did it", writeNotYet: "Not yet",
   writeCheckList: "Check your text:", writeEmpty: "Write a few sentences first.",
   weakSoundsTitle: "Sounds to practise (you often miss them)",
+  // Weekly test (U3.3)
+  weeklyTest: "Weekly test", weeklyTestSub: "Everything you've finished, with more of what you got wrong. About 20 questions.", weeklyTestHint: "Answer each question once. Mistakes are saved, so they come back in your practice.",
+  weeklyTestLast: (date: string, score: number) => `Last test: ${date} · ${score} %`, weeklyTestNone: "Finish a lesson first, then test yourself here.", weeklyTestDone: "Test finished",
 };
 export type Messages = typeof en;

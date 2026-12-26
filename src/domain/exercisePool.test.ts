@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLessons } from "../content";
-import { generatePool, practiceSet, PRACTICE_SET_SIZE, seededRandom } from "./exercisePool";
+import { generatePool, mixedReview, practiceSet, PRACTICE_SET_SIZE, seededRandom, WEEKLY_TEST_SIZE } from "./exercisePool";
 
 const lessons = getLessons().map((l) => l.lesson);
 const cafe = lessons.find((l) => l.id === "a11-10")!;
@@ -88,5 +88,25 @@ describe("new exercise types in the pool (U3.2)", () => {
       expect(types, l.id).toContain("dialogue");
       expect(types, l.id).toContain("write");
     }
+  });
+});
+
+describe("mixed review + weekly test (U3.3)", () => {
+  const stunde3 = ["a11-05", "a11-06", "a11-08"].map((id) => lessons.find((l) => l.id === id)!);
+  it("draws from every lesson of a Stunde, no writing, fair share per lesson", () => {
+    const q = mixedReview(stunde3, { size: 12, speaking: false, seed: 4 });
+    expect(q).toHaveLength(12);
+    const by = (id: string) => q.filter((x) => x.key.startsWith(id + "#")).length;
+    for (const l of stunde3) { expect(by(l.id), l.id).toBeGreaterThan(0); expect(by(l.id)).toBeLessThanOrEqual(6); }
+    expect(q.some((x) => x.ex.type === "write" || x.ex.type === "speak")).toBe(false);
+  });
+  it("leans toward mistakes: a lesson and items with many mistakes take more of the test", () => {
+    let hot = 0, total = 0;
+    for (let s = 1; s <= 20; s++) {
+      const q = mixedReview(stunde3, { size: WEEKLY_TEST_SIZE, speaking: false, seed: s, lessonWeight: (id) => (id === "a11-06" ? 4 : 1) });
+      hot += q.filter((x) => x.key.startsWith("a11-06#")).length; total += q.length;
+    }
+    expect(hot / total).toBeGreaterThan(0.4);
+    expect(mixedReview([], { size: 5, speaking: false })).toEqual([]);
   });
 });

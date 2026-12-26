@@ -247,4 +247,7 @@ export const ar: Messages = {
   writeAi: "صحّح نصّي", writeModel: "اعرض الإجابة النموذجية", writeSelf: "قارن مع النموذج. هل نجحت؟", writeDone: "نعم، نجحت", writeNotYet: "ليس بعد",
   writeCheckList: "راجع نصّك:", writeEmpty: "اكتب بعض الجمل أولًا.",
   weakSoundsTitle: "أصوات تحتاج إلى تدريب (تخطئ فيها كثيرًا)",
+  // الاختبار الأسبوعي (U3.3)
+  weeklyTest: "الاختبار الأسبوعي", weeklyTestSub: "كل ما أنهيته، مع تركيز أكبر على ما أخطأت فيه. نحو ٢٠ سؤالًا.", weeklyTestHint: "أجب عن كل سؤال مرة واحدة. تُحفظ أخطاؤك فتعود في تدريبك.",
+  weeklyTestLast: (date, score) => `آخر اختبار: ${date} · ‎${score} %‎`, weeklyTestNone: "أنهِ درسًا أولًا، ثم اختبر نفسك هنا.", weeklyTestDone: "انتهى الاختبار",
 };

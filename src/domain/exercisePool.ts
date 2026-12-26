@@ -189,3 +189,34 @@ export function practiceSet(lesson: Lesson, opts: { speaking: boolean; seed?: nu
     .sort((a, b) => rank(a.ex) - rank(b.ex));
   return [...base, ...picked, ...speak];
 }
+
+/**
+ * Mixed review across several lessons (U3.3): a Stunde's lessons, or everything finished (weekly test).
+ * Each lesson's own exercises and pool are candidates; `weight` (per item) and `lessonWeight` steer the draw
+ * toward mistakes; no lesson takes more than its fair share + 2. Writing (self-graded) is left out, and
+ * speaking when the device can't listen.
+ */
+export function mixedReview(lessons: readonly Lesson[], opts: { size: number; speaking: boolean; seed?: number; weight?: (key: string) => number; lessonWeight?: (lessonId: string) => number }): QueueItem[] {
+  if (!lessons.length) return [];
+  const rnd = seededRandom(opts.seed ?? Math.floor(Math.random() * 1e9));
+  const w = opts.weight ?? (() => 1);
+  const lw = opts.lessonWeight ?? (() => 1);
+  const cap = Math.ceil(opts.size / lessons.length) + 2;
+  const cands = lessons.flatMap((l) => [
+    ...l.exercises.map((ex, i) => ({ key: `${l.id}#${i}`, ex })),
+    ...generatePool(l, rnd),
+  ].filter((q) => q.ex.type !== "write" && (opts.speaking || q.ex.type !== "speak")).map((q) => ({ q, lesson: l.id, k: Math.pow(rnd(), 1 / Math.max(0.05, w(q.key) * lw(l.id))) })));
+  cands.sort((a, b) => b.k - a.k);
+  const per = new Map<string, number>();
+  const out: QueueItem[] = [];
+  for (const c of cands) {
+    if (out.length >= opts.size) break;
+    if ((per.get(c.lesson) ?? 0) >= cap) continue;
+    per.set(c.lesson, (per.get(c.lesson) ?? 0) + 1);
+    out.push(c.q); // keys stay the lesson's own, so the mistakes log is shared with lesson practice
+  }
+  return out.sort((a, b) => rank(a.ex) - rank(b.ex));
+}
+
+/** Size of the weekly cumulative test. */
+export const WEEKLY_TEST_SIZE = 20;
