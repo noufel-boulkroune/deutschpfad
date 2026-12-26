@@ -9,7 +9,7 @@ Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per
 - [x] U1.0 Plan written into ROADMAP + CLAUDE.md ("Upgrade plan 2026-12-26")
 - [x] U1.1 `docs/content-gaps.md`: the teacher's notes skip Lektion 4, 6, 13, 16 → what each most likely covers (neighbouring lessons + typical A1.1 order), clearly marked as guesses, + a checklist for the owner to verify against the class videos. Don't invent the teacher's content; no private text/links in the file
 - [ ] U1.2 New unit "Extra A1.1 — Vorschau" after Revision (teacher's order untouched), same lesson format (words, phrases, grammar, exercises, EN + AR): Uhrzeit (official + informal), Tageszeiten, Wochentage, Monate, Datum, am / um / im / von … bis · Tagesablauf + trennbare Verben + verb position · Modalverben können / müssen / wollen / möchten + Satzklammer · Akkusativ den / einen / keinen / meinen + mich, dich … · Imperativ du / ihr / Sie · Essen & Einkaufen (food, quantities, Euro prices, market) · und / aber / oder / denn
-- [ ] U1.3 Vocabulary topics colours, weather, clothes, body: checked, completed, with `visual` cues
+- [x] U1.3 Vocabulary topics colours, weather, clothes, body: checked, completed, with `visual` cues
 - [ ] U1.4 Audio for every new item (packs via `npm run audio`, or on demand through the chain); `npm run audio:check`; listen on `#/dev/audio-check`
 - [ ] U1.R Reviewer (code + German + Arabic) → fixes → report
 
