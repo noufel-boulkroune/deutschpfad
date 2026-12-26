@@ -766,3 +766,8 @@ table.conj td { padding: 4px 8px; }
 .tturn.learner { background: var(--good-bg); align-self: flex-end; }
 .tcorr { color: var(--good); } .treason { color: var(--muted); font-size: .9rem; }
 .talkold { padding: 6px 0; border-top: 1px solid var(--line); }
+.reclist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.reclist li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 8px 12px; border: 2px solid transparent; }
+.reclist li.on { border-color: var(--good); }
+.reclist .toggle { flex: 1; min-width: 200px; margin: 0; }
+.reclist audio { height: 34px; max-width: 100%; }

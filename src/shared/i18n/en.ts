@@ -275,5 +275,10 @@ export const en = {
   talkStart: "Start talking", talkEnd: "End and save", talkListening: "Listening… speak now", talkThinking: "Your teacher is thinking…", talkSpeaking: "Listen…",
   talkPaused: "Tap the microphone when you're ready.", talkSaved: "Conversation saved on this device.", talkHistory: "Earlier conversations (this device)",
   talkYou: "You", talkTeacher: "Teacher", talkPrivateOnly: "Voice conversation works in the private Claude copy of DeutschPfad. Here you can practise with your own AI instead:",
+  // Send recordings to my teacher (U4.3)
+  recTitle: "Send recordings to my teacher", recMenuSub: "Pick 3 of your recordings and share or download them.",
+  recHint: "Your recordings from the pronunciation drills stay on this device. Pick up to 3, then share them (e.g. WhatsApp, e-mail) or download them. Nothing is uploaded by DeutschPfad.",
+  recNone: "No recordings yet. Do a pronunciation drill first.", recPicked: (n: number, max: number) => `${n} of ${max} picked`,
+  recShare: "Share", recDownload: "Download", recCopyNote: "Copy a note for my teacher", recDelete: "Delete", recNoteCopied: "Note copied",
 };
 export type Messages = typeof en;

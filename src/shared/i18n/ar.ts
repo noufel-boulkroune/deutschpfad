@@ -266,4 +266,9 @@ export const ar: Messages = {
   talkStart: "ابدأ المحادثة", talkEnd: "أنهِ واحفظ", talkListening: "أستمع… تكلّم الآن", talkThinking: "أستاذك يفكّر…", talkSpeaking: "استمع…",
   talkPaused: "اضغط على الميكروفون عندما تكون جاهزًا.", talkSaved: "حُفظت المحادثة على هذا الجهاز.", talkHistory: "محادثات سابقة (على هذا الجهاز)",
   talkYou: "أنت", talkTeacher: "الأستاذ", talkPrivateOnly: "المحادثة الصوتية متاحة في نسخة DeutschPfad الخاصة على Claude. هنا يمكنك التدرّب مع ذكائك الاصطناعي بدلًا من ذلك:",
+  // أرسل التسجيلات إلى أستاذي (U4.3)
+  recTitle: "أرسل تسجيلاتي إلى أستاذي", recMenuSub: "اختر ٣ من تسجيلاتك وشاركها أو نزّلها.",
+  recHint: "تسجيلاتك من تمارين النطق تبقى على هذا الجهاز. اختر حتى ٣ ثم شاركها (مثل واتساب أو البريد) أو نزّلها. لا يرفع DeutschPfad أي شيء.",
+  recNone: "لا توجد تسجيلات بعد. قم بتمرين نطق أولًا.", recPicked: (n, max) => `اخترت ${n} من ${max}`,
+  recShare: "مشاركة", recDownload: "تنزيل", recCopyNote: "انسخ رسالة لأستاذي", recDelete: "احذف", recNoteCopied: "نُسخت الرسالة",
 };
