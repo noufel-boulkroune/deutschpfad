@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FakeSupabase } from "./fakeSupabase";
-import { createSupabase, jwtClaims, sessionFromHash, SupaError } from "./supabase";
+import { createSupabase, jwtClaims, sessionFromHash, supabaseBase, SupaError } from "./supabase";
 
 const setup = (opts: { confirmEmail?: boolean } = {}) => {
   const fake = new FakeSupabase({ ...opts, anonKey: "anon" });
@@ -63,4 +63,15 @@ describe("links from emails", () => {
     expect(sessionFromHash("#error=access_denied&error_description=Link+expired")?.error).toBe("Link expired");
     expect(jwtClaims("garbage")).toEqual({});
   });
+});
+
+it("accepts the project URL with an API path; the key never goes in Authorization", async () => {
+  expect(supabaseBase("https://abcd.supabase.co/rest/v1/")).toBe("https://abcd.supabase.co");
+  expect(supabaseBase("https://abcd.supabase.co")).toBe("https://abcd.supabase.co");
+  const seen: { url: string; headers: Record<string, string> }[] = [];
+  const sb = createSupabase({ url: "https://abcd.supabase.co/rest/v1/", anonKey: "sb_publishable_x", fetch: async (u, init) => { seen.push({ url: String(u), headers: init?.headers as Record<string, string> }); return new Response("{}", { status: 400 }); } });
+  await sb.signIn("a@b.c", "x").catch(() => {});
+  expect(seen[0].url).toBe("https://abcd.supabase.co/auth/v1/token?grant_type=password");
+  expect(seen[0].headers.apikey).toBe("sb_publishable_x");
+  expect(seen[0].headers.Authorization).toBeUndefined();
 });

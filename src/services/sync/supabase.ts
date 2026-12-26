@@ -22,6 +22,9 @@ export class SupaError extends Error {
 
 export interface SupabaseConfig { url: string; anonKey: string; fetch?: typeof fetch }
 
+/** "https://x.supabase.co/rest/v1/" → "https://x.supabase.co" (the base the auth and REST paths hang off). */
+export const supabaseBase = (url: string) => url.trim().replace(/\/+$/, "").replace(/\/(rest|auth)\/v1$/, "");
+
 /** JWT payload (no verification needed client-side: the server checks every request). */
 export function jwtClaims(token: string): { sub?: string; email?: string; exp?: number } {
   try {
@@ -67,9 +70,12 @@ function errorCode(status: number, body: { error_code?: string; code?: string; m
 }
 
 export function createSupabase(cfg: SupabaseConfig) {
-  const base = cfg.url.replace(/\/+$/, "");
+  // Accept the project URL with or without an API path ("…supabase.co/rest/v1/" is a common copy-paste).
+  const base = supabaseBase(cfg.url);
   const f = cfg.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
-  const headers = (token?: string): Record<string, string> => ({ apikey: cfg.anonKey, Authorization: `Bearer ${token ?? cfg.anonKey}`, "Content-Type": "application/json" });
+  // The key goes in `apikey`; Authorization carries only a signed-in learner's token (new "sb_publishable_…" keys
+  // are rejected as a Bearer token, and the legacy anon key doesn't need it there either).
+  const headers = (token?: string): Record<string, string> => ({ apikey: cfg.anonKey, ...(token ? { Authorization: `Bearer ${token}` } : {}), "Content-Type": "application/json" });
 
   async function call<T>(path: string, init: RequestInit & { token?: string }): Promise<T> {
     let res: Response;
