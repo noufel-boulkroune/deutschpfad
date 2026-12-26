@@ -221,11 +221,18 @@ export function initSync(): void {
   }
   // every change → sync a few seconds later (debounced)
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let waiting = false;
   useApp.subscribe((st, prev) => {
     if (applying || !session || st.meta.updatedAt === prev.meta.updatedAt) return;
     clearTimeout(timer);
-    timer = setTimeout(() => void syncNow(), 3000);
+    waiting = true;
+    timer = setTimeout(() => { waiting = false; void syncNow(); }, 2000);
   });
+  // leaving / hiding the tab: don't let the last change wait for the next visit
+  const flush = () => { if (waiting) { clearTimeout(timer); waiting = false; void syncNow(); } };
+  window.addEventListener("pagehide", flush);
+  // while the site is open: pick up what another device saved (every 3 minutes, only when visible)
+  setInterval(() => { if (document.visibilityState === "visible" && session) void syncNow(); }, 3 * 60_000);
   window.addEventListener("online", () => void syncNow());
   // another tab signed in / out or refreshed the session
   window.addEventListener("storage", (e) => {
@@ -234,6 +241,7 @@ export function initSync(): void {
   });
   let lastFocus = 0;
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && Date.now() - lastFocus > 30_000) { lastFocus = Date.now(); void syncNow(); } // another device may have synced meanwhile
+    if (document.visibilityState === "hidden") { flush(); return; }
+    if (Date.now() - lastFocus > 30_000) { lastFocus = Date.now(); void syncNow(); } // another device may have synced meanwhile
   });
 }
