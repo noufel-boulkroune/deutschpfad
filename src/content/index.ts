@@ -7,6 +7,7 @@
  */
 import { cardId, kindOf, type CardKind } from "../domain/cards";
 import { exampleFor } from "../domain/examples";
+import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
 import type { Entry, Lesson, Level, LevelInfo, Pack, Unit, VocabTopic, Vocabulary } from "./types";
 import levelsJson from "./levels/levels.json";
@@ -155,4 +156,22 @@ export function studyPagePath(lessonId: string): string | null {
   const list = ordered.get(p.level) ?? [];
   const slugs = uniqueSlugs(list.map((l) => l.lesson.title));
   return `learn/${levelSlug(p.level)}/${slugs[list.indexOf(p)]}/`;
+}
+
+/** Everything searchable (U2.3, domain/search.ts): words, phrases and grammar of every lesson (incl. Grundlagen + Vorschau), extra-topic words. Built once. */
+let docs: SearchDoc[] | null = null;
+export function searchDocs(level: string = DEFAULT_LEVEL): SearchDoc[] {
+  if (docs) return docs;
+  const out: SearchDoc[] = [];
+  for (const { lesson } of getLessons(level)) {
+    const where = lesson.title;
+    lesson.words.forEach((w, i) => out.push({ id: `${lesson.id}:w${i}`, kind: "word", de: w.de, en: w.en, ar: w.ar, lessonId: lesson.id, where, step: "words" }));
+    lesson.phrases.forEach((p, i) => out.push({ id: `${lesson.id}:p${i}`, kind: "phrase", de: p.de, en: p.en, ar: p.ar, lessonId: lesson.id, where, step: "phrases" }));
+    lesson.grammar.forEach((g, i) => {
+      const cells = g.table ? g.table.rows.slice(1).flatMap((r) => g.table!.germanColumns.map((c) => r[c]).filter(Boolean)) : [];
+      out.push({ id: `${lesson.id}:g${i}`, kind: "grammar", de: cells[0] ?? "", en: g.heading.en, ar: g.heading.ar, more: [g.body.en, g.body.ar, ...cells].join(" "), lessonId: lesson.id, where, step: "grammar" });
+    });
+  }
+  for (const t of getTopics(level)) t.words.forEach((w, i) => out.push({ id: `topic:${t.id}:${i}`, kind: w.de.includes(" ") && /[.?!]$/.test(w.de) ? "phrase" : "word", de: w.de, en: w.en, ar: w.ar, topicId: t.id, where: t.name.en, whereAr: t.name.ar }));
+  return (docs = out);
 }

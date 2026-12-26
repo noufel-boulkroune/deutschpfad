@@ -58,6 +58,8 @@ The owner's 7-phase upgrade (U1 content · U2 AI teacher · U3 exercises · U4 s
 | `tools/privacy/check-staged.cjs` | Privacy gate (`npm run privacy`): no class-video id/key (from `private/`) and no API-key-like strings in tracked or to-be-staged files |
 | `tools/seo/csp.ts` | Content Security Policy for the app build and the study pages |
 | `docs/backend-plan.md`, `docs/hosting.md` | Future accounts (data model, endpoints, auth, privacy) · GitHub Pages / custom domain / robots.txt |
+| `src/domain/explain.ts` + `src/features/explain/Explain.tsx` | "Explain this" (words, phrases, grammar boxes, wrong answers): static explanation + grounded AI (Claude `sample` or own key via `aiComplete` in `src/services/tutor`) with follow-ups, else AskAI links |
+| `src/domain/search.ts` + `searchDocs()` (`src/content`) + `src/features/search/SearchPage.tsx` | Offline search `#/search` (header icon) in DE/EN/AR over words, phrases, grammar, Grundlagen; "Ask the teacher" (AI, grounded in the top results, cites [n]) |
 | `src/domain/aiPrompt.ts` + `src/features/ai/AskAI.tsx` | "Practise with your AI": lesson prompt (≤ 1,400 chars, ≤ 4,000 URL-encoded) + ChatGPT/Claude/Gemini buttons on the Done step |
 | `tools/content/load.ts`, `tools/content/markdown.ts` | Node content loader + Markdown (shared by study pages and the MCP server) |
 | `tools/seo/build-pages.ts` | Study pages `public/learn/…`, robots/llms/llms-full/sitemap (`npm run seo`, runs before dev/build; output git-ignored) |

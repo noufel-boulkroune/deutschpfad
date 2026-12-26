@@ -704,3 +704,12 @@ button.badge.skipped { background: transparent; border: 1.5px dashed var(--muted
 .explain-msg.user { background: transparent; border: 1px solid var(--line); align-self: flex-end; }
 .explain-ask { display: flex; gap: 8px; }
 .explain-ask input { flex: 1; min-width: 0; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+
+/* Search (U2.3) */
+.results { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.results li { display: flex; align-items: center; gap: 8px; }
+.result { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; background: var(--card); color: var(--ink); border-radius: 14px; padding: 10px 12px; text-decoration: none; box-shadow: var(--shadow); }
+.result .rnum { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #eef0f5; color: var(--ink); font-size: .8rem; font-weight: 700; flex: none; }
+.result .rt { display: flex; flex-direction: column; min-width: 0; }
+.result .rt span { color: var(--muted); }
+.askteacher h3 { display: flex; align-items: center; gap: 6px; margin-top: 0; }

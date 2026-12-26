@@ -236,4 +236,8 @@ export const ar: Messages = {
   explain: "اشرح", explainTitle: "اشرح لي", explainOf: (what) => `اشرح: ${what}`, explainExample: "مثال", explainTip: "نصيحة للنطق", explainWhy: "لماذا",
   explainTeacher: "أستاذك يشرح", explainAsk: "اطرح سؤالًا عن ذلك…", explainSend: "أرسل", explainThinking: "يفكّر…", explainStop: "أوقف",
   explainError: "تعذّر على الذكاء الاصطناعي الإجابة الآن. حاول لاحقًا.", explainNoAi: "تريد المزيد؟ اسأل ذكاءك الاصطناعي (يُنسخ السؤال ويُفتح في نافذة جديدة):",
+  // البحث (U2.3)
+  searchTitle: "البحث", searchHint: "ابحث عن الكلمات والجمل والقواعد بالألمانية أو الإنجليزية أو العربية. اضغط على نتيجة لتفتح درسها.",
+  searchPlaceholder: "مثلًا Wasser أو water أو ماء", searchNone: "لم نجد شيئًا. جرّب كلمة أو كتابة أخرى.", searchCount: (n) => (n === 1 ? "نتيجة واحدة" : n === 2 ? "نتيجتان" : n <= 10 ? `${n} نتائج` : `${n} نتيجة`),
+  kindWord: "كلمة", kindPhrase: "جملة", kindGrammar: "قاعدة", askTeacher: "اسأل الأستاذ", askTeacherSub: "إجابة قصيرة مبنية على النتائج أعلاه.",
 };

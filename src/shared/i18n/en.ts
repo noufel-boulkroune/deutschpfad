@@ -245,5 +245,9 @@ export const en = {
   explain: "Explain", explainTitle: "Explain this", explainOf: (what: string) => `Explain: ${what}`, explainExample: "Example", explainTip: "Sound tip", explainWhy: "Why",
   explainTeacher: "Your teacher explains", explainAsk: "Ask a question about it…", explainSend: "Send", explainThinking: "Thinking…", explainStop: "Stop",
   explainError: "The AI couldn't answer right now. Try again later.", explainNoAi: "Want more? Ask your own AI (the question is copied and opened in a new tab):",
+  // Search (U2.3)
+  searchTitle: "Search", searchHint: "Find words, sentences and grammar in German, English or Arabic. Tap a result to open its lesson.",
+  searchPlaceholder: "e.g. Wasser, water, ماء", searchNone: "Nothing found. Try another word or spelling.", searchCount: (n: number) => (n === 1 ? "1 result" : `${n} results`),
+  kindWord: "Word", kindPhrase: "Sentence", kindGrammar: "Grammar", askTeacher: "Ask the teacher", askTeacherSub: "A short answer based on the results above.",
 };
 export type Messages = typeof en;
