@@ -79,7 +79,7 @@ test("new learner: onboarding 'start at Stunde 3' → Continue opens the first S
   await page.locator(".langpick .amount").nth(lang === "ar" ? 1 : 0).click();
   await page.locator(".dialog .btn.big").click();
   // Where do you want to start? → Stunde 3
-  await expect(page.locator(".startlist .amount")).toHaveCount(11);
+  await expect(page.locator(".startlist .amount")).toHaveCount(12);
   await page.locator(".startlist .amount").nth(3).click();
   await expect(page.locator(".startlist .amount").nth(3)).toHaveAttribute("aria-checked", "true");
   await page.screenshot({ path: `test-results/shots/${info.project.name}-start.png` });

@@ -198,6 +198,20 @@
           "label": "Revision"
         }
       ]
+    },
+    {
+      "id": "x1",
+      "number": null,
+      "name": {
+        "en": "Extra A1.1 — Vorschau (ahead of class)",
+        "ar": "إضافي A1.1 — Vorschau (قبل الحصة)"
+      },
+      "lessons": [
+        {
+          "id": "a11-21",
+          "label": "Vorschau 1"
+        }
+      ]
     }
   ]
 }
