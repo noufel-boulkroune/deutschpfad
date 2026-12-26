@@ -239,6 +239,6 @@ export const en = {
   quickPassTitle: "You know it!", quickPassText: (score: number) => `${score} % — marked as done.`,
   quickFailTitle: "Better study it first", quickFailText: (score: number) => `${score} %. We suggest studying it, but you can still skip it.`, skipAnyway: "Skip anyway",
   resetSkipped: "Reset skipped lessons", resetSkippedHint: "Skipped lessons go back to not started. Nothing else changes.", resetSkippedDone: "Skipped lessons reset", noneSkipped: "No skipped lessons.",
-  obStartTitle: "Where do you want to start?", obStartHint: "Already know some of it? Pick a later Stunde: everything before it is marked as skipped. You can undo this in Settings.", obFromStart: "From the beginning",
+  close: "Close", obStartTitle: "Where do you want to start?", obStartHint: "Already know some of it? Pick a later Stunde: everything before it is marked as skipped. You can undo this in Settings.", obFromStart: "From the beginning",
 };
 export type Messages = typeof en;

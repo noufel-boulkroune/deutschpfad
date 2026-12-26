@@ -230,5 +230,5 @@ export const ar: Messages = {
   quickPassTitle: "أنت تعرفه!", quickPassText: (score) => `‎${score} %‎ — سُجّل منتهيًا.`,
   quickFailTitle: "الأفضل أن تدرسه أولًا", quickFailText: (score) => `‎${score} %‎. ننصحك بدراسته، لكن يمكنك تخطيه رغم ذلك.`, skipAnyway: "تخطَّ رغم ذلك",
   resetSkipped: "أعِد الدروس المتخطّاة", resetSkippedHint: "تعود الدروس المتخطّاة إلى «لم تبدأ». لا يتغير شيء آخر.", resetSkippedDone: "أُعيدت الدروس المتخطّاة", noneSkipped: "لا توجد دروس متخطّاة.",
-  obStartTitle: "من أين تريد أن تبدأ؟", obStartHint: "تعرف جزءًا منها؟ اختر حصة لاحقة: كل ما قبلها يُسجَّل متخطّى. يمكنك التراجع في الإعدادات.", obFromStart: "من البداية",
+  close: "إغلاق", obStartTitle: "من أين تريد أن تبدأ؟", obStartHint: "تعرف جزءًا منها؟ اختر حصة لاحقة: كل ما قبلها يُسجَّل متخطّى. يمكنك التراجع في الإعدادات.", obFromStart: "من البداية",
 };

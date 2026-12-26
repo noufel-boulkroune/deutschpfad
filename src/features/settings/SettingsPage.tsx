@@ -3,6 +3,7 @@ import { audio, tts } from "../../services/audio";
 import { useAssess } from "../../services/speech/assess";
 import { useApp } from "../../store";
 import { dayKey } from "../../domain/journey";
+import { lessonStatus } from "../../domain/lessonStatus";
 import { Link } from "react-router";
 import { NEW_WORDS_OPTIONS } from "../../domain/plan";
 import { newWordsInfo } from "../../store/selectors";
@@ -21,6 +22,8 @@ export function SettingsPage() {
   const exportData = useApp((s) => s.exportData);
   const importData = useApp((s) => s.importData);
   const resetProgress = useApp((s) => s.resetProgress);
+  const resetSkipped = useApp((s) => s.resetSkipped);
+  const skipped = useApp((s) => Object.values(s.lessons).filter((l) => lessonStatus(l) === "skipped").length);
   const [voices, setVoices] = useState(() => tts.voices());
   const [armed, setArmed] = useState(false);
   const armTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -80,6 +83,11 @@ export function SettingsPage() {
         <li><Link to="/settings/ai"><Icon name="chat" /><span><b>{t.aiSetupTitle}</b><small>{t.aiSetupMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
         <li><Link to="/about"><Icon name="info" /><span><b>{t.aboutTitle}</b><small>{t.aboutMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
       </ul>
+      <section className="card">
+        <h3>{t.resetSkipped}</h3>
+        <p className="muted small">{skipped > 0 ? `${t.resetSkippedHint} (${t.skippedCount(skipped)})` : t.noneSkipped}</p>
+        {skipped > 0 && <button type="button" className="btn ghost small" onClick={() => { resetSkipped(); toast(t.resetSkippedDone); }}>{t.resetSkipped}</button>}
+      </section>
       <section className="card">
         <h3>{t.data}</h3>
         <p className="muted small">{t.dataSub}</p>

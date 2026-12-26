@@ -9,7 +9,9 @@ import { getLesson, getUnit } from "../../content";
 import { buildUnitQueue } from "../../domain/unitPractice";
 import { audio } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
+import { lessonStatus } from "../../domain/lessonStatus";
 import { useApp } from "../../store";
+import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
 import { useL, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
@@ -78,17 +80,19 @@ function ClassSession({ unitId }: { unitId: string }) {
       <PageIntro title={title} hint={t.unitHint} />
       <ClassVideo unitId={unitId} title={title} />
       {notes > 0 && <p><Link className="chip" to={`/class/${unitId}`}><Icon name="doc" /> {t.notes}</Link></p>}
+      <div className="row"><SkipUnitButton unitId={unitId} /></div>
       <ol className="lessons">
         {unit.lessons.map(({ id, label }) => {
           const p = getLesson(id);
           if (!p) return null;
-          const done = lessons[id]?.done;
+          const state = lessonStatus(lessons[id]);
           return (
-            <li key={id}>
-              <Link className={`lesson ${done ? "done" : "todo"}`} to={`/lesson/${id}`}>
-                <span className="num">{done ? <Icon name="check" /> : p.index}</span>
+            <li key={id} className={state === "skipped" ? "lrow" : undefined}>
+              <Link className={`lesson ${state}`} to={`/lesson/${id}`}>
+                <span className="num">{state === "done" ? <Icon name="check" /> : state === "skipped" ? <Icon name="arrow" className="flip" /> : p.index}</span>
                 <span className="lt"><small className="lek">{label}</small><b lang="de" dir="ltr">{p.lesson.title}</b><small>{L(p.lesson.subtitle)}</small></span>
               </Link>
+              {state === "skipped" && <SkippedBadge lessonId={id} />}
             </li>
           );
         })}

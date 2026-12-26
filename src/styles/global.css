@@ -675,3 +675,15 @@ video.player { display: block; height: auto; }
 .barrow > .btn.big.grow { flex: 1 1 60%; }
 .form label.toggle { display: flex; font-weight: 400; }
 .styles .amount .pname { font-size: 1rem; }
+
+/* "I already know this": skipped lessons look different from lessons really done */
+.lrow { display: flex; align-items: center; gap: 8px; }
+.lrow > .lesson { flex: 1; min-width: 0; }
+.lesson.skipped .num { background: transparent; border: 1.5px dashed var(--muted); color: var(--muted); }
+.lesson.skipped b { color: var(--muted); }
+button.badge.skipped { background: transparent; border: 1.5px dashed var(--muted); color: var(--muted); cursor: pointer; min-height: 32px; }
+.unit-head .skipbtn { margin-inline-start: auto; }
+.skipnote { display: inline; color: var(--muted); }
+.offer { display: flex; flex-direction: column; gap: 8px; }
+.offer .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.startlist { display: flex; flex-direction: column; gap: 6px; max-height: 44vh; overflow: auto; padding: 2px; }

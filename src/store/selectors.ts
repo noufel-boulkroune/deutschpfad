@@ -13,13 +13,13 @@ import { emptyDay, type DayLog, type PersistedData } from "./types";
 type S = Pick<PersistedData, "lessons" | "cards" | "days" | "settings" | "mistakes"> & Partial<Pick<PersistedData, "units" | "packs" | "plan">>;
 
 /** Done or skipped ("I already know this"): every count, the path and "next lesson" treat both as finished. */
-export const isLessonFinished = (s: S, id: string) => isFinished(s.lessons[id]);
+export const isLessonFinished = (s: Pick<S, "lessons">, id: string) => isFinished(s.lessons[id]);
 const lessonOrder = () => getLessons().map((l) => l.lesson.id);
 /** Finished (done + skipped), skipped and total lessons: the ONE count shown on Home and Course. */
-export const lessonProgress = (s: S) => lessonCounts(lessonOrder(), s.lessons);
+export const lessonProgress = (s: Pick<S, "lessons">) => lessonCounts(lessonOrder(), s.lessons);
 export const nextLesson = (s: S): PlacedLesson | null => getLessons().find((l) => !isLessonFinished(s, l.lesson.id)) ?? null;
 /** Untouched lessons before this one (offered once as "known" when the learner opens a later lesson). */
-export const skippableBefore = (s: S, id: string) => untouchedBefore(lessonOrder(), s.lessons, id);
+export const skippableBefore = (s: Pick<S, "lessons">, id: string) => untouchedBefore(lessonOrder(), s.lessons, id);
 
 /** A saved card whose word still exists in the content (content edits or old imports can orphan cards). */
 export const isLiveCard = (id: string) => !!findEntry(cardText(id));
