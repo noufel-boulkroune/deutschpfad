@@ -1,0 +1,520 @@
+{
+  "id": "a11-22",
+  "title": "Tage, Monate, Datum",
+  "subtitle": {
+    "en": "Days, months and dates",
+    "ar": "الأيام والأشهر والتاريخ"
+  },
+  "goal": {
+    "en": "I can say the day, the date and when something happens.",
+    "ar": "أستطيع أن أقول اليوم والتاريخ ومتى يحدث شيء ما."
+  },
+  "words": [
+    {
+      "de": "der Montag",
+      "en": "Monday",
+      "ar": "الاثنين"
+    },
+    {
+      "de": "der Dienstag",
+      "en": "Tuesday",
+      "ar": "الثلاثاء"
+    },
+    {
+      "de": "der Mittwoch",
+      "en": "Wednesday",
+      "ar": "الأربعاء"
+    },
+    {
+      "de": "der Donnerstag",
+      "en": "Thursday",
+      "ar": "الخميس"
+    },
+    {
+      "de": "der Freitag",
+      "en": "Friday",
+      "ar": "الجمعة"
+    },
+    {
+      "de": "der Samstag",
+      "en": "Saturday",
+      "ar": "السبت"
+    },
+    {
+      "de": "der Sonntag",
+      "en": "Sunday",
+      "ar": "الأحد"
+    },
+    {
+      "de": "die Woche",
+      "en": "week",
+      "ar": "الأسبوع"
+    },
+    {
+      "de": "das Wochenende",
+      "en": "weekend",
+      "ar": "عطلة نهاية الأسبوع"
+    },
+    {
+      "de": "der Monat",
+      "en": "month",
+      "ar": "الشهر"
+    },
+    {
+      "de": "das Datum",
+      "en": "date",
+      "ar": "التاريخ"
+    },
+    {
+      "de": "der Geburtstag",
+      "en": "birthday",
+      "ar": "عيد الميلاد",
+      "visual": {
+        "kind": "emoji",
+        "value": "🎂"
+      }
+    },
+    {
+      "de": "heute",
+      "en": "today",
+      "ar": "اليوم"
+    },
+    {
+      "de": "morgen",
+      "en": "tomorrow",
+      "ar": "غدًا"
+    },
+    {
+      "de": "der Frühling",
+      "en": "spring",
+      "ar": "الربيع",
+      "visual": {
+        "kind": "emoji",
+        "value": "🌸"
+      }
+    },
+    {
+      "de": "der Sommer",
+      "en": "summer",
+      "ar": "الصيف",
+      "visual": {
+        "kind": "emoji",
+        "value": "☀️"
+      }
+    },
+    {
+      "de": "der Herbst",
+      "en": "autumn",
+      "ar": "الخريف",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍂"
+      }
+    },
+    {
+      "de": "der Winter",
+      "en": "winter",
+      "ar": "الشتاء",
+      "visual": {
+        "kind": "emoji",
+        "value": "❄️"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Welcher Tag ist heute?",
+      "en": "What day is it today?",
+      "ar": "أيّ يوم هو اليوم؟"
+    },
+    {
+      "de": "Heute ist Montag.",
+      "en": "Today is Monday.",
+      "ar": "اليوم هو الاثنين."
+    },
+    {
+      "de": "Heute ist der dritte Juni.",
+      "en": "Today is the third of June.",
+      "ar": "اليوم هو الثالث من يونيو."
+    },
+    {
+      "de": "Mein Geburtstag ist am zehnten März.",
+      "en": "My birthday is on the tenth of March.",
+      "ar": "عيد ميلادي في العاشر من مارس."
+    },
+    {
+      "de": "Ich arbeite von Montag bis Freitag.",
+      "en": "I work from Monday to Friday.",
+      "ar": "أعمل من الاثنين إلى الجمعة."
+    },
+    {
+      "de": "Der Kurs ist am Dienstag um achtzehn Uhr.",
+      "en": "The course is on Tuesday at 18:00 (6 p.m.).",
+      "ar": "الدورة يوم الثلاثاء في الساعة السادسة مساءً."
+    },
+    {
+      "de": "Am Wochenende habe ich Zeit.",
+      "en": "At the weekend I have time.",
+      "ar": "في عطلة نهاية الأسبوع لديّ وقت."
+    },
+    {
+      "de": "Im Sommer ist es in Algerien heiß.",
+      "en": "In summer it is hot in Algeria.",
+      "ar": "في الصيف يكون الجوّ حارًّا في الجزائر."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Months and seasons",
+        "ar": "الأشهر والفصول"
+      },
+      "body": {
+        "en": "All days, months and seasons are der-words: der Montag, der Mai, der Sommer. The German months look like the English and French ones — many Algerians already know them.",
+        "ar": "كل الأيام والأشهر والفصول تأخذ der: ‏der Montag، der Mai، der Sommer. أسماء الأشهر بالألمانية تشبه الفرنسية والإنجليزية — كثير من الجزائريين يعرفونها مسبقًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "Jahreszeit",
+            "Monate"
+          ],
+          [
+            "der Winter",
+            "Dezember, Januar, Februar"
+          ],
+          [
+            "der Frühling",
+            "März, April, Mai"
+          ],
+          [
+            "der Sommer",
+            "Juni, Juli, August"
+          ],
+          [
+            "der Herbst",
+            "September, Oktober, November"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "The date: der erste, am ersten",
+        "ar": "التاريخ: der erste و am ersten"
+      },
+      "body": {
+        "en": "For the date German uses order words (first, second, third …). Up to 19 add -te: zweite, vierte. From 20 add -ste: zwanzigste. Learn four special ones: erste, dritte, siebte, achte. „Heute ist der erste Mai.“ — but with am the ending is -en: „am ersten Mai“ (on 1 May).",
+        "ar": "في التاريخ نستعمل الأعداد الترتيبية (الأول، الثاني، الثالث …). حتى 19 نضيف ‎-te‎: ‏zweite، vierte. ومن 20 نضيف ‎-ste‎: ‏zwanzigste. احفظ أربع كلمات خاصة: ‏erste، dritte، siebte، achte. ‏„Heute ist der erste Mai.“ — لكن مع am تصبح النهاية ‎-en‎: ‏„am ersten Mai“ (في الأول من مايو)."
+      },
+      "table": {
+        "rows": [
+          [
+            "📅",
+            "Heute ist …",
+            "am …"
+          ],
+          [
+            "1.",
+            "der erste Mai",
+            "am ersten Mai"
+          ],
+          [
+            "2.",
+            "der zweite Mai",
+            "am zweiten Mai"
+          ],
+          [
+            "3.",
+            "der dritte Juni",
+            "am dritten Juni"
+          ],
+          [
+            "7.",
+            "der siebte Juli",
+            "am siebten Juli"
+          ],
+          [
+            "10.",
+            "der zehnte März",
+            "am zehnten März"
+          ],
+          [
+            "20.",
+            "der zwanzigste April",
+            "am zwanzigsten April"
+          ]
+        ],
+        "germanColumns": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "am, um, im — when?",
+        "ar": "‏am و um و im — متى؟"
+      },
+      "body": {
+        "en": "am + day, date or part of the day (Tag, Datum, Tageszeit). um + clock time (Uhrzeit). im + month or season (Monat, Jahreszeit). One exception: in der Nacht (at night). From … to …: von … bis …",
+        "ar": "‏am + يوم أو تاريخ أو وقت من اليوم (Tag، Datum، Tageszeit). ‏um + ساعة (Uhrzeit). ‏im + شهر أو فصل (Monat، Jahreszeit). استثناء واحد: ‏in der Nacht (في الليل). من … إلى …: ‏von … bis …"
+      },
+      "table": {
+        "rows": [
+          [
+            "Wann?",
+            "wofür?",
+            "Beispiel"
+          ],
+          [
+            "am",
+            "Tag, Datum, Tageszeit",
+            "am Montag, am ersten Mai, am Abend"
+          ],
+          [
+            "um",
+            "Uhrzeit",
+            "um acht Uhr, um halb neun"
+          ],
+          [
+            "im",
+            "Monat, Jahreszeit",
+            "im Mai, im Sommer"
+          ],
+          [
+            "in der",
+            "Nacht",
+            "in der Nacht"
+          ],
+          [
+            "von … bis",
+            "Anfang und Ende",
+            "von Montag bis Freitag, von neun bis siebzehn Uhr"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Heute ist Mittwoch.",
+      "options": [
+        {
+          "en": "Today is Wednesday.",
+          "ar": "اليوم هو الأربعاء."
+        },
+        {
+          "en": "Today is Monday.",
+          "ar": "اليوم هو الاثنين."
+        },
+        {
+          "en": "Today is Thursday.",
+          "ar": "اليوم هو الخميس."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Mittwoch = Wednesday (literally „mid-week“).",
+        "ar": "‏Mittwoch = الأربعاء (حرفيًا «منتصف الأسبوع»)."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "am dritten Juni",
+      "options": [
+        {
+          "en": "on 3 June",
+          "ar": "في 3 يونيو"
+        },
+        {
+          "en": "on 13 June",
+          "ar": "في 13 يونيو"
+        },
+        {
+          "en": "on 3 July",
+          "ar": "في 3 يوليو"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "dritten = third, Juni = June.",
+        "ar": "‏dritten = الثالث، و Juni = يونيو."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Montag",
+          "en": "Monday",
+          "ar": "الاثنين"
+        },
+        {
+          "de": "der Dienstag",
+          "en": "Tuesday",
+          "ar": "الثلاثاء"
+        },
+        {
+          "de": "der Mittwoch",
+          "en": "Wednesday",
+          "ar": "الأربعاء"
+        },
+        {
+          "de": "der Donnerstag",
+          "en": "Thursday",
+          "ar": "الخميس"
+        },
+        {
+          "de": "der Freitag",
+          "en": "Friday",
+          "ar": "الجمعة"
+        }
+      ],
+      "explain": {
+        "en": "The working days, from Monday to Friday.",
+        "ar": "أيام العمل من الاثنين إلى الجمعة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Der Kurs beginnt ___ neun Uhr.",
+      "options": [
+        "am",
+        "um",
+        "im"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Clock time → um.",
+        "ar": "الساعة ← um."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Mein Geburtstag ist ___ Juli.",
+      "options": [
+        "am",
+        "um",
+        "im"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Month → im.",
+        "ar": "الشهر ← im."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich lerne ___ Abend Deutsch.",
+      "options": [
+        "am",
+        "um",
+        "im"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Part of the day → am: am Abend.",
+        "ar": "وقت من اليوم ← am: ‏am Abend."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Nacht ist es kalt.",
+      "options": [
+        "Am",
+        "In der",
+        "Im"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The exception: in der Nacht.",
+        "ar": "الاستثناء: ‏in der Nacht."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which day comes after Freitag?",
+        "ar": "ما اليوم الذي يأتي بعد Freitag؟"
+      },
+      "options": [
+        "Samstag",
+        "Sonntag",
+        "Donnerstag"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Freitag (Friday) → Samstag (Saturday).",
+        "ar": "‏Freitag (الجمعة) ← Samstag (السبت)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich arbeite ___ Montag bis Freitag.",
+      "accept": [
+        "von"
+      ],
+      "explain": {
+        "en": "From … to … = von … bis …",
+        "ar": "من … إلى … = von … bis …"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Heute ist der ___ Mai. (1st)",
+        "ar": "‏Heute ist der ___ Mai. (الأول)"
+      },
+      "accept": [
+        "erste"
+      ],
+      "explain": {
+        "en": "1st = erste. After der: der erste Mai.",
+        "ar": "الأول = erste. بعد der: ‏der erste Mai."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Mein",
+        "Geburtstag",
+        "ist",
+        "am",
+        "zehnten",
+        "März",
+        "."
+      ],
+      "translation": {
+        "en": "My birthday is on the tenth of March.",
+        "ar": "عيد ميلادي في العاشر من مارس."
+      },
+      "explain": {
+        "en": "Date with am → the ending -en: am zehnten März.",
+        "ar": "التاريخ مع am ← النهاية ‎-en‎: ‏am zehnten März."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich arbeite von Montag bis Freitag.",
+      "explain": {
+        "en": "von … bis … = from … to …",
+        "ar": "‏von … bis … = من … إلى …"
+      },
+      "translation": {
+        "en": "I work from Monday to Friday.",
+        "ar": "أعمل من الاثنين إلى الجمعة."
+      }
+    }
+  ]
+}
