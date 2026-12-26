@@ -87,7 +87,7 @@
     {
       "de": "die Tür",
       "en": "door",
-      "ar": "باب",
+      "ar": "الباب",
       "visual": {
         "kind": "emoji",
         "value": "🚪"
@@ -152,8 +152,8 @@
         "ar": "‏du: خذ صيغة du واحذف -st وكلمة du"
       },
       "body": {
-        "en": "du kommst → Komm! The verb comes first. Verbs with e → i keep the i: du nimmst → Nimm! du sprichst → Sprich! But verbs with a → ä lose the umlaut: du fährst → Fahr!",
-        "ar": "‏du kommst ← Komm! الفعل يأتي أولًا. الأفعال التي يتغيّر فيها e إلى i تحتفظ بـ i: ‏du nimmst ← Nimm! ‏du sprichst ← Sprich! لكن الأفعال التي يتغيّر فيها a إلى ä تفقد النقطتين: ‏du fährst ← Fahr!"
+        "en": "du kommst → Komm! (If the stem ends in s, drop only the -t: du liest → Lies!) The verb comes first. Verbs with e → i keep the i: du nimmst → Nimm! du sprichst → Sprich! But verbs with a → ä lose the umlaut: du fährst → Fahr!",
+        "ar": "‏du kommst ← Komm! الفعل يأتي أولًا. الأفعال التي يتغيّر فيها e إلى i تحتفظ بـ i: ‏du nimmst ← Nimm! ‏du sprichst ← Sprich! لكن الأفعال التي يتغيّر فيها a إلى ä تفقد النقطتين: ‏du fährst ← Fahr! (إذا انتهى الجذع بـ s نحذف ‎-t‎ فقط: ‏du liest ← Lies!)"
       },
       "table": {
         "rows": [
@@ -459,15 +459,14 @@
       "type": "order",
       "words": [
         "Mach",
-        "bitte",
         "das",
         "Fenster",
         "auf",
         "!"
       ],
       "translation": {
-        "en": "Please open the window!",
-        "ar": "افتح النافذة من فضلك!"
+        "en": "Open the window!",
+        "ar": "افتح النافذة!"
       },
       "explain": {
         "en": "Verb first, auf at the end.",

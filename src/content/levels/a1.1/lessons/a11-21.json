@@ -173,8 +173,8 @@
         "ar": "الوقت الرسمي: الساعة + Uhr + الدقائق"
       },
       "body": {
-        "en": "On the radio, at the station, at work and in class you hear the official time. Count the hours from 0 to 24, say Uhr, then the minutes: 8:30 = acht Uhr dreißig, 14:15 = vierzehn Uhr fünfzehn. Easy: just read the numbers.",
-        "ar": "في الإذاعة والمحطة والعمل والدروس تسمع الوقت الرسمي. نعدّ الساعات من 0 إلى 24، ثم نقول Uhr، ثم الدقائق: ‏8:30 = acht Uhr dreißig، و 14:15 = vierzehn Uhr fünfzehn. الأمر سهل: اقرأ الأرقام فقط."
+        "en": "On the radio, at the station, at work and in class you hear the official time. Count the hours from 0 to 23, say Uhr, then the minutes: 8:30 = acht Uhr dreißig, 14:15 = vierzehn Uhr fünfzehn. Easy: just read the numbers.",
+        "ar": "في الإذاعة والمحطة والعمل والدروس تسمع الوقت الرسمي. نعدّ الساعات من 0 إلى 23، ثم نقول Uhr، ثم الدقائق: ‏8:30 = acht Uhr dreißig، و 14:15 = vierzehn Uhr fünfzehn. الأمر سهل: اقرأ الأرقام فقط."
       },
       "table": {
         "rows": [
@@ -560,7 +560,7 @@
       "text": "Es ist halb acht.",
       "explain": {
         "en": "halb acht = 7:30. Say „halp“: the b at the end sounds like p.",
-        "ar": "‏halb acht = 7:30. قل «هالپ»: حرف b في آخر الكلمة يُنطق p."
+        "ar": "‏halb acht = 7:30. قل «هالب» مع نطق b في آخر الكلمة مثل p."
       },
       "translation": {
         "en": "It is half past seven (7:30).",

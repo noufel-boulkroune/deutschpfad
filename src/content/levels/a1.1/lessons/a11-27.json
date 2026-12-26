@@ -118,7 +118,7 @@
     {
       "de": "die Flasche",
       "en": "bottle",
-      "ar": "القارورة"
+      "ar": "الزجاجة"
     },
     {
       "de": "die Packung",
@@ -140,7 +140,7 @@
     {
       "de": "Ich hätte gern ein Kilo Tomaten.",
       "en": "I'd like a kilo of tomatoes.",
-      "ar": "أريد كيلو طماطم من فضلك."
+      "ar": "أودّ كيلو طماطم."
     },
     {
       "de": "Eine Flasche Milch, bitte.",
@@ -485,14 +485,14 @@
       "type": "fill",
       "prompt": {
         "en": "Eine ___ Milch, bitte. (bottle)",
-        "ar": "‏Eine ___ Milch, bitte. (قارورة)"
+        "ar": "‏Eine ___ Milch, bitte. (زجاجة)"
       },
       "accept": [
         "Flasche"
       ],
       "explain": {
         "en": "die Flasche = bottle → eine Flasche Milch.",
-        "ar": "‏die Flasche = القارورة ← eine Flasche Milch."
+        "ar": "‏die Flasche = الزجاجة ← eine Flasche Milch."
       }
     },
     {
@@ -508,7 +508,7 @@
       ],
       "translation": {
         "en": "I'd like a kilo of tomatoes.",
-        "ar": "أريد كيلو طماطم من فضلك."
+        "ar": "أودّ كيلو طماطم."
       },
       "explain": {
         "en": "Quantity first, then the food: ein Kilo Tomaten.",

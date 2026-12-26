@@ -148,8 +148,8 @@
         "ar": "أربع كلمات تربط الجمل — ترتيب الكلمات لا يتغيّر"
       },
       "body": {
-        "en": "und = and, aber = but, oder = or, denn = because. They stand at position 0. After them comes a normal sentence: the subject, then the verb in position 2.",
-        "ar": "‏und = و، ‏aber = لكن، ‏oder = أو، ‏denn = لأنّ. تقف هذه الكلمات في المكان 0. بعدها تأتي جملة عادية: الفاعل ثم الفعل في المكان الثاني."
+        "en": "und = and, aber = but, oder = or, denn = because. They stand at position 0. After them comes a normal sentence with the verb in position 2.",
+        "ar": "‏und = و، ‏aber = لكن، ‏oder = أو، ‏denn = لأنّ. تقف هذه الكلمات في المكان 0. بعدها تأتي جملة عادية والفعل في المكان الثاني."
       },
       "table": {
         "rows": [
@@ -380,7 +380,10 @@
     },
     {
       "type": "fill",
-      "prompt": "Ich mag Tee, ___ ich trinke keinen Kaffee.",
+      "prompt": {
+        "en": "Ich mag Tee, ___ ich trinke keinen Kaffee. (but)",
+        "ar": "‏Ich mag Tee, ___ ich trinke keinen Kaffee. (لكن)"
+      },
       "accept": [
         "aber"
       ],
@@ -428,20 +431,23 @@
     {
       "type": "order",
       "words": [
-        "Kommst",
-        "du",
-        "heute",
-        "oder",
-        "morgen",
-        "?"
+        "Ich",
+        "komme",
+        "nicht",
+        ",",
+        "denn",
+        "ich",
+        "bin",
+        "krank",
+        "."
       ],
       "translation": {
-        "en": "Are you coming today or tomorrow?",
-        "ar": "هل تأتي اليوم أم غدًا؟"
+        "en": "I'm not coming because I'm ill.",
+        "ar": "لن آتي لأنّني مريض."
       },
       "explain": {
-        "en": "Yes/no question: the verb first; oder joins heute and morgen.",
-        "ar": "سؤال نعم/لا: الفعل أولًا؛ و oder تربط heute و morgen."
+        "en": "Comma before denn; after it a normal sentence: ich (1), bin (2).",
+        "ar": "فاصلة قبل denn؛ بعدها جملة عادية: ‏ich (1)، bin (2)."
       }
     },
     {
