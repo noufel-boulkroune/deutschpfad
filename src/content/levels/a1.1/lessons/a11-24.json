@@ -1,0 +1,553 @@
+{
+  "id": "a11-24",
+  "title": "Ich kann, ich muss",
+  "subtitle": {
+    "en": "Modal verbs: can, must, want, would like",
+    "ar": "الأفعال المساعدة: يستطيع، يجب، يريد، يودّ"
+  },
+  "goal": {
+    "en": "I can say what I can, must, want and would like to do.",
+    "ar": "أستطيع أن أقول ما أستطيع وما يجب وما أريد وما أودّ أن أفعله."
+  },
+  "words": [
+    {
+      "de": "können",
+      "en": "can / to be able to",
+      "ar": "يستطيع"
+    },
+    {
+      "de": "müssen",
+      "en": "must / to have to",
+      "ar": "يجب عليه"
+    },
+    {
+      "de": "wollen",
+      "en": "to want",
+      "ar": "يريد"
+    },
+    {
+      "de": "möchten",
+      "en": "would like",
+      "ar": "يرغب في"
+    },
+    {
+      "de": "schwimmen",
+      "en": "to swim",
+      "ar": "يسبح",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏊"
+      }
+    },
+    {
+      "de": "kochen",
+      "en": "to cook",
+      "ar": "يطبخ",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍳"
+      }
+    },
+    {
+      "de": "tanzen",
+      "en": "to dance",
+      "ar": "يرقص",
+      "visual": {
+        "kind": "emoji",
+        "value": "💃"
+      }
+    },
+    {
+      "de": "singen",
+      "en": "to sing",
+      "ar": "يغنّي",
+      "visual": {
+        "kind": "emoji",
+        "value": "🎤"
+      }
+    },
+    {
+      "de": "Auto fahren",
+      "en": "to drive a car",
+      "ar": "يقود السيارة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚗"
+      }
+    },
+    {
+      "de": "Gitarre spielen",
+      "en": "to play the guitar",
+      "ar": "يعزف على الغيتار",
+      "visual": {
+        "kind": "emoji",
+        "value": "🎸"
+      }
+    },
+    {
+      "de": "ins Kino gehen",
+      "en": "to go to the cinema",
+      "ar": "يذهب إلى السينما",
+      "visual": {
+        "kind": "emoji",
+        "value": "🎬"
+      }
+    },
+    {
+      "de": "Hausaufgaben machen",
+      "en": "to do homework",
+      "ar": "يحلّ الواجبات المنزلية",
+      "visual": {
+        "kind": "emoji",
+        "value": "📝"
+      }
+    },
+    {
+      "de": "helfen",
+      "en": "to help",
+      "ar": "يساعد"
+    },
+    {
+      "de": "warten",
+      "en": "to wait",
+      "ar": "ينتظر"
+    },
+    {
+      "de": "heute",
+      "en": "today",
+      "ar": "اليوم"
+    },
+    {
+      "de": "leider",
+      "en": "unfortunately",
+      "ar": "للأسف"
+    },
+    {
+      "de": "natürlich",
+      "en": "of course",
+      "ar": "طبعًا"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich kann gut schwimmen.",
+      "en": "I can swim well.",
+      "ar": "أستطيع السباحة جيدًا."
+    },
+    {
+      "de": "Ich muss heute arbeiten.",
+      "en": "I have to work today.",
+      "ar": "يجب عليّ أن أعمل اليوم."
+    },
+    {
+      "de": "Willst du ins Kino gehen?",
+      "en": "Do you want to go to the cinema?",
+      "ar": "هل تريد أن تذهب إلى السينما؟"
+    },
+    {
+      "de": "Ich möchte Deutsch lernen.",
+      "en": "I would like to learn German.",
+      "ar": "أودّ أن أتعلّم الألمانية."
+    },
+    {
+      "de": "Kannst du mir helfen?",
+      "en": "Can you help me?",
+      "ar": "هل يمكنك أن تساعدني؟"
+    },
+    {
+      "de": "Ich kann leider nicht kommen.",
+      "en": "Unfortunately I can't come.",
+      "ar": "للأسف لا أستطيع أن آتي."
+    },
+    {
+      "de": "Wir müssen um acht Uhr aufstehen.",
+      "en": "We have to get up at 8 o'clock.",
+      "ar": "يجب علينا أن ننهض في الساعة الثامنة."
+    },
+    {
+      "de": "Möchtest du einen Tee trinken?",
+      "en": "Would you like to drink a tea?",
+      "ar": "هل تودّ أن تشرب شايًا؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "können, müssen, wollen",
+        "ar": "‏können و müssen و wollen"
+      },
+      "body": {
+        "en": "ich and er/sie/es have the same form and NO ending: ich kann, er kann (not „er kannt“). With ich, du and er/sie/es the vowel changes (können → kann). wir, sie and Sie look like the infinitive.",
+        "ar": "‏ich و er/sie/es لهما نفس الصيغة وبدون نهاية: ‏ich kann، er kann (وليس «er kannt»). مع ich و du و er/sie/es يتغيّر حرف العلة (können ← kann). أما wir و sie و Sie فهي مثل المصدر."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "können",
+            "müssen",
+            "wollen"
+          ],
+          [
+            "ich",
+            "kann",
+            "muss",
+            "will"
+          ],
+          [
+            "du",
+            "kannst",
+            "musst",
+            "willst"
+          ],
+          [
+            "er / sie / es",
+            "kann",
+            "muss",
+            "will"
+          ],
+          [
+            "wir",
+            "können",
+            "müssen",
+            "wollen"
+          ],
+          [
+            "ihr",
+            "könnt",
+            "müsst",
+            "wollt"
+          ],
+          [
+            "sie / Sie",
+            "können",
+            "müssen",
+            "wollen"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "möchten = the polite „would like“",
+        "ar": "‏möchten = «أودّ» المهذّبة"
+      },
+      "body": {
+        "en": "You know „Ich möchte einen Kaffee“ from the café. möchten is softer and more polite than wollen: „Ich will …“ can sound like an order. In a shop, in a café or with your teacher, say „Ich möchte …“.",
+        "ar": "تعرف «Ich möchte einen Kaffee» من درس المقهى. ‏möchten ألطف وأكثر تهذيبًا من wollen: ‏«Ich will …» قد تبدو كأنها أمر. في المتجر أو المقهى أو مع المعلّم قل «Ich möchte …»."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "möchten"
+          ],
+          [
+            "ich",
+            "möchte"
+          ],
+          [
+            "du",
+            "möchtest"
+          ],
+          [
+            "er / sie / es",
+            "möchte"
+          ],
+          [
+            "wir",
+            "möchten"
+          ],
+          [
+            "ihr",
+            "möchtet"
+          ],
+          [
+            "sie / Sie",
+            "möchten"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "The bracket: modal verb in position 2, infinitive at the END",
+        "ar": "القوسان: الفعل المساعد في المرتبة الثانية والمصدر في الآخر"
+      },
+      "body": {
+        "en": "The modal verb (kann, muss, will, möchte) is in position 2 and changes with the person. The second verb stays in the infinitive and goes to the very end. In a yes/no question the modal verb comes first: Willst du ins Kino gehen? A separable verb stays in one piece at the end: aufstehen.",
+        "ar": "الفعل المساعد (kann، muss، will، möchte) في المرتبة الثانية ويتغيّر حسب الشخص. والفعل الثاني يبقى في صيغة المصدر ويذهب إلى آخر الجملة. في سؤال نعم/لا يأتي الفعل المساعد أولًا: ‏Willst du ins Kino gehen? والفعل المنفصل يبقى قطعة واحدة في الآخر: ‏aufstehen."
+      },
+      "table": {
+        "rows": [
+          [
+            "1.",
+            "2. Verb",
+            "…",
+            "Ende"
+          ],
+          [
+            "Ich",
+            "kann",
+            "gut",
+            "schwimmen."
+          ],
+          [
+            "Ich",
+            "muss",
+            "heute",
+            "arbeiten."
+          ],
+          [
+            "Sara",
+            "will",
+            "Deutsch",
+            "lernen."
+          ],
+          [
+            "Wir",
+            "müssen",
+            "um acht Uhr",
+            "aufstehen."
+          ],
+          [
+            "Am Abend",
+            "möchte",
+            "ich",
+            "fernsehen."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich muss heute arbeiten.",
+      "options": [
+        {
+          "en": "I have to work today.",
+          "ar": "يجب عليّ أن أعمل اليوم."
+        },
+        {
+          "en": "I can work today.",
+          "ar": "أستطيع أن أعمل اليوم."
+        },
+        {
+          "en": "I want to work today.",
+          "ar": "أريد أن أعمل اليوم."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "muss = have to (müssen).",
+        "ar": "‏muss = يجب (müssen)."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Kannst du mir helfen?",
+      "options": [
+        {
+          "en": "Can you help me?",
+          "ar": "هل يمكنك أن تساعدني؟"
+        },
+        {
+          "en": "Can you wait?",
+          "ar": "هل يمكنك أن تنتظر؟"
+        },
+        {
+          "en": "Can you come?",
+          "ar": "هل يمكنك أن تأتي؟"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "helfen = to help.",
+        "ar": "‏helfen = يساعد."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "können",
+          "en": "can / to be able to",
+          "ar": "يستطيع"
+        },
+        {
+          "de": "müssen",
+          "en": "must / to have to",
+          "ar": "يجب عليه"
+        },
+        {
+          "de": "wollen",
+          "en": "to want",
+          "ar": "يريد"
+        },
+        {
+          "de": "möchten",
+          "en": "would like",
+          "ar": "يرغب في"
+        },
+        {
+          "de": "singen",
+          "en": "to sing",
+          "ar": "يغنّي"
+        }
+      ],
+      "explain": {
+        "en": "Four modal verbs and one normal verb.",
+        "ar": "أربعة أفعال مساعدة وفعل عادي واحد."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Du ___ gut kochen.",
+      "options": [
+        "kannst",
+        "kann",
+        "können"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "du → kannst.",
+        "ar": "du ← kannst."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wir ___ heute arbeiten.",
+      "options": [
+        "muss",
+        "müssen",
+        "müsst"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "wir → müssen (like the infinitive).",
+        "ar": "‏wir ← müssen (مثل المصدر)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Er ___ ins Kino gehen.",
+      "options": [
+        "will",
+        "willst",
+        "wollen"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "er → will, the same as ich (no ending).",
+        "ar": "‏er ← will، مثل ich (بدون نهاية)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which is more polite in a café?",
+        "ar": "أيّ جملة أكثر تهذيبًا في المقهى؟"
+      },
+      "options": [
+        "Ich will einen Kaffee.",
+        "Ich möchte einen Kaffee."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "möchte = would like (polite). will can sound like an order.",
+        "ar": "‏möchte = أودّ (مهذّبة). ‏will قد تبدو كأنها أمر."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ihr ___ gut Deutsch sprechen. (können)",
+      "accept": [
+        "könnt"
+      ],
+      "explain": {
+        "en": "ihr → könnt.",
+        "ar": "ihr ← könnt."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich kann gut ___. (to swim)",
+        "ar": "‏Ich kann gut ___. (يسبح)"
+      },
+      "accept": [
+        "schwimmen"
+      ],
+      "explain": {
+        "en": "After kann the second verb stays in the infinitive at the end.",
+        "ar": "بعد kann يبقى الفعل الثاني في صيغة المصدر في آخر الجملة."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "muss",
+        "heute",
+        "arbeiten",
+        "."
+      ],
+      "translation": {
+        "en": "I have to work today.",
+        "ar": "يجب عليّ أن أعمل اليوم."
+      },
+      "explain": {
+        "en": "muss in position 2, arbeiten at the end.",
+        "ar": "‏muss في المرتبة الثانية، و arbeiten في الآخر."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Willst",
+        "du",
+        "ins",
+        "Kino",
+        "gehen",
+        "?"
+      ],
+      "translation": {
+        "en": "Do you want to go to the cinema?",
+        "ar": "هل تريد أن تذهب إلى السينما؟"
+      },
+      "explain": {
+        "en": "Yes/no question: the modal verb first, gehen at the end.",
+        "ar": "سؤال نعم/لا: الفعل المساعد أولًا، و gehen في الآخر."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich möchte Deutsch lernen.",
+      "explain": {
+        "en": "möchte in position 2, lernen at the end.",
+        "ar": "‏möchte في المرتبة الثانية، و lernen في الآخر."
+      },
+      "translation": {
+        "en": "I would like to learn German.",
+        "ar": "أودّ أن أتعلّم الألمانية."
+      }
+    }
+  ]
+}
