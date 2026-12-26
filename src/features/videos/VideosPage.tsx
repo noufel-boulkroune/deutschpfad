@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { getLesson, getLevel } from "../../content";
 import { useClass } from "../../services/class";
 import { useDevice } from "../../services/device";
+import { isFinished } from "../../domain/lessonStatus";
 import { useApp } from "../../store";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
@@ -30,7 +31,7 @@ export function VideosPage() {
         const title = `${unitLabel(u, L)} · ${L(u.name)}`;
         const hasVideo = !!cls.data?.videos[u.id] || !!own[u.id];
         const notes = cls.data?.notes[u.id]?.length ?? 0;
-        const done = u.lessons.every((l) => lessons[l.id]?.done);
+        const done = u.lessons.every((l) => isFinished(lessons[l.id]));
         return (
           <section key={u.id} className="card unitvideo">
             <div className="row between">

@@ -5,6 +5,7 @@ import { audio } from "../../services/audio";
 import { getDictation } from "../../services/claude/runtime";
 import { resetTutor, sendToTutor, startTutor, stopTutor, TUTOR_MODES, useTutor, useTutorReady, type LearnerContext, type TutorMode, type TutorMsg } from "../../services/tutor";
 import { useApp } from "../../store";
+import { isFinished } from "../../domain/lessonStatus";
 import { nextLesson, weakCardIds } from "../../store/selectors";
 import { localize, useT, type Messages } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -21,7 +22,7 @@ export function learnerContext(): LearnerContext {
   return {
     lang: s.settings.lang,
     level: DEFAULT_LEVEL,
-    finished: getLessons().filter((l) => s.lessons[l.lesson.id]?.done).map((l) => l.lesson.title),
+    finished: getLessons().filter((l) => isFinished(s.lessons[l.lesson.id])).map((l) => l.lesson.title),
     current: cur ? {
       title: cur.lesson.title,
       subtitle: localize("en", cur.lesson.subtitle),

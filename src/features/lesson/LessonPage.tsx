@@ -1,10 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { getLesson, type Lesson } from "../../content";
 import { collectAudioTexts } from "../../content/audioTexts";
 import { stepsOf, type Step } from "../../domain/journey";
+import { isFinished, lessonStatus } from "../../domain/lessonStatus";
 import { audio } from "../../services/audio";
 import { useApp } from "../../store";
+import { skippableBefore } from "../../store/selectors";
+import { toast } from "../../shared/ui/toast";
+import { SkipSheet, UnskipSheet } from "../skip/SkipSheet";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { Rich } from "../../shared/ui/Rich";
@@ -25,6 +29,7 @@ export function LessonPage() {
   const t = useT();
   const L = useL();
   const hasVideo = useHasVideo(placed?.unit.id ?? "");
+  const [sheet, setSheet] = useState<"skip" | "unskip" | null>(null);
 
   const steps = placed ? stepsOf(placed.lesson) : [];
   const stored = progress?.step ?? 0;
@@ -51,7 +56,8 @@ export function LessonPage() {
     <>
       <div className="lesson-top">
         <Link className="backbtn" to="/course"><Icon name="back" className="flip-rtl" /> {t.course}</Link>
-        <Link className="iconbtn push" to={`/session/${unit.id}`} aria-label={hasVideo ? t.classVideo : t.videoAttach}><Icon name="video" /></Link>
+        {!isFinished(progress) && <button type="button" className="chip push" onClick={() => setSheet("skip")}>{t.knowThis}</button>}
+        <Link className={`iconbtn ${isFinished(progress) ? "push" : ""}`} to={`/session/${unit.id}`} aria-label={hasVideo ? t.classVideo : t.videoAttach}><Icon name="video" /></Link>
       </div>
       <div className="lt-title">
         <small>{unitLabel(unit, L)} · {label}</small>
@@ -64,6 +70,15 @@ export function LessonPage() {
           </Link>
         ))}
       </nav>
+      {lessonStatus(progress) === "skipped" ? (
+        <section className="card offer">
+          <b>{t.skippedTitle}</b>
+          <p className="muted small">{t.skippedText}</p>
+          <div className="row"><button type="button" className="btn small" onClick={() => setSheet("unskip")}>{t.studyThis}</button></div>
+        </section>
+      ) : <EarlierOffer lessonId={lesson.id} />}
+      {sheet === "skip" && <SkipSheet kind="lesson" id={lesson.id} onClose={() => setSheet(null)} />}
+      {sheet === "unskip" && <UnskipSheet lessonId={lesson.id} onClose={() => setSheet(null)} />}
       {current !== "done" && <p className="hint"><Icon name="info" /> {t.stepHint[current]}</p>}
       {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} compact />}
       <div id="stage">
@@ -74,6 +89,32 @@ export function LessonPage() {
         {current === "done" && <DoneStep lesson={lesson} />}
       </div>
     </>
+  );
+}
+
+/** Opening a later lesson while earlier ones are untouched: "Mark the earlier lessons as known?" — asked once per lesson. */
+function EarlierOffer({ lessonId }: { lessonId: string }) {
+  const t = useT();
+  const progress = useApp((s) => s.lessons[lessonId]);
+  const earlier = useApp((s) => skippableBefore(s, lessonId).length);
+  const skipLessons = useApp((s) => s.skipLessons);
+  const dismiss = useApp((s) => s.dismissSkipOffer);
+  if (!earlier || progress?.skipAsked || isFinished(progress)) return null;
+  const yes = () => {
+    const ids = skippableBefore(useApp.getState(), lessonId);
+    skipLessons(ids);
+    dismiss(lessonId);
+    toast(t.lessonsSkipped(ids.length));
+  };
+  return (
+    <section className="card offer" aria-live="polite">
+      <b>{t.earlierTitle}</b>
+      <p className="muted small">{t.earlierText(earlier)}</p>
+      <div className="row">
+        <button type="button" className="btn small" onClick={yes}>{t.yes}</button>
+        <button type="button" className="btn small ghost" onClick={() => dismiss(lessonId)}>{t.no}</button>
+      </div>
+    </section>
   );
 }
 

@@ -27,6 +27,7 @@ export const router = createHashRouter([
       { index: true, element: <HomePage /> },
       { path: "course", lazy: lazy(() => import("../features/course/CoursePage"), "CoursePage") },
       { path: "lesson/:id/:step?", lazy: lazy(() => import("../features/lesson/LessonPage"), "LessonPage") },
+      { path: "quick/:kind/:id", lazy: lazy(() => import("../features/skip/QuickCheckPage"), "QuickCheckPage") },
       { path: "continue", lazy: lazy(() => import("../features/study/StudyPage"), "StudyPage") },
       { path: "practice", lazy: lazy(() => import("../features/practice/PracticeHub"), "PracticeHub") },
       { path: "practice/:kind/:id?", lazy: lazy(() => import("../features/study/StudyPage"), "StartBlockPage") },
