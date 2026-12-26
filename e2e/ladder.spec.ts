@@ -133,7 +133,7 @@ test("new learner: colours batch, heard first, recognised, never recalled on day
   for (const de of met) expect(saved["w:" + de].stage, de).toBe(4);
 });
 
-test("progress from before the ladder: stages migrated to v4, reviews start at the card's stage", async ({ app: page, lang }) => {
+test("progress from before the ladder: stages migrated to the current store version, reviews start at the card's stage", async ({ app: page, lang }) => {
   const day = 864e5, now = Date.now();
   const card = (reps: number, lapses: number, due: number) => ({ stability: 3, stabilityFast: 3, difficulty: 5, state: 2, scheduleStatus: "review", due, lastReview: now - 4 * day, reps, lapses, scheduledDays: 3, learningStep: 0 });
   await page.addInitScript(([l, c]) => {
@@ -144,7 +144,7 @@ test("progress from before the ladder: stages migrated to v4, reviews start at t
   await page.goto("/#/");
   await expect(page.locator(".hero-card")).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!));
-  expect(saved.version).toBe(4);
+  expect(saved.version).toBe(5);
   expect(saved.state.meta.deviceId).toBeTruthy();
   expect(saved.state.streak).toBeUndefined();
   expect(saved.state.cards["w:rot"]).toMatchObject({ stage: 3, due: now - day });

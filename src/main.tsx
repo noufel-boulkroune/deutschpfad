@@ -29,6 +29,8 @@ async function start() {
   onAudioFailure(() => toast(messages(useApp.getState().settings.lang).audioFailed));
   // Dev-only test hook (stripped from production builds): e2e tests drive the audio service directly.
   if (import.meta.env.DEV) (window as unknown as { __dpAudio?: typeof audio }).__dpAudio = audio;
+  // Dev-only: e2e tests read the exercise on screen to answer it right or wrong on purpose (e2e/skip.spec.ts).
+  if (import.meta.env.DEV) void import("./features/lesson/practiceSession").then((m) => { (window as unknown as { __dpPractice?: unknown }).__dpPractice = m.usePractice; });
 
   void initClass(useApp.getState().classCode);
   initAssess();
