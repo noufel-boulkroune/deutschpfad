@@ -107,6 +107,33 @@
      }
     },
     {
+     "de": "hellblau",
+     "en": "light blue",
+     "ar": "أزرق فاتح",
+     "visual": {
+      "kind": "color",
+      "value": "#7cc4f2"
+     }
+    },
+    {
+     "de": "dunkelblau",
+     "en": "dark blue",
+     "ar": "أزرق داكن",
+     "visual": {
+      "kind": "color",
+      "value": "#1e2a78"
+     }
+    },
+    {
+     "de": "beige",
+     "en": "beige",
+     "ar": "بيج",
+     "visual": {
+      "kind": "color",
+      "value": "#e8d8b0"
+     }
+    },
+    {
      "de": "die Farbe",
      "en": "colour",
      "ar": "اللون",
@@ -863,7 +890,7 @@
     {
      "de": "das Bein",
      "en": "leg",
-     "ar": "الساق",
+     "ar": "الرِّجل",
      "visual": {
       "kind": "emoji",
       "value": "🦵"
@@ -889,6 +916,43 @@
      "ar": "الظهر"
     },
     {
+     "de": "das Gesicht",
+     "en": "face",
+     "ar": "الوجه"
+    },
+    {
+     "de": "der Hals",
+     "en": "neck / throat",
+     "ar": "الرقبة / الحلق"
+    },
+    {
+     "de": "der Finger",
+     "en": "finger",
+     "ar": "الإصبع",
+     "visual": {
+      "kind": "emoji",
+      "value": "☝️"
+     }
+    },
+    {
+     "de": "die Zunge",
+     "en": "tongue",
+     "ar": "اللسان",
+     "visual": {
+      "kind": "emoji",
+      "value": "👅"
+     }
+    },
+    {
+     "de": "das Herz",
+     "en": "heart",
+     "ar": "القلب",
+     "visual": {
+      "kind": "emoji",
+      "value": "🫀"
+     }
+    },
+    {
      "de": "krank",
      "en": "ill",
      "ar": "مريض",
@@ -901,6 +965,24 @@
      "de": "gesund",
      "en": "healthy",
      "ar": "سليم / بصحة جيدة"
+    },
+    {
+     "de": "das Fieber",
+     "en": "fever",
+     "ar": "الحُمّى",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌡️"
+     }
+    },
+    {
+     "de": "die Tablette",
+     "en": "tablet / pill",
+     "ar": "الحبّة (دواء)",
+     "visual": {
+      "kind": "emoji",
+      "value": "💊"
+     }
     },
     {
      "de": "der Arzt",
@@ -924,6 +1006,16 @@
      "de": "Ich habe Kopfschmerzen.",
      "en": "I have a headache.",
      "ar": "عندي صداع."
+    },
+    {
+     "de": "Mein Bauch tut weh.",
+     "en": "My stomach hurts.",
+     "ar": "بطني يؤلمني."
+    },
+    {
+     "de": "Gute Besserung!",
+     "en": "Get well soon!",
+     "ar": "أتمنى لك الشفاء العاجل!"
     }
    ]
   },
@@ -1022,6 +1114,51 @@
      }
     },
     {
+     "de": "die Bluse",
+     "en": "blouse",
+     "ar": "البلوزة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👚"
+     }
+    },
+    {
+     "de": "der Schal",
+     "en": "scarf",
+     "ar": "الوشاح",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧣"
+     }
+    },
+    {
+     "de": "die Handschuhe",
+     "en": "gloves",
+     "ar": "القفازات",
+     "visual": {
+      "kind": "emoji",
+      "value": "🧤"
+     }
+    },
+    {
+     "de": "der Hut",
+     "en": "hat",
+     "ar": "القبعة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👒"
+     }
+    },
+    {
+     "de": "die Stiefel",
+     "en": "boots",
+     "ar": "الأحذية الطويلة",
+     "visual": {
+      "kind": "emoji",
+      "value": "👢"
+     }
+    },
+    {
      "de": "die Tasche",
      "en": "bag",
      "ar": "الحقيبة",
@@ -1029,6 +1166,16 @@
       "kind": "emoji",
       "value": "👜"
      }
+    },
+    {
+     "de": "Ich trage eine Jacke.",
+     "en": "I'm wearing a jacket.",
+     "ar": "أرتدي سترة."
+    },
+    {
+     "de": "Die Hose ist zu groß.",
+     "en": "The trousers are too big.",
+     "ar": "البنطال كبير جدًا."
     }
    ]
   },
@@ -1290,7 +1437,11 @@
     {
      "de": "das Wetter",
      "en": "weather",
-     "ar": "الطقس"
+     "ar": "الطقس",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌦️"
+     }
     },
     {
      "de": "die Sonne",
@@ -1338,6 +1489,39 @@
      }
     },
     {
+     "de": "das Gewitter",
+     "en": "thunderstorm",
+     "ar": "العاصفة الرعدية",
+     "visual": {
+      "kind": "emoji",
+      "value": "⛈️"
+     }
+    },
+    {
+     "de": "der Nebel",
+     "en": "fog",
+     "ar": "الضباب",
+     "visual": {
+      "kind": "emoji",
+      "value": "🌫️"
+     }
+    },
+    {
+     "de": "sonnig",
+     "en": "sunny",
+     "ar": "مشمس"
+    },
+    {
+     "de": "windig",
+     "en": "windy",
+     "ar": "عاصف / فيه رياح"
+    },
+    {
+     "de": "kühl",
+     "en": "cool",
+     "ar": "بارد قليلًا / منعش"
+    },
+    {
      "de": "warm",
      "en": "warm",
      "ar": "دافئ"
@@ -1363,17 +1547,32 @@
     {
      "de": "Es regnet.",
      "en": "It's raining.",
-     "ar": "إنها تمطر."
+     "ar": "السماء تمطر."
     },
     {
      "de": "Es schneit.",
      "en": "It's snowing.",
-     "ar": "إنها تثلج."
+     "ar": "الثلج يتساقط."
     },
     {
      "de": "Die Sonne scheint.",
      "en": "The sun is shining.",
      "ar": "الشمس مشرقة."
+    },
+    {
+     "de": "Wie ist das Wetter?",
+     "en": "What's the weather like?",
+     "ar": "كيف الطقس؟"
+    },
+    {
+     "de": "Es ist kalt.",
+     "en": "It's cold.",
+     "ar": "الجو بارد."
+    },
+    {
+     "de": "Es sind dreißig Grad.",
+     "en": "It's thirty degrees.",
+     "ar": "درجة الحرارة ثلاثون."
     }
    ]
   },
