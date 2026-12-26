@@ -18,7 +18,7 @@ import type { StudyPlan } from "../domain/plan";
 import { newCard, type Grade } from "../domain/srs";
 import { exportEnvelope, importAny, migrate, withStages } from "./migrations";
 import { localRepository, persistStorage, type ProgressRepository } from "./repository";
-import { addKnownCards, markSkipAsked, passLessons, skipLessons, unskipLessons } from "./skip";
+import { addKnownCards, dropSkipCards, markSkipAsked, passLessons, skipLessons, unskipLessons } from "./skip";
 import { defaultData, emptyDay, STORE_KEY, STORE_VERSION, type DayLog, type Lang, type LessonProgress, type PersistedData, type Settings } from "./types";
 
 /** Card ids of a lesson's words and phrases (content/index.ts → lessonCardIds). */
@@ -49,9 +49,9 @@ interface Actions {
   /** The quick check before skipping was passed: the lessons are done with that score. */
   passQuickCheck(lessonIds: readonly string[], score: number, items?: LessonItems): void;
   /** "Study this lesson": undo a skip (back to not started; nothing else changes). */
-  unskipLesson(lessonId: string): void;
-  /** Settings → "Reset skipped lessons". */
-  resetSkipped(): void;
+  unskipLesson(lessonId: string, items?: LessonItems): void;
+  /** Settings → "Reset skipped lessons". `items` = card ids per lesson (to take back untouched cards the skip added). */
+  resetSkipped(items?: Record<string, LessonItems>): void;
   /** The "Mark the earlier lessons as known?" offer was answered for this lesson: don't ask again. */
   dismissSkipOffer(lessonId: string): void;
   /** Any learning block finished (for the plan and the accuracy-based suggestion). */
@@ -207,7 +207,7 @@ export const useApp = create<AppState>()(
           if (opts?.complete) {
             const scores = Object.values(partScores ?? {});
             const score = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 100;
-            lesson = { ...lesson, done: true, best: Math.max(cur.best, score), completedAt: cur.completedAt ?? t };
+            lesson = { ...lesson, skipped: undefined, done: true, best: Math.max(cur.best, score), completedAt: cur.completedAt ?? t };
             cards = queueItems(s.cards, opts.items, t).cards;
           }
           return { cards, lessons: { ...s.lessons, [lessonId]: lesson }, ...touched(s) };
@@ -223,8 +223,13 @@ export const useApp = create<AppState>()(
           const t = now();
           return { lessons: passLessons(s.lessons, ids, score, t), ...(items?.length ? { cards: addKnownCards(s.cards, items, t, dayKey()) } : {}), ...touched(s) };
         }),
-      unskipLesson: (id) => set((s) => ({ lessons: unskipLessons(s.lessons, [id], now()), ...touched(s) })),
-      resetSkipped: () => set((s) => ({ lessons: unskipLessons(s.lessons, null, now()), ...touched(s) })),
+      unskipLesson: (id, items) => set((s) => ({ lessons: unskipLessons(s.lessons, [id], now()), cards: dropSkipCards(s.cards, items ?? [], s.lessons[id]?.skipped), ...touched(s) })),
+      resetSkipped: (items) =>
+        set((s) => {
+          let cards = s.cards;
+          for (const [id, l] of Object.entries(s.lessons)) if (l.skipped) cards = dropSkipCards(cards, items?.[id] ?? [], l.skipped);
+          return { lessons: unskipLessons(s.lessons, null, now()), cards, ...touched(s) };
+        }),
       dismissSkipOffer: (id) => set((s) => ({ lessons: markSkipAsked(s.lessons, id, now()), ...touched(s) })),
 
       logBlock: (seconds) => set((s) => ({ ...logDay(s, { blocks: 1, seconds: Math.max(0, Math.round(seconds)) }), ...touched(s) })),

@@ -3,10 +3,10 @@ import { audio, tts } from "../../services/audio";
 import { useAssess } from "../../services/speech/assess";
 import { useApp } from "../../store";
 import { dayKey } from "../../domain/journey";
-import { lessonStatus } from "../../domain/lessonStatus";
 import { Link } from "react-router";
 import { NEW_WORDS_OPTIONS } from "../../domain/plan";
-import { newWordsInfo } from "../../store/selectors";
+import { lessonProgress, newWordsInfo } from "../../store/selectors";
+import { itemsOf } from "../skip/SkipSheet";
 import { useShallow } from "zustand/react/shallow";
 import { useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -23,7 +23,7 @@ export function SettingsPage() {
   const importData = useApp((s) => s.importData);
   const resetProgress = useApp((s) => s.resetProgress);
   const resetSkipped = useApp((s) => s.resetSkipped);
-  const skipped = useApp((s) => Object.values(s.lessons).filter((l) => lessonStatus(l) === "skipped").length);
+  const skipped = useApp((s) => lessonProgress(s).skipped);
   const [voices, setVoices] = useState(() => tts.voices());
   const [armed, setArmed] = useState(false);
   const armTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -86,7 +86,7 @@ export function SettingsPage() {
       <section className="card">
         <h3>{t.resetSkipped}</h3>
         <p className="muted small">{skipped > 0 ? `${t.resetSkippedHint} (${t.skippedCount(skipped)})` : t.noneSkipped}</p>
-        {skipped > 0 && <button type="button" className="btn ghost small" onClick={() => { resetSkipped(); toast(t.resetSkippedDone); }}>{t.resetSkipped}</button>}
+        {skipped > 0 && <button type="button" className="btn ghost small" onClick={() => { const ls = useApp.getState().lessons; resetSkipped(Object.fromEntries(Object.keys(ls).filter((id) => ls[id].skipped).map((id) => [id, itemsOf([id])]))); toast(t.resetSkippedDone); }}>{t.resetSkipped}</button>}
       </section>
       <section className="card">
         <h3>{t.data}</h3>

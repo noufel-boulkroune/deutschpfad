@@ -33,6 +33,17 @@ export function unskipLessons(lessons: Lessons, ids: readonly string[] | null, t
   return out;
 }
 
+/**
+ * Undo also takes back the review cards that skip added ("Add these words to my review"), as long
+ * as they are untouched since: same time stamp as the skip. So the lesson's words are taught again.
+ */
+export function dropSkipCards(cards: Record<string, WordCard>, items: readonly string[], skippedAt: number | undefined): Record<string, WordCard> {
+  if (!skippedAt) return cards;
+  const out = { ...cards };
+  for (const id of items) if (out[id]?.updatedAt === skippedAt) delete out[id];
+  return out;
+}
+
 /** The quick check was passed: the lessons are done with that score (a skip mark goes). */
 export function passLessons(lessons: Lessons, ids: readonly string[], score: number, t: number): Lessons {
   const out = { ...lessons };

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { initSrs, newCard } from "../domain/srs";
-import { addKnownCards, markSkipAsked, passLessons, skipLessons, unskipLessons } from "./skip";
+import { addKnownCards, dropSkipCards, markSkipAsked, passLessons, skipLessons, unskipLessons } from "./skip";
 import type { LessonProgress } from "./types";
 
 beforeAll(() => initSrs());
@@ -40,5 +40,16 @@ describe("skip lessons", () => {
     expect(cards["w:a"].due - t).toBeGreaterThan(7 * DAY);
     expect(cards["w:c"].stage).toBe(3);
     expect(cards["w:b"]).toBe(strong);
+  });
+});
+
+describe("undo takes back untouched cards the skip added", () => {
+  it("drops cards stamped with the skip time, keeps touched or older ones", () => {
+    const t = Date.now();
+    const cards = addKnownCards({ "w:old": { ...newCard(1), stage: 4 as const, updatedAt: 1 } }, ["w:a", "w:b", "w:old"], t, "2026-12-26");
+    cards["w:b"] = { ...cards["w:b"], updatedAt: t + 5 }; // reviewed since
+    const out = dropSkipCards(cards, ["w:a", "w:b", "w:old"], t);
+    expect(Object.keys(out).sort()).toEqual(["w:b", "w:old"]);
+    expect(dropSkipCards(cards, ["w:a"], undefined)).toBe(cards);
   });
 });
