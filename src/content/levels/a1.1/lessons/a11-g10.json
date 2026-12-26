@@ -175,8 +175,8 @@
         "ar": "الحروف المتحرّكة و ch و r"
       },
       "body": {
-        "en": "ei sounds like “ai”: nein, drei. ie is a long “i”: Wien, die. Tip: say the second letter. ä is like e in “bed”: Mädchen. For ö and ü, round your lips: schön (like French eu), Tür (like French u). ch after i or e is soft and hissing: ich. ch after a, o or u is like Arabic خ: acht, Buch. r is made in the throat, close to Arabic غ but softer: rot.",
-        "ar": "‏ei تُنطق «آي»: ‏nein، ‏drei. ‏ie تُنطق ياءً طويلة «إي»: ‏Wien، ‏die. نصيحة: انطق الحرف الثاني. ‏ä مثل الكسرة المفتوحة «إيه»: ‏Mädchen. في ö و ü دوِّر شفتيك: ‏schön (مثل eu الفرنسية)، ‏Tür (مثل u الفرنسية). ‏ch بعد i أو e صوت خفيف مهموس بين الشين والهاء: ‏ich. ‏ch بعد a أو o أو u مثل الخاء: ‏acht، ‏Buch. ‏r تُنطق من الحلق، قريبة من الغين لكن أخفّ: ‏rot."
+        "en": "ei sounds like “ai”: nein, drei. ie is a long “i”: Wien, die. Tip: say the second letter. eu sounds like “oi”: Deutsch, neun. ä is like the open e of French père: Mädchen. For ö and ü, round your lips: schön (like French eu), Tür (like French u). ch after i or e is soft and hissing: ich. ch after a, o or u is like Arabic خ: acht, Buch. r is made in the throat, close to Arabic غ but softer: rot.",
+        "ar": "‏ei تُنطق «آي»: ‏nein، ‏drei. ‏ie تُنطق ياءً طويلة «إي»: ‏Wien، ‏die. نصيحة: انطق الحرف الثاني. ‏eu تُنطق «أوي»: ‏Deutsch، ‏neun. ‏ä تُنطق مثل e المفتوحة في الفرنسية (père): ‏Mädchen. في ö و ü دوِّر شفتيك: ‏schön (مثل eu الفرنسية)، ‏Tür (مثل u الفرنسية). ‏ch بعد i أو e صوت خفيف مهموس بين الشين والهاء: ‏ich. ‏ch بعد a أو o أو u مثل الخاء: ‏acht، ‏Buch. ‏r تُنطق من الحلق، قريبة من الغين لكن أخفّ: ‏rot."
       },
       "table": {
         "rows": [
@@ -306,7 +306,7 @@
         {
           "de": "die Tür",
           "en": "door",
-          "ar": "باب"
+          "ar": "الباب"
         },
         {
           "de": "das Buch",
@@ -320,8 +320,8 @@
         }
       ],
       "explain": {
-        "en": "W = v, V = f, ü with round lips, ch in Buch like خ, ä like e in “bed”.",
-        "ar": "‏W = v، ‏V = f، ‏ü بشفتين مدوّرتين، ‏ch في Buch مثل الخاء، ‏ä مثل «إيه»."
+        "en": "W = v, V = f, ü with round lips, ch in Buch like خ, ä like French è.",
+        "ar": "‏W = v، ‏V = f، ‏ü بشفتين مدوّرتين، ‏ch في Buch مثل الخاء، ‏ä مثل e المفتوحة في الفرنسية (è)."
       }
     },
     {

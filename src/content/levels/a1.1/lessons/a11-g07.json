@@ -90,7 +90,7 @@
         "ar": "الحالة تُظهر الدور"
       },
       "body": {
-        "en": "In a sentence, every noun has a role: is it the one who does something, or the thing it is done to? German shows this role with the article (der, den …). This is called a case (Fall). Arabic does the same with إعراب: جاء الرجلُ (مرفوع) – رأيتُ الرجلَ (منصوب). In German, the article changes, not the last vowel.",
+        "en": "In a sentence, every noun has a role: is it the one who does something, or the thing it is done to? German shows this role with the article (der, den …). This is called a case (Fall). Arabic does the same with ⁧إعراب⁩: ⁧جاء الرجلُ (مرفوع) – رأيتُ الرجلَ (منصوب)⁩. In German, the article changes, not the last vowel.",
         "ar": "في الجملة لكلّ اسم دور: هل هو الذي يقوم بالفعل، أم الشيء الذي يقع عليه الفعل؟ الألمانية تُظهر هذا الدور بأداة التعريف (der و den …). يُسمّى هذا حالة (Fall). العربية تفعل الشيء نفسه بالإعراب: جاء الرجلُ (مرفوع) – رأيتُ الرجلَ (منصوب). في الألمانية تتغيّر الأداة، لا الحركة في آخر الكلمة."
       }
     },
@@ -100,7 +100,7 @@
         "ar": "الـ Nominativ والـ Akkusativ"
       },
       "body": {
-        "en": "Nominativ = who does it (the subject, like مرفوع): Der Mann trinkt Kaffee. Akkusativ = whom or what it is done to (the object, like منصوب): Ich sehe den Mann. Only der changes: der → den. die and das stay the same. German has more cases; you will meet them later.",
+        "en": "Nominativ = who does it (the subject, like ⁧مرفوع)⁩: Der Mann trinkt Kaffee. Akkusativ = whom or what it is done to (the object, like ⁧منصوب)⁩: Ich sehe den Mann. Only der changes: der → den. die and das stay the same. German has more cases; you will meet them later.",
         "ar": "الـ Nominativ = مَن يقوم بالفعل (الفاعل، مثل المرفوع): ‏Der Mann trinkt Kaffee. الـ Akkusativ = مَن أو ما يقع عليه الفعل (المفعول به، مثل المنصوب): ‏Ich sehe den Mann. تتغيّر der فقط: ‏der ← den. أما die و das فلا تتغيّران. في الألمانية حالات أخرى ستتعرّف عليها لاحقًا."
       },
       "table": {
