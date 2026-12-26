@@ -55,7 +55,7 @@ export function LessonPage() {
   return (
     <>
       <div className="lesson-top">
-        <Link className="backbtn" to="/course"><Icon name="back" className="flip-rtl" /> {t.course}</Link>
+        <Link className="backbtn" to="/course"><Icon name="back" className="flip-rtl" /> {t.back}</Link>
         {!isFinished(progress) && <button type="button" className="chip push" onClick={() => setSheet("skip")}>{t.knowThis}</button>}
         <Link className={`iconbtn ${isFinished(progress) ? "push" : ""}`} to={`/session/${unit.id}`} aria-label={hasVideo ? t.classVideo : t.videoAttach}><Icon name="video" /></Link>
       </div>
@@ -66,7 +66,7 @@ export function LessonPage() {
       <nav className="stabs" aria-label={t.course}>
         {steps.filter((s) => s !== "done").map((s, i) => (
           <Link key={s} to={`/lesson/${lesson.id}/${s}`} className={`stab ${s === current ? "on" : ""} ${i < stored || progress?.done ? "seen" : ""}`} aria-current={s === current ? "step" : undefined}>
-            <i>{i + 1}</i> {t.step[s]}
+            <i>{i + 1}</i> <span>{t.step[s]}</span>
           </Link>
         ))}
       </nav>

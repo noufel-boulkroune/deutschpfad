@@ -173,7 +173,7 @@ export const ar: Messages = {
   newWordsNoData: (n) => `المقترح: ${n}. يتغيّر الاقتراح حسب نتائج إجاباتك.`,
   // "Can I do this?"
   checkEyebrow: "موضوع جديد", checkIntro: (p) => `تعرف هذا مسبقًا؟ قم باختبار لدقيقة واحدة. بنتيجة ${p}% أو أكثر تتخطّى الموضوع (وتعود كلماته في المراجعة).`,
-  checkTake: "اختبار (دقيقة)", startLearning: "ابدأ التعلّم",
+  startLearning: "ابدأ التعلّم",
   checkPassedTitle: "أنت تعرف هذا!", checkPassedText: "تخطّينا الموضوع. ستعود كلماته في مراجعاتك.",
   checkFailedTitle: "لنتعلّمه", checkFailedText: (s) => `حصلت على ${s}%. بداية جيدة: سنتعلّمه خطوة بخطوة.`,
   // practice hub

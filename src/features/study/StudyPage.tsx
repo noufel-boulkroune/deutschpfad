@@ -83,12 +83,12 @@ function Study({ start }: { start: Block | null }) {
 
   return (
     <>
-      <div className="lesson-top"><BackLink to="/" label={t.finish} /></div>
+      <div className="lesson-top"><BackLink to="/" label={t.back} /></div>
       {summary ? (
         <BlockDone summary={summary} upNext={nextBlockFor(useApp.getState(), last)} onContinue={() => next()} onFinish={finish} />
       ) : (
         <>
-          <BlockHeader block={block} />
+          {block.kind !== "check" && <BlockHeader block={block} />}
           <BlockView key={n} block={block} onDone={done} />
         </>
       )}
