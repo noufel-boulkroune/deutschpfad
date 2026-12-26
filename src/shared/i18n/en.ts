@@ -182,7 +182,7 @@ export const en = {
   newWordsNoData: (n: number) => `Suggested: ${n}. The suggestion follows how well your answers go.`,
   // "Can I do this?"
   checkEyebrow: "New topic", checkIntro: (p: number) => `Already know this? Take a 1-minute check. With ${p}% or more you skip the topic (the words still come back in reviews).`,
-  checkTake: "Check (1 min)", startLearning: "Start learning",
+  startLearning: "Start learning",
   checkPassedTitle: "You know this!", checkPassedText: "Topic skipped. Its words will come back in your reviews.",
   checkFailedTitle: "Let's learn it", checkFailedText: (s: number) => `You got ${s}%. That's a good start: we'll learn it step by step.`,
   // practice hub

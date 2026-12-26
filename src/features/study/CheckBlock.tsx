@@ -65,15 +65,15 @@ export function CheckBlock({ lessonId, onDone }: { lessonId: string; onDone: () 
         </>
       )}
       <section className="card checkask">
-        <div className="eyebrow">{t.checkEyebrow}</div>
+        <div className="eyebrow">{t.checkEyebrow} · <span dir="auto">{unitLabel(placed.unit, L)}</span></div>
         <h2 lang="de" dir="ltr">{placed.lesson.title}</h2>
         <p className="muted">{L(placed.lesson.subtitle)}</p>
         <div className="goal"><Icon name="star" /><div><small>{t.goal}</small><p><Rich text={L(placed.lesson.goal)} /></p></div></div>
-        <p className="small">{t.checkIntro(CHECK_PASS)}</p>
+        <p className="small muted">{t.checkIntro(CHECK_PASS)}</p>
       </section>
-      <ActionBar>
+      <ActionBar sticky className="twobtn">
         <BarRow>
-          <button type="button" className="btn big ghost" onClick={() => setPhase("quiz")}>{t.checkTake}</button>
+          <button type="button" className="btn big ghost" onClick={() => setPhase("quiz")}>{t.quickCheck}</button>
           <button type="button" className="btn big grow" onClick={() => { topicCheck(lessonId, "skip", items); onDone(); }}>{t.startLearning} <Icon name="arrow" className="flip" /></button>
         </BarRow>
       </ActionBar>

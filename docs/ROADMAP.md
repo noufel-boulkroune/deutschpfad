@@ -7,7 +7,7 @@ Owner's brief: fix what was seen on the live site (no "you" place, 7 blocks on H
 - [x] UX.1 Nav = 4 labelled tabs Today · Learn · Practice · Me; no gear, no Videos/More/Tutor tab; old routes redirect (#/more → #/me, #/videos → #/me/class, #/journey → #/me/progress, #/settings → #/me/settings, #/settings/ai → #/me/ai)
 - [x] UX.2 Me: name/avatar header, account card always visible (Supabase on: sign in/up/out + sync status; off: "saved on this device" + Export/Import), then My progress, My words, Class (class code + videos + my links), Settings, AI tutor, Resources, About
 - [x] UX.3 Today: one main card titled with the action ("Continue: …" / "Start: …", step x of y, first goal in its subtitle), compact checklist Listen · Speak · Review (○ to do, ✓ done), one small stats row; plan moved to Me → My progress
-- [ ] UX.4 Lesson screens: "‹ Back" (progress kept), compact intro, one sticky bar with "Quick check" / "Start learning" that never wraps at 360 px, readable goal label
+- [x] UX.4 Lesson screens: "‹ Back" (progress kept), compact intro, one sticky bar with "Quick check" / "Start learning" that never wraps at 360 px, readable goal label
 - [ ] UX.5 Learn: no banner; per Stunde a header with a progress ring, collapsible (current one open), clear actions ("I know this — skip", "Speaking practice"), class video inside its Stunde only when unlocked/attached
 - [ ] UX.6 Visual: light theme + follow system (dark kept, Settings → Appearance), body ≥ 17 px, labels ≥ 13 px with AA contrast, 44 px touch targets, no truncation at 360 px, RTL
 - [ ] UX.7 Playwright: first lesson in 1 tap, 4 tabs, account card with/without Supabase, old routes redirect; screenshots (EN/AR × light/dark × 375/1280) in `docs/screens/`; reviewer pass

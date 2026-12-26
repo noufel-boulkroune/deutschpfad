@@ -851,3 +851,20 @@ table.conj td { padding: 4px 8px; }
 .statsline > .ic:first-child { color: var(--accent-ink); }
 .statsline span { flex: 1; }
 .statsline .go { width: 16px; height: 16px; color: var(--muted); }
+
+/* ── Phase UX: lesson screens ── */
+.actionbar.sticky { position: sticky; bottom: 0; left: auto; right: auto; margin: 8px -16px 0; }
+body.in-lesson:has(.actionbar.sticky) { padding-bottom: 24px; }
+.twobtn .barrow { gap: 10px; }
+.twobtn .barrow > .btn.big { white-space: nowrap; padding-inline: 16px; }
+.twobtn .barrow > .btn.big.ghost { flex: 0 0 auto; }
+.twobtn .barrow > .btn.big.grow { flex: 1 1 auto; min-width: 0; }
+.checkask { padding: 16px 18px; margin-top: 10px; }
+.checkask .muted { margin: 2px 0 10px; }
+.checkask .goal { margin-bottom: 10px; }
+.goal small { font-size: .82rem; letter-spacing: .04em; }
+.stab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; min-height: 48px; justify-content: center; font-size: .82rem; overflow: visible; text-overflow: clip; white-space: normal; line-height: 1.15; }
+.stab i { margin: 0; }
+.stab span { overflow-wrap: anywhere; }
+@media (min-width: 560px) { .stab { flex-direction: row; gap: 6px; } }
+.word { padding-inline-end: 36px; } /* room for the ⓘ "Explain" button */
