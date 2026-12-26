@@ -868,3 +868,28 @@ body.in-lesson:has(.actionbar.sticky) { padding-bottom: 24px; }
 .stab span { overflow-wrap: anywhere; }
 @media (min-width: 560px) { .stab { flex-direction: row; gap: 6px; } }
 .word { padding-inline-end: 36px; } /* room for the ⓘ "Explain" button */
+
+/* ── Phase UX: Learn ── */
+.unit { margin: 12px 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.unit.current { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.unit details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0; min-height: 60px; border-radius: var(--radius); flex-wrap: nowrap; }
+.unit details > summary::-webkit-details-marker { display: none; }
+.unit details > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.unit .uname { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.unit .uname b { overflow-wrap: anywhere; }
+.unit .uname small { flex-basis: 100%; font-size: .85rem; }
+.unit .chev { width: 18px; height: 18px; color: var(--muted); transform: rotate(-90deg); transition: transform .15s; }
+.unit details[open] .chev { transform: rotate(90deg); }
+.unit-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 4px; }
+.unit-actions .btn { min-height: 44px; }
+.unit-actions .skipbtn { margin-inline-start: 0; }
+.unit .lessons { padding: 10px 14px 14px; margin: 0; }
+.unit .lesson { box-shadow: none; border: 1.5px solid var(--line); }
+.unit .lesson.next { border-color: var(--accent); }
+.ring { width: 40px; height: 40px; flex: none; }
+.ring circle { fill: none; stroke-width: 4; }
+.ring .track { stroke: var(--line); }
+.ring .fill { stroke: var(--good); stroke-linecap: round; }
+.ring text { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.ring.full .track { stroke: var(--good); }
+.ring .tick { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
