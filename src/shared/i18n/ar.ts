@@ -26,7 +26,8 @@ export const ar: Messages = {
   wordOk: "صحيح", wordClose: "تقريبًا", wordMissed: "ناقص أو خاطئ", tapRedWord: "اضغط على كلمة لتسمعها ببطء.",
   speechUnsupported: "تصحيح النطق يعمل في Chrome و Edge و Safari. يمكنك دائمًا تسجيل صوتك ومقارنته.",
   repeatTip: "استمع، كرّر بصوت عالٍ، ثم دع الموقع يصحّح لك.",
-  instr: { choice: "اختر الإجابة الصحيحة", fill: "اكتب الكلمة الناقصة", order: "اضغط على الكلمات بالترتيب الصحيح", match: "صِل بين الأزواج", listen: "استمع واختر ما سمعته", speak: "قل هذه الجملة بالألمانية" },
+  instr: { choice: "اختر الإجابة الصحيحة", fill: "اكتب الكلمة الناقصة", order: "اضغط على الكلمات بالترتيب الصحيح", match: "صِل بين الأزواج", listen: "استمع واختر ما سمعته", speak: "قل هذه الجملة بالألمانية",
+    dictation: "استمع واكتب الجملة", pairs: "أيّ كلمة تسمع؟", sort: "‏der أم die أم das؟ صنّف الأسماء", mistake: "كلمة واحدة خاطئة. اضغط عليها", conjugate: "أكمل جدول الفعل", picture: "أيّ كلمة ألمانية تناسب الصورة؟", dialogue: "استمع إلى الحوار ثم أجب", write: "اكتب بالألمانية" },
   correct: "صحيح!", wrong: "ليس تمامًا.", answer: "الإجابة:", almostUmlaut: "صحيح، لكن انتبه للكتابة:", almostCase: "صحيح، لكن انتبه للحروف الكبيرة:",
   matchedWithMistakes: "انتهيت، مع بعض الأخطاء البسيطة. لا بأس.", typeHere: "اكتب هنا…", again: "سنعيد هذا السؤال في النهاية.",
   lessonDone: "أنهيت الدرس!", score: "النتيجة", addedCards: (n) => `أُضيفت ${n} بطاقة جديدة إلى مراجعتك`, nextLesson: "الدرس التالي", backToCourse: "العودة إلى الدروس",
@@ -240,4 +241,9 @@ export const ar: Messages = {
   searchTitle: "البحث", searchHint: "ابحث عن الكلمات والجمل والقواعد بالألمانية أو الإنجليزية أو العربية. اضغط على نتيجة لتفتح درسها.",
   searchPlaceholder: "مثلًا Wasser أو water أو ماء", searchNone: "لم نجد شيئًا. جرّب كلمة أو كتابة أخرى.", searchCount: (n) => (n === 1 ? "نتيجة واحدة" : n === 2 ? "نتيجتان" : n <= 10 ? `${n} نتائج` : `${n} نتيجة`),
   kindWord: "كلمة", kindPhrase: "جملة", kindGrammar: "قاعدة", askTeacher: "اسأل الأستاذ", askTeacherSub: "إجابة قصيرة مبنية على النتائج أعلاه.",
+  // أنواع التمارين الجديدة (U3.2)
+  dictClose: "صحيح، لكن انتبه للكتابة:", sortHint: "اضغط على اسم ثم على صندوقه.", sortLeft: (n) => `بقي ${n}`, mistakeRight: "الجملة الصحيحة:",
+  playDialogue: "شغّل الحوار", dialogueCheck: "تحقّق من الإجابات", speakerA: "A", speakerB: "B",
+  writeAi: "صحّح نصّي", writeModel: "اعرض الإجابة النموذجية", writeSelf: "قارن مع النموذج. هل نجحت؟", writeDone: "نعم، نجحت", writeNotYet: "ليس بعد",
+  writeCheckList: "راجع نصّك:", writeEmpty: "اكتب بعض الجمل أولًا.",
 };

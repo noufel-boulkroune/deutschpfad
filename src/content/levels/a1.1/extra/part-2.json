@@ -1,0 +1,1797 @@
+{
+  "items": [
+    {
+      "lessonId": "a11-13",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Was machst du in deiner Freizeit, Karim?",
+            "en": "What do you do in your free time, Karim?",
+            "ar": "ماذا تفعل في وقت فراغك يا كريم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich spiele gern Fußball. Und du?",
+            "en": "I like playing football. And you?",
+            "ar": "أحب لعب كرة القدم. وأنتِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich lese gern Bücher.",
+            "en": "I like reading books.",
+            "ar": "أحب قراءة الكتب."
+          },
+          {
+            "speaker": "B",
+            "de": "Kochst du auch gern?",
+            "en": "Do you like cooking too?",
+            "ar": "هل تحبين الطبخ أيضًا؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Nein, ich koche nicht gern.",
+            "en": "No, I don't like cooking.",
+            "ar": "لا، لا أحب الطبخ."
+          },
+          {
+            "speaker": "B",
+            "de": "Ich koche sehr gern!",
+            "en": "I really like cooking!",
+            "ar": "أنا أحب الطبخ كثيرًا!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Karim like doing?",
+              "ar": "ماذا يحب كريم أن يفعل؟"
+            },
+            "options": [
+              {
+                "en": "playing football",
+                "ar": "لعب كرة القدم"
+              },
+              {
+                "en": "swimming",
+                "ar": "السباحة"
+              },
+              {
+                "en": "dancing",
+                "ar": "الرقص"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Does A like cooking?",
+              "ar": "هل يحب الشخص A الطبخ؟"
+            },
+            "options": [
+              {
+                "en": "No",
+                "ar": "لا"
+              },
+              {
+                "en": "Yes, very much",
+                "ar": "نعم، كثيرًا"
+              },
+              {
+                "en": "Only cakes",
+                "ar": "الحلويات فقط"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Two friends talk about hobbies with gern and nicht gern.",
+          "ar": "صديقان يتحدثان عن الهوايات باستعمال gern وnicht gern."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-13",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about your hobbies: two things you like doing and one you don't.",
+          "ar": "اكتب ثلاث جمل عن هواياتك: شيئان تحب فعلهما وشيء لا تحبه."
+        },
+        "model": "Meine Hobbys sind Lesen und Reisen. Ich spiele gern Fußball. Ich tanze nicht gern.",
+        "checklist": [
+          {
+            "en": "gern comes right after the verb.",
+            "ar": "‏gern تأتي مباشرة بعد الفعل."
+          },
+          {
+            "en": "The verb is in position 2.",
+            "ar": "الفعل في المكان الثاني."
+          },
+          {
+            "en": "For \"don't like\" you write nicht gern.",
+            "ar": "لعدم الحب تكتب nicht gern."
+          }
+        ],
+        "explain": {
+          "en": "Talking about your free time with gern.",
+          "ar": "التحدث عن وقت فراغك باستعمال gern."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-19",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Woher kommst du, Anna?",
+            "en": "Where are you from, Anna?",
+            "ar": "من أين أنتِ يا آنا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich komme aus Spanien.",
+            "en": "I'm from Spain.",
+            "ar": "أنا من إسبانيا."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie alt bist du?",
+            "en": "How old are you?",
+            "ar": "كم عمرك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin zwanzig Jahre alt.",
+            "en": "I'm twenty years old.",
+            "ar": "عمري عشرون سنة."
+          },
+          {
+            "speaker": "A",
+            "de": "Hast du Geschwister?",
+            "en": "Do you have brothers or sisters?",
+            "ar": "هل لديك إخوة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, ich habe zwei Brüder.",
+            "en": "Yes, I have two brothers.",
+            "ar": "نعم، لدي أخوان."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where is Anna from?",
+              "ar": "من أين آنا؟"
+            },
+            "options": [
+              {
+                "en": "Spain",
+                "ar": "إسبانيا"
+              },
+              {
+                "en": "Italy",
+                "ar": "إيطاليا"
+              },
+              {
+                "en": "Algeria",
+                "ar": "الجزائر"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How many brothers does Anna have?",
+              "ar": "كم أخًا لآنا؟"
+            },
+            "options": [
+              {
+                "en": "two",
+                "ar": "اثنان"
+              },
+              {
+                "en": "three",
+                "ar": "ثلاثة"
+              },
+              {
+                "en": "none",
+                "ar": "لا أحد"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "W-questions (woher, wie alt) and a yes/no question (Hast du …?).",
+          "ar": "أسئلة بأداة استفهام (woher، wie alt) وسؤال جوابه نعم/لا (Hast du …?)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-19",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 W-questions and 1 yes/no question for a new classmate.",
+          "ar": "اكتب ثلاثة أسئلة بأداة استفهام وسؤالًا واحدًا جوابه نعم أو لا لزميل جديد."
+        },
+        "model": "Wie heißt du? Woher kommst du? Wann arbeitest du? Sprichst du Arabisch?",
+        "checklist": [
+          {
+            "en": "W-question: question word first, then the verb.",
+            "ar": "سؤال الاستفهام: أداة الاستفهام أولًا ثم الفعل."
+          },
+          {
+            "en": "Yes/no question: the verb comes first.",
+            "ar": "سؤال نعم/لا: الفعل يأتي أولًا."
+          },
+          {
+            "en": "Every question ends with a question mark.",
+            "ar": "كل سؤال ينتهي بعلامة استفهام."
+          }
+        ],
+        "explain": {
+          "en": "Asking questions with and without a question word.",
+          "ar": "طرح أسئلة بأداة استفهام وبدونها."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-16",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Abend! Die Speisekarte, bitte.",
+            "en": "Good evening! Here is the menu.",
+            "ar": "مساء الخير! تفضل قائمة الطعام."
+          },
+          {
+            "speaker": "B",
+            "de": "Danke. Ich habe Hunger!",
+            "en": "Thank you. I'm hungry!",
+            "ar": "شكرًا. أنا جائع!"
+          },
+          {
+            "speaker": "A",
+            "de": "Was möchten Sie essen?",
+            "en": "What would you like to eat?",
+            "ar": "ماذا تريد أن تأكل؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich hätte gern das Hähnchen mit Pommes.",
+            "en": "I'd like the chicken with fries.",
+            "ar": "أريد الدجاج مع البطاطا المقلية."
+          },
+          {
+            "speaker": "A",
+            "de": "Und was möchten Sie trinken?",
+            "en": "And what would you like to drink?",
+            "ar": "وماذا تريد أن تشرب؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ein Glas Wasser, bitte.",
+            "en": "A glass of water, please.",
+            "ar": "كأس ماء من فضلك."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does the guest order to eat?",
+              "ar": "ماذا يطلب الزبون ليأكل؟"
+            },
+            "options": [
+              {
+                "en": "chicken with fries",
+                "ar": "دجاج مع بطاطا مقلية"
+              },
+              {
+                "en": "fish with salad",
+                "ar": "سمك مع سلطة"
+              },
+              {
+                "en": "soup with bread",
+                "ar": "حساء مع خبز"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What does the guest drink?",
+              "ar": "ماذا يشرب الزبون؟"
+            },
+            "options": [
+              {
+                "en": "a glass of water",
+                "ar": "كأس ماء"
+              },
+              {
+                "en": "a tea without sugar",
+                "ar": "شاي بدون سكر"
+              },
+              {
+                "en": "an orange juice",
+                "ar": "عصير برتقال"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "A waiter and a guest: ordering food and a drink.",
+          "ar": "نادل وزبون: طلب الطعام والمشروب."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-16",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: you are hungry and you order food and a drink.",
+          "ar": "اكتب ثلاث جمل: أنت جائع وتطلب طعامًا ومشروبًا."
+        },
+        "model": "Ich habe Hunger. Ich hätte gern die Suppe und einen Salat. Ein Glas Wasser, bitte.",
+        "checklist": [
+          {
+            "en": "You use \"Ich hätte gern …\" or \"Ich nehme …\".",
+            "ar": "تستعمل „Ich hätte gern …“ أو „Ich nehme …“."
+          },
+          {
+            "en": "Nouns start with a capital letter.",
+            "ar": "الأسماء تبدأ بحرف كبير."
+          },
+          {
+            "en": "You say bitte.",
+            "ar": "تقول bitte."
+          }
+        ],
+        "explain": {
+          "en": "Polite ordering in a restaurant.",
+          "ar": "الطلب بأدب في المطعم."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-15",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hast du ein Auto, Tom?",
+            "en": "Do you have a car, Tom?",
+            "ar": "هل لديك سيارة يا توم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ich habe kein Auto.",
+            "en": "No, I don't have a car.",
+            "ar": "لا، ليس لدي سيارة."
+          },
+          {
+            "speaker": "A",
+            "de": "Bist du verheiratet?",
+            "en": "Are you married?",
+            "ar": "هل أنت متزوج؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ich bin nicht verheiratet.",
+            "en": "No, I'm not married.",
+            "ar": "لا، لست متزوجًا."
+          },
+          {
+            "speaker": "A",
+            "de": "Hast du am Wochenende Zeit?",
+            "en": "Do you have time at the weekend?",
+            "ar": "هل لديك وقت في عطلة نهاية الأسبوع؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ich habe leider keine Zeit.",
+            "en": "No, unfortunately I don't have time.",
+            "ar": "لا، للأسف ليس لدي وقت."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Does Tom have a car?",
+              "ar": "هل لدى توم سيارة؟"
+            },
+            "options": [
+              {
+                "en": "No",
+                "ar": "لا"
+              },
+              {
+                "en": "Yes, a new one",
+                "ar": "نعم، سيارة جديدة"
+              },
+              {
+                "en": "Yes, two cars",
+                "ar": "نعم، سيارتان"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Is Tom free at the weekend?",
+              "ar": "هل توم متفرغ في عطلة نهاية الأسبوع؟"
+            },
+            "options": [
+              {
+                "en": "No, unfortunately not",
+                "ar": "لا، للأسف"
+              },
+              {
+                "en": "Yes, he has time",
+                "ar": "نعم، لديه وقت"
+              },
+              {
+                "en": "He doesn't say",
+                "ar": "لا يقول"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "kein before a noun (kein Auto, keine Zeit), nicht with an adjective (nicht verheiratet).",
+          "ar": "‏kein قبل الاسم (kein Auto، keine Zeit)، وnicht مع الصفة (nicht verheiratet)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-15",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 true sentences about you with nicht or kein.",
+          "ar": "اكتب ثلاث جمل صحيحة عنك باستعمال nicht أو kein."
+        },
+        "model": "Ich habe kein Auto. Ich wohne nicht in Berlin. Ich trinke keinen Kaffee.",
+        "checklist": [
+          {
+            "en": "kein / keine / keinen goes before a noun.",
+            "ar": "‏kein / keine / keinen تأتي قبل الاسم."
+          },
+          {
+            "en": "nicht goes with verbs, adjectives and places (nicht in Berlin).",
+            "ar": "‏nicht تأتي مع الأفعال والصفات والأماكن (nicht in Berlin)."
+          },
+          {
+            "en": "The verb is in position 2.",
+            "ar": "الفعل في المكان الثاني."
+          }
+        ],
+        "explain": {
+          "en": "Saying no with nicht and kein.",
+          "ar": "النفي باستعمال nicht وkein."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-17",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Haben Sie Kinder, Frau Weber?",
+            "en": "Do you have children, Mrs Weber?",
+            "ar": "هل لديك أطفال يا سيدة فيبر؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, ich habe drei Kinder.",
+            "en": "Yes, I have three children.",
+            "ar": "نعم، لدي ثلاثة أطفال."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie viele Zimmer hat Ihre Wohnung?",
+            "en": "How many rooms does your flat have?",
+            "ar": "كم غرفة في شقتك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Meine Wohnung hat vier Zimmer.",
+            "en": "My flat has four rooms.",
+            "ar": "شقتي فيها أربع غرف."
+          },
+          {
+            "speaker": "A",
+            "de": "Sind die Zimmer groß?",
+            "en": "Are the rooms big?",
+            "ar": "هل الغرف كبيرة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, die Zimmer sind groß und schön.",
+            "en": "Yes, the rooms are big and nice.",
+            "ar": "نعم، الغرف كبيرة وجميلة."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How many children does Frau Weber have?",
+              "ar": "كم طفلًا لدى السيدة فيبر؟"
+            },
+            "options": [
+              {
+                "en": "three",
+                "ar": "ثلاثة"
+              },
+              {
+                "en": "two",
+                "ar": "اثنان"
+              },
+              {
+                "en": "four",
+                "ar": "أربعة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How many rooms does her flat have?",
+              "ar": "كم غرفة في شقتها؟"
+            },
+            "options": [
+              {
+                "en": "four",
+                "ar": "أربع"
+              },
+              {
+                "en": "three",
+                "ar": "ثلاث"
+              },
+              {
+                "en": "two",
+                "ar": "اثنتان"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Plural nouns with numbers (drei Kinder, vier Zimmer) and die in the plural.",
+          "ar": "أسماء الجمع مع الأعداد (drei Kinder، vier Zimmer) وأداة die في الجمع."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-17",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about things or people you have, with plural nouns.",
+          "ar": "اكتب ثلاث جمل عن أشياء أو أشخاص لديك، بأسماء في صيغة الجمع."
+        },
+        "model": "Ich habe zwei Brüder. Ich habe viele Bücher. Die Bücher sind neu.",
+        "checklist": [
+          {
+            "en": "After zwei, drei, viele … the noun is plural.",
+            "ar": "بعد zwei وdrei وviele … يكون الاسم جمعًا."
+          },
+          {
+            "en": "The plural article is always die.",
+            "ar": "أداة التعريف في الجمع دائمًا die."
+          },
+          {
+            "en": "Nouns start with a capital letter.",
+            "ar": "الأسماء تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Using plural forms of nouns you know.",
+          "ar": "استعمال صيغ الجمع لأسماء تعرفها."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-14",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Wo wohnst du, Sara?",
+            "en": "Where do you live, Sara?",
+            "ar": "أين تسكنين يا سارة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich wohne in einer Wohnung in Oran.",
+            "en": "I live in a flat in Oran.",
+            "ar": "أسكن في شقة في وهران."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie ist die Wohnung?",
+            "en": "What is the flat like?",
+            "ar": "كيف هي الشقة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Sie ist klein, aber gemütlich.",
+            "en": "It's small but cosy.",
+            "ar": "هي صغيرة لكنها مريحة."
+          },
+          {
+            "speaker": "A",
+            "de": "Gibt es einen Balkon?",
+            "en": "Is there a balcony?",
+            "ar": "هل توجد شرفة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, und die Küche ist modern.",
+            "en": "Yes, and the kitchen is modern.",
+            "ar": "نعم، والمطبخ عصري."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is Sara's flat like?",
+              "ar": "كيف هي شقة سارة؟"
+            },
+            "options": [
+              {
+                "en": "small but cosy",
+                "ar": "صغيرة لكنها مريحة"
+              },
+              {
+                "en": "big and expensive",
+                "ar": "كبيرة وغالية"
+              },
+              {
+                "en": "old and dark",
+                "ar": "قديمة ومظلمة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Does the flat have a balcony?",
+              "ar": "هل في الشقة شرفة؟"
+            },
+            "options": [
+              {
+                "en": "Yes",
+                "ar": "نعم"
+              },
+              {
+                "en": "No",
+                "ar": "لا"
+              },
+              {
+                "en": "Sara doesn't know",
+                "ar": "سارة لا تعرف"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Describing a flat with adjectives and es gibt.",
+          "ar": "وصف شقة بالصفات وبعبارة es gibt."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-14",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Describe your flat or house in 3–4 sentences.",
+          "ar": "صف شقتك أو بيتك في ثلاث إلى أربع جمل."
+        },
+        "model": "Ich wohne in einer Wohnung. Die Wohnung hat drei Zimmer. Im Wohnzimmer gibt es ein Sofa. Meine Küche ist klein, aber hell.",
+        "checklist": [
+          {
+            "en": "You use at least one adjective (groß, klein, hell …).",
+            "ar": "تستعمل صفة واحدة على الأقل (groß، klein، hell …)."
+          },
+          {
+            "en": "es gibt + einen / eine / ein + noun.",
+            "ar": "‏es gibt + einen / eine / ein + اسم."
+          },
+          {
+            "en": "Nouns start with a capital letter.",
+            "ar": "الأسماء تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Describing where you live.",
+          "ar": "وصف المكان الذي تسكن فيه."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-20",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Wie viele Zimmer hat dein Haus?",
+            "en": "How many rooms does your house have?",
+            "ar": "كم غرفة في بيتك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Haus hat fünf Zimmer.",
+            "en": "My house has five rooms.",
+            "ar": "بيتي فيه خمس غرف."
+          },
+          {
+            "speaker": "A",
+            "de": "Hast du ein Arbeitszimmer?",
+            "en": "Do you have a study?",
+            "ar": "هل لديك غرفة عمل؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, mein Arbeitszimmer ist im Erdgeschoss.",
+            "en": "Yes, my study is on the ground floor.",
+            "ar": "نعم، غرفة عملي في الطابق الأرضي."
+          },
+          {
+            "speaker": "A",
+            "de": "Und das Badezimmer?",
+            "en": "And the bathroom?",
+            "ar": "والحمّام؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Das Badezimmer ist klein, aber modern.",
+            "en": "The bathroom is small but modern.",
+            "ar": "الحمّام صغير لكنه عصري."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where is the study?",
+              "ar": "أين غرفة العمل؟"
+            },
+            "options": [
+              {
+                "en": "on the ground floor",
+                "ar": "في الطابق الأرضي"
+              },
+              {
+                "en": "in the cellar",
+                "ar": "في القبو"
+              },
+              {
+                "en": "under the roof",
+                "ar": "تحت السقف"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is the bathroom like?",
+              "ar": "كيف هو الحمّام؟"
+            },
+            "options": [
+              {
+                "en": "small but modern",
+                "ar": "صغير لكنه عصري"
+              },
+              {
+                "en": "big and old",
+                "ar": "كبير وقديم"
+              },
+              {
+                "en": "dark",
+                "ar": "مظلم"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Compound nouns for rooms: Arbeitszimmer, Badezimmer, Erdgeschoss.",
+          "ar": "أسماء مركبة للغرف: Arbeitszimmer، Badezimmer، Erdgeschoss."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-20",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about rooms or things in your home. Use compound nouns.",
+          "ar": "اكتب ثلاث جمل عن غرف أو أشياء في بيتك. استعمل أسماء مركبة."
+        },
+        "model": "Das Badezimmer ist klein. Das Kinderzimmer ist hell. Die Haustür ist alt.",
+        "checklist": [
+          {
+            "en": "A compound noun is written as one word.",
+            "ar": "الاسم المركب يُكتب كلمة واحدة."
+          },
+          {
+            "en": "It takes the article of the last word (die Tür → die Haustür).",
+            "ar": "يأخذ أداة الكلمة الأخيرة (die Tür ← die Haustür)."
+          },
+          {
+            "en": "It starts with a capital letter.",
+            "ar": "يبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Building and using compound nouns.",
+          "ar": "تكوين الأسماء المركبة واستعمالها."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-21",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Tom, wie spät ist es?",
+            "en": "Tom, what time is it?",
+            "ar": "توم، كم الساعة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Es ist Viertel nach sechs.",
+            "en": "It's quarter past six.",
+            "ar": "الساعة السادسة والربع."
+          },
+          {
+            "speaker": "A",
+            "de": "Wann beginnt der Kurs?",
+            "en": "When does the course start?",
+            "ar": "متى يبدأ الدرس؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Der Kurs beginnt um sieben Uhr.",
+            "en": "The course starts at seven o'clock.",
+            "ar": "يبدأ الدرس في الساعة السابعة."
+          },
+          {
+            "speaker": "A",
+            "de": "Gut! Möchtest du einen Kaffee?",
+            "en": "Good! Would you like a coffee?",
+            "ar": "جيد! هل تريد قهوة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, gern!",
+            "en": "Yes, please!",
+            "ar": "نعم، بكل سرور!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What time is it now?",
+              "ar": "كم الساعة الآن؟"
+            },
+            "options": [
+              {
+                "en": "quarter past six",
+                "ar": "السادسة والربع"
+              },
+              {
+                "en": "half past six",
+                "ar": "السادسة والنصف"
+              },
+              {
+                "en": "quarter to six",
+                "ar": "السادسة إلا ربعًا"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "When does the course start?",
+              "ar": "متى يبدأ الدرس؟"
+            },
+            "options": [
+              {
+                "en": "at seven o'clock",
+                "ar": "في الساعة السابعة"
+              },
+              {
+                "en": "at six o'clock",
+                "ar": "في الساعة السادسة"
+              },
+              {
+                "en": "at half past seven",
+                "ar": "في السابعة والنصف"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Asking the time (Wie spät ist es?) and saying when something starts (um …).",
+          "ar": "السؤال عن الوقت (Wie spät ist es?) وقول متى يبدأ شيء (um …)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-21",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: when you work, when you learn German and when you read.",
+          "ar": "اكتب ثلاث جمل: متى تعمل، ومتى تتعلم الألمانية، ومتى تقرأ."
+        },
+        "model": "Ich arbeite um acht Uhr. Ich lerne abends um sieben Uhr Deutsch. Um zehn Uhr lese ich ein Buch.",
+        "checklist": [
+          {
+            "en": "Times are written as words (acht Uhr, halb acht).",
+            "ar": "الأوقات مكتوبة بالحروف (acht Uhr، halb acht)."
+          },
+          {
+            "en": "If the sentence starts with the time, the verb comes next (Um zehn Uhr lese ich).",
+            "ar": "إذا بدأت الجملة بالوقت يأتي الفعل بعده (Um zehn Uhr lese ich)."
+          }
+        ],
+        "explain": {
+          "en": "Saying at what time you do things.",
+          "ar": "قول الوقت الذي تفعل فيه الأشياء."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-22",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Welcher Tag ist heute?",
+            "en": "What day is it today?",
+            "ar": "ما هو اليوم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Heute ist Dienstag.",
+            "en": "Today is Tuesday.",
+            "ar": "اليوم هو الثلاثاء."
+          },
+          {
+            "speaker": "A",
+            "de": "Wann ist der Kurs?",
+            "en": "When is the course?",
+            "ar": "متى الدرس؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Der Kurs ist am Donnerstag.",
+            "en": "The course is on Thursday.",
+            "ar": "الدرس يوم الخميس."
+          },
+          {
+            "speaker": "A",
+            "de": "Und wann ist dein Geburtstag?",
+            "en": "And when is your birthday?",
+            "ar": "ومتى عيد ميلادك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Geburtstag ist am dritten März.",
+            "en": "My birthday is on the third of March.",
+            "ar": "عيد ميلادي في الثالث من مارس."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What day is it today?",
+              "ar": "ما هو اليوم؟"
+            },
+            "options": [
+              {
+                "en": "Tuesday",
+                "ar": "الثلاثاء"
+              },
+              {
+                "en": "Thursday",
+                "ar": "الخميس"
+              },
+              {
+                "en": "Sunday",
+                "ar": "الأحد"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "When is B's birthday?",
+              "ar": "متى عيد ميلاد الشخص B؟"
+            },
+            "options": [
+              {
+                "en": "on the third of March",
+                "ar": "في الثالث من مارس"
+              },
+              {
+                "en": "on the third of June",
+                "ar": "في الثالث من يونيو"
+              },
+              {
+                "en": "on the tenth of March",
+                "ar": "في العاشر من مارس"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Days of the week with am, and a date (am dritten März).",
+          "ar": "أيام الأسبوع مع am، وتاريخ (am dritten März)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-22",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about your week and your birthday.",
+          "ar": "اكتب ثلاث جمل عن أسبوعك وعيد ميلادك."
+        },
+        "model": "Ich arbeite von Montag bis Freitag. Am Wochenende habe ich Zeit. Mein Geburtstag ist am fünften Juni.",
+        "checklist": [
+          {
+            "en": "am + day (am Montag), am + date (am fünften Juni).",
+            "ar": "‏am + يوم (am Montag)، و am + تاريخ (am fünften Juni)."
+          },
+          {
+            "en": "The date is written as words, not digits.",
+            "ar": "التاريخ مكتوب بالحروف لا بالأرقام."
+          },
+          {
+            "en": "Days and months start with a capital letter.",
+            "ar": "الأيام والشهور تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Talking about days and dates.",
+          "ar": "التحدث عن الأيام والتواريخ."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-23",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Wann stehst du auf, Karim?",
+            "en": "When do you get up, Karim?",
+            "ar": "متى تستيقظ يا كريم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich stehe um sechs Uhr auf.",
+            "en": "I get up at six o'clock.",
+            "ar": "أستيقظ في الساعة السادسة."
+          },
+          {
+            "speaker": "A",
+            "de": "Und was machst du dann?",
+            "en": "And what do you do then?",
+            "ar": "وماذا تفعل بعد ذلك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich frühstücke und dann arbeite ich.",
+            "en": "I have breakfast and then I work.",
+            "ar": "أتناول الفطور ثم أعمل."
+          },
+          {
+            "speaker": "A",
+            "de": "Wann fängt der Kurs an?",
+            "en": "When does the course start?",
+            "ar": "متى يبدأ الدرس؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Der Kurs fängt um achtzehn Uhr an.",
+            "en": "The course starts at six p.m.",
+            "ar": "يبدأ الدرس في الساعة السادسة مساءً."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "When does Karim get up?",
+              "ar": "متى يستيقظ كريم؟"
+            },
+            "options": [
+              {
+                "en": "at six o'clock",
+                "ar": "في الساعة السادسة"
+              },
+              {
+                "en": "at seven o'clock",
+                "ar": "في الساعة السابعة"
+              },
+              {
+                "en": "at eight o'clock",
+                "ar": "في الساعة الثامنة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "When does the course start?",
+              "ar": "متى يبدأ الدرس؟"
+            },
+            "options": [
+              {
+                "en": "at six in the evening",
+                "ar": "في السادسة مساءً"
+              },
+              {
+                "en": "at six in the morning",
+                "ar": "في السادسة صباحًا"
+              },
+              {
+                "en": "at eight in the evening",
+                "ar": "في الثامنة مساءً"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Separable verbs: the small part goes to the end (stehe … auf, fängt … an).",
+          "ar": "الأفعال المنفصلة: الجزء الصغير يذهب إلى آخر الجملة (stehe … auf، fängt … an)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-23",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about your day with times.",
+          "ar": "اكتب ثلاث جمل عن يومك مع الأوقات."
+        },
+        "model": "Ich stehe um sieben Uhr auf. Zuerst dusche ich, dann frühstücke ich. Am Abend sehe ich fern.",
+        "checklist": [
+          {
+            "en": "The separable part is at the end (auf, an, fern).",
+            "ar": "الجزء المنفصل في آخر الجملة (auf، an، fern)."
+          },
+          {
+            "en": "After zuerst, dann or am Abend the verb comes next.",
+            "ar": "بعد zuerst أو dann أو am Abend يأتي الفعل مباشرة."
+          },
+          {
+            "en": "Times are written as words.",
+            "ar": "الأوقات مكتوبة بالحروف."
+          }
+        ],
+        "explain": {
+          "en": "Describing your daily routine.",
+          "ar": "وصف روتينك اليومي."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-24",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Willst du heute ins Kino gehen?",
+            "en": "Do you want to go to the cinema today?",
+            "ar": "هل تريد الذهاب إلى السينما اليوم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Leider nicht, ich muss arbeiten.",
+            "en": "Unfortunately not, I have to work.",
+            "ar": "للأسف لا، يجب أن أعمل."
+          },
+          {
+            "speaker": "A",
+            "de": "Kannst du morgen?",
+            "en": "Can you tomorrow?",
+            "ar": "هل تستطيع غدًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, morgen habe ich Zeit.",
+            "en": "Yes, I have time tomorrow.",
+            "ar": "نعم، لدي وقت غدًا."
+          },
+          {
+            "speaker": "A",
+            "de": "Gut, um acht Uhr?",
+            "en": "Good, at eight o'clock?",
+            "ar": "جيد، في الساعة الثامنة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, natürlich!",
+            "en": "Yes, of course!",
+            "ar": "نعم، طبعًا!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Why can't B go today?",
+              "ar": "لماذا لا يستطيع الشخص B الذهاب اليوم؟"
+            },
+            "options": [
+              {
+                "en": "B has to work",
+                "ar": "يجب أن يعمل"
+              },
+              {
+                "en": "B is ill",
+                "ar": "هو مريض"
+              },
+              {
+                "en": "B has no money",
+                "ar": "ليس لديه مال"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "When do they go to the cinema?",
+              "ar": "متى يذهبان إلى السينما؟"
+            },
+            "options": [
+              {
+                "en": "tomorrow at eight",
+                "ar": "غدًا في الثامنة"
+              },
+              {
+                "en": "today at eight",
+                "ar": "اليوم في الثامنة"
+              },
+              {
+                "en": "at the weekend",
+                "ar": "في عطلة نهاية الأسبوع"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Modal verbs: wollen, müssen, können in a plan between friends.",
+          "ar": "أفعال مساعدة: wollen وmüssen وkönnen في خطة بين صديقين."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-24",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: something you can do, something you must do, and something you want to do.",
+          "ar": "اكتب ثلاث جمل: شيء تستطيع فعله، وشيء يجب أن تفعله، وشيء تريد فعله."
+        },
+        "model": "Ich kann gut kochen. Ich muss heute Hausaufgaben machen. Ich will ins Kino gehen.",
+        "checklist": [
+          {
+            "en": "The modal verb is in position 2.",
+            "ar": "الفعل المساعد في المكان الثاني."
+          },
+          {
+            "en": "The second verb is at the end, not changed (kochen, machen, gehen).",
+            "ar": "الفعل الثاني في آخر الجملة دون تغيير (kochen، machen، gehen)."
+          }
+        ],
+        "explain": {
+          "en": "Using können, müssen and wollen.",
+          "ar": "استعمال können وmüssen وwollen."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-25",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Was suchst du, Anna?",
+            "en": "What are you looking for, Anna?",
+            "ar": "عمّ تبحثين يا آنا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich suche den Schlüssel.",
+            "en": "I'm looking for the key.",
+            "ar": "أبحث عن المفتاح."
+          },
+          {
+            "speaker": "A",
+            "de": "Der Schlüssel ist auf dem Tisch.",
+            "en": "The key is on the table.",
+            "ar": "المفتاح على الطاولة."
+          },
+          {
+            "speaker": "B",
+            "de": "Danke! Hast du auch einen Stift?",
+            "en": "Thanks! Do you also have a pen?",
+            "ar": "شكرًا! هل لديك قلم أيضًا؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Nein, ich habe keinen Stift.",
+            "en": "No, I don't have a pen.",
+            "ar": "لا، ليس لدي قلم."
+          },
+          {
+            "speaker": "B",
+            "de": "Gut, dann kaufe ich einen Stift.",
+            "en": "OK, then I'll buy a pen.",
+            "ar": "حسنًا، سأشتري قلمًا إذن."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is Anna looking for?",
+              "ar": "عمّ تبحث آنا؟"
+            },
+            "options": [
+              {
+                "en": "the key",
+                "ar": "المفتاح"
+              },
+              {
+                "en": "a pen",
+                "ar": "قلم"
+              },
+              {
+                "en": "her bag",
+                "ar": "حقيبتها"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Does A have a pen?",
+              "ar": "هل لدى الشخص A قلم؟"
+            },
+            "options": [
+              {
+                "en": "No",
+                "ar": "لا"
+              },
+              {
+                "en": "Yes",
+                "ar": "نعم"
+              },
+              {
+                "en": "Yes, two pens",
+                "ar": "نعم، قلمان"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "The accusative: der → den, ein → einen, kein → keinen.",
+          "ar": "حالة المفعول به: der ← den، ein ← einen، kein ← keinen."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-25",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about things you need, have or are looking for.",
+          "ar": "اكتب ثلاث جمل عن أشياء تحتاجها أو لديك أو تبحث عنها."
+        },
+        "model": "Ich brauche einen Regenschirm. Ich suche den Schlüssel. Ich habe keinen Hund.",
+        "checklist": [
+          {
+            "en": "der words change: der → den, ein → einen, kein → keinen.",
+            "ar": "كلمات der تتغير: der ← den، ein ← einen، kein ← keinen."
+          },
+          {
+            "en": "die and das words do not change (eine Tasche, ein Buch).",
+            "ar": "كلمات die وdas لا تتغير (eine Tasche، ein Buch)."
+          }
+        ],
+        "explain": {
+          "en": "Using the accusative after verbs like brauchen, suchen, haben.",
+          "ar": "استعمال حالة المفعول به بعد أفعال مثل brauchen وsuchen وhaben."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-26",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Karim, komm bitte!",
+            "en": "Karim, come here, please!",
+            "ar": "كريم، تعال من فضلك!"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja? Was ist?",
+            "en": "Yes? What is it?",
+            "ar": "نعم؟ ما الأمر؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Mach bitte das Fenster auf!",
+            "en": "Please open the window!",
+            "ar": "افتح النافذة من فضلك!"
+          },
+          {
+            "speaker": "B",
+            "de": "Gern. Und mach du bitte die Tür zu!",
+            "en": "Sure. And you, please close the door!",
+            "ar": "بكل سرور. وأنت أغلق الباب من فضلك!"
+          },
+          {
+            "speaker": "A",
+            "de": "Okay, ich mache die Tür zu.",
+            "en": "OK, I'll close the door.",
+            "ar": "حسنًا، سأغلق الباب."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does A ask Karim to do?",
+              "ar": "ماذا يطلب الشخص A من كريم؟"
+            },
+            "options": [
+              {
+                "en": "open the window",
+                "ar": "أن يفتح النافذة"
+              },
+              {
+                "en": "close the door",
+                "ar": "أن يغلق الباب"
+              },
+              {
+                "en": "read the text",
+                "ar": "أن يقرأ النص"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What does Karim ask A to do?",
+              "ar": "ماذا يطلب كريم من الشخص A؟"
+            },
+            "options": [
+              {
+                "en": "close the door",
+                "ar": "أن يغلق الباب"
+              },
+              {
+                "en": "open the door",
+                "ar": "أن يفتح الباب"
+              },
+              {
+                "en": "sit down",
+                "ar": "أن يجلس"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Imperative with du: Komm! Mach … auf! Mach … zu!",
+          "ar": "صيغة الأمر مع du: Komm! Mach … auf! Mach … zu!"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-26",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 polite requests: one to a friend (du), one to friends (ihr), one to your teacher (Sie).",
+          "ar": "اكتب ثلاثة طلبات مهذبة: لصديق (du)، ولأصدقاء (ihr)، ولمعلمك (Sie)."
+        },
+        "model": "Mach bitte die Tür zu! Lest bitte den Text! Sprechen Sie bitte langsam!",
+        "checklist": [
+          {
+            "en": "du: no du and no -st (Mach!, Komm!).",
+            "ar": "‏du: بدون du وبدون ‎-st (Mach!، Komm!)."
+          },
+          {
+            "en": "ihr: the ihr form without ihr (Lest!).",
+            "ar": "‏ihr: صيغة ihr بدون كلمة ihr (Lest!)."
+          },
+          {
+            "en": "Sie: the verb first, then Sie (Sprechen Sie …!).",
+            "ar": "‏Sie: الفعل أولًا ثم Sie (Sprechen Sie …!)."
+          }
+        ],
+        "explain": {
+          "en": "Making requests with the imperative.",
+          "ar": "تقديم الطلبات بصيغة الأمر."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-27",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag! Was möchten Sie?",
+            "en": "Hello! What would you like?",
+            "ar": "نهارك سعيد! ماذا تريد؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich hätte gern ein Kilo Kartoffeln.",
+            "en": "I'd like a kilo of potatoes.",
+            "ar": "أريد كيلو بطاطا."
+          },
+          {
+            "speaker": "A",
+            "de": "Gern. Sonst noch etwas?",
+            "en": "Sure. Anything else?",
+            "ar": "بكل سرور. هل تريد شيئًا آخر؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Was kosten die Tomaten?",
+            "en": "How much are the tomatoes?",
+            "ar": "بكم الطماطم؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ein Kilo kostet zwei Euro.",
+            "en": "A kilo costs two euros.",
+            "ar": "سعر الكيلو يوروان."
+          },
+          {
+            "speaker": "B",
+            "de": "Dann nehme ich ein Kilo Tomaten.",
+            "en": "Then I'll take a kilo of tomatoes.",
+            "ar": "إذن آخذ كيلو طماطم."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does B buy first?",
+              "ar": "ماذا يشتري الشخص B أولًا؟"
+            },
+            "options": [
+              {
+                "en": "a kilo of potatoes",
+                "ar": "كيلو بطاطا"
+              },
+              {
+                "en": "a kilo of onions",
+                "ar": "كيلو بصل"
+              },
+              {
+                "en": "a loaf of bread",
+                "ar": "خبزة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How much is a kilo of tomatoes?",
+              "ar": "بكم كيلو الطماطم؟"
+            },
+            "options": [
+              {
+                "en": "two euros",
+                "ar": "يوروان"
+              },
+              {
+                "en": "three euros twenty",
+                "ar": "ثلاثة يوروهات وعشرون سنتًا"
+              },
+              {
+                "en": "one euro",
+                "ar": "يورو واحد"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Shopping at the market: amounts (ein Kilo) and prices (Was kosten …?).",
+          "ar": "التسوق في السوق: الكميات (ein Kilo) والأسعار (Was kosten …?)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-27",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "You are at the market. Write 3 sentences: what you want and one price question.",
+          "ar": "أنت في السوق. اكتب ثلاث جمل: ماذا تريد وسؤالًا واحدًا عن السعر."
+        },
+        "model": "Ich hätte gern ein Kilo Äpfel. Eine Flasche Milch, bitte. Was kostet der Käse?",
+        "checklist": [
+          {
+            "en": "After ein Kilo / eine Flasche the noun comes with no article.",
+            "ar": "بعد ein Kilo / eine Flasche يأتي الاسم بدون أداة."
+          },
+          {
+            "en": "Was kostet + one thing, Was kosten + many things.",
+            "ar": "‏Was kostet مع شيء واحد، وWas kosten مع أشياء كثيرة."
+          },
+          {
+            "en": "Prices and amounts are written as words.",
+            "ar": "الأسعار والكميات مكتوبة بالحروف."
+          }
+        ],
+        "explain": {
+          "en": "Buying food with amounts and asking prices.",
+          "ar": "شراء الطعام بالكميات والسؤال عن الأسعار."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-28",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Möchtest du Tee oder Kaffee?",
+            "en": "Would you like tea or coffee?",
+            "ar": "هل تريد شايًا أم قهوة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich mag Kaffee, aber heute trinke ich Tee.",
+            "en": "I like coffee, but today I'm drinking tea.",
+            "ar": "أحب القهوة، لكنني اليوم أشرب الشاي."
+          },
+          {
+            "speaker": "A",
+            "de": "Kommst du morgen ins Kino?",
+            "en": "Are you coming to the cinema tomorrow?",
+            "ar": "هل تأتي إلى السينما غدًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Leider nicht, denn ich muss arbeiten.",
+            "en": "Unfortunately not, because I have to work.",
+            "ar": "للأسف لا، لأنني يجب أن أعمل."
+          },
+          {
+            "speaker": "A",
+            "de": "Und am Wochenende?",
+            "en": "And at the weekend?",
+            "ar": "وفي عطلة نهاية الأسبوع؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Am Wochenende habe ich Zeit.",
+            "en": "At the weekend I have time.",
+            "ar": "في عطلة نهاية الأسبوع لدي وقت."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does B drink today?",
+              "ar": "ماذا يشرب الشخص B اليوم؟"
+            },
+            "options": [
+              {
+                "en": "tea",
+                "ar": "شاي"
+              },
+              {
+                "en": "coffee",
+                "ar": "قهوة"
+              },
+              {
+                "en": "water",
+                "ar": "ماء"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Why can't B come tomorrow?",
+              "ar": "لماذا لا يستطيع الشخص B المجيء غدًا؟"
+            },
+            "options": [
+              {
+                "en": "B has to work",
+                "ar": "يجب أن يعمل"
+              },
+              {
+                "en": "B is ill",
+                "ar": "هو مريض"
+              },
+              {
+                "en": "B is tired",
+                "ar": "هو متعب"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Linking ideas with oder, aber and denn.",
+          "ar": "ربط الأفكار بـ oder وaber وdenn."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-28",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences about you. Use und, aber, oder or denn.",
+          "ar": "اكتب ثلاث جمل عنك. استعمل und أو aber أو oder أو denn."
+        },
+        "model": "Ich bin müde, aber ich lerne heute Deutsch. Am Wochenende lese ich oder ich koche. Ich gehe nicht ins Kino, denn ich habe keine Zeit.",
+        "checklist": [
+          {
+            "en": "After und, aber, oder, denn the word order does not change (ich habe …).",
+            "ar": "بعد und وaber وoder وdenn لا يتغير ترتيب الكلمات (ich habe …)."
+          },
+          {
+            "en": "There is a comma before aber and denn.",
+            "ar": "توجد فاصلة قبل aber وdenn."
+          }
+        ],
+        "explain": {
+          "en": "Joining two sentences with und, aber, oder, denn.",
+          "ar": "ربط جملتين بـ und وaber وoder وdenn."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "items": [
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "vier",
+          "wir"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "vier ↔ wir: ie (long i) ↔ i, V = f ↔ W = v",
+          "ar": "‏vier ↔ wir: ‏ie طويلة ↔ i، و V = f ↔ W = v"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "schon",
+          "schön"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "schon ↔ schön: o ↔ ö (round your lips)",
+          "ar": "‏schon ↔ schön: ‏o ↔ ö (دوِّر شفتيك)"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Mutter",
+          "Mütter"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Mutter ↔ Mütter: u ↔ ü (plural with umlaut)",
+          "ar": "‏Mutter ↔ Mütter: ‏u ↔ ü (الجمع بالـ Umlaut)"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Stadt",
+          "Staat"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Stadt ↔ Staat: short a ↔ long aa",
+          "ar": "‏Stadt ↔ Staat: ‏a قصيرة ↔ aa طويلة"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Bier",
+          "bitte"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Bier ↔ bitte: long ie ↔ short i",
+          "ar": "‏Bier ↔ bitte: ‏ie طويلة ↔ i قصيرة"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "nein",
+          "neun"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "nein ↔ neun: ei = \"ai\" ↔ eu = \"oi\"",
+          "ar": "‏nein ↔ neun: ‏ei = «اي» ↔ eu = «أوي»"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-01",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Tür",
+          "Tier"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Tür ↔ Tier: ü (round lips) ↔ ie",
+          "ar": "‏Tür ↔ Tier: ‏ü (شفتان مدوّرتان) ↔ ie"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "vier",
+          "wir"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "vier ↔ wir: ie (long i) ↔ i, V = f ↔ W = v",
+          "ar": "‏vier ↔ wir: ‏ie طويلة ↔ i، و V = f ↔ W = v"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "schon",
+          "schön"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "schon ↔ schön: o ↔ ö (round your lips)",
+          "ar": "‏schon ↔ schön: ‏o ↔ ö (دوِّر شفتيك)"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Mutter",
+          "Mütter"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Mutter ↔ Mütter: u ↔ ü (plural with umlaut)",
+          "ar": "‏Mutter ↔ Mütter: ‏u ↔ ü (الجمع بالـ Umlaut)"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Stadt",
+          "Staat"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Stadt ↔ Staat: short a ↔ long aa",
+          "ar": "‏Stadt ↔ Staat: ‏a قصيرة ↔ aa طويلة"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Bier",
+          "bitte"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Bier ↔ bitte: long ie ↔ short i",
+          "ar": "‏Bier ↔ bitte: ‏ie طويلة ↔ i قصيرة"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "nein",
+          "neun"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "nein ↔ neun: ei = \"ai\" ↔ eu = \"oi\"",
+          "ar": "‏nein ↔ neun: ‏ei = «اي» ↔ eu = «أوي»"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-g10",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Tür",
+          "Tier"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Tür ↔ Tier: ü (round lips) ↔ ie",
+          "ar": "‏Tür ↔ Tier: ‏ü (شفتان مدوّرتان) ↔ ie"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-03",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "vier",
+          "wir"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "vier ↔ wir: ie (long i) ↔ i, V = f ↔ W = v",
+          "ar": "‏vier ↔ wir: ‏ie طويلة ↔ i، و V = f ↔ W = v"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-12",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Mutter",
+          "Mütter"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Mutter ↔ Mütter: u ↔ ü (plural with umlaut)",
+          "ar": "‏Mutter ↔ Mütter: ‏u ↔ ü (الجمع بالـ Umlaut)"
+        }
+      }
+    },
+    {
+      "lessonId": "a11-14",
+      "exercise": {
+        "type": "pairs",
+        "options": [
+          "Tür",
+          "Tier"
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Tür ↔ Tier: ü (round lips) ↔ ie",
+          "ar": "‏Tür ↔ Tier: ‏ü (شفتان مدوّرتان) ↔ ie"
+        }
+      }
+    }
+  ]
+}

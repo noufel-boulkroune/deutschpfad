@@ -28,7 +28,7 @@ export function collectAudioTexts(lessons: Lesson[], topics: VocabTopic[] = []):
     const p = lesson.id;
     lesson.words.forEach((w) => add(w.de, p));
     lesson.phrases.forEach((x) => add(x.de, p));
-    for (const ex of lesson.exercises) {
+    for (const ex of [...lesson.exercises, ...(lesson.extra ?? [])]) {
       if (ex.type === "listen") add(ex.audio, p);
       if (ex.type === "fill") add(ex.accept[0], p);
       if (ex.type === "order") {
@@ -37,6 +37,9 @@ export function collectAudioTexts(lessons: Lesson[], topics: VocabTopic[] = []):
       }
       if (ex.type === "match") ex.pairs.forEach((x) => add(x.de, p));
       if (ex.type === "speak") add(ex.text, p);
+      if (ex.type === "dialogue") ex.lines.forEach((l) => add(l.de, p));
+      if (ex.type === "write") add(ex.model, p);
+      if (ex.type === "pairs") ex.options.forEach((o) => add(o, p));
     }
     for (const g of lesson.grammar) {
       if (!g.table) continue;

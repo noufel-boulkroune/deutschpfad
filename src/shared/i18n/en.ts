@@ -24,7 +24,8 @@ export const en = {
   wordOk: "correct", wordClose: "almost", wordMissed: "missing or wrong", tapRedWord: "Tap a word to hear it slowly.",
   speechUnsupported: "Speech checking works in Chrome, Edge and Safari. You can still record yourself and compare.",
   repeatTip: "Listen, repeat out loud, then let the app check you.",
-  instr: { choice: "Choose the correct answer", fill: "Type the missing word", order: "Tap the words in the right order", match: "Match the pairs", listen: "Listen and choose what you hear", speak: "Say this sentence in German" },
+  instr: { choice: "Choose the correct answer", fill: "Type the missing word", order: "Tap the words in the right order", match: "Match the pairs", listen: "Listen and choose what you hear", speak: "Say this sentence in German",
+    dictation: "Listen and write the sentence", pairs: "Which word do you hear?", sort: "der, die or das? Sort the nouns", mistake: "One word is wrong. Tap it", conjugate: "Complete the verb table", picture: "Which German word fits the picture?", dialogue: "Listen to the dialogue, then answer", write: "Write in German" },
   correct: "Correct!", wrong: "Not quite.", answer: "Answer:", almostUmlaut: "Correct, but watch the spelling:", almostCase: "Correct, but watch the capital letters:",
   matchedWithMistakes: "Done, with a couple of mix-ups. That's fine.", typeHere: "Type here…", again: "We'll try this one again at the end.",
   lessonDone: "Lesson complete!", score: "Score", addedCards: (n: number) => `${n} new cards added to your review`, nextLesson: "Next lesson", backToCourse: "Back to course",
@@ -249,5 +250,10 @@ export const en = {
   searchTitle: "Search", searchHint: "Find words, sentences and grammar in German, English or Arabic. Tap a result to open its lesson.",
   searchPlaceholder: "e.g. Wasser, water, ماء", searchNone: "Nothing found. Try another word or spelling.", searchCount: (n: number) => (n === 1 ? "1 result" : `${n} results`),
   kindWord: "Word", kindPhrase: "Sentence", kindGrammar: "Grammar", askTeacher: "Ask the teacher", askTeacherSub: "A short answer based on the results above.",
+  // New exercise types (U3.2)
+  dictClose: "Correct, but watch the spelling:", sortHint: "Tap a noun, then its box.", sortLeft: (n: number) => `${n} left`, mistakeRight: "Correct sentence:",
+  playDialogue: "Play the dialogue", dialogueCheck: "Check answers", speakerA: "A", speakerB: "B",
+  writeAi: "Correct my text", writeModel: "Show the model answer", writeSelf: "Compare with the model. Did you manage it?", writeDone: "Yes, I did it", writeNotYet: "Not yet",
+  writeCheckList: "Check your text:", writeEmpty: "Write a few sentences first.",
 };
 export type Messages = typeof en;

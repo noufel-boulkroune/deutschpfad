@@ -26,6 +26,13 @@ export function correctAnswer(ex: Exercise, lang: PromptLang = "en"): string {
     case "order": return ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1");
     case "match": return ex.pairs.map((p) => `${p.de} = ${lang === "ar" ? p.ar : p.en}`).join("; ");
     case "speak": return ex.text;
+    case "dictation": return ex.text;
+    case "pairs": case "picture": return ex.options[ex.answer];
+    case "sort": return ex.nouns.join(", ");
+    case "mistake": return ex.correct;
+    case "conjugate": return ex.rows.map((r) => `${r.person} ${r.form}`).join(", ");
+    case "dialogue": return ex.questions.map((q) => loc(q.options[q.answer], lang)).join(" · ");
+    case "write": return ex.model;
   }
 }
 
@@ -38,6 +45,14 @@ export function exerciseQuestion(ex: Exercise, lang: PromptLang = "en"): string 
     case "order": return ex.translation ? loc(ex.translation, lang) : ex.words.filter((w) => !/^[.?!,;:]$/.test(w)).join(" · ");
     case "match": return ex.pairs.map((p) => p.de).join(", ");
     case "speak": return ex.text;
+    case "dictation": return lang === "ar" ? "اكتب ما تسمعه" : "Write what you hear";
+    case "pairs": return `🔊 ${ex.options.join(" / ")}`;
+    case "sort": return `der / die / das: ${ex.nouns.map((n) => n.replace(/^(der|die|das)\s+/, "")).join(", ")}`;
+    case "mistake": return ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1");
+    case "conjugate": return ex.verb;
+    case "picture": return `${ex.visual.value} (${ex.options.join(" / ")})`;
+    case "dialogue": return ex.lines.map((l) => `${l.speaker}: ${l.de}`).join(" ");
+    case "write": return loc(ex.task, lang);
   }
 }
 
@@ -124,4 +139,12 @@ export function explainLinkPrompt(t: ExplainTarget, lesson: Pick<Lesson, "title"
   // Long exercises (match lists): shorten the question, never the instructions.
   while (!fits(p) && q.length > 40) { q = q.slice(0, Math.floor(q.length * 0.8)) + "…"; p = [q, head, s.link].filter(Boolean).join("\n"); }
   return p;
+}
+
+/** Writing task (U3.2): ask the AI to correct the learner's text, grounded in the task and model answer. */
+export function writeCorrectionRequest(task: string, model: string, text: string, lang: PromptLang): { system: string; question: string } {
+  const system = lang === "ar"
+    ? `أنت أستاذ ألمانية صبور لمبتدئ (A1). صحّح نصّ المتعلّم: اكتب أولًا النص الألماني المصحَّح كاملًا، ثم لكل خطأ سطرًا واحدًا بالعربية البسيطة يشرح السبب. إن لم توجد أخطاء فقل ذلك وامدح باختصار. لا تخترع قواعد ولا تضف كلمات خارج مستوى A1. نص عادي فقط.\nالمهمة: ${task}\nإجابة نموذجية للمقارنة: ${model}`
+    : `You are a patient German teacher for a beginner (A1). Correct the learner's text: first the full corrected German text, then one short line in simple English per mistake explaining why. If there are no mistakes, say so and praise briefly. Don't invent rules or add vocabulary beyond A1. Plain text only.\nTask: ${task}\nModel answer for comparison: ${model}`;
+  return { system, question: text.trim() };
 }

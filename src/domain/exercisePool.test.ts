@@ -55,3 +55,38 @@ describe("exercise pool (U3.1)", () => {
     expect(coldN).toBeLessThan(hotN / 2);
   });
 });
+
+describe("new exercise types in the pool (U3.2)", () => {
+  const all = lessons.flatMap((l) => generatePool(l, seededRandom(5)).map((q) => ({ l, q })));
+  const of = (t: string) => all.filter((x) => x.q.ex.type === t);
+  it("every new type appears somewhere in the course", () => {
+    for (const t of ["dictation", "pairs", "sort", "mistake", "conjugate", "picture", "dialogue", "write"]) expect(of(t).length, t).toBeGreaterThan(0);
+  });
+  it("sorting mixes at least two genders; mistakes change exactly one word to another article", () => {
+    for (const { q } of of("sort")) if (q.ex.type === "sort") expect(new Set(q.ex.nouns.map((n) => n.split(" ")[0])).size).toBeGreaterThan(1);
+    for (const { q } of of("mistake")) {
+      const ex = q.ex;
+      if (ex.type !== "mistake") continue;
+      const right = ex.correct.replace(/([.,!?;:])/g, " $1").split(/\s+/).filter(Boolean);
+      expect(right.length).toBe(ex.words.length);
+      expect(right.filter((w, i) => w !== ex.words[i])).toEqual([ex.fix]);
+      expect(ex.words[ex.wrong].toLowerCase()).not.toBe(ex.fix.toLowerCase());
+    }
+  });
+  it("pictures have unique options with the answer; conjugation tables have 3 blanks", () => {
+    for (const { q } of of("picture")) if (q.ex.type === "picture") { expect(q.ex.options[q.ex.answer]).toBeTruthy(); expect(new Set(q.ex.options).size).toBe(q.ex.options.length); }
+    for (const { q } of of("conjugate")) if (q.ex.type === "conjugate") expect(q.ex.rows.filter((r) => !r.given)).toHaveLength(3);
+  });
+  it("minimal pairs: which word is heard varies", () => {
+    const l = lessons.find((x) => x.id === "a11-01")!;
+    const heard = new Set(Array.from({ length: 12 }, (_, s) => generatePool(l, seededRandom(s + 1)).filter((q) => q.ex.type === "pairs").map((q) => (q.ex.type === "pairs" ? q.ex.answer : -1)).join("")));
+    expect(heard.size).toBeGreaterThan(1);
+  });
+  it("every lesson with extras (dialogue + writing) gets them", () => {
+    for (const l of lessons.filter((x) => /^a11-(0[2-9]|1[0-7]|19|2[0-8])$/.test(x.id))) {
+      const types = (l.extra ?? []).map((e) => e.type);
+      expect(types, l.id).toContain("dialogue");
+      expect(types, l.id).toContain("write");
+    }
+  });
+});
