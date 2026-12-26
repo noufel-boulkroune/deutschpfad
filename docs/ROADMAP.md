@@ -15,7 +15,7 @@ Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per
 
 ### U2 — The AI teacher inside the site
 - [ ] U2.1 Foundations unit "Grundlagen" before Stunde 0, skippable: ~10 mini-lessons (AR/EN explanation, audio examples, 3–5 quick checks): 1 three genders + er/sie/es (der Tisch → er, die Lampe → sie, das Buch → es) · 2 nouns capitalised · 3 verb in 2nd position · 4 yes/no questions start with the verb · 5 du vs Sie · 6 verb endings by person · 7 what a case is (Nominativ / Akkusativ, simply) · 8 ein / kein / nicht · 9 separable verbs · 10 sounds unlike English and Arabic. Written once (AI-assisted, reviewed, saved as content), never generated live
-- [ ] U2.2 "Explain this" on every word, phrase, grammar box and wrong answer. Private: Claude explanation in the learner's language, grounded in the passed lesson content (no invented grammar, points to the lesson), 3 examples, follow-up questions in a small panel. Public: static explanation + AskAI buttons
+- [x] U2.2 "Explain this" on every word, phrase, grammar box and wrong answer. Private: Claude explanation in the learner's language, grounded in the passed lesson content (no invented grammar, points to the lesson), 3 examples, follow-up questions in a small panel. Public: static explanation + AskAI buttons
 - [ ] U2.3 Local full-text search (all builds) over words, phrases, grammar, Foundations in DE / EN / AR, linking to lessons. Private: "Ask the teacher" answer under the results, grounded in the top results, linking to them
 - [ ] U2.R Reviewer → fixes → report
 

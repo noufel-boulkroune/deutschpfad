@@ -44,7 +44,7 @@ export function PackBlock({ packId, onDone }: { packId: string; onDone: (score: 
   return (
     <>
       <div className="goal"><Icon name="star" /><div><small>{t.goal}</small><p><Rich text={L(pack.goal)} /></p></div></div>
-      {pack.grammar.length > 0 && <GrammarTables grammar={pack.grammar} />}
+      {pack.grammar.length > 0 && <GrammarTables grammar={pack.grammar} lessonId={pack.id} />}
       {pack.words.length > 0 && (
         <div className="wordgrid">
           {pack.words.map((w) => (

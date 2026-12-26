@@ -3,6 +3,7 @@ import type { Lesson } from "../../content";
 import { audio, useAudioState } from "../../services/audio";
 import { useMeaning, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
+import { ExplainButton } from "../explain/Explain";
 import { GoalBox, NextBar } from "./LessonPage";
 
 export function WordsStep({ lesson, nextHref }: { lesson: Lesson; nextHref: string }) {
@@ -28,11 +29,14 @@ export function WordsStep({ lesson, nextHref }: { lesson: Lesson; nextHref: stri
       </div>
       <div className="wordgrid">
         {lesson.words.map((w) => (
-          <button key={w.de} type="button" className={`word ${playing === w.de ? "playing" : ""}`} onClick={() => void audio.play(w.de)}>
-            <b lang="de" dir="ltr">{w.de}</b>
-            <span>{meaning(w)}</span>
-            <Icon name="play" className="pl" />
-          </button>
+          <div className="wordcell" key={w.de}>
+            <button type="button" className={`word ${playing === w.de ? "playing" : ""}`} onClick={() => void audio.play(w.de)}>
+              <b lang="de" dir="ltr">{w.de}</b>
+              <span>{meaning(w)}</span>
+              <Icon name="play" className="pl" />
+            </button>
+            <ExplainButton target={{ kind: "entry", entry: w }} lessonId={lesson.id} compact />
+          </div>
         ))}
       </div>
       <NextBar to={nextHref} />

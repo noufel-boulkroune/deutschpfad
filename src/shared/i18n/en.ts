@@ -241,5 +241,9 @@ export const en = {
   quickFailTitle: "Better study it first", quickFailText: (score: number) => `${score} %. We suggest studying it, but you can still skip it.`, skipAnyway: "Skip anyway",
   resetSkipped: "Reset skipped lessons", resetSkippedHint: "Skipped lessons go back to not started. Nothing else changes.", resetSkippedDone: "Skipped lessons reset", noneSkipped: "No skipped lessons.",
   close: "Close", obStartTitle: "Where do you want to start?", obStartHint: "Already know some of it? Pick a later Stunde: everything before it is marked as skipped. You can undo this in Settings.", obFromStart: "From the beginning",
+  // "Explain this" (U2.2)
+  explain: "Explain", explainTitle: "Explain this", explainOf: (what: string) => `Explain: ${what}`, explainExample: "Example", explainTip: "Sound tip", explainWhy: "Why",
+  explainTeacher: "Your teacher explains", explainAsk: "Ask a question about it…", explainSend: "Send", explainThinking: "Thinking…", explainStop: "Stop",
+  explainError: "The AI couldn't answer right now. Try again later.", explainNoAi: "Want more? Ask your own AI (the question is copied and opened in a new tab):",
 };
 export type Messages = typeof en;
