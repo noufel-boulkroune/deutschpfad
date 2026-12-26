@@ -17,6 +17,8 @@ export interface Settings {
   pronScoring: boolean | null;
   /** New words in one learning block. null = automatic (suggested from recent accuracy). */
   newWords: number | null;
+  /** When the learner last changed a setting (U6 sync: newest settings win; absent = never changed, defaults). */
+  updatedAt?: number;
 }
 
 /** Result of a topic's "Can I do this?" check. */
@@ -101,6 +103,15 @@ export interface Meta {
   deviceId: string;
   createdAt: number;
   updatedAt: number;
+  /* Sync bookkeeping (U6): so a merge keeps deletions instead of bringing things back. */
+  /** "Reset progress" time: records older than this are dropped from the other copy. */
+  resetAt?: number;
+  /** When the study plan was removed (a plan older than this is gone). */
+  planClearedAt?: number;
+  /** When the links list last changed (the newer list wins as a whole). */
+  linksAt?: number;
+  /** Cards removed on purpose (undo skip) → when; a card not changed since then stays removed. */
+  removedCards?: Record<string, number>;
 }
 
 /**

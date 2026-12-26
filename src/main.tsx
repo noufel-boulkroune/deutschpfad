@@ -2,6 +2,7 @@
  * Bootstrap: start services, then render.
  *   store (zustand, saved through a ProgressRepository) → services (audio, class materials, tutor) → router → pages
  */
+import "./services/sync/linkCapture"; // must run before the router reads the hash (Supabase e-mail links)
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";

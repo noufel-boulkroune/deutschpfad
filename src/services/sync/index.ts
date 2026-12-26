@@ -2,21 +2,30 @@
  * Progress sync (U6). One `SyncProvider` interface with two adapters:
  *  - `local`: today's behaviour — progress stays in this browser (no network);
  *  - `supabase`: the learner's account; ON only when the build has VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY.
- * Sync = pull → merge (store/merge.ts) → apply → push. Offline or failed: marked dirty and retried when
- * back online, when the tab is shown again, or on the next change. The session lives on this device only
- * (localStorage "dp.auth"), never in the exported progress file.
+ *
+ * Sync = pull → merge (store/merge.ts) → apply → push (whenever the result differs from the account copy).
+ * Safety rules (U6 review):
+ *  - The local data belongs to one account ("dp.sync.owner"). A DIFFERENT account signing in on this device
+ *    never gets it merged in: the device switches to that account's progress (or starts fresh).
+ *  - Each sync captures the session it started with; it stops if the learner signed out / switched meanwhile.
+ *  - Changes made during a sync trigger one more sync; failures retry with backoff (30 s → 5 min).
+ *  - Only a rejected session (400/401) signs out; server errors (5xx / 429) keep it. Sign-out is local.
+ *  - Tabs share the session (localStorage + storage events), so refresh tokens aren't reused.
+ *  - Never push over data from a newer app version. The class code is never uploaded.
+ * The session lives on this device only ("dp.auth"), never in the exported progress file.
  */
 import { create } from "zustand";
 import { useApp } from "../../store";
 import { mergeProgress } from "../../store/merge";
 import { migrate } from "../../store/migrations";
-import { STORE_VERSION, type PersistedData } from "../../store/types";
-import { createSupabase, sessionFromHash, SupaError, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
+import { defaultData, STORE_VERSION, type PersistedData } from "../../store/types";
+import { capturedLink } from "./linkCapture";
+import { createSupabase, SupaError, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
 
 export interface SyncProvider {
   id: "local" | "supabase";
-  /** Pull the account copy (null = none yet / not signed in). */
-  pull(): Promise<{ data: PersistedData } | null>;
+  /** Pull the account copy (null = none yet). `newer` = saved by a newer app version (never overwrite it). */
+  pull(): Promise<{ data: PersistedData; newer: boolean } | null>;
   /** Upload this copy. */
   push(data: PersistedData): Promise<void>;
 }
@@ -29,11 +38,11 @@ const KEY = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? "");
 export const syncConfigured = !!URL_ && !!KEY;
 
 const AUTH_KEY = "dp.auth";
-const DIRTY_KEY = "dp.sync.dirty";
+const OWNER_KEY = "dp.sync.owner";
 type Status = "off" | "signedOut" | "syncing" | "synced" | "offline" | "error";
 
-export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | null }>(() => ({
-  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null,
+export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean }>(() => ({
+  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false,
 }));
 
 let client: SupabaseClient | null = syncConfigured ? createSupabase({ url: URL_, anonKey: KEY }) : null;
@@ -42,31 +51,42 @@ let session: Session | null = null;
 /** Tests: use another client (e.g. on a fake Supabase). */
 export function setSyncClient(c: SupabaseClient | null) { client = c; }
 
+const ls = {
+  get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k: string, v: string | null) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
+
 function saveSession(s: Session | null) {
   session = s;
-  try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch { /* private mode */ }
+  ls.set(AUTH_KEY, s ? JSON.stringify(s) : null);
   useSync.setState(s ? { email: s.user.email } : { email: null, status: client ? "signedOut" : "off" });
 }
 
+/** A valid session: re-read the shared copy first (another tab may have refreshed it), refresh if it expires soon. */
 async function fresh(): Promise<Session | null> {
   if (!session || !client) return null;
+  try { const shared = ls.get(AUTH_KEY); const s = shared ? (JSON.parse(shared) as Session) : null; if (s && s.user.id === session.user.id && s.expiresAt > session.expiresAt) session = s; } catch { /* ignore */ }
   if (session.expiresAt - Date.now() > 60_000) return session;
-  try { saveSession(await client.refresh(session.refreshToken)); } catch (e) { if (e instanceof SupaError && e.code !== "network") saveSession(null); throw e; }
+  try { saveSession(await client.refresh(session.refreshToken)); }
+  catch (e) {
+    // Only a rejected refresh token signs out; network / server / rate errors keep the session for later.
+    if (e instanceof SupaError && (e.code === "invalid" || e.code === "auth")) saveSession(null);
+    throw e;
+  }
   return session;
 }
 
-export const supabaseProvider = (): SyncProvider => ({
+/** The provider bound to ONE session (a sync never writes into an account that signed in meanwhile). */
+export const supabaseProvider = (s: Session): SyncProvider => ({
   id: "supabase",
   async pull() {
-    const s = await fresh();
-    if (!s || !client) return null;
+    if (!client) return null;
     const r = await client.getProgress(s);
-    return r ? { data: migrate(r.data, r.version) } : null;
+    return r ? { data: migrate(r.data, Math.min(r.version, STORE_VERSION)), newer: r.version > STORE_VERSION } : null;
   },
   async push(data) {
-    const s = await fresh();
-    if (!s || !client) return;
-    await client.putProgress(s, data, STORE_VERSION);
+    if (!client) return;
+    await client.putProgress(s, { ...data, classCode: null }, STORE_VERSION); // the class code stays on the device
   },
 });
 
@@ -74,20 +94,37 @@ const snapshot = (): PersistedData => {
   const a = useApp.getState();
   return { meta: a.meta, settings: a.settings, plan: a.plan, lessons: a.lessons, units: a.units, packs: a.packs, cards: a.cards, days: a.days, mistakes: a.mistakes, skills: a.skills, links: a.links, classCode: a.classCode };
 };
+/** Compare two copies ignoring what isn't synced (device id, class code). */
+const same = (a: PersistedData, b: PersistedData) => JSON.stringify({ ...a, meta: { ...a.meta, deviceId: "" }, classCode: null }) === JSON.stringify({ ...b, meta: { ...b.meta, deviceId: "" }, classCode: null });
 
 let running: Promise<void> | null = null;
+let pending = false;
 let applying = false;
-let lastPushed = "";
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+let retryDelay = 30_000;
 
-/** Pull → merge → apply → push. Safe to call any time (one at a time). */
-export function syncNow(provider: SyncProvider = supabaseProvider()): Promise<void> {
+function scheduleRetry() {
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(() => void syncNow(), retryDelay);
+  retryDelay = Math.min(retryDelay * 2, 5 * 60_000);
+}
+
+/** Pull → merge → apply → push. One at a time; a call during a sync runs one more sync afterwards. */
+export function syncNow(provider?: SyncProvider): Promise<void> {
   if (!session) return Promise.resolve();
-  if (running) return running;
+  if (running) { pending = true; return running; }
   running = (async () => {
-    if (typeof navigator !== "undefined" && navigator.onLine === false) { markDirty(); useSync.setState({ status: "offline" }); return; }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) { useSync.setState({ status: "offline" }); return; }
     useSync.setState({ status: "syncing", error: null });
     try {
-      const remote = await provider.pull();
+      const s = await fresh();
+      if (!s) return;
+      const uid = s.user.id;
+      const still = () => session?.user.id === uid; // stop if signed out / switched meanwhile
+      const p = provider ?? supabaseProvider(s);
+      const remote = await p.pull();
+      if (!still()) return;
+      if (remote?.newer) { useSync.setState({ status: "error", error: "newer" }); return; } // never overwrite a newer app's data
       let merged = snapshot();
       if (remote) {
         merged = mergeProgress(merged, remote.data);
@@ -95,31 +132,49 @@ export function syncNow(provider: SyncProvider = supabaseProvider()): Promise<vo
         try { useApp.getState().applySync(merged); } finally { applying = false; }
         merged = snapshot();
       }
-      const body = JSON.stringify({ ...merged, meta: { ...merged.meta, deviceId: "" } });
-      if (body !== lastPushed) { await provider.push(merged); lastPushed = body; }
-      clearDirty();
+      if (!remote || !same(merged, remote.data)) await p.push(merged); // push whenever the account copy differs
+      if (!still()) return;
+      ls.set(OWNER_KEY, uid);
+      retryDelay = 30_000;
       useSync.setState({ status: "synced", lastSync: Date.now() });
     } catch (e) {
-      markDirty();
       const code = e instanceof SupaError ? e.code : "other";
+      if (code === "auth" && session) { saveSession(null); useSync.setState({ error: "auth" }); return; } // the account rejected us: sign in again
       useSync.setState({ status: code === "network" ? "offline" : session ? "error" : "signedOut", error: code });
-    } finally { running = null; }
+      if (session) scheduleRetry();
+    } finally {
+      running = null;
+      if (pending && session) { pending = false; void syncNow(); }
+    }
   })();
   return running;
 }
 
-const markDirty = () => { try { localStorage.setItem(DIRTY_KEY, "1"); } catch { /* ignore */ } };
-const clearDirty = () => { try { localStorage.removeItem(DIRTY_KEY); } catch { /* ignore */ } };
+/**
+ * After signing in as `user`: this device's progress is merged into the account ONLY if it belongs to that
+ * account (or to nobody yet: the first sign-in uploads it). Another account's progress is replaced, never merged.
+ */
+async function adopt(s: Session) {
+  const owner = ls.get(OWNER_KEY);
+  if (owner && owner !== s.user.id) {
+    const keep = useApp.getState().settings;
+    useApp.getState().applySync({ ...defaultData(), settings: keep, classCode: useApp.getState().classCode });
+    useSync.setState({ switched: true });
+  } else useSync.setState({ switched: false });
+  ls.set(OWNER_KEY, s.user.id);
+  saveSession(s);
+  await syncNow();
+}
 
 /* ── account actions (the Account page calls these) ── */
 const redirectTo = () => (typeof location !== "undefined" ? location.origin + location.pathname : undefined);
 const need = () => { if (!client) throw new SupaError("other", "not configured"); return client; };
 
-export async function signIn(email: string, password: string) { saveSession(await need().signIn(email.trim(), password)); await syncNow(); }
+export async function signIn(email: string, password: string) { await adopt(await need().signIn(email.trim(), password)); }
 /** Returns true when the account still needs email confirmation (no session yet). */
 export async function signUp(email: string, password: string): Promise<boolean> {
   const r = await need().signUp(email.trim(), password, redirectTo());
-  if (r.session) { saveSession(r.session); await syncNow(); }
+  if (r.session) await adopt(r.session);
   return r.needsConfirm;
 }
 export const sendMagicLink = (email: string) => need().magicLink(email.trim(), redirectTo());
@@ -130,37 +185,43 @@ export async function setNewPassword(password: string) {
   await need().updatePassword(s, password);
   useSync.setState({ recovery: false });
 }
-/** Sign out: the account copy stays on the server; this device keeps its local progress. */
-export async function signOut() {
+/** Sign out this device. `removeLocal`: also remove the progress from this device (shared computers). */
+export async function signOut(opts: { removeLocal?: boolean } = {}) {
   const s = session;
+  clearTimeout(retryTimer);
   saveSession(null);
-  lastPushed = "";
-  useSync.setState({ status: client ? "signedOut" : "off", lastSync: null });
+  useSync.setState({ status: client ? "signedOut" : "off", lastSync: null, switched: false });
+  if (opts.removeLocal) {
+    const keep = useApp.getState().settings;
+    useApp.getState().applySync({ ...defaultData(), settings: keep });
+    ls.set(OWNER_KEY, null);
+  }
   if (s && client) await client.signOut(s);
 }
 
-/** Startup: restore the session, finish a link from an email (confirm / magic link / reset), and sync on changes. */
+/** Startup: restore the session, finish a link from an e-mail (confirm / magic link / reset), sync on changes. */
 export function initSync(): void {
   if (!client) return;
-  // 1. a link from an email: "#access_token=…&type=signup|magiclink|recovery"
-  const fromLink = typeof location !== "undefined" ? sessionFromHash(location.hash) : null;
-  if (fromLink) {
-    if (fromLink.session) saveSession(fromLink.session);
-    useSync.setState({ recovery: fromLink.type === "recovery", error: fromLink.error ? "auth" : null });
-    history.replaceState(null, "", location.pathname + location.search + "#/account");
+  if (capturedLink) {
+    useSync.setState({ recovery: capturedLink.type === "recovery", error: capturedLink.error ? "auth" : null });
+    if (capturedLink.session) void adopt(capturedLink.session);
   } else {
-    try { const raw = localStorage.getItem(AUTH_KEY); if (raw) saveSession(JSON.parse(raw) as Session); } catch { /* ignore */ }
+    try { const raw = ls.get(AUTH_KEY); if (raw) saveSession(JSON.parse(raw) as Session); } catch { /* ignore */ }
+    if (session) void syncNow();
   }
-  if (session) void syncNow();
-  // 2. every change → sync a few seconds later (debounced); offline → when back online
+  // every change → sync a few seconds later (debounced)
   let timer: ReturnType<typeof setTimeout> | undefined;
-  useApp.subscribe((s, prev) => {
-    if (applying || !session || s.meta.updatedAt === prev.meta.updatedAt) return;
-    markDirty();
+  useApp.subscribe((st, prev) => {
+    if (applying || !session || st.meta.updatedAt === prev.meta.updatedAt) return;
     clearTimeout(timer);
     timer = setTimeout(() => void syncNow(), 3000);
   });
   window.addEventListener("online", () => void syncNow());
+  // another tab signed in / out or refreshed the session
+  window.addEventListener("storage", (e) => {
+    if (e.key !== AUTH_KEY) return;
+    try { const s = e.newValue ? (JSON.parse(e.newValue) as Session) : null; session = s; useSync.setState(s ? { email: s.user.email } : { email: null, status: "signedOut" }); } catch { /* ignore */ }
+  });
   let lastFocus = 0;
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && Date.now() - lastFocus > 30_000) { lastFocus = Date.now(); void syncNow(); } // another device may have synced meanwhile

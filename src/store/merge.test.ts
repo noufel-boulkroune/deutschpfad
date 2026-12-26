@@ -59,7 +59,7 @@ describe("whole progress", () => {
     cards: { "w:rot": card(500, 2) },
     mistakes: { "a11-02#1": { count: 1, last: 10 } },
     days: { "2026-12-25": { blocks: 2, answers: 10, correct: 9, newCards: 3, seconds: 200 } },
-    settings: { ...defaultData().settings, lang: "ar" },
+    settings: { ...defaultData().settings, lang: "ar", updatedAt: 18 },
   }, 20, "phone");
   const laptop = data({
     lessons: { "a11-03": { step: 2, done: false, best: 0, updatedAt: 15 }, "a11-02": { step: 1, done: false, best: 40, updatedAt: 5 } },
@@ -84,6 +84,9 @@ describe("whole progress", () => {
     expect(mergeProgress(laptop, phone).meta.deviceId).toBe("laptop");
     expect(mergeProgress(laptop, phone).settings.lang).toBe("ar"); // the phone changed last
     expect(mergeProgress(phone, laptop).settings.lang).toBe("ar"); // the phone (local) is newer
+    // a brand-new device (defaults, never changed a setting) never overwrites the account's settings
+    const fresh = data({}, 999, "new-laptop");
+    expect(mergeProgress(fresh, phone).settings.lang).toBe("ar");
   });
   it("is idempotent and symmetric (apart from the device id)", () => {
     const ab = mergeProgress(laptop, phone);
@@ -97,5 +100,45 @@ describe("whole progress", () => {
     expect(m.lessons).toEqual(phone.lessons);
     expect(m.cards).toEqual(phone.cards);
     expect(m.settings.lang).toBe("ar");
+  });
+});
+
+describe("deletions survive a sync (review U6)", () => {
+  const before = data({
+    lessons: { "a11-02": { step: 4, done: true, best: 90, updatedAt: 10 } },
+    cards: { "w:rot": card(10, 2), "w:blau": card(10, 1) },
+    days: { "2026-12-25": { blocks: 2, answers: 10, correct: 9, newCards: 3, seconds: 200, updatedAt: 10 } },
+    mistakes: { "a11-02#1": { count: 1, last: 10 } },
+    plan: { days: [1, 3], minutes: 15, updatedAt: 10 } as PersistedData["plan"],
+    links: [{ title: "x", url: "https://a" }],
+  }, 10, "server");
+  it("reset progress isn't undone by the account copy", () => {
+    const reset = data({ cards: { "w:gelb": card(50, 1) } }, 50, "phone");
+    reset.meta.resetAt = 40;
+    const m = mergeProgress(reset, before);
+    expect(Object.keys(m.lessons)).toEqual([]);
+    expect(Object.keys(m.cards)).toEqual(["w:gelb"]);
+    expect(m.days).toEqual({});
+    expect(m.mistakes).toEqual({});
+    expect(m.plan).toBeNull();
+    expect(m.meta.resetAt).toBe(40);
+    expect(mergeProgress(before, reset).cards).toEqual(m.cards); // either side
+  });
+  it("removed cards, a removed plan and a removed link stay removed", () => {
+    const local = data({ ...before, cards: { "w:rot": before.cards["w:rot"] }, plan: null, links: [] }, 30, "phone");
+    local.meta.removedCards = { "w:blau": 20 };
+    local.meta.planClearedAt = 20;
+    local.meta.linksAt = 20;
+    const m = mergeProgress(local, before);
+    expect(Object.keys(m.cards)).toEqual(["w:rot"]);
+    expect(m.plan).toBeNull();
+    expect(m.links).toEqual([]);
+    // …but a card reviewed again after its removal comes back
+    const later = data({ cards: { "w:blau": card(25, 3) } }, 25, "laptop");
+    expect(Object.keys(mergeProgress(local, later).cards)).toContain("w:blau");
+  });
+  it("the class code never leaves the device", () => {
+    expect(mergeProgress(data({ classCode: null }, 1, "a"), data({ classCode: "SECRET" }, 2, "b")).classCode).toBeNull();
+    expect(mergeProgress(data({ classCode: "MINE" }, 1, "a"), data({ classCode: null }, 2, "b")).classCode).toBe("MINE");
   });
 });

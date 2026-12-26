@@ -84,15 +84,19 @@ function SignInForm() {
 function SignedIn() {
   const t = useT();
   const lang = useLang();
-  const { email, status, lastSync } = useSync();
+  const { email, status, lastSync, switched, error } = useSync();
   return (
     <section className="card authcard">
-      <p><Icon name="check" /> <b dir="ltr">{t.signedInAs(email ?? "")}</b></p>
+      <p><Icon name="check" /> <b>{t.signedInAs("")}<bdi dir="ltr">{email}</bdi></b></p>
       <p className="small syncstate" aria-live="polite">{t.syncState[status]}{lastSync && status === "synced" ? ` · ${t.lastSynced(new Date(lastSync).toLocaleTimeString(lang === "ar" ? "ar" : "en", { hour: "2-digit", minute: "2-digit" }))}` : ""}</p>
+      {switched && <p className="small authnote">{t.accountSwitched}</p>}
+      {error === "newer" && <p className="small autherr" role="alert">{t.syncNewer}</p>}
+      {error && error !== "newer" && status === "error" && <p className="small autherr" role="alert">{t.authErr[error]}</p>}
       <div className="row gap wrap">
         <button type="button" className="btn small" disabled={status === "syncing"} onClick={() => void syncNow()}>{t.syncNow}</button>
         <button type="button" className="btn small ghost" onClick={() => void signOut().then(() => toast(t.signOutNote))}>{t.signOut}</button>
       </div>
+      <button type="button" className="link small" onClick={() => void signOut({ removeLocal: true })}>{t.signOutRemove}</button>
     </section>
   );
 }

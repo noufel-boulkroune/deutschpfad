@@ -64,6 +64,7 @@ function settingsOf(raw: unknown): Settings {
     pronScoring: typeof s.pronScoring === "boolean" ? s.pronScoring : null,
     // v4: new words per block. The old "new words per day" doesn't carry over: automatic suggestion.
     newWords: typeof s.newWords === "number" ? s.newWords : null,
+    ...(typeof s.updatedAt === "number" ? { updatedAt: s.updatedAt } : {}),
   };
 }
 
@@ -76,11 +77,14 @@ function dayOf(raw: unknown): DayLog {
 
 function metaOf(raw: unknown, now: number): Meta {
   const m = isObj(raw) ? raw : {};
-  return {
+  const out: Meta = {
     deviceId: typeof m.deviceId === "string" && m.deviceId ? m.deviceId : newId(),
     createdAt: num(m.createdAt, now),
     updatedAt: num(m.updatedAt, now),
   };
+  for (const k of ["resetAt", "planClearedAt", "linksAt"] as const) if (typeof m[k] === "number") out[k] = m[k] as number;
+  if (isObj(m.removedCards)) out.removedCards = Object.fromEntries(Object.entries(m.removedCards).filter(([, v]) => typeof v === "number")) as Record<string, number>;
+  return out;
 }
 
 /**
