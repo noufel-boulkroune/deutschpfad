@@ -73,4 +73,22 @@ describe("estimate", () => {
     expect(completesLesson(L1, ["phrases:0", "phrases:1", "grammar", "practice:0"], "practice:1")).toBe(true);
     expect(completesLesson(L1, ["phrases:0"], "practice:1")).toBe(false);
   });
+  it("skipped lessons count as finished: nothing taught, no pack, no remaining blocks", () => {
+    const s = base({ progress: { l1: { skipped: 1 } } });
+    expect(nextBlock(s)).toEqual({ kind: "check", lessonId: "l2" });
+    expect(remainingBlocks(s)).toBe(remainingBlocks(base({ lessons: [L2], packs: [] })));
+    expect(courseShare(s)).toBeGreaterThan(0.5);
+    const all = base({ progress: { l1: { skipped: 1 }, l2: { skipped: 1 } } });
+    expect(remainingBlocks(all)).toBe(0);
+    expect(courseShare(all)).toBe(1);
+    expect(nextBlock(all)).toMatchObject({ kind: "learn", topicId: "t" });
+  });
+  it("a lesson done by the quick check (known) isn't taught again", () => {
+    const s = base({ progress: { l1: { done: true, known: true } }, packsDone: { pack: { done: true } } });
+    expect(nextBlock(s)).toEqual({ kind: "check", lessonId: "l2" });
+  });
+  it("a skipped lesson studied later is simply done (done wins)", () => {
+    const cards = met(...L1.words, ...L1.phrases);
+    expect(nextBlock(base({ progress: { l1: { skipped: 1, done: true } }, cards }))).toEqual({ kind: "pack", packId: "pack" });
+  });
 });

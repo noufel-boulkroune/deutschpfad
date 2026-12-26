@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { getLessons, levelBank } from "../content";
 import { initSrs, newCard, review } from "../domain/srs";
 import type { WordCard } from "../domain/ladder";
-import { dueCardIds, estimate, introGoal, liveCards, nextBlockFor, weakCardIds } from "./selectors";
+import { dueCardIds, estimate, introGoal, lessonProgress, liveCards, nextBlockFor, nextLesson, skippableBefore, weakCardIds } from "./selectors";
 import { defaultData, type PersistedData } from "./types";
 
 const now = Date.now();
@@ -65,5 +65,20 @@ describe("spacing", () => {
     expect(reviewReadyIds(s, now)).toEqual([]);
     expect(reviewReadyIds(s, now + 11 * 60_000)).toEqual([real]);
     expect(nextBlockFor(s).kind).toBe("learn");
+  });
+});
+
+describe("skipped lessons", () => {
+  it("count as finished everywhere: next lesson, Continue, counts, first goal", () => {
+    const ids = getLessons().map((l) => l.lesson.id);
+    const lessons = Object.fromEntries(ids.slice(0, 2).map((id) => [id, { step: 0, done: false, best: 0, skipped: now }]));
+    const s = state({ lessons });
+    expect(nextLesson(s)?.lesson.id).toBe(ids[2]);
+    expect(nextBlockFor(s)).toEqual({ kind: "check", lessonId: ids[2] });
+    expect(lessonProgress(s)).toEqual({ finished: 2, skipped: 2, total: ids.length });
+    expect(estimate(s).share).toBeGreaterThan(0);
+    expect(skippableBefore(s, ids[4])).toEqual([ids[2], ids[3]]);
+    const goal = state({ lessons: { "a11-02": { step: 0, done: false, best: 0, skipped: now } } });
+    expect(introGoal(goal).done).toBe(1);
   });
 });

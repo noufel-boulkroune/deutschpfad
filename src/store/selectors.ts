@@ -2,6 +2,7 @@
 import { findEntry, getLessons, getPacks, getTopics, lessonCardIds, type PlacedLesson } from "../content";
 import { cardText } from "../domain/cards";
 import { dayKey } from "../domain/journey";
+import { isFinished, lessonCounts, untouchedBefore } from "../domain/lessonStatus";
 import { isDueWord, type WordCard } from "../domain/ladder";
 import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState } from "../domain/path";
 import { daysAway, finishDate, minutesFor, newWordsPerBlock, suggestNewWords } from "../domain/plan";
@@ -11,9 +12,14 @@ import { emptyDay, type DayLog, type PersistedData } from "./types";
 
 type S = Pick<PersistedData, "lessons" | "cards" | "days" | "settings" | "mistakes"> & Partial<Pick<PersistedData, "units" | "packs" | "plan">>;
 
-export const isLessonDone = (s: S, id: string) => !!s.lessons[id]?.done;
-export const doneCount = (s: S) => getLessons().filter((l) => isLessonDone(s, l.lesson.id)).length;
-export const nextLesson = (s: S): PlacedLesson | null => getLessons().find((l) => !isLessonDone(s, l.lesson.id)) ?? null;
+/** Done or skipped ("I already know this"): every count, the path and "next lesson" treat both as finished. */
+export const isLessonFinished = (s: S, id: string) => isFinished(s.lessons[id]);
+const lessonOrder = () => getLessons().map((l) => l.lesson.id);
+/** Finished (done + skipped), skipped and total lessons: the ONE count shown on Home and Course. */
+export const lessonProgress = (s: S) => lessonCounts(lessonOrder(), s.lessons);
+export const nextLesson = (s: S): PlacedLesson | null => getLessons().find((l) => !isLessonFinished(s, l.lesson.id)) ?? null;
+/** Untouched lessons before this one (offered once as "known" when the learner opens a later lesson). */
+export const skippableBefore = (s: S, id: string) => untouchedBefore(lessonOrder(), s.lessons, id);
 
 /** A saved card whose word still exists in the content (content edits or old imports can orphan cards). */
 export const isLiveCard = (id: string) => !!findEntry(cardText(id));
@@ -127,7 +133,7 @@ export function estimate(s: S): { blocks: number; minutes: number; finish: strin
 export const INTRO_GOAL_LESSONS = ["a11-02", "a11-04", "a11-05", "a11-06", "a11-08"] as const;
 export const INTRO_PACK = "pack-intro";
 export function introGoal(s: S): { done: number; total: number; complete: boolean } {
-  const done = INTRO_GOAL_LESSONS.filter((id) => isLessonDone(s, id)).length + (s.packs?.[INTRO_PACK]?.done ? 1 : 0);
+  const done = INTRO_GOAL_LESSONS.filter((id) => isLessonFinished(s, id)).length + (s.packs?.[INTRO_PACK]?.done ? 1 : 0);
   const total = INTRO_GOAL_LESSONS.length + 1;
   return { done, total, complete: done === total };
 }

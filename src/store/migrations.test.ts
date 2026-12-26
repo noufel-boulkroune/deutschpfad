@@ -98,4 +98,14 @@ describe("v3: learning ladder stages", () => {
     expect(d.cards["w:rot"].stage).toBe(3);
     expect(d.cards["w:blau"].stage).toBe(0);
   });
+  it("v4 → v5: lessons keep everything; a valid skip mark is kept, anything else dropped", () => {
+    const d = migrate({ lessons: { a: { step: 2, done: false, best: 10 }, b: { step: 0, done: false, best: 0, skipped: 123, skipAsked: true }, c: { step: 0, skipped: "x", skipAsked: "yes" } } }, 4);
+    expect(d.lessons.a).toMatchObject({ step: 2, best: 10 });
+    expect("skipped" in d.lessons.a).toBe(false);
+    expect(d.lessons.b).toMatchObject({ skipped: 123, skipAsked: true });
+    expect("skipped" in d.lessons.c || "skipAsked" in d.lessons.c).toBe(false);
+    expect(STORE_VERSION).toBe(5);
+    const back = importAny(JSON.parse(JSON.stringify(exportEnvelope(d))));
+    expect(back.lessons.b.skipped).toBe(123);
+  });
 });

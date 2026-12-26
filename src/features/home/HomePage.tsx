@@ -4,9 +4,8 @@
  */
 import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
-import { getLessons } from "../../content";
 import { useApp } from "../../store";
-import { awayDays, doneCount, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, nextBlockFor, nextLesson } from "../../store/selectors";
+import { awayDays, studiedMinutes, estimate, introGoal, INTRO_PACK, learnedCount, lessonProgress, nextBlockFor, nextLesson } from "../../store/selectors";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ProgressBar } from "../../shared/ui/Progress";
@@ -23,7 +22,8 @@ export function HomePage() {
   const next = nextBlockFor(s);
   const label = blockLabel(next, t, L);
   const away = awayDays(s);
-  const fresh = Object.keys(s.cards).length === 0 && doneCount(s) === 0;
+  const counts = lessonProgress(s);
+  const fresh = Object.keys(s.cards).length === 0 && counts.finished - counts.skipped === 0;
   const est = estimate(s);
   const goal = introGoal(s);
   const unit = nextLesson(s)?.unit ?? null;
@@ -76,7 +76,7 @@ export function HomePage() {
       </Link>
 
       <section className="stats">
-        <Link className="stat" to="/course"><Icon name="path" /><b>{doneCount(s)}/{getLessons().length}</b><span>{t.lessonsDone}</span></Link>
+        <Link className="stat" to="/course"><Icon name="path" /><b>{counts.finished}/{counts.total}</b><span>{t.lessonsDone}{counts.skipped > 0 && <small className="skipnote"> · {t.skippedCount(counts.skipped)}</small>}</span></Link>
         <Link className="stat" to="/journey"><Icon name="book" /><b>{learnedCount(s)}</b><span>{t.wordsLearned}</span></Link>
         <Link className="stat" to="/journey"><Icon name="slow" /><b>{studiedMinutes(s)}</b><span>{t.minutesStudied}</span></Link>
       </section>

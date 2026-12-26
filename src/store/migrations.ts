@@ -1,7 +1,7 @@
 /**
  * Turns any saved/exported data (old v1 site, or any older store version) into the current
  * PersistedData shape. Pure and unit tested. No progress is ever dropped: lessons, cards (with
- * their due dates), units, mistakes, links and the class code are kept; only streak/XP/goal fields go (v4).
+ * their due dates), units, mistakes, links and the class code are kept; only streak/XP/goal fields go (v4). v5 adds `skipped` / `skipAsked` on lessons (nothing to convert).
  */
 import { stageOf, type WordCard } from "../domain/ladder";
 import { fromLegacyBox, type SrsCard } from "../domain/srs";
@@ -92,8 +92,13 @@ export function migrate(persisted: unknown, version: number, now = Date.now()): 
   for (const [k, v] of Object.entries(isObj(p.days) ? p.days : {})) days[k] = dayOf(v);
   const lessons: Record<string, LessonProgress> = {};
   for (const [k, v] of Object.entries(isObj(p.lessons) ? p.lessons : {})) {
-    const l = (isObj(v) ? v : {}) as Partial<LessonProgress>;
-    lessons[k] = { ...l, step: num(l.step), done: !!l.done, best: num(l.best), updatedAt: num(l.updatedAt, num(l.completedAt, now)) };
+    const { skipped, skipAsked, ...l } = (isObj(v) ? v : {}) as Partial<LessonProgress>;
+    lessons[k] = {
+      ...l, step: num(l.step), done: !!l.done, best: num(l.best), updatedAt: num(l.updatedAt, num(l.completedAt, now)),
+      // v5: "I already know this". Older data has none; anything that isn't a time is dropped.
+      ...(num(skipped) > 0 ? { skipped: num(skipped) } : {}),
+      ...(skipAsked === true ? { skipAsked: true } : {}),
+    };
   }
   // v2/v3 Stunde progress had "watched" (class videos are device-only now): keep the practice part.
   const units: PersistedData["units"] = {};
