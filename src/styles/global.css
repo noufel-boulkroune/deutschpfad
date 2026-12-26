@@ -758,3 +758,11 @@ table.conj td { padding: 4px 8px; }
 .badge.demo { background: #fdebd0; color: #8a4b00; margin-inline-start: 6px; white-space: normal; }
 .drillgrid { display: flex; flex-wrap: wrap; gap: 8px; }
 .drillstart { width: 100%; text-align: start; border: 0; cursor: pointer; }
+
+/* Voice conversation (U4.2) */
+.talk { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.tturn { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 14px; max-width: 90%; }
+.tturn.teacher { background: var(--card); box-shadow: var(--shadow); align-self: flex-start; }
+.tturn.learner { background: var(--good-bg); align-self: flex-end; }
+.tcorr { color: var(--good); } .treason { color: var(--muted); font-size: .9rem; }
+.talkold { padding: 6px 0; border-top: 1px solid var(--line); }
