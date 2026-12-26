@@ -121,6 +121,15 @@ describe("v6: Grundlagen for learners who already started", () => {
     expect(Object.keys(fresh.lessons)).toHaveLength(0);
     // already v6: untouched
     expect(migrate({ lessons: { "a11-05": { step: 1, done: false, best: 0 } } }, 6, 7).lessons["a11-g01"]).toBeUndefined();
-    expect(STORE_VERSION).toBe(6);
+    expect(STORE_VERSION).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe("v7: skill log", () => {
+  it("older data gets an empty skill log; mistakes are kept", () => {
+    const d = migrate({ mistakes: { "a11-02#1": { count: 2, last: 5 } } }, 6, 7);
+    expect(d.skills).toEqual({});
+    expect(d.mistakes["a11-02#1"]).toEqual({ count: 2, last: 5 });
+    expect(migrate({ skills: { "sound:w": { wrong: 1, right: 2, last: 3 } } }, 7, 9).skills["sound:w"]).toEqual({ wrong: 1, right: 2, last: 3 });
   });
 });

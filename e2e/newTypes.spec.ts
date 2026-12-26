@@ -91,3 +91,24 @@ test("a wrong dictation shows which words were wrong", async ({ app: page }) => 
   await expect(page.locator(".actionbar.sheet.no")).toBeVisible();
   await expect(page.locator(".dictmarks .dm.wrong")).toHaveText(/trinke/);
 });
+
+test("answers feed the skill log; the Journey page shows sounds to practise", async ({ app: page }) => {
+  await seed(page);
+  // two wrong dictations of a W-sentence → "sound:w" errors
+  await page.locator(".exercise input.fill").fill("ich trinken wasser");
+  await page.locator(".actionbar .btn.grow").click();
+  await page.locator(".actionbar.sheet .btn.big").click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
+  expect(saved.mistakes["t#dict"]).toMatchObject({ count: 1, streak: 0 });
+  expect(saved.skills["type:dictation"]).toMatchObject({ wrong: 1 });
+  expect(saved.skills["sound:w"]).toMatchObject({ wrong: 1 });
+  // enough answers for a weak sound → Journey lists it
+  await page.evaluate(() => {
+    const st = JSON.parse(localStorage.getItem("deutschpfad.store")!);
+    st.state.skills["sound:w"] = { wrong: 4, right: 1, last: Date.now() };
+    localStorage.setItem("deutschpfad.store", JSON.stringify(st));
+  });
+  await page.goto("/#/journey");
+  await page.reload();
+  await expect(page.locator("section.card", { hasText: /Wasser|vasser/ })).toBeVisible();
+});

@@ -15,6 +15,7 @@ import { Rich } from "../../shared/ui/Rich";
 import { usePractice } from "../lesson/practiceSession";
 import { ExerciseView } from "./ExerciseView";
 import { FeedbackSheet } from "./FeedbackSheet";
+import { exerciseTags } from "../../domain/skills";
 import { ExplainButton, lessonIdFromKey } from "../explain/Explain";
 import type { AnswerResult } from "./types";
 
@@ -48,7 +49,7 @@ export function ExerciseRunner({ sessionKey, build, onFinish, retry = true, mist
   const onAnswer = (r: AnswerResult) => {
     if (r.skipped) { answerQ(sessionKey, true, true); next(); return; }
     setResult(r);
-    if (!(item.key in session.first)) recordExercise(item.key, r.ok, { mistake: mistakes });
+    if (!(item.key in session.first)) recordExercise(item.key, r.ok, { mistake: mistakes, tags: exerciseTags(ex, lessonIdFromKey(item.key)) });
     answerQ(sessionKey, r.ok);
     (r.ok ? sfx.right : sfx.wrong)();
     if ((ex.type === "fill" || ex.type === "order") && r.solution) audio.later(250, () => void audio.play(r.solution!)); // cancelled by Continue

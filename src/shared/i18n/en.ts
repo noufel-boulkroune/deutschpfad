@@ -255,5 +255,6 @@ export const en = {
   playDialogue: "Play the dialogue", dialogueCheck: "Check answers", speakerA: "A", speakerB: "B",
   writeAi: "Correct my text", writeModel: "Show the model answer", writeSelf: "Compare with the model. Did you manage it?", writeDone: "Yes, I did it", writeNotYet: "Not yet",
   writeCheckList: "Check your text:", writeEmpty: "Write a few sentences first.",
+  weakSoundsTitle: "Sounds to practise (you often miss them)",
 };
 export type Messages = typeof en;
