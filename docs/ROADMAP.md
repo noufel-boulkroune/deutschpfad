@@ -2,6 +2,57 @@
 
 How to use: work top to bottom, one commit per step (`feat(x): …` / `fix(x): …`), tick the box, add anything learned to **Decisions & notes**. Definition of done for every step: `npm run check` passes · new domain logic has unit tests · UI checked with Playwright at 390×844 and 1280×800 in EN and AR · no console errors · this file ticked · committed. After each phase: a fresh reviewer agent reviews the diff, findings are fixed, a 5-line report goes to the owner. 🔑 = needs an account/key from the owner.
 
+## Upgrade plan 2026-12-26 — U1…U7 (CURRENT WORK: resume here)
+Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per finished step; never push/merge `main` (owner deploys); never commit keys / `.env*` / `.dev.vars`. Per phase: show the owner the plan → build after "go" → one fresh reviewer agent (also checks German grammar/articles/plurals/phrasing + Arabic, lists uncertain items) → fix → STOP with a 5-line report (what changed, how verified, what to try, blocked) and ask the owner to `/clear` and say "continue with the next phase". "ultrathink" only when planning U1 and U2; subagents only for steps touching different files. Done = `npm run check` · new logic pure + unit-tested · Playwright 390 + 1280 px × EN + AR · no console errors · ticked here · committed. Always: never rename lesson ids; class videos/notes never in the public build; German audio only from German voices; every UI string in `en.ts` + `ar.ts`; beginners learn first, test later; features needing Claude (`sample` / `dictation`) only in the private Claude-hosted copy — public shows the static explanation + "Practise with your AI". New German must be correct A1, original (never copied from Hueber, DW, Goethe, Duolingo, LernLaterne…; their topic lists only as a coverage checklist). No accounts or keys before U7: Supabase / Azure / Cloudflare features are built behind a config flag with a mock provider + tests.
+
+### U1 — Complete the A1.1 content
+- [x] U1.0 Plan written into ROADMAP + CLAUDE.md ("Upgrade plan 2026-12-26")
+- [ ] U1.1 `docs/content-gaps.md`: the teacher's notes skip Lektion 4, 6, 13, 16 → what each most likely covers (neighbouring lessons + typical A1.1 order), clearly marked as guesses, + a checklist for the owner to verify against the class videos. Don't invent the teacher's content; no private text/links in the file
+- [ ] U1.2 New unit "Extra A1.1 — Vorschau" after Revision (teacher's order untouched), same lesson format (words, phrases, grammar, exercises, EN + AR): Uhrzeit (official + informal), Tageszeiten, Wochentage, Monate, Datum, am / um / im / von … bis · Tagesablauf + trennbare Verben + verb position · Modalverben können / müssen / wollen / möchten + Satzklammer · Akkusativ den / einen / keinen / meinen + mich, dich … · Imperativ du / ihr / Sie · Essen & Einkaufen (food, quantities, Euro prices, market) · und / aber / oder / denn
+- [ ] U1.3 Vocabulary topics colours, weather, clothes, body: checked, completed, with `visual` cues
+- [ ] U1.4 Audio for every new item (packs via `npm run audio`, or on demand through the chain); `npm run audio:check`; listen on `#/dev/audio-check`
+- [ ] U1.R Reviewer (code + German + Arabic) → fixes → report
+
+### U2 — The AI teacher inside the site
+- [ ] U2.1 Foundations unit "Grundlagen" before Stunde 0, skippable: ~10 mini-lessons (AR/EN explanation, audio examples, 3–5 quick checks): 1 three genders + er/sie/es (der Tisch → er, die Lampe → sie, das Buch → es) · 2 nouns capitalised · 3 verb in 2nd position · 4 yes/no questions start with the verb · 5 du vs Sie · 6 verb endings by person · 7 what a case is (Nominativ / Akkusativ, simply) · 8 ein / kein / nicht · 9 separable verbs · 10 sounds unlike English and Arabic. Written once (AI-assisted, reviewed, saved as content), never generated live
+- [ ] U2.2 "Explain this" on every word, phrase, grammar box and wrong answer. Private: Claude explanation in the learner's language, grounded in the passed lesson content (no invented grammar, points to the lesson), 3 examples, follow-up questions in a small panel. Public: static explanation + AskAI buttons
+- [ ] U2.3 Local full-text search (all builds) over words, phrases, grammar, Foundations in DE / EN / AR, linking to lessons. Private: "Ask the teacher" answer under the results, grounded in the top results, linking to them
+- [ ] U2.R Reviewer → fixes → report
+
+### U3 — Better exercises
+- [ ] U3.1 20–30 practice items per lesson, drawn and rotated from a larger pool generated with the existing types from the lesson content (German reviewed); hand-written exercises first
+- [ ] U3.2 New exercise types (pure, tested, explanations + audio): dictation (umlaut keys, gentle grading) · minimal pairs (vier/wir, schon/schön, Mutter/Mütter, Stadt/Staat, Bier/bitte) · der/die/das sorting with gender colours (der blue, die red, das green) · find the mistake · conjugation table · picture/visual → word · short dialogue + comprehension questions · writing task with AI correction (private) / self-check against a model answer (public)
+- [ ] U3.3 Mixed review per Stunde (all its lessons) + weekly cumulative test (everything so far, weighted toward the learner's mistakes)
+- [ ] U3.4 Adaptive practice: mistakes log (items + sounds/grammar points); wrong items sooner, mastered ones less often; feeds U4 weak-sound drills
+- [ ] U3.R Reviewer → fixes → report
+
+### U4 — Speaking and pronunciation
+- [ ] U4.1 Pronunciation loop: native (normal → slow) → repeat → record → compare learner + native back to back → score. Strict pass (key sounds must pass; fail → slow replay + retry). Weak-sounds tracker + short daily drills (W/V, ü, ö, ä, ch, r, ei/ie, sp/st). Azure Pronunciation Assessment behind a flag with a mock (check Microsoft docs: de-DE phoneme- or word-level? note it in CLAUDE.md); mock labelled "demo". Private: Claude turns the score report into coaching (mouth position, tip, one retry phrase)
+- [ ] U4.2 Voice conversation (private only), hands-free: speak → dictation → Claude as teacher (corrected German first, one-line reason, next question) → German reply read by OUR German voice chain (never Claude's voice) → listens again. Modes: guided role-play, half-guided, free chat; topics follow the current Stunde; transcript with corrections saved locally; practises recurring mistakes from the U3.4 log
+- [ ] U4.3 "Send 3 recordings to my teacher": download or share recordings (no upload anywhere)
+- [ ] U4.R Reviewer → fixes → report
+
+### U5 — Listening, reading, progress
+- [ ] U5.1 One original dialogue per Stunde, only words known up to that Stunde; two German voices (female + male); normal + slow, sentence-by-sentence, dictation lines, comprehension questions
+- [ ] U5.2 One graded mini story per Stunde (known words only): tap a word to hear + translate, karaoke highlighting, sentence-by-sentence listening, 3 questions
+- [ ] U5.3 Progress page: words known, minutes listened, sentences spoken, best/weakest sounds, streak, lessons done/skipped; Home and Progress agree (note: overrides the 2026-12-24 "no streak" decision — confirm with the owner when planning U5)
+- [ ] U5.4 Home = today's plan: Learn → Listen → Speak → Review, ~15–20 min, from position + mistakes
+- [ ] U5.R Reviewer → fixes → report
+
+### U6 — Accounts and sync (code only, no real account)
+- [ ] U6.1 `SyncProvider` interface, adapters `local` (today) + `supabase` (off until `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` exist)
+- [ ] U6.2 Auth UI: email + password sign up / sign in, optional magic link, password reset, sign out, "Continue without account"; first sign-in on a device uploads + merges local progress
+- [ ] U6.3 Merge (pure, heavily tested): lessons = furthest step, best score, done/skipped; cards = latest review by timestamp; mistakes + stats = union by id; settings = last write wins; offline queue, sync when back online
+- [ ] U6.4 `supabase/migrations/0001_progress.sql`: `progress` (`user_id` uuid PK, `data` jsonb, `updated_at`), RLS on, one own-row read/write policy. Not applied anywhere
+- [ ] U6.5 Tests: merge, adapters with a fake Supabase client, Playwright auth UI against the fake
+- [ ] U6.R Reviewer → fixes → report
+
+### U7 — Configuration and go-live (guide the owner step by step, wait, then configure + test end-to-end; keys only in `.env.local` / `.dev.vars` / GitHub Actions secrets, never in code or chat)
+- [ ] U7.1 🔑 Supabase: free project (Frankfurt), apply migration, email auth, site + redirect URLs (localhost, `https://noufel-boulkroune.github.io/deutschpfad/`), URL + anon key → `.env.local` + Actions secrets + Pages workflow; test sign-up + sync across two browsers
+- [ ] U7.2 🔑 Azure Speech F0: resource, key, region; test German voice + pronunciation scoring with real audio; remove "demo" labels
+- [ ] U7.3 🔑 Cloudflare: deploy `tts-worker` with wrangler, secrets + allowed origins, `VITE_TTS_URL` (local + Actions secret); test caching + German QA on `#/dev/audio-check`
+- [ ] U7.4 Final: public + private builds, no secrets / private class data in the public build, full Playwright, README + CLAUDE.md; tell the owner exactly when `dev` can be merged into `main`
+
 ## Phase P — Flexible pace, backend-ready, own-key AI (2026-12-24, on `dev`)
 Owner's brief: one Continue button, small 5-minute blocks, no daily limit/lock/streak, optional plan, free browsing, a "Can I do this?" check per topic, W/V + ihr/er/du + "introduce yourself" practice, class video per device, one storage interface, own-key AI, real HTML for search. Built in one go (owner's choice: no stop between phases, one commit).
 - [x] P.1 Flexible flow: `domain/path.ts` (Continue engine), `domain/plan.ts` (plan, finish date, new-words suggestion), `domain/check.ts`; Home = one Continue; `#/continue` block runner with Continue / Finish; Practice hub (repeat words, packs, extra topics); Plan page; onboarding with optional plan
