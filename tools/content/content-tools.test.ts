@@ -10,7 +10,8 @@ describe("content loader", () => {
     expect(course.map((l) => l.level.id)).toEqual(["A1.1"]);
     const a = course[0];
     expect(a.slug).toBe("a1-1");
-    expect(a.lessons[0].lesson.id).toBe("a11-00");
+    expect(a.lessons[0].lesson.id).toBe("a11-g01"); // Grundlagen first
+    expect(a.lessons[10].lesson.id).toBe("a11-00");
     expect(a.lessons.length).toBeGreaterThan(15);
     expect(new Set(a.lessons.map((l) => l.slug)).size).toBe(a.lessons.length);
     expect(a.topics.length).toBeGreaterThan(5);

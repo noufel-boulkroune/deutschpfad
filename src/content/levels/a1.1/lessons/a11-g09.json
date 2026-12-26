@@ -1,0 +1,189 @@
+{
+  "id": "a11-g09",
+  "title": "Verben in zwei Teilen",
+  "subtitle": {
+    "en": "Separable verbs: the front part goes to the end",
+    "ar": "الأفعال المنفصلة: الجزء الأمامي يذهب إلى آخر الجملة"
+  },
+  "goal": {
+    "en": "I can recognise a verb in two parts: Ich stehe auf.",
+    "ar": "أستطيع أن أتعرّف على فعل من جزأين: ‏Ich stehe auf."
+  },
+  "words": [
+    {
+      "de": "aufstehen",
+      "en": "to get up",
+      "ar": "ينهض"
+    },
+    {
+      "de": "einkaufen",
+      "en": "to go shopping",
+      "ar": "يتسوّق"
+    },
+    {
+      "de": "anrufen",
+      "en": "to call (someone)",
+      "ar": "يتّصل بـ"
+    },
+    {
+      "de": "heute",
+      "en": "today",
+      "ar": "اليوم"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich stehe auf.",
+      "en": "I get up.",
+      "ar": "أنهض."
+    },
+    {
+      "de": "Ich kaufe heute ein.",
+      "en": "I'm going shopping today.",
+      "ar": "أتسوّق اليوم."
+    },
+    {
+      "de": "Ich rufe dich an.",
+      "en": "I'll call you.",
+      "ar": "سأتّصل بك."
+    },
+    {
+      "de": "Wann stehst du auf?",
+      "en": "When do you get up?",
+      "ar": "متى تنهض؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Two parts, two places",
+        "ar": "جزءان في مكانين"
+      },
+      "body": {
+        "en": "Some verbs have a small front part: auf-stehen, ein-kaufen, an-rufen. In a normal sentence the verb splits: the main part stays in position two, the front part goes to the very end. English has similar verbs (get up, call back), but German puts the small part at the end of the sentence.",
+        "ar": "لبعض الأفعال جزء صغير في أوّلها: ‏auf-stehen، ‏ein-kaufen، ‏an-rufen. في الجملة العادية ينقسم الفعل: الجزء الرئيسي يبقى في المكان الثاني، والجزء الأمامي يذهب إلى آخر الجملة. في الإنجليزية أفعال مشابهة (get up، ‏call back)، لكن الألمانية تضع الجزء الصغير في آخر الجملة."
+      },
+      "table": {
+        "rows": [
+          [
+            "Verb",
+            "Satz"
+          ],
+          [
+            "aufstehen",
+            "Ich stehe auf."
+          ],
+          [
+            "einkaufen",
+            "Ich kaufe heute ein."
+          ],
+          [
+            "anrufen",
+            "Ich rufe dich an."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "How to spot them",
+        "ar": "كيف تتعرّف عليها"
+      },
+      "body": {
+        "en": "In the full verb, the stress is on the front part: AUFstehen, EINkaufen, ANrufen. When you read or listen, wait for the end of the sentence: a small word like auf, ein or an often belongs to the verb. Ich rufe dich an: rufe … an = call.",
+        "ar": "في الفعل الكامل يقع النبر على الجزء الأمامي: ‏AUFstehen، ‏EINkaufen، ‏ANrufen. عندما تقرأ أو تستمع، انتظر آخر الجملة: كلمة صغيرة مثل auf أو ein أو an تكون غالبًا جزءًا من الفعل. ‏Ich rufe dich an: ‏rufe … an = يتّصل."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich stehe auf.",
+      "options": [
+        {
+          "en": "I get up.",
+          "ar": "أنهض."
+        },
+        {
+          "en": "I'm going shopping.",
+          "ar": "أتسوّق."
+        },
+        {
+          "en": "I'll call you.",
+          "ar": "سأتّصل بك."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "stehe … auf = aufstehen (to get up).",
+        "ar": "‏stehe … auf = aufstehen (ينهض)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Ich kaufe heute ein. Which verb is it?",
+        "ar": "‏Ich kaufe heute ein. ما هو الفعل؟"
+      },
+      "options": [
+        "anrufen",
+        "einkaufen",
+        "aufstehen"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "kaufe … ein = einkaufen: the front part ein is at the end.",
+        "ar": "‏kaufe … ein = einkaufen: الجزء الأمامي ein في آخر الجملة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich rufe dich ___.",
+      "options": [
+        "auf",
+        "ein",
+        "an"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "anrufen → Ich rufe dich an.",
+        "ar": "‏anrufen ← Ich rufe dich an."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wann stehst du ___?",
+      "options": [
+        "an",
+        "auf",
+        "ein"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "aufstehen → Wann stehst du auf?",
+        "ar": "‏aufstehen ← Wann stehst du auf?"
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "stehe",
+        "auf",
+        "."
+      ],
+      "translation": {
+        "en": "I get up.",
+        "ar": "أنهض."
+      },
+      "explain": {
+        "en": "stehe in position two, auf at the end.",
+        "ar": "‏stehe في المكان الثاني، و auf في آخر الجملة."
+      }
+    }
+  ]
+}

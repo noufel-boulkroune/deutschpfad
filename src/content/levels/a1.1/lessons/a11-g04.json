@@ -1,0 +1,223 @@
+{
+  "id": "a11-g04",
+  "title": "Ja/Nein-Fragen",
+  "subtitle": {
+    "en": "Yes/no questions start with the verb",
+    "ar": "أسئلة نعم/لا تبدأ بالفعل"
+  },
+  "goal": {
+    "en": "I can ask a yes/no question and answer with ja or nein.",
+    "ar": "أستطيع أن أطرح سؤالًا جوابه نعم أو لا، وأن أجيب بـ ja أو nein."
+  },
+  "words": [
+    {
+      "de": "ja",
+      "en": "yes",
+      "ar": "نعم"
+    },
+    {
+      "de": "nein",
+      "en": "no",
+      "ar": "لا"
+    },
+    {
+      "de": "müde",
+      "en": "tired",
+      "ar": "متعب"
+    },
+    {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "ar": "القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "Deutsch",
+      "en": "German",
+      "ar": "الألمانية"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Kommst du?",
+      "en": "Are you coming?",
+      "ar": "هل ستأتي؟"
+    },
+    {
+      "de": "Bist du müde?",
+      "en": "Are you tired?",
+      "ar": "هل أنت متعب؟"
+    },
+    {
+      "de": "Ja, ich bin müde.",
+      "en": "Yes, I'm tired.",
+      "ar": "نعم، أنا متعب."
+    },
+    {
+      "de": "Nein, ich bin nicht müde.",
+      "en": "No, I'm not tired.",
+      "ar": "لا، لست متعبًا."
+    },
+    {
+      "de": "Trinkst du Kaffee?",
+      "en": "Do you drink coffee?",
+      "ar": "هل تشرب القهوة؟"
+    },
+    {
+      "de": "Sprechen Sie Deutsch?",
+      "en": "Do you speak German? (formal)",
+      "ar": "هل تتكلّم الألمانية؟ (رسمي)"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "The verb comes first",
+        "ar": "الفعل يأتي أوّلًا"
+      },
+      "body": {
+        "en": "For a question with the answer yes or no, put the verb at the very start: Du kommst. → Kommst du? German needs no extra word like English \"do\" or Arabic هل: the verb at the start does the job. It is like French \"Parles-tu allemand ?\". Your voice goes up at the end.",
+        "ar": "للسؤال الذي جوابه نعم أو لا، ضع الفعل في البداية تمامًا: ‏Du kommst. ← Kommst du? لا تحتاج الألمانية إلى كلمة إضافية مثل do في الإنجليزية أو «هل» في العربية: الفعل في البداية يكفي. وهذا يشبه الفرنسية Parles-tu allemand ?. ويرتفع صوتك في آخر السؤال."
+      },
+      "table": {
+        "rows": [
+          [
+            "Aussage",
+            "Frage"
+          ],
+          [
+            "Du kommst.",
+            "Kommst du?"
+          ],
+          [
+            "Du bist müde.",
+            "Bist du müde?"
+          ],
+          [
+            "Du trinkst Kaffee.",
+            "Trinkst du Kaffee?"
+          ],
+          [
+            "Sie sprechen Deutsch.",
+            "Sprechen Sie Deutsch?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Answer with ja or nein",
+        "ar": "أجب بـ ja أو nein"
+      },
+      "body": {
+        "en": "A short answer is fine: Ja. or Nein. You can also say a full sentence: Ja, ich bin müde. Nein, ich bin nicht müde. (nicht = not)",
+        "ar": "الجواب القصير يكفي: ‏Ja. أو Nein. ويمكنك أيضًا أن تجيب بجملة كاملة: ‏Ja, ich bin müde. ‏Nein, ich bin nicht müde. (nicht = لا / ليس)"
+      }
+    },
+    {
+      "heading": {
+        "en": "Questions with W-words: the verb comes second",
+        "ar": "الأسئلة بكلمات W: الفعل في المكان الثاني"
+      },
+      "body": {
+        "en": "Questions with a question word like wo (where) work differently: the question word comes first, the verb second: Wo wohnst du? You will learn them later.",
+        "ar": "الأسئلة التي تبدأ بأداة استفهام مثل wo (أين) مختلفة: أداة الاستفهام أوّلًا، ثمّ الفعل: ‏Wo wohnst du? ستتعلّمها لاحقًا."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Bist du müde?",
+      "options": [
+        {
+          "en": "Are you tired?",
+          "ar": "هل أنت متعب؟"
+        },
+        {
+          "en": "I'm tired.",
+          "ar": "أنا متعب."
+        },
+        {
+          "en": "Are you coming?",
+          "ar": "هل ستأتي؟"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The verb bist comes first, so it is a question.",
+        "ar": "الفعل bist في البداية، لذلك هذا سؤال."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which one is a yes/no question?",
+        "ar": "أيّ واحدة سؤال جوابه نعم أو لا؟"
+      },
+      "options": [
+        "Du kommst.",
+        "Kommst du?",
+        "Wo wohnst du?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Kommst du? starts with the verb. Wo wohnst du? starts with a W-word.",
+        "ar": "‏Kommst du? يبدأ بالفعل. أمّا Wo wohnst du? فيبدأ بأداة استفهام."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "„Bist du müde?“ Answer: yes.",
+        "ar": "‏„Bist du müde?“ الجواب: نعم."
+      },
+      "options": [
+        "Ja, ich bin müde.",
+        "Nein, ich bin nicht müde.",
+        "Ja, du bist müde."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ja = yes; ich bin müde = I'm tired.",
+        "ar": "‏ja = نعم؛ ‏ich bin müde = أنا متعب."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Sprechen",
+        "Sie",
+        "Deutsch",
+        "?"
+      ],
+      "translation": {
+        "en": "Do you speak German? (formal)",
+        "ar": "هل تتكلّم الألمانية؟ (رسمي)"
+      },
+      "explain": {
+        "en": "Yes/no question: the verb Sprechen comes first.",
+        "ar": "سؤال جوابه نعم أو لا: الفعل Sprechen في البداية."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Trinkst du Kaffee?",
+      "translation": {
+        "en": "Do you drink coffee?",
+        "ar": "هل تشرب القهوة؟"
+      },
+      "explain": {
+        "en": "The verb trinkst comes first. Let your voice go up at the end.",
+        "ar": "الفعل trinkst في البداية. ارفع صوتك في آخر السؤال."
+      }
+    }
+  ]
+}

@@ -61,7 +61,7 @@ test("'Can I do this?': taking the check shows a result, then the path goes on",
   await page.locator(".actionbar .btn.big").click();
   await expect(page.locator(".flashcard, .lt-title").first()).toBeVisible(); // straight on to the next step
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
-  expect(saved.lessons["a11-00"].check).toMatchObject({ score: expect.any(Number) });
+  expect(saved.lessons["a11-g01"].check).toMatchObject({ score: expect.any(Number) }); // the path starts with Grundlagen
   expect(Object.keys(saved.mistakes)).toEqual([]); // check answers never count as "missed exercises"
 });
 

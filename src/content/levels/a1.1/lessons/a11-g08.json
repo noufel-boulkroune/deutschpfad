@@ -1,0 +1,248 @@
+{
+  "id": "a11-g08",
+  "title": "ein, kein, nicht",
+  "subtitle": {
+    "en": "“a”, “no” and “not” in German",
+    "ar": "«أداة النكرة» و«لا … أيّ» و«لا / ليس» في الألمانية"
+  },
+  "goal": {
+    "en": "I know when to say ein, kein or nicht.",
+    "ar": "أعرف متى أقول ein أو kein أو nicht."
+  },
+  "words": [
+    {
+      "de": "der Tisch",
+      "en": "table",
+      "ar": "الطاولة"
+    },
+    {
+      "de": "die Lampe",
+      "en": "lamp",
+      "ar": "المصباح",
+      "visual": {
+        "kind": "emoji",
+        "value": "💡"
+      }
+    },
+    {
+      "de": "das Buch",
+      "en": "book",
+      "ar": "الكتاب",
+      "visual": {
+        "kind": "emoji",
+        "value": "📖"
+      }
+    },
+    {
+      "de": "das Auto",
+      "en": "car",
+      "ar": "السيارة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚗"
+      }
+    },
+    {
+      "de": "die Zeit",
+      "en": "time",
+      "ar": "الوقت"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Das ist ein Tisch.",
+      "en": "That is a table.",
+      "ar": "هذه طاولة."
+    },
+    {
+      "de": "Das ist eine Lampe.",
+      "en": "That is a lamp.",
+      "ar": "هذا مصباح."
+    },
+    {
+      "de": "Ich habe kein Auto.",
+      "en": "I don't have a car.",
+      "ar": "ليس لديّ سيارة."
+    },
+    {
+      "de": "Ich habe keine Zeit.",
+      "en": "I don't have time.",
+      "ar": "ليس لديّ وقت."
+    },
+    {
+      "de": "Ich komme nicht.",
+      "en": "I'm not coming.",
+      "ar": "لن آتي."
+    },
+    {
+      "de": "Das ist nicht gut.",
+      "en": "That is not good.",
+      "ar": "هذا ليس جيّدًا."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "ein / eine = a",
+        "ar": "‏ein / eine = أداة النكرة"
+      },
+      "body": {
+        "en": "ein / eine means “a” or “an” (French un / une). der-words and das-words take ein, die-words take eine: ein Tisch, eine Lampe, ein Buch. Arabic has no word for this: كتاب already means “a book”.",
+        "ar": "‏ein / eine تعني «a» بالإنجليزية (un / une بالفرنسية). كلمات der و das تأخذ ein، وكلمات die تأخذ eine: ‏ein Tisch، ‏eine Lampe، ‏ein Buch. في العربية لا توجد كلمة لذلك: «كتاب» تعني وحدها «a book»."
+      },
+      "table": {
+        "rows": [
+          [
+            "der / die / das",
+            "ein / eine"
+          ],
+          [
+            "der Tisch",
+            "ein Tisch"
+          ],
+          [
+            "die Lampe",
+            "eine Lampe"
+          ],
+          [
+            "das Buch",
+            "ein Buch"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "kein / keine = no, not a",
+        "ar": "‏kein / keine = لا … أيّ"
+      },
+      "body": {
+        "en": "Use kein for nouns with ein / eine, or with no article. Just add k: ein Auto → kein Auto. Ich habe kein Auto. Ich habe keine Zeit.",
+        "ar": "استعمل kein مع الأسماء التي تأخذ ein / eine أو بدون أداة. فقط أضف k: ‏ein Auto ← kein Auto. ‏Ich habe kein Auto. ‏Ich habe keine Zeit."
+      },
+      "table": {
+        "rows": [
+          [
+            "ein / eine",
+            "kein / keine"
+          ],
+          [
+            "ein Auto",
+            "kein Auto"
+          ],
+          [
+            "eine Lampe",
+            "keine Lampe"
+          ],
+          [
+            "ein Buch",
+            "kein Buch"
+          ],
+          [
+            "Zeit",
+            "keine Zeit"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "nicht = not",
+        "ar": "‏nicht = لا / ليس"
+      },
+      "body": {
+        "en": "Use nicht for everything else: verbs, words like gut, and names. Ich komme nicht. Das ist nicht gut. Das ist nicht Anna. It is like Arabic لا / ليس or French ne … pas.",
+        "ar": "استعمل nicht لكلّ ما عدا ذلك: الأفعال، وكلمات مثل gut، وأسماء الأشخاص. ‏Ich komme nicht. ‏Das ist nicht gut. ‏Das ist nicht Anna. هي مثل «لا / ليس» في العربية أو ne … pas في الفرنسية."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich habe kein Auto.",
+      "options": [
+        {
+          "en": "I don't have a car.",
+          "ar": "ليس لديّ سيارة."
+        },
+        {
+          "en": "I have a car.",
+          "ar": "لديّ سيارة."
+        },
+        {
+          "en": "I don't have time.",
+          "ar": "ليس لديّ وقت."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "kein Auto = no car.",
+        "ar": "‏kein Auto = لا سيارة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das ist ___ Lampe.",
+      "options": [
+        "ein",
+        "eine",
+        "nicht"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Lampe → eine Lampe.",
+        "ar": "‏die Lampe ← eine Lampe."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich habe ___ Zeit.",
+      "options": [
+        "nicht",
+        "kein",
+        "keine"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Zeit has no article and is a die-word (die Zeit) → keine Zeit.",
+        "ar": "‏Zeit بدون أداة وهي من كلمات die (die Zeit) ← keine Zeit."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das ist ___ gut.",
+      "options": [
+        "kein",
+        "keine",
+        "nicht"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "gut is not a noun → nicht.",
+        "ar": "‏gut ليست اسمًا ← nicht."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich komme ___. (not)",
+        "ar": "‏Ich komme ___. (لا)"
+      },
+      "accept": [
+        "nicht"
+      ],
+      "explain": {
+        "en": "komme is a verb → nicht.",
+        "ar": "‏komme فعل ← nicht."
+      }
+    }
+  ]
+}

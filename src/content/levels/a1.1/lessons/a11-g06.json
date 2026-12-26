@@ -1,0 +1,252 @@
+{
+  "id": "a11-g06",
+  "title": "Verben ändern sich",
+  "subtitle": {
+    "en": "The verb ending changes with the person",
+    "ar": "نهاية الفعل تتغيّر حسب الشخص"
+  },
+  "goal": {
+    "en": "I know that the verb ending shows who does it: ich lerne, du lernst.",
+    "ar": "أعرف أنّ نهاية الفعل تدلّ على الفاعل: ‏ich lerne، ‏du lernst."
+  },
+  "words": [
+    {
+      "de": "lernen",
+      "en": "to learn",
+      "ar": "يتعلّم"
+    },
+    {
+      "de": "wohnen",
+      "en": "to live (reside)",
+      "ar": "يسكن"
+    },
+    {
+      "de": "ich",
+      "en": "I",
+      "ar": "أنا"
+    },
+    {
+      "de": "du",
+      "en": "you",
+      "ar": "أنت"
+    },
+    {
+      "de": "er",
+      "en": "he",
+      "ar": "هو"
+    },
+    {
+      "de": "wir",
+      "en": "we",
+      "ar": "نحن"
+    },
+    {
+      "de": "ihr",
+      "en": "you (many, informal)",
+      "ar": "أنتم"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich lerne Deutsch.",
+      "en": "I'm learning German.",
+      "ar": "أتعلّم الألمانية."
+    },
+    {
+      "de": "Lernst du Deutsch?",
+      "en": "Are you learning German?",
+      "ar": "هل تتعلّم الألمانية؟"
+    },
+    {
+      "de": "Er wohnt in Berlin.",
+      "en": "He lives in Berlin.",
+      "ar": "هو يسكن في برلين."
+    },
+    {
+      "de": "Wir lernen Deutsch.",
+      "en": "We are learning German.",
+      "ar": "نحن نتعلّم الألمانية."
+    },
+    {
+      "de": "Ihr wohnt in Köln.",
+      "en": "You (all) live in Cologne.",
+      "ar": "أنتم تسكنون في كولونيا."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Stem + ending",
+        "ar": "الجذر + النهاية"
+      },
+      "body": {
+        "en": "A German verb has two parts: the stem and the ending. lernen = lern + en. Take away -en and add the ending for the person: ich lerne, du lernst, er lernt. Arabic does the same: أتعلّم، تتعلّم، يتعلّم. French does it too (je parle, nous parlons), but English barely changes: I learn, he learns.",
+        "ar": "للفعل الألماني جزءان: الجذر والنهاية. lernen = lern + en. احذف -en وأضف النهاية المناسبة للشخص: ‏ich lerne، ‏du lernst، ‏er lernt. العربية تفعل الشيء نفسه: أتعلّم، تتعلّم، يتعلّم. والفرنسية أيضًا (je parle، ‏nous parlons)، أما الإنجليزية فتتغيّر قليلًا جدًا: ‏I learn، ‏he learns."
+      },
+      "table": {
+        "rows": [
+          [
+            "lernen",
+            "wohnen",
+            "Endung"
+          ],
+          [
+            "ich lerne",
+            "ich wohne",
+            "-e"
+          ],
+          [
+            "du lernst",
+            "du wohnst",
+            "-st"
+          ],
+          [
+            "er / sie / es lernt",
+            "er / sie / es wohnt",
+            "-t"
+          ],
+          [
+            "wir lernen",
+            "wir wohnen",
+            "-en"
+          ],
+          [
+            "ihr lernt",
+            "ihr wohnt",
+            "-t"
+          ],
+          [
+            "sie / Sie lernen",
+            "sie / Sie wohnen",
+            "-en"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Listen to the ending",
+        "ar": "انتبه إلى النهاية"
+      },
+      "body": {
+        "en": "The ending helps you hear who it is. du = you (one friend): du lernst, with -st. ihr = you (several friends): ihr lernt, with -t. er = he: er lernt, also with -t. sie / Sie lernen looks like the infinitive: lernen.",
+        "ar": "النهاية تساعدك على معرفة الفاعل. du = أنتَ (صديق واحد): ‏du lernst، بـ -st. ‏ihr = أنتم (عدّة أصدقاء): ‏ihr lernt، بـ -t. ‏er = هو: ‏er lernt، أيضًا بـ -t. ‏sie / Sie lernen يشبه المصدر: ‏lernen."
+      }
+    },
+    {
+      "heading": {
+        "en": "sein is different",
+        "ar": "الفعل sein مختلف"
+      },
+      "body": {
+        "en": "A few verbs don't follow this pattern. The most important one is sein (to be): ich bin, du bist, er ist … You will learn it in a later lesson.",
+        "ar": "بعض الأفعال لا تتبع هذه القاعدة. أهمّها sein (يكون): ‏ich bin، ‏du bist، ‏er ist … ستتعلّمه في درس لاحق."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Lernst du Deutsch?",
+      "options": [
+        {
+          "en": "Are you learning German?",
+          "ar": "هل تتعلّم الألمانية؟"
+        },
+        {
+          "en": "I'm learning German.",
+          "ar": "أتعلّم الألمانية."
+        },
+        {
+          "en": "We are learning German.",
+          "ar": "نحن نتعلّم الألمانية."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "du + -st: du lernst = you learn.",
+        "ar": "‏du مع -st: ‏du lernst = أنتَ تتعلّم."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "ich lerne",
+          "en": "I learn",
+          "ar": "أنا أتعلّم"
+        },
+        {
+          "de": "du lernst",
+          "en": "you learn (one friend)",
+          "ar": "أنتَ تتعلّم"
+        },
+        {
+          "de": "er lernt",
+          "en": "he learns",
+          "ar": "هو يتعلّم"
+        },
+        {
+          "de": "wir lernen",
+          "en": "we learn",
+          "ar": "نحن نتعلّم"
+        },
+        {
+          "de": "ihr lernt",
+          "en": "you learn (several friends)",
+          "ar": "أنتم تتعلّمون"
+        }
+      ],
+      "explain": {
+        "en": "ich -e, du -st, er -t, wir -en, ihr -t.",
+        "ar": "‏ich ‎-e، ‏du ‎-st، ‏er ‎-t، ‏wir ‎-en، ‏ihr ‎-t."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich ___ in Berlin.",
+      "options": [
+        "wohne",
+        "wohnst",
+        "wohnt"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ich → -e: ich wohne.",
+        "ar": "‏ich ← ‎-e: ‏ich wohne."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wir ___ Deutsch.",
+      "options": [
+        "lernt",
+        "lernen",
+        "lernst"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "wir → -en: wir lernen.",
+        "ar": "‏wir ← ‎-en: ‏wir lernen."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Du ___ in Hamburg. (wohnen)",
+        "ar": "‏Du ___ in Hamburg. (wohnen)"
+      },
+      "accept": [
+        "wohnst"
+      ],
+      "explain": {
+        "en": "du → -st: du wohnst.",
+        "ar": "‏du ← ‎-st: ‏du wohnst."
+      }
+    }
+  ]
+}

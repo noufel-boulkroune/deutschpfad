@@ -1,0 +1,213 @@
+{
+  "id": "a11-g03",
+  "title": "Das Verb auf Platz 2",
+  "subtitle": {
+    "en": "The verb comes second",
+    "ar": "الفعل في المكان الثاني"
+  },
+  "goal": {
+    "en": "I know that in a German statement the verb is always in position 2.",
+    "ar": "أعرف أنّ الفعل في الجملة الخبرية الألمانية يكون دائمًا في المكان الثاني."
+  },
+  "words": [
+    {
+      "de": "heute",
+      "en": "today",
+      "ar": "اليوم"
+    },
+    {
+      "de": "morgen",
+      "en": "tomorrow",
+      "ar": "غدًا"
+    },
+    {
+      "de": "der Montag",
+      "en": "Monday",
+      "ar": "الاثنين"
+    },
+    {
+      "de": "Deutsch",
+      "en": "German",
+      "ar": "الألمانية"
+    },
+    {
+      "de": "lernen",
+      "en": "to learn",
+      "ar": "يتعلّم"
+    },
+    {
+      "de": "arbeiten",
+      "en": "to work",
+      "ar": "يعمل"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich lerne heute Deutsch.",
+      "en": "I'm learning German today.",
+      "ar": "أتعلّم الألمانية اليوم."
+    },
+    {
+      "de": "Heute lerne ich Deutsch.",
+      "en": "Today I'm learning German.",
+      "ar": "اليوم أتعلّم الألمانية."
+    },
+    {
+      "de": "Deutsch lerne ich heute.",
+      "en": "German is what I'm learning today.",
+      "ar": "الألمانية هي ما أتعلّمه اليوم."
+    },
+    {
+      "de": "Am Montag arbeite ich.",
+      "en": "On Monday I work.",
+      "ar": "يوم الاثنين أعمل."
+    },
+    {
+      "de": "Morgen arbeite ich.",
+      "en": "Tomorrow I work.",
+      "ar": "غدًا أعمل."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "The verb is always in position 2",
+        "ar": "الفعل دائمًا في المكان الثاني"
+      },
+      "body": {
+        "en": "In a normal German sentence (a statement), the verb is always the second part. A part can be one word (ich, heute) or a group of words that belong together (am Montag). You can move the other parts around, but the verb stays in position 2.",
+        "ar": "في الجملة الألمانية العادية (الجملة الخبرية) يكون الفعل دائمًا الجزء الثاني. الجزء قد يكون كلمة واحدة (ich أو heute) أو مجموعة كلمات مترابطة (am Montag). يمكنك أن تحرّك الأجزاء الأخرى، لكنّ الفعل يبقى في المكان الثاني."
+      },
+      "table": {
+        "rows": [
+          [
+            "Position eins",
+            "Position zwei",
+            "…"
+          ],
+          [
+            "Ich",
+            "lerne",
+            "heute Deutsch."
+          ],
+          [
+            "Heute",
+            "lerne",
+            "ich Deutsch."
+          ],
+          [
+            "Deutsch",
+            "lerne",
+            "ich heute."
+          ],
+          [
+            "Am Montag",
+            "arbeite",
+            "ich."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Not like English",
+        "ar": "ليس مثل الإنجليزية"
+      },
+      "body": {
+        "en": "In English you say \"Today I learn German\": the verb comes third. In German that is wrong. If heute comes first, ich moves behind the verb: Heute lerne ich Deutsch. Rule: one part, then the verb.",
+        "ar": "في الإنجليزية تقول Today I learn German: الفعل يأتي في المكان الثالث. أمّا في الألمانية فهذا خطأ. إذا جاءت heute أوّلًا، ينتقل ich إلى ما بعد الفعل: ‏Heute lerne ich Deutsch. القاعدة: جزء واحد، ثمّ الفعل."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Heute lerne ich Deutsch.",
+      "options": [
+        {
+          "en": "Today I'm learning German.",
+          "ar": "اليوم أتعلّم الألمانية."
+        },
+        {
+          "en": "Tomorrow I'm learning German.",
+          "ar": "غدًا أتعلّم الألمانية."
+        },
+        {
+          "en": "Today I'm learning English.",
+          "ar": "اليوم أتعلّم الإنجليزية."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "heute = today. The verb lerne is in position 2.",
+        "ar": "‏heute = اليوم. الفعل lerne في المكان الثاني."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which sentence is correct?",
+        "ar": "أيّ جملة صحيحة؟"
+      },
+      "options": [
+        "Heute ich lerne Deutsch.",
+        "Heute lerne ich Deutsch.",
+        "Heute Deutsch ich lerne."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Heute is part 1, so the verb lerne must come next.",
+        "ar": "‏Heute هي الجزء الأوّل، لذلك يجب أن يأتي الفعل lerne بعدها."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Morgen ___ ich. (work)",
+        "ar": "‏Morgen ___ ich. (أعمل)"
+      },
+      "accept": [
+        "arbeite"
+      ],
+      "explain": {
+        "en": "Morgen is part 1, the verb arbeite is part 2, then ich.",
+        "ar": "‏Morgen الجزء الأوّل، والفعل arbeite الجزء الثاني، ثمّ ich."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Heute",
+        "lerne",
+        "ich",
+        "Deutsch",
+        "."
+      ],
+      "translation": {
+        "en": "Today I'm learning German.",
+        "ar": "اليوم أتعلّم الألمانية."
+      },
+      "explain": {
+        "en": "Heute (1) – lerne (2) – ich – Deutsch.",
+        "ar": "‏Heute (١) – lerne (٢) – ich – Deutsch."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Am Montag arbeite ich.",
+      "translation": {
+        "en": "On Monday I work.",
+        "ar": "يوم الاثنين أعمل."
+      },
+      "explain": {
+        "en": "Am Montag is one part, so arbeite is in position 2.",
+        "ar": "‏Am Montag جزء واحد، لذلك يكون arbeite في المكان الثاني."
+      }
+    }
+  ]
+}

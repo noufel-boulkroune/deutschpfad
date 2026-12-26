@@ -117,7 +117,10 @@ export interface PersistedData {
   classCode: string | null;
 }
 
-export const STORE_VERSION = 5;
+export const STORE_VERSION = 6;
+
+/** The "Grundlagen" mini-lessons (unit g0, before Stunde 0). v6: learners who already had progress get them as skipped. */
+export const FOUNDATION_LESSON_IDS = Array.from({ length: 10 }, (_, i) => `a11-g${String(i + 1).padStart(2, "0")}`);
 export const STORE_KEY = "deutschpfad.store";
 export const LEGACY_KEY = "deutschpfad.v1";
 
