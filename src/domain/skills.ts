@@ -44,6 +44,9 @@ const LESSON_GRAMMAR: Record<string, string> = {
 };
 const TYPE_GRAMMAR: Partial<Record<Exercise["type"], string>> = { sort: "artikel", mistake: "artikel", conjugate: "praesens" };
 
+/** Exercise types whose answer depends on hearing / saying the sounds. */
+const SOUND_TASKS = new Set<Exercise["type"]>(["listen", "pairs", "speak"]);
+
 const loc = (x: unknown) => (typeof x === "string" ? x : "");
 
 /** The German the learner had to hear, read or produce (for sound tags). */
@@ -68,7 +71,8 @@ export function exerciseTags(ex: Exercise, lessonId?: string): string[] {
   const tags = new Set<string>([`type:${ex.type}`]);
   const g = (lessonId && LESSON_GRAMMAR[lessonId]) || TYPE_GRAMMAR[ex.type];
   if (g) tags.add(`grammar:${g}`);
-  for (const de of germanOf(ex)) for (const s of soundSpans(de)) if (s.sound) tags.add(`sound:${s.sound}`);
+  // Sounds only where hearing or saying them was the task: a wrong article or meaning isn't a sound mistake.
+  if (SOUND_TASKS.has(ex.type)) for (const de of germanOf(ex)) for (const s of soundSpans(de)) if (s.sound) tags.add(`sound:${s.sound}`);
   return [...tags];
 }
 

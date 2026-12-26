@@ -133,7 +133,7 @@ function migrateData(persisted: unknown, version: number, now: number): Persiste
     days,
     mistakes: isObj(p.mistakes) ? (p.mistakes as PersistedData["mistakes"]) : base.mistakes,
     // v7: skill log (sounds, grammar points). Older data starts empty.
-    skills: isObj(p.skills) ? (p.skills as PersistedData["skills"]) : {},
+    skills: Object.fromEntries(Object.entries(isObj(p.skills) ? p.skills : {}).filter(([, v]) => isObj(v)).map(([k, v]) => { const x = v as Record<string, unknown>; return [k, { wrong: num(x.wrong), right: num(x.right), last: num(x.last) }]; })),
     links: Array.isArray(p.links) ? (p.links as PersistedData["links"]).filter((l) => l && typeof l.url === "string") : [],
     classCode: typeof p.classCode === "string" && p.classCode ? p.classCode : null,
   };

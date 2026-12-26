@@ -249,9 +249,9 @@
         "lines": [
           {
             "speaker": "A",
-            "de": "Guten Abend! Die Speisekarte, bitte.",
+            "de": "Guten Abend! Hier ist die Speisekarte.",
             "en": "Good evening! Here is the menu.",
-            "ar": "مساء الخير! تفضل قائمة الطعام."
+            "ar": "مساء الخير! تفضّل قائمة الطعام."
           },
           {
             "speaker": "B",
@@ -1465,7 +1465,7 @@
           },
           {
             "speaker": "B",
-            "de": "Gern. Und mach du bitte die Tür zu!",
+            "de": "Gern. Und mach bitte die Tür zu!",
             "en": "Sure. And you, please close the door!",
             "ar": "بكل سرور. وأنت أغلق الباب من فضلك!"
           },

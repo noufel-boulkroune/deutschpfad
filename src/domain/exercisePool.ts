@@ -36,6 +36,27 @@ const eq = (e: Entry): Localized => ({ en: `${e.de} = ${e.en}`, ar: `${RLM}${e.d
 /** One entry per meaning (two entries with the same meaning would make two right options). */
 const byMeaning = (entries: readonly Entry[]) => entries.filter((e, i, a) => a.findIndex((x) => x.en === e.en || x.ar === e.ar) === i);
 
+/** The meaning without a trailing note: "you (formal)" → "you". */
+const baseMeaning = (m: string) => m.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+/**
+ * Two entries can't both be options of one question when a learner couldn't tell them apart:
+ * same sound (sie / Sie) or the same core meaning (du "you" / Sie "you (formal)" / ihr "you (many…)").
+ */
+export const clash = (a: Entry, b: Entry) => a.de.toLowerCase() === b.de.toLowerCase() || baseMeaning(a.en) === baseMeaning(b.en) || baseMeaning(a.ar) === baseMeaning(b.ar);
+/** Same words in another order ("Heute lerne ich Deutsch." / "Ich lerne heute Deutsch."): never options for each other. */
+const sameWords = (a: string, b: string) => a.toLowerCase().replace(/[.,!?;:]/g, "").split(/\s+/).sort().join(" ") === b.toLowerCase().replace(/[.,!?;:]/g, "").split(/\s+/).sort().join(" ");
+
+/** Up to 3 distractor entries that clash neither with the answer nor with each other. */
+function distractors(answer: Entry, pool: readonly Entry[], rnd: () => number, also: (a: Entry, b: Entry) => boolean = () => false): Entry[] {
+  const out: Entry[] = [];
+  for (const e of shuffle(pool, rnd)) {
+    if (out.length >= 3) break;
+    if (e === answer || clash(e, answer) || also(e, answer) || out.some((o) => clash(o, e) || also(o, e))) continue;
+    out.push(e);
+  }
+  return out;
+}
+
 /** Options: the answer + up to 3 others, shuffled. Returns the options and the answer index. */
 function options<T>(answer: T, others: readonly T[], rnd: () => number): { options: T[]; answer: number } {
   const opts = shuffle([answer, ...shuffle(others, rnd).slice(0, 3)], rnd);
@@ -58,7 +79,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
 
   if (words.length >= 4) {
     for (const w of words) {
-      const others = words.filter((x) => x !== w);
+      const others = distractors(w, words, rnd);
       const l = options(meaning(w), others.map(meaning), rnd);
       out.push({ key: key("listen", w.de), ex: { type: "listen", audio: w.de, options: l.options, answer: l.answer, explain: eq(w) } });
       const c = options(w.de, others.map((x) => x.de), rnd);
@@ -77,7 +98,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   const sentences = byMeaning(lesson.phrases.filter((p) => isRealSentence(p.de)));
   if (sentences.length >= 3) {
     for (const p of sentences) {
-      const l = options(meaning(p), sentences.filter((x) => x !== p).map(meaning), rnd);
+      const l = options(meaning(p), distractors(p, sentences, rnd, (a, b) => sameWords(a.de, b.de)).map(meaning), rnd);
       out.push({ key: key("hear", p.de), ex: { type: "listen", audio: p.de, options: l.options, answer: l.answer, explain: eq(p) } });
     }
   }
@@ -88,8 +109,11 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
     for (const w of words) {
       const head = headWord(w.de);
       if (head.includes(" ") || head.length < 3) continue;
+      // "Sie" vs "sie": at the start of a sentence they look the same — never gap a word with a case twin.
+      if (words.some((x) => headWord(x.de) !== head && headWord(x.de).toLowerCase() === head.toLowerCase())) continue;
       const i = tokens.findIndex((t) => t.replace(/[.,!?;:]+$/, "") === head);
       if (i < 0) continue;
+      if (i === 0 && head === "Sie") continue; // "___ arbeitet …": Sie (you) or sie (she)? The capital hides it.
       const tail = tokens[i].slice(head.length);
       const gapped = [...tokens.slice(0, i), "___" + tail, ...tokens.slice(i + 1)].join(" ");
       out.push({ key: key("fill", p.de), ex: { type: "fill", prompt: { en: `${gapped} (${w.en})`, ar: `${RLM}${gapped} (${w.ar})` }, accept: [head], explain: eq(p) } });
@@ -100,7 +124,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   // U3.2 — dictation: short real sentences (heard first, then typed).
   for (const p of sentences) {
     const n = p.de.split(/\s+/).length;
-    if (n >= 2 && n <= 7) out.push({ key: key("dictation", p.de), ex: { type: "dictation", text: p.de, translation: meaning(p), explain: eq(p) } });
+    if (n >= 2 && n <= 7 && !/\d/.test(p.de)) out.push({ key: key("dictation", p.de), ex: { type: "dictation", text: p.de, translation: meaning(p), explain: eq(p) } });
   }
 
   // der / die / das sorting: singular nouns with one article (no plural-only words like die Kinder / die Haare).
@@ -121,7 +145,9 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
       const i = tokens.findIndex((t, k) => k > 0 ? t === m[1] && tokens[k + 1] === m[2] : t.toLowerCase() === m[1] && tokens[k + 1] === m[2]);
       if (i < 0) continue;
       const art = tokens[i];
-      const others = ARTICLE_LIST.filter((a) => a !== m[1]);
+      // der/das nouns in -er/-el/-en/-chen/-lein look the same in the plural: "die Fenster" would be right.
+      const samePlural = m[1] !== "die" && /(er|el|en|chen|lein)$/.test(m[2]);
+      const others = ARTICLE_LIST.filter((a) => a !== m[1] && !(samePlural && a === "die"));
       const swapped = others[Math.floor(rnd() * others.length)];
       const wrong = i === 0 ? swapped[0].toUpperCase() + swapped.slice(1) : swapped;
       const words2 = tokens.slice(); words2[i] = wrong;
@@ -131,7 +157,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   }
 
   // Conjugation tables for the lesson's verbs we know (3 blanks, the rest shown).
-  for (const w of words) {
+  for (const w of NO_CONJUGATION.has(lesson.id) ? [] : words) {
     const forms = conjugate(w.de);
     if (!forms) continue;
     const blanks = shuffle([0, 1, 2, 3, 4, 5], rnd).slice(0, 3);
@@ -139,10 +165,11 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   }
 
   // Picture → word: words with a visual cue (unique inside a lesson, see the content test).
-  const pictured = words.filter((w) => w.visual);
+  // Generic people / building emojis fit several words (👨 = Vater or Bruder?): not used as pictures.
+  const pictured = words.filter((w) => w.visual && !(w.visual.kind === "emoji" && AMBIGUOUS_PICTURES.has(w.visual.value)));
   if (pictured.length >= 4) {
     for (const w of pictured) {
-      const c = options(w.de, pictured.filter((x) => x !== w).map((x) => x.de), rnd);
+      const c = options(w.de, distractors(w, pictured, rnd).map((x) => x.de), rnd);
       out.push({ key: key("picture", w.de), ex: { type: "picture", visual: w.visual!, options: c.options, answer: c.answer, explain: eq(w) } });
     }
   }
@@ -156,6 +183,9 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
 }
 
 const ARTICLE_LIST = ["der", "die", "das"] as const;
+const AMBIGUOUS_PICTURES = new Set(["👨", "👩", "🧑", "👦", "👧", "👴", "👵", "👶", "🧒", "👱", "🏢", "🏬"]);
+/** Conjugation tables only from the Präsens lesson on (Stunde 4) — and in the Grundlagen idea about verb endings. */
+const NO_CONJUGATION = new Set(["a11-g01", "a11-g02", "a11-g03", "a11-g04", "a11-g05", "a11-g07", "a11-g08", "a11-g09", "a11-g10", "a11-00", "a11-01", "a11-02", "a11-03", "a11-04", "a11-05", "a11-06", "a11-08"]);
 /** Meanings that are plural in English → the German is likely plural too (die Kinder, die Eltern, die Schuhe). */
 const PLURAL_LIKE = /(s|children|people)$/i;
 const PLURAL_DE = new Set(["Haare", "Leute", "Kinder", "Eltern", "Geschwister", "Großeltern"]);

@@ -1016,8 +1016,8 @@
                 "ar": "قهوة بالحليب"
               },
               {
-                "en": "Tea without sugar and water",
-                "ar": "شاي بدون سكر وماء"
+                "en": "Tea without sugar, and a glass of water",
+                "ar": "شاي بدون سكر، وكأس ماء"
               },
               {
                 "en": "Orange juice",
@@ -1034,7 +1034,7 @@
             "options": [
               {
                 "en": "Cake",
-                "ar": "كعكًا"
+                "ar": "كعكة"
               },
               {
                 "en": "Nothing",

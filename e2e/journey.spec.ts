@@ -42,7 +42,7 @@ async function playPractice(page: Page) {
     else if (type === "dictation") { await ex.locator("input.fill").fill("x"); await page.locator(".actionbar .btn.grow").click(); }
     else if (type === "mistake") await ex.locator(".wchip").first().click();
     else if (type === "sort") {
-      while (await ex.locator(".chips .wchip").count()) { await ex.locator(".chips .wchip").first().click(); await ex.locator(".sortbin").first().click(); }
+      while (await ex.locator(".chips .wchip").count()) { await ex.locator(".chips .wchip").first().click(); await ex.locator(".sortbin .binhead").first().click(); }
       await page.locator(".actionbar .btn.big").click();
     } else if (type === "conjugate") {
       for (const inp of await ex.locator("input.fill").all()) await inp.fill("x");
