@@ -16,7 +16,7 @@ async function freshLearner(page: Page) {
 
 /** Answer whatever exercise is on screen (right or wrong doesn't matter), then continue. */
 async function playPractice(page: Page) {
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 240; i++) { // ~24 items + retries
     if (/#\/lesson\/[^/]+\/done/.test(page.url())) return;
     const sheet = page.locator(".actionbar.sheet .btn.big");
     if (await sheet.isVisible().catch(() => false)) { await sheet.click(); continue; }

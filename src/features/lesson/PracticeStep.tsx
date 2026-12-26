@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import { lessonCardIds, type Lesson } from "../../content";
 import { stepsOf } from "../../domain/journey";
-import { buildQueue } from "../../domain/practice";
+import { practiceSet } from "../../domain/exercisePool";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
@@ -14,7 +14,7 @@ export function PracticeStep({ lesson }: { lesson: Lesson }) {
   return (
     <ExerciseRunner
       sessionKey={lesson.id}
-      build={() => buildQueue(lesson, { speaking: recognitionSupported() })}
+      build={() => practiceSet(lesson, { speaking: recognitionSupported() })}
       onFinish={(sc) => {
         const added = completeLesson(lesson.id, sc, stepsOf(lesson).length - 1, lessonCardIds(lesson).all);
         reset(lesson.id);
