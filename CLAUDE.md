@@ -85,8 +85,11 @@ Teacher's source files: `/Users/mac/Downloads/GR` (Stunde 1–9 .docx notes, Üb
 | Stunde 8 | Lektion 15 Restaurant, Negation | a11-16, a11-15 |
 | Stunde 9 | Lektion 18 Plural, 19 Wohnung, 20 Komposita | a11-17, a11-14, a11-20 |
 | Revision | Revision A1.1 | a11-18 |
+| Extra A1.1 — Vorschau (`x1`, after Revision; not the teacher's, "ahead of class") | — | a11-21 Uhrzeit, a11-22 Tage/Monate/Datum, a11-23 Mein Tag (trennbare Verben), a11-24 Modalverben, a11-25 Akkusativ, a11-26 Imperativ, a11-27 Auf dem Markt, a11-28 und/aber/oder/denn |
 
 Lesson ids are **progress keys in users' saved data**. Never rename them. To reorder, change `level.json` only.
+
+Gaps in the teacher's numbering (Lektion 4, 6, 13, 16): see `docs/content-gaps.md` (guesses + checklist for the owner). New A1.1 lessons must meet this bar: correct A1 German, no digits in German text (times/prices/dates as words), every exercise with `explain`, speak exercises with `translation`.
 
 Video → Stunde mapping (`private/videos.json`) was **checked against the slides in each video on 2026-12-21**. Recording order and video titles are not reliable (several classes were recorded out of order; the video titled "revision A1.1" is the Stunde 6 family class). Stunde 3 has no recording. After changing the mapping, regenerate `private/class-private.js` (`tools/make_private.py`) and re-lock (`node tools/lock_class.mjs "<code>"`).
 
