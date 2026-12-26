@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLessons } from "../content";
-import { generatePool, mixedReview, practiceSet, PRACTICE_SET_SIZE, seededRandom, WEEKLY_TEST_SIZE } from "./exercisePool";
+import { clash, generatePool, mixedReview, practiceSet, PRACTICE_SET_SIZE, seededRandom, WEEKLY_TEST_SIZE } from "./exercisePool";
 
 const lessons = getLessons().map((l) => l.lesson);
 const cafe = lessons.find((l) => l.id === "a11-10")!;
@@ -108,5 +108,33 @@ describe("mixed review + weekly test (U3.3)", () => {
     }
     expect(hot / total).toBeGreaterThan(0.4);
     expect(mixedReview([], { size: 5, speaking: false })).toEqual([]);
+  });
+});
+
+describe("review U3: no unfair generated items", () => {
+  const pools = lessons.map((l) => ({ l, pool: Array.from({ length: 30 }, (_, s) => generatePool(l, seededRandom(s + 1))).flat() }));
+  it("no option pair a learner can't tell apart (sie/Sie, you/you (formal)), no same-words sentences", () => {
+    for (const { l, pool } of pools) {
+      const entries = [...l.words, ...l.phrases];
+      for (const { ex, key } of pool) {
+        if (ex.type !== "listen" && ex.type !== "choice") continue;
+        const ents = ex.options.map((o) => entries.find((e) => (typeof o === "string" ? e.de === o : e.en === o.en))).filter(Boolean) as typeof entries;
+        for (let i = 0; i < ents.length; i++) for (let j = i + 1; j < ents.length; j++) expect(clash(ents[i], ents[j]), `${key}: ${ents[i].de} / ${ents[j].de}`).toBe(false);
+      }
+    }
+  });
+  it("find the mistake never turns a der/das noun into a valid plural (die Fenster)", () => {
+    for (const { pool } of pools) for (const { ex, key } of pool) {
+      if (ex.type !== "mistake") continue;
+      const noun = ex.words[ex.wrong + 1] ?? "";
+      if (ex.words[ex.wrong].toLowerCase() === "die") expect(/(er|el|en|chen|lein)$/.test(noun), key).toBe(false);
+    }
+  });
+  it("no gap-filled Sie/sie, no dictation with digits, no conjugation before the Präsens lesson", () => {
+    for (const { l, pool } of pools) for (const { ex, key } of pool) {
+      if (ex.type === "fill" && ex.accept[0].toLowerCase() === "sie") expect((typeof ex.prompt === "string" ? ex.prompt : ex.prompt.en).startsWith("___"), key).toBe(false);
+      if (ex.type === "dictation") expect(/\d/.test(ex.text), key).toBe(false);
+      if (ex.type === "conjugate") expect(["a11-01", "a11-02", "a11-05", "a11-06"], key).not.toContain(l.id);
+    }
   });
 });

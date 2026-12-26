@@ -20,12 +20,14 @@ describe("item log and weights (U3.4)", () => {
 
 describe("skill tags", () => {
   it("type, grammar point and tricky sounds", () => {
-    const ex: Exercise = { type: "dictation", text: "Wir wohnen in Wien." };
+    const ex: Exercise = { type: "listen", audio: "Wir wohnen in Wien.", options: [{ en: "a", ar: "a" }], answer: 0 };
     const tags = exerciseTags(ex, "a11-25");
-    expect(tags).toContain("type:dictation");
+    expect(tags).toContain("type:listen");
     expect(tags).toContain("grammar:akkusativ");
     expect(tags).toContain("sound:w");
     expect(tags).toContain("sound:ie");
+    // a wrong word in a dictation, sort or meaning question isn't a sound mistake
+    expect(exerciseTags({ type: "dictation", text: "Wir wohnen in Wien." }).some((t) => t.startsWith("sound:"))).toBe(false);
     expect(exerciseTags({ type: "sort", nouns: ["der Tisch"] })).toContain("grammar:artikel");
   });
   it("weakest sounds first (enough answers, highest error rate)", () => {

@@ -13,6 +13,7 @@ import { audio } from "../../services/audio";
 import { aiComplete, useTutorReady } from "../../services/tutor";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { shuffle } from "../../shared/lib";
+import { useKeys } from "../../shared/hooks/useKeys";
 import { Icon } from "../../shared/ui/Icon";
 import { Rich } from "../../shared/ui/Rich";
 import { Visual } from "../../shared/ui/Visual";
@@ -100,6 +101,7 @@ export function Sort({ ex, locked, onAnswer }: ExerciseProps<SortExercise>) {
   const put = (art: string) => {
     if (!sel || locked) return;
     setPlaced((p) => ({ ...p, [sel]: art }));
+    void audio.play(sel); // hear the noun with its real article (recorded)
     setSel(null);
   };
   const check = () => {
@@ -112,17 +114,19 @@ export function Sort({ ex, locked, onAnswer }: ExerciseProps<SortExercise>) {
       <p className="muted small">{t.sortHint}</p>
       <div className="chips">
         {left.map((n) => (
-          <button key={n} type="button" className={`wchip ${sel === n ? "sel" : ""}`} lang="de" disabled={locked} onClick={() => { setSel(n); void audio.play(nounOf(n)); }}>{nounOf(n)}</button>
+          <button key={n} type="button" className={`wchip ${sel === n ? "sel" : ""}`} aria-pressed={sel === n} lang="de" disabled={locked} onClick={() => setSel(n)}>{nounOf(n)}</button>
         ))}
       </div>
       <div className="sortbins">
         {ARTICLES.map((a) => (
-          <button key={a} type="button" className={`sortbin g-${a}`} disabled={locked || !sel} onClick={() => put(a)} aria-label={a}>
-            <b lang="de">{a}</b>
+          <div key={a} className={`sortbin g-${a}`}>
+            <button type="button" className="binhead" disabled={locked || !sel} onClick={() => put(a)}><b lang="de">{a}</b></button>
             {nouns.filter((n) => placed[n] === a).map((n) => (
-              <span key={n} className={`sorted ${checked ? (articleOf(n) === a ? "right" : "bad") : ""}`} lang="de">{nounOf(n)}</span>
+              // Tap a sorted noun to take it back out (a mis-tap shouldn't cost the answer).
+              <button key={n} type="button" className={`sorted ${checked ? (articleOf(n) === a ? "right" : "bad") : ""}`} lang="de" disabled={locked || checked}
+                onClick={() => setPlaced((p) => { const q = { ...p }; delete q[n]; return q; })}>{nounOf(n)}</button>
             ))}
-          </button>
+          </div>
         ))}
       </div>
       {!locked && <ActionBar>{left.length ? <span className="barhint">{t.sortLeft(left.length)}</span> : <button type="button" className="btn big" onClick={check}>{t.check}</button>}</ActionBar>}
@@ -157,13 +161,19 @@ export function Conjugate({ ex, locked, onAnswer }: ExerciseProps<ConjugateExerc
   const blanks = ex.rows.map((r, i) => (r.given ? -1 : i)).filter((i) => i >= 0);
   const [values, setValues] = useState<Record<number, string>>({});
   const [result, setResult] = useState<Record<number, boolean> | null>(null);
+  const [focus, setFocus] = useState<number>(blanks[0] ?? 0);
   const check = (e?: React.FormEvent) => {
     e?.preventDefault();
     if (locked) return;
-    const r = Object.fromEntries(blanks.map((i) => [i, checkTyped(values[i] ?? "", [ex.rows[i].form]).ok]));
+    const verdicts = blanks.map((i) => [i, checkTyped(values[i] ?? "", [ex.rows[i].form])] as const);
+    const r = Object.fromEntries(verdicts.map(([i, v]) => [i, v.ok]));
     setResult(r);
-    onAnswer({ ok: blanks.every((i) => r[i]), solution: ex.rows.map((x) => `${x.person} ${x.form}`).join(", "), given: blanks.map((i) => values[i] ?? "").join(", ") });
+    // Accepted without the umlaut (konnt for könnt)? Say so and show the right spelling, like Fill does.
+    const slips = verdicts.filter(([, v]) => v.ok && v.note).map(([i]) => `${ex.rows[i].person} ${ex.rows[i].form}`);
+    onAnswer({ ok: blanks.every((i) => r[i]), solution: ex.rows.map((x) => `${x.person} ${x.form}`).join(", "), given: blanks.map((i) => values[i] ?? "").join(", "),
+      note: slips.length ? <>{t.almostUmlaut} <b lang="de" dir="ltr">{slips.join(", ")}</b></> : undefined });
   };
+  const insert = (c: string) => setValues((v) => ({ ...v, [focus]: (v[focus] ?? "") + c }));
   const ready = blanks.every((i) => (values[i] ?? "").trim());
   return (
     <form onSubmit={check}>
@@ -175,13 +185,14 @@ export function Conjugate({ ex, locked, onAnswer }: ExerciseProps<ConjugateExerc
               <th lang="de">{r.person}</th>
               <td>{r.given
                 ? <span lang="de">{r.form}</span>
-                : <input className={`fill sm ${result ? (result[i] ? "right" : "bad") : ""}`} value={values[i] ?? ""} disabled={locked} lang="de" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label={r.person} onChange={(e) => setValues((v) => ({ ...v, [i]: e.target.value }))} />}
+                : <input className={`fill sm ${result ? (result[i] ? "right" : "bad") : ""}`} value={values[i] ?? ""} disabled={locked} lang="de" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label={r.person} onFocus={() => setFocus(i)} onChange={(e) => setValues((v) => ({ ...v, [i]: e.target.value }))} />}
                 {result && !result[i] && !r.given && <small className="solution" lang="de"> {r.form}</small>}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      <div className="umlauts">{UMLAUT_KEYS.map((c) => <button key={c} type="button" className="uml" disabled={locked} onClick={() => insert(c)}>{c}</button>)}</div>
       {!locked && <ActionBar><button className="btn big" type="submit" disabled={!ready}>{t.check}</button></ActionBar>}
     </form>
   );
@@ -196,6 +207,7 @@ export function Picture({ ex, locked, onAnswer }: ExerciseProps<PictureExercise>
     setPicked(i);
     onAnswer({ ok: i === ex.answer, solution: ex.options[ex.answer], given: ex.options[i] });
   };
+  useKeys(Object.fromEntries(order.map((i, k) => [String(k + 1), () => pick(i)])), !locked);
   return (
     <>
       <div className="picture center-self"><Visual v={ex.visual} size="lg" /></div>
@@ -292,7 +304,8 @@ export function Write({ ex, locked, onAnswer }: ExerciseProps<WriteExercise>) {
       if (!c.signal.aborted) setBusy(false);
     }
   };
-  const done = (ok: boolean) => onAnswer({ ok, solution: ex.model, given: value });
+  // Self-graded: "Not yet" isn't a mistake and doesn't bring the task back (skipped = not scored).
+  const done = (ok: boolean) => onAnswer(ok ? { ok, solution: ex.model, given: value } : { ok: false, skipped: true });
   return (
     <>
       <p className="writetask" dir="auto"><Rich text={L(ex.task)} /></p>

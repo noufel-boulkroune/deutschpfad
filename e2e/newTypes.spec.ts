@@ -47,9 +47,14 @@ test("all eight new exercise types work, right answers count as right", async ({
   await ok(page);
 
   await expect(view).toHaveAttribute("data-type", "sort");
+  // a mis-tap can be undone: Tisch into "die", tap it to take it back out
+  await view.locator(".chips .wchip", { hasText: "Tisch" }).click();
+  await view.locator(".sortbin.g-die .binhead").click();
+  await view.locator(".sortbin.g-die button.sorted", { hasText: "Tisch" }).click();
+  await expect(view.locator(".chips .wchip", { hasText: "Tisch" })).toBeVisible();
   for (const [noun, art] of [["Tisch", "der"], ["Lampe", "die"], ["Buch", "das"]]) {
     await view.locator(".chips .wchip", { hasText: noun }).click();
-    await view.locator(`.sortbin.g-${art}`).click();
+    await view.locator(`.sortbin.g-${art} .binhead`).click();
   }
   await page.screenshot({ path: `test-results/shots/${info.project.name}-sort.png` });
   await page.locator(".actionbar .btn.big").click();
@@ -94,14 +99,14 @@ test("a wrong dictation shows which words were wrong", async ({ app: page }) => 
 
 test("answers feed the skill log; the Journey page shows sounds to practise", async ({ app: page }) => {
   await seed(page);
-  // two wrong dictations of a W-sentence → "sound:w" errors
+  // a wrong dictation is logged for the item and the type (not as a sound mistake)
   await page.locator(".exercise input.fill").fill("ich trinken wasser");
   await page.locator(".actionbar .btn.grow").click();
   await page.locator(".actionbar.sheet .btn.big").click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
   expect(saved.mistakes["t#dict"]).toMatchObject({ count: 1, streak: 0 });
   expect(saved.skills["type:dictation"]).toMatchObject({ wrong: 1 });
-  expect(saved.skills["sound:w"]).toMatchObject({ wrong: 1 });
+  expect(saved.skills["sound:w"]).toBeUndefined(); // a wrong verb ending isn't a sound mistake
   // enough answers for a weak sound → Journey lists it
   await page.evaluate(() => {
     const st = JSON.parse(localStorage.getItem("deutschpfad.store")!);
