@@ -74,7 +74,7 @@ Why: Daily words asked beginners "meaning → German" far too early. Method: CLA
 ## Phase S — "I already know this" (skip lessons, 2026-12-26)
 - [x] S.1 Store v5: lesson status `skipped` (+ `skipAsked`), migration + tests; skipped = finished for Continue, next lesson, counts, progress bars and the journey (`src/domain/lessonStatus.ts`, `src/store/skip.ts`)
 - [x] S.2 Skip sheet ("Skip" / "Quick check first", "Add these words to my review") on the lesson page and the Stunde header; quick check page; "Skipped" badge + undo; "Mark the earlier lessons as known?"; Settings → "Reset skipped lessons"
-- [ ] S.3 Onboarding step "Where do you want to start?"
+- [x] S.3 Onboarding step "Where do you want to start?"
 - [ ] S.4 Playwright (390 px, EN + AR): onboarding start at Stunde 3, quick check pass/fail, undo; reviewer pass
 
 ## Owner to-do (blocking or needs you) 🔑
