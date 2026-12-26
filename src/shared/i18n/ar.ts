@@ -271,4 +271,19 @@ export const ar: Messages = {
   recHint: "تسجيلاتك من تمارين النطق تبقى على هذا الجهاز. اختر حتى ٣ ثم شاركها (مثل واتساب أو البريد) أو نزّلها. لا يرفع DeutschPfad أي شيء.",
   recNone: "لا توجد تسجيلات بعد. قم بتمرين نطق أولًا.", recPicked: (n, max) => `اخترت ${n} من ${max}`,
   recShare: "مشاركة", recDownload: "تنزيل", recCopyNote: "انسخ رسالة لأستاذي", recDelete: "احذف", recNoteCopied: "نُسخت الرسالة",
+  // استمع واقرأ (U5.1/5.2)
+  listenTitle: "استمع واقرأ", listenMenuSub: "حوار وقصة قصيرة بكلمات من حصتك.",
+  listenHint: "استمع أولًا، ثم اقرأ مع الصوت، ثم أجب. اضغط على أي كلمة في القصة لتسمعها وترى معناها.",
+  dialogueTab: "الحوار", storyTab: "القصة", listenPlay: "تشغيل", listenSlow: "ببطء", lineByLine: "سطرًا سطرًا", nextLine: "السطر التالي",
+  showText: "اعرض النص", dictTitle: "اكتب ما تسمعه", questionsTitle: "أسئلة", allRight: "كلها صحيحة!", someWrong: (n, total) => `${n} من ${total} صحيحة`,
+  listenNone: "لا يوجد حوار لهذه الحصة بعد.", tapWord: "اضغط على كلمة", translationLabel: "الترجمة", listenOther: "حصص أخرى",
+  // التقدّم (U5.3)
+  statWords: "كلمات وعبارات تعرفها", statMinutes: "دقائق الدراسة", statListened: "دقائق الاستماع", statSpoken: "جمل نطقتها",
+  statWeek: (n) => (n === 1 ? "يوم دراسة واحد هذا الأسبوع" : n === 2 ? "يوما دراسة هذا الأسبوع" : `${n} أيام دراسة هذا الأسبوع`), statLongest: (n) => (n === 1 ? "أطول سلسلة: يوم واحد" : n === 2 ? "أطول سلسلة: يومان" : n <= 10 ? `أطول سلسلة: ${n} أيام` : `أطول سلسلة: ${n} يومًا`),
+  statLessons: (finished, total, skipped) => `أنهيت ${finished} من ${total} درسًا${skipped ? ` (${skipped} متخطّى)` : ""}`, bestSoundsTitle: "أصوات تنطقها جيدًا",
+  // خطة اليوم (U5.4)
+  planToday: (min) => `خطة اليوم · نحو ${min} دقيقة`, planDoneAll: "أنهيت خطة اليوم. عمل رائع! يمكنك المتابعة متى شئت.",
+  planStep: { learn: "تعلّم", listen: "استمع", speak: "تكلّم", review: "راجع" },
+  planStepSub: { learn: "خطوتك التالية في المسار", listen: "حوار وقصة حصتك", speak: "تمرين نطق قصير", review: "راجع الكلمات والتمارين التي أخطأت فيها" },
+  drillSound: { w: "W", v: "V", ei: "ei", ie: "ie", eu: "eu", ue: "ü", oe: "ö", ae: "ä", ch_ich: "ch (ich)", ch_ach: "ch (ach)", ig: "-ig", sch: "sch", sp: "sp", st: "st", z: "z", ss: "ß / ss", j: "j", chs: "chs" },
 };

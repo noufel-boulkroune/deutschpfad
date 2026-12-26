@@ -125,6 +125,7 @@ function Talk() {
       misses.current = 0;
       const text = alts[0] ?? "";
       setTurns((ts) => [...ts, { role: "learner", text }]);
+      useApp.getState().logActivity({ spoken: 1 });
       void teacher(text, my);
     }, () => {
       if (alive.current !== my) return;

@@ -10,7 +10,7 @@ import { exampleFor } from "../domain/examples";
 import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
 import { extrasByLesson, withExtras } from "./extras";
-import type { Entry, ExtraFile, Lesson, Level, LevelInfo, Pack, Unit, VocabTopic, Vocabulary } from "./types";
+import type { Entry, ExtraFile, Lesson, Level, LevelInfo, ListeningFile, ListeningUnit, Pack, Unit, VocabTopic, Vocabulary } from "./types";
 import levelsJson from "./levels/levels.json";
 import syllableTable from "./syllables.json";
 
@@ -20,6 +20,11 @@ const vocabFiles = import.meta.glob<Vocabulary>("./levels/*/vocabulary.json", { 
 const packFiles = import.meta.glob<Pack>("./levels/*/packs/*.json", { eager: true, import: "default" });
 const extraFiles = import.meta.glob<ExtraFile>("./levels/*/extra/*.json", { eager: true, import: "default" });
 const extras = extrasByLesson(Object.values(extraFiles));
+const listeningFiles = import.meta.glob<ListeningFile>("./levels/*/listening/*.json", { eager: true, import: "default" });
+const listening = Object.values(listeningFiles).flatMap((f) => f.units ?? []);
+/** The Stunde's dialogue + mini story (U5), or undefined. */
+export const getListening = (unitId: string): ListeningUnit | undefined => listening.find((u) => u.unitId === unitId);
+export const allListening = (): ListeningUnit[] => listening;
 
 export const LEVELS: LevelInfo[] = levelsJson;
 
@@ -140,7 +145,7 @@ export function levelBank(level: string = DEFAULT_LEVEL): IndexedEntry[] {
   return [...all.filter((e) => e.source === "vocabulary"), ...all.filter((e) => e.source === "lesson")];
 }
 
-export type { Entry, Lesson, Level, LevelInfo, Pack, Unit, VocabTopic } from "./types";
+export type { Entry, Lesson, Level, LevelInfo, ListeningUnit, Pack, Unit, VocabTopic } from "./types";
 
 /** Extra practice packs of a level, in course order (by the lesson they follow). */
 export function getPacks(level: string = DEFAULT_LEVEL): Pack[] {

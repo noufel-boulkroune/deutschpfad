@@ -144,7 +144,7 @@ test("progress from before the ladder: stages migrated to the current store vers
   await page.goto("/#/");
   await expect(page.locator(".hero-card")).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!));
-  expect(saved.version).toBe(7);
+  expect(saved.version).toBe(8);
   expect(saved.state.meta.deviceId).toBeTruthy();
   expect(saved.state.streak).toBeUndefined();
   expect(saved.state.cards["w:rot"]).toMatchObject({ stage: 3, due: now - day });

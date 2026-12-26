@@ -7,7 +7,7 @@ import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { findEntry, getPacks, getTopics } from "../../content";
 import { useApp } from "../../store";
-import { dueCardIds, learnedCount } from "../../store/selectors";
+import { currentListenUnit, dueCardIds, learnedCount } from "../../store/selectors";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { dayKey } from "../../domain/journey";
 import { formatDay } from "../plan/format";
@@ -19,6 +19,7 @@ export function PracticeHub() {
   const L = useL();
   const s = useApp(useShallow((st) => ({ cards: st.cards, lessons: st.lessons, days: st.days, settings: st.settings, mistakes: st.mistakes, packs: st.packs })));
   const due = dueCardIds(s).length;
+  const listenUnit = useApp((st) => currentListenUnit(st));
   const last = useApp((st) => st.units["test:weekly"]);
   const lang = useLang();
   const met = learnedCount(s);
@@ -30,6 +31,13 @@ export function PracticeHub() {
           <Link to="/practice/review">
             <Icon name="cards" />
             <span><b>{t.repeatWords}</b><small>{due ? t.repeatWordsDue : met ? t.repeatWordsFree : t.repeatWordsNone}</small></span>
+            <Icon name="arrow" className="flip go" />
+          </Link>
+        </li>
+        <li>
+          <Link to={`/listen/${listenUnit}`}>
+            <Icon name="play" />
+            <span><b>{t.listenTitle}</b><small>{t.listenMenuSub}</small></span>
             <Icon name="arrow" className="flip go" />
           </Link>
         </li>

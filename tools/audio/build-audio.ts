@@ -20,9 +20,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { collectAudioTexts, type AudioText } from "../../src/content/audioTexts";
+import { audioKey, collectAudioTexts, type AudioText } from "../../src/content/audioTexts";
+import { isGermanVoiceName } from "../../src/domain/germanSpeech";
 import { extrasByLesson, withExtras } from "../../src/content/extras";
-import type { ExtraFile, Lesson, Level, VocabTopic, Vocabulary } from "../../src/content/types";
+import type { ExtraFile, Lesson, Level, ListeningFile, ListeningUnit, VocabTopic, Vocabulary } from "../../src/content/types";
 import { azureProvider, ProviderError } from "../../tts-worker/src/providers";
 import { cacheMaterial, chooseBackend, clipInput, parseDevVars, type Backend } from "./backend";
 
@@ -33,6 +34,11 @@ const MANIFEST = join(ROOT, "src/content/audio/manifest.json");
 const DEV_VARS = join(ROOT, "tts-worker/.dev.vars");
 const BACKEND: Backend = chooseBackend(process.env, existsSync(DEV_VARS) ? parseDevVars(readFileSync(DEV_VARS, "utf8")) : {});
 const VOICE = BACKEND.voice;
+/** Dialogue speaker B (U5.1): a male German neural voice (de-DE, never Multilingual). */
+const MALE_VOICE = process.env.MALE_VOICE ?? "de-DE-ConradNeural";
+if (!isGermanVoiceName(MALE_VOICE)) throw new Error(`MALE_VOICE must be a de-DE voice and not Multilingual: ${MALE_VOICE}`);
+type Job = { spoken: string; slow: boolean; male?: boolean };
+const voiceOf = (male?: boolean) => (male ? MALE_VOICE : VOICE);
 const SLOW = "-35%";
 const RATE = 24000; // Hz, mono
 const GAP = 0.35; // seconds of silence between clips in a pack
@@ -48,6 +54,14 @@ function loadTopics(): VocabTopic[] {
   return readdirSync(levelsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(levelsDir, d.name, "vocabulary.json")))
     .flatMap((d) => (JSON.parse(readFileSync(join(levelsDir, d.name, "vocabulary.json"), "utf8")) as Vocabulary).topics);
+}
+
+/** Dialogues + stories per Stunde (U5). */
+function loadListening(): ListeningUnit[] {
+  const levelsDir = join(ROOT, "src/content/levels");
+  return readdirSync(levelsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(levelsDir, d.name, "listening")))
+    .flatMap((d) => readdirSync(join(levelsDir, d.name, "listening")).filter((f) => f.endsWith(".json")).sort().flatMap((f) => (JSON.parse(readFileSync(join(levelsDir, d.name, "listening", f), "utf8")) as ListeningFile).units));
 }
 
 /** Lessons in course order, read straight from the JSON files. */
@@ -75,10 +89,10 @@ function loadPacks(): Lesson[] {
 }
 
 const sha = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 16);
-const cachePath = (spoken: string, slow: boolean) => join(CACHE, `${sha(cacheMaterial(BACKEND, slow, spoken))}.mp3`);
+const cachePath = (spoken: string, slow: boolean, male?: boolean) => join(CACHE, `${sha(cacheMaterial(male ? { ...BACKEND, voice: MALE_VOICE } : BACKEND, slow, spoken))}.mp3`);
 
 /** Official Azure API, one request at a time within the free tier's rate limit. */
-async function synthesiseAzure(todo: { spoken: string; slow: boolean }[], b: Extract<Backend, { id: "azure" }>) {
+async function synthesiseAzure(todo: Job[], b: Extract<Backend, { id: "azure" }>) {
   const provider = azureProvider({ AZURE_SPEECH_KEY: b.key, AZURE_REGION: b.region });
   const gap = Math.ceil(60_000 / Math.max(1, b.perMinute));
   let done = 0;
@@ -86,8 +100,8 @@ async function synthesiseAzure(todo: { spoken: string; slow: boolean }[], b: Ext
     for (let attempt = 1; ; attempt++) {
       const started = Date.now();
       try {
-        const mp3 = await provider.synthesize({ text: job.spoken, rate: job.slow ? "slow" : "normal", voice: b.voice });
-        writeFileSync(cachePath(job.spoken, job.slow), Buffer.from(mp3));
+        const mp3 = await provider.synthesize({ text: job.spoken, rate: job.slow ? "slow" : "normal", voice: job.male ? MALE_VOICE : b.voice });
+        writeFileSync(cachePath(job.spoken, job.slow, job.male), Buffer.from(mp3));
         await new Promise((r) => setTimeout(r, Math.max(0, gap - (Date.now() - started))));
         break;
       } catch (e) {
@@ -100,33 +114,36 @@ async function synthesiseAzure(todo: { spoken: string; slow: boolean }[], b: Ext
   }
 }
 
-async function synthesise(jobs: { spoken: string; slow: boolean }[]) {
-  const todo = jobs.filter((j) => !existsSync(cachePath(j.spoken, j.slow)));
+async function synthesise(jobs: Job[]) {
+  const todo = jobs.filter((j) => !existsSync(cachePath(j.spoken, j.slow, j.male)));
   if (!todo.length) return;
   console.log(`Synthesising ${todo.length} clips with ${VOICE} via ${BACKEND.id === "azure" ? `the official Azure API (${BACKEND.region})` : "the Edge read-aloud service"}…`);
   if (BACKEND.id === "azure") return synthesiseAzure(todo, BACKEND);
   let done = 0;
   const worker = async (w: number) => {
-    let tts: MsEdgeTTS | null = null;
+    // one connection per voice (the female course voice, the male dialogue voice)
+    const conns = new Map<string, MsEdgeTTS>();
     for (let i = w; i < todo.length; i += WORKERS) {
       const job = todo[i];
+      const voice = voiceOf(job.male);
       for (let attempt = 1; ; attempt++) {
         try {
-          if (!tts) { tts = new MsEdgeTTS(); await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3); }
+          let tts = conns.get(voice);
+          if (!tts) { tts = new MsEdgeTTS(); await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3); conns.set(voice, tts); }
           const dir = join(CACHE, `tmp-${w}`);
           mkdirSync(dir, { recursive: true });
           const { audioFilePath } = await tts.toFile(dir, job.spoken, job.slow ? { rate: SLOW } : undefined);
-          renameSync(audioFilePath, cachePath(job.spoken, job.slow));
+          renameSync(audioFilePath, cachePath(job.spoken, job.slow, job.male));
           break;
         } catch (e) {
-          tts?.close(); tts = null;
+          conns.get(voice)?.close(); conns.delete(voice);
           if (attempt >= 4) throw new Error(`TTS failed for "${job.spoken}"`, { cause: e });
           await new Promise((r) => setTimeout(r, 1000 * attempt));
         }
       }
       if (++done % 50 === 0) console.log(`  ${done}/${todo.length}`);
     }
-    tts?.close();
+    for (const c of conns.values()) c.close();
   };
   await Promise.all(Array.from({ length: WORKERS }, (_, w) => worker(w)));
   for (let w = 0; w < WORKERS; w++) rmSync(join(CACHE, `tmp-${w}`), { recursive: true, force: true });
@@ -156,9 +173,9 @@ function buildPack(pack: string, items: AudioText[], clips: Record<string, [stri
   silence(0.1);
   for (const it of items) {
     const spoken = clipInput(BACKEND, it.text);
-    const [s, d] = place(decode(cachePath(spoken, false)));
-    const [ss, sd] = place(decode(cachePath(spoken, true)));
-    clips[it.text] = [pack, +s.toFixed(3), +d.toFixed(3), +ss.toFixed(3), +sd.toFixed(3)];
+    const [s, d] = place(decode(cachePath(spoken, false, it.male)));
+    const [ss, sd] = place(decode(cachePath(spoken, true, it.male)));
+    clips[audioKey(it)] = [pack, +s.toFixed(3), +d.toFixed(3), +ss.toFixed(3), +sd.toFixed(3)];
   }
   const pcm = Buffer.concat(parts.map((p) => Buffer.from(p.buffer, p.byteOffset, p.byteLength)));
   const r = spawnSync("ffmpeg", ["-v", "error", "-f", "s16le", "-ar", String(RATE), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "64k", "-f", "mp3", "-"], { input: pcm, maxBuffer: 1 << 28 });
@@ -169,9 +186,9 @@ function buildPack(pack: string, items: AudioText[], clips: Record<string, [stri
 }
 
 async function main() {
-  const texts = collectAudioTexts([...loadLessons(), ...loadPacks()], loadTopics());
+  const texts = collectAudioTexts([...loadLessons(), ...loadPacks()], loadTopics(), loadListening());
   console.log(`${texts.length} German texts to voice.`);
-  const jobs = texts.flatMap((t) => [{ spoken: clipInput(BACKEND, t.text), slow: false }, { spoken: clipInput(BACKEND, t.text), slow: true }]);
+  const jobs: Job[] = texts.flatMap((t) => [{ spoken: clipInput(BACKEND, t.text), slow: false, male: t.male }, { spoken: clipInput(BACKEND, t.text), slow: true, male: t.male }]);
   await synthesise(jobs);
 
   const byPack = new Map<string, AudioText[]>();

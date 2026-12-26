@@ -62,8 +62,10 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
   }, [target]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
+  const logActivity = useApp((s) => s.logActivity);
   const conclude = (r: SpeechResult | null, ok: boolean, blob: Blob | null) => {
     const n = tries + 1;
+    logActivity({ spoken: 1 });
     setTries(n); setResult(r); setPassed(ok); setPhase("result");
     if (blob) void saveRecording({ text: target, at: Date.now(), blob, score: r ? Math.round(r.score * 100) : undefined, passed: ok });
     if (!ok && n < MAX_TRIES) audio.later(700, () => void audio.play(target, { slow: true })); // fail → slow replay, then try again
@@ -119,6 +121,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
     const rr = await r.result;
     setUrl(rr.url);
     void saveRecording({ text: target, at: Date.now(), blob: rr.blob }); // record-only recordings count for the teacher too
+    logActivity({ spoken: 1 });
     setPhase("result");
   };
 

@@ -1,11 +1,12 @@
 /** Derived data. Keep components thin: compute here, test here. */
-import { findEntry, getLessons, getPacks, getTopics, lessonCardIds, type PlacedLesson } from "../content";
+import { findEntry, getLessons, getLevel, getListening, getPacks, getTopics, lessonCardIds, type PlacedLesson } from "../content";
 import { cardText } from "../domain/cards";
 import { dayKey } from "../domain/journey";
 import { isFinished, lessonCounts, untouchedBefore } from "../domain/lessonStatus";
 import { isDueWord, type WordCard } from "../domain/ladder";
 import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState } from "../domain/path";
 import { daysAway, finishDate, minutesFor, newWordsPerBlock, suggestNewWords } from "../domain/plan";
+import { todayPlan } from "../domain/progress";
 import { practiceParts } from "../domain/practice";
 import { strength } from "../domain/srs";
 import { emptyDay, type DayLog, type PersistedData } from "./types";
@@ -18,6 +19,23 @@ const lessonOrder = () => getLessons().map((l) => l.lesson.id);
 /** Finished (done + skipped), skipped and total lessons: the ONE count shown on Home and Course. */
 export const lessonProgress = (s: Pick<S, "lessons">) => lessonCounts(lessonOrder(), s.lessons);
 export const nextLesson = (s: S): PlacedLesson | null => getLessons().find((l) => !isLessonFinished(s, l.lesson.id)) ?? null;
+/**
+ * The Stunde whose dialogue + story fit now (U5): the current Stunde if it has them, else the closest
+ * earlier one (Grundlagen / Stunde 0 → Stunde 1; after the course → the last Stunde).
+ */
+export function currentListenUnit(s: Pick<S, "lessons">): string {
+  const units = getLevel()?.units ?? [];
+  const cur = nextLesson(s as S)?.unit.id;
+  const withListening = units.filter((u) => getListening(u.id)).map((u) => u.id);
+  if (!withListening.length) return "";
+  const idx = cur ? units.findIndex((u) => u.id === cur) : units.length;
+  for (let i = Math.min(idx, units.length - 1); i >= 0; i--) if (withListening.includes(units[i].id)) return units[i].id;
+  return withListening[0];
+}
+
+/** Home's plan for today (U5.4): Learn → Listen → Speak → Review. */
+export const todayPlanFor = (s: S) => todayPlan({ today: todayLog(s), listenUnit: currentListenUnit(s) || null, reviewDue: dueCardIds(s).length > 0 });
+
 /** Untouched lessons before this one (offered once as "known" when the learner opens a later lesson). */
 export const skippableBefore = (s: Pick<S, "lessons">, id: string) => untouchedBefore(lessonOrder(), s.lessons, id);
 

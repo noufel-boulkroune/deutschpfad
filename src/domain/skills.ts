@@ -95,5 +95,14 @@ export function weakSkills(skills: Record<string, SkillStat>, prefix: string, op
     .slice(0, opts.limit ?? 5);
 }
 
+/** Skills the learner masters (≥ 6 answers, ≤ 10 % wrong), best first — "sounds you say well". */
+export function bestSkills(skills: Record<string, SkillStat>, prefix: string, limit = 3): string[] {
+  return Object.entries(skills)
+    .filter(([t, s]) => t.startsWith(prefix) && s.wrong + s.right >= 6 && s.wrong / (s.wrong + s.right) <= 0.1)
+    .sort((a, b) => b[1].right - a[1].right)
+    .slice(0, limit)
+    .map(([t]) => t.slice(prefix.length));
+}
+
 /** The learner's weakest sounds (U4 drills). */
 export const weakSounds = (skills: Record<string, SkillStat>, limit = 3) => weakSkills(skills, "sound:", { limit }).map((w) => w.id as SoundId);

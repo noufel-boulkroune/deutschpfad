@@ -55,6 +55,10 @@ export interface DayLog {
   newCards: number;
   /** Seconds spent in learning blocks. */
   seconds: number;
+  /** Seconds of German listened to in dialogues / stories (U5, v8). */
+  listened?: number;
+  /** Sentences the learner said out loud (pronunciation loop, "Say it", voice conversation) (U5, v8). */
+  spoken?: number;
   updatedAt?: number;
 }
 
@@ -123,7 +127,7 @@ export interface PersistedData {
   classCode: string | null;
 }
 
-export const STORE_VERSION = 7;
+export const STORE_VERSION = 8;
 
 /** The "Grundlagen" mini-lessons (unit g0, before Stunde 0). v6: learners who already had progress get them as skipped. */
 export const FOUNDATION_LESSON_IDS = Array.from({ length: 10 }, (_, i) => `a11-g${String(i + 1).padStart(2, "0")}`);
