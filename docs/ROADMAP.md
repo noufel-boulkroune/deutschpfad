@@ -71,6 +71,12 @@ Why: Daily words asked beginners "meaning → German" far too early. Method: CLA
 
 **All phases done, incl. Phase L (2026-12-19).** Next: the owner to-do list below, then Launch later. (If the device test in item 4 fails, scoring should record-only on mobile.)
 
+## Phase S — "I already know this" (skip lessons, 2026-12-26)
+- [x] S.1 Store v5: lesson status `skipped` (+ `skipAsked`), migration + tests; skipped = finished for Continue, next lesson, counts, progress bars and the journey (`src/domain/lessonStatus.ts`, `src/store/skip.ts`)
+- [ ] S.2 Skip sheet ("Skip" / "Quick check first", "Add these words to my review") on the lesson page and the Stunde header; quick check page; "Skipped" badge + undo; "Mark the earlier lessons as known?"; Settings → "Reset skipped lessons"
+- [ ] S.3 Onboarding step "Where do you want to start?"
+- [ ] S.4 Playwright (390 px, EN + AR): onboarding start at Stunde 3, quick check pass/fail, undo; reviewer pass
+
 ## Owner to-do (blocking or needs you) 🔑
 1. ~~Before the first `git push`: class-video links in history~~ — **done 2026-12-19:** the 18 private ids/keys were replaced with REDACTED in every commit (`git filter-repo --replace-text`, owner's choice). Backup of the old history: `../deutschpfad-history-backup-2026-12-19.bundle` (outside the repo, contains the old links: keep it local, delete once the push is confirmed).
 2. **Azure Speech F0 key + region** → `tts-worker/.dev.vars` (`AZURE_SPEECH_KEY`; region = `AZURE_REGION` in `tts-worker/wrangler.toml`, default `westeurope`). Unlocks the real Worker voice, `npm run audio` via the official API, and pronunciation scoring.

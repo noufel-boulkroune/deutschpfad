@@ -34,8 +34,12 @@ export interface LessonProgress {
   partScores?: Record<string, number>;
   /** The "Can I do this?" check at the start of the topic. */
   check?: TopicCheck;
-  /** Skipped because the learner passed the check. */
+  /** Finished by passing a check ("Can I do this?" or the quick check): its words aren't taught again. */
   known?: boolean;
+  /** "I already know this": when the lesson was skipped (ms). Counts as finished, shown as "Skipped", undo any time (v5). */
+  skipped?: number;
+  /** The learner answered "Mark the earlier lessons as known?" for this lesson: don't ask again (v5). */
+  skipAsked?: boolean;
   updatedAt?: number;
 }
 
@@ -113,7 +117,7 @@ export interface PersistedData {
   classCode: string | null;
 }
 
-export const STORE_VERSION = 4;
+export const STORE_VERSION = 5;
 export const STORE_KEY = "deutschpfad.store";
 export const LEGACY_KEY = "deutschpfad.v1";
 

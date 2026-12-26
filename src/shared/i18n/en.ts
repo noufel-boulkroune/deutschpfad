@@ -227,5 +227,18 @@ export const en = {
   // class materials (videos + teacher's notes, unlocked with the class code)
   classMat: "Class materials", notes: "Teacher's notes", locked: "Class materials are for students of this class.", enterCode: "Enter the class code", unlock: "Unlock", wrongCode: "Wrong code. Ask your teacher or class admin.", lockedHow: "Ask your teacher or class admin for the class code, then type it here once.", lockedShort: "Unlock with the class code above.", noVideos: "No class videos on this copy of the site.", videosHint: "Your class recordings, in class order. Tap a video to watch it here.",
   watchFirst: "New Stunde: watch your class video first (optional), then learn it here, step by step.",
+  // "I already know this" (skip lessons or a whole Stunde)
+  knowThis: "I already know this", skipUnit: "Skip this Stunde", skipBtn: "Skip", quickCheckBtn: "Quick check first",
+  skipTitleLesson: "Already know this lesson?", skipTitleUnit: (unit: string) => `Already know ${unit}?`,
+  skipText: "Skipped lessons count as finished, so Continue moves on. You can undo it any time.",
+  skipAddWords: "Add these words to my review", skipAddWordsHint: "They come back rarely, as words you already know.",
+  skippedBadge: "Skipped", skippedCount: (n: number) => `${n} skipped`, lessonsSkipped: (n: number) => (n === 1 ? "1 lesson skipped" : `${n} lessons skipped`),
+  skippedTitle: "You skipped this lesson", skippedText: "It counts as finished. Want to study it after all?", studyThis: "Study this lesson", studyIt: "Study it",
+  earlierTitle: "Mark the earlier lessons as known?", earlierText: (n: number) => (n === 1 ? "1 earlier lesson is not started. Mark it as known, so Continue starts here?" : `${n} earlier lessons are not started. Mark them as known, so Continue starts here?`), yes: "Yes", no: "No",
+  quickTitle: "Quick check", quickHint: (n: number) => `${n} questions, no speaking. 80 % or more and it counts as done.`,
+  quickPassTitle: "You know it!", quickPassText: (score: number) => `${score} % — marked as done.`,
+  quickFailTitle: "Better study it first", quickFailText: (score: number) => `${score} %. We suggest studying it, but you can still skip it.`, skipAnyway: "Skip anyway",
+  resetSkipped: "Reset skipped lessons", resetSkippedHint: "Skipped lessons go back to not started. Nothing else changes.", resetSkippedDone: "Skipped lessons reset", noneSkipped: "No skipped lessons.",
+  obStartTitle: "Where do you want to start?", obStartHint: "Already know some of it? Pick a later Stunde: everything before it is marked as skipped. You can undo this in Settings.", obFromStart: "From the beginning",
 };
 export type Messages = typeof en;

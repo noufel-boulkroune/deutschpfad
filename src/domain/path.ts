@@ -13,6 +13,8 @@
  *     practice  the lesson's exercises, about 6 at a time (speaking at the end)
  *   extra packs (W vs V, ihr/er/du, introduce yourself) right after the lesson they belong to,
  *   then the extra word topics (vocabulary.json) once the course is done.
+ * Skipped lessons ("I already know this") count as finished: nothing of them is taught, their
+ * pack isn't offered, and they add no remaining blocks.
  *
  * Reviews are mixed in: never two review blocks in a row while there is something new, and
  * at most REVIEW_MAX words per block, so a long break never turns into a pile.
@@ -35,6 +37,10 @@ export interface PathTopic { id: string; words: string[] }
 
 export interface PathProgress {
   done?: boolean;
+  /** "I already know this": finished, nothing taught, its pack not offered (domain/lessonStatus.ts). */
+  skipped?: number;
+  /** Passed a check ("Can I do this?" or the quick check): finished, its words aren't taught again. */
+  known?: boolean;
   blocks?: string[];
   check?: unknown;
 }
@@ -99,17 +105,21 @@ export function nextInLesson(s: PathState, l: PathLesson): Block | null {
   return null;
 }
 
+/** A pack whose lesson was skipped isn't offered (the learner said they know that part). */
+const packSkipped = (s: PathState, k: PathPack) => { const p = s.progress[k.after]; return !!p?.skipped && !p.done; };
+
 /** The next new material on the path, or null when everything is learned. */
 export function nextContent(s: PathState): Block | null {
   for (const l of s.lessons) {
     const p = s.progress[l.id];
+    if (p?.skipped && !p.done) continue;
     if (!p?.done) {
       const b = nextInLesson(s, l);
       if (b) return b;
       continue; // all blocks done but not marked done yet (shouldn't happen): move on
     }
     // A lesson finished by browsing queues its words: learn the ones not met yet.
-    const left = unmet(s, [...l.words, ...l.phrases]);
+    const left = p.known ? [] : unmet(s, [...l.words, ...l.phrases]);
     if (left.length) return { kind: "learn", lessonId: l.id, ids: left.slice(0, Math.max(1, s.batch)) };
     const pack = s.packs.find((k) => k.after === l.id && !s.packsDone[k.id]?.done);
     if (pack) return { kind: "pack", packId: pack.id };
@@ -140,13 +150,14 @@ export function remainingBlocks(s: PathState): number {
   const batches = (k: number) => Math.ceil(k / Math.max(1, s.batch));
   for (const l of s.lessons) {
     const p = s.progress[l.id];
-    if (p?.done) { n += batches(unmet(s, [...l.words, ...l.phrases]).length); continue; }
+    if (p?.skipped && !p.done) continue;
+    if (p?.done) { n += p.known ? 0 : batches(unmet(s, [...l.words, ...l.phrases]).length); continue; }
     n += batches(unmet(s, l.words).length);
     for (let part = 0; part < phraseParts(l); part++) if (!has(p, `phrases:${part}`)) n++;
     if (l.hasGrammar && !has(p, "grammar")) n++;
     for (let part = 0; part < l.practiceParts; part++) if (!has(p, `practice:${part}`)) n++;
   }
-  n += s.packs.filter((k) => !s.packsDone[k.id]?.done).length;
+  n += s.packs.filter((k) => !s.packsDone[k.id]?.done && !packSkipped(s, k)).length;
   return n;
 }
 
