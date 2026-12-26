@@ -387,30 +387,30 @@ td:not(.say):hover { background: none; }
 .update .btn { background: var(--accent); color: var(--brand); }
 
 /* ── dark mode ── */
-@media (prefers-color-scheme: dark) {
-  :root { --ink: #e8ebf3; --ink-2: #c3c9d6; --muted: #949cb0; --line: #2c3446; --bg: #0f1420; --card: #171e2d; --good-bg: #12301f; --bad-bg: #3a1a1c; --good: #4cc47f; }
-  .lesson.done .num { color: #0f1420; }
-  header { background: #0b1020; }
-  .tabs { background: var(--card); }
-  .btn { background: #e8ebf3; color: #0f1420; }
-  .btn.ghost { color: var(--ink); }
-  .btn.bad, .btn.warn, .g-again { background: var(--bad); color: #fff; }
-  .btn.mid, .g-hard { background: var(--mid); color: #fff; }
-  .g-good { background: var(--good); color: #fff; } .g-easy { background: #4a90d9; color: #fff; }
-  .btn:disabled { background: #39425a; color: #8a93a8; }
-  .chip, .level, .lesson, .word, .phrase, .exercise, .opt, .fill, .uml, .wchip, .mitem, .mode, .msg.bot, .stat, .search, .wlist, .flashcard, .pbtn, select, .addlink input, .composer textarea, .micbtn { background: var(--card); color: var(--ink); }
-  .chip.on, .level.on, .stab.on, .unum { background: #e8ebf3; color: #0f1420; }
-  .stab { background: #1d2536; } .stab.seen { background: #232c40; color: var(--ink-2); }
-  .lesson .num { background: #232c40; }
-  .goal { background: #2b2614; } .de-line { background: #2b2614; } .badge { background: #3a3110; color: #f6d66b; }
-  .opt.sel, .mitem.sel { background: #232c40; }
-  .plan a { background: #1d2536; }
-  .actionbar { background: linear-gradient(to top, var(--bg) 70%, rgba(15,20,32,0)); }
-  .micbig { background: #e8ebf3; color: #0f1420; }
-  td.say:hover { background: #2b2614; }
-  .sw.close { background: #3a2e12; color: #f6c76b; }
-  .hero-card { background: #1b2540; }
-}
+/* dark (data-theme set by services/theme) */
+  :root:where([data-theme="dark"]) { --ink: #e8ebf3; --ink-2: #c3c9d6; --muted: #949cb0; --line: #2c3446; --bg: #0f1420; --card: #171e2d; --good-bg: #12301f; --bad-bg: #3a1a1c; --good: #4cc47f; }
+  :where([data-theme="dark"]) .lesson.done .num { color: #0f1420; }
+  :where([data-theme="dark"]) header { background: #0b1020; }
+  :where([data-theme="dark"]) .tabs { background: var(--card); }
+  :where([data-theme="dark"]) .btn { background: #e8ebf3; color: #0f1420; }
+  :where([data-theme="dark"]) .btn.ghost { color: var(--ink); }
+  :where([data-theme="dark"]) .btn.bad, :where([data-theme="dark"]) .btn.warn, :where([data-theme="dark"]) .g-again { background: var(--bad); color: #fff; }
+  :where([data-theme="dark"]) .btn.mid, :where([data-theme="dark"]) .g-hard { background: var(--mid); color: #fff; }
+  :where([data-theme="dark"]) .g-good { background: var(--good); color: #fff; } :where([data-theme="dark"]) .g-easy { background: #4a90d9; color: #fff; }
+  :where([data-theme="dark"]) .btn:disabled { background: #39425a; color: #8a93a8; }
+  :where([data-theme="dark"]) .chip, :where([data-theme="dark"]) .level, :where([data-theme="dark"]) .lesson, :where([data-theme="dark"]) .word, :where([data-theme="dark"]) .phrase, :where([data-theme="dark"]) .exercise, :where([data-theme="dark"]) .opt, :where([data-theme="dark"]) .fill, :where([data-theme="dark"]) .uml, :where([data-theme="dark"]) .wchip, :where([data-theme="dark"]) .mitem, :where([data-theme="dark"]) .mode, :where([data-theme="dark"]) .msg.bot, :where([data-theme="dark"]) .stat, :where([data-theme="dark"]) .search, :where([data-theme="dark"]) .wlist, :where([data-theme="dark"]) .flashcard, :where([data-theme="dark"]) .pbtn, :where([data-theme="dark"]) select, :where([data-theme="dark"]) .addlink input, :where([data-theme="dark"]) .composer textarea, :where([data-theme="dark"]) .micbtn { background: var(--card); color: var(--ink); }
+  :where([data-theme="dark"]) .chip.on, :where([data-theme="dark"]) .level.on, :where([data-theme="dark"]) .stab.on, :where([data-theme="dark"]) .unum { background: #e8ebf3; color: #0f1420; }
+  :where([data-theme="dark"]) .stab { background: #1d2536; } :where([data-theme="dark"]) .stab.seen { background: #232c40; color: var(--ink-2); }
+  :where([data-theme="dark"]) .lesson .num { background: #232c40; }
+  :where([data-theme="dark"]) .goal { background: #2b2614; } :where([data-theme="dark"]) .de-line { background: #2b2614; } :where([data-theme="dark"]) .badge { background: #3a3110; color: #f6d66b; }
+  :where([data-theme="dark"]) .opt.sel, :where([data-theme="dark"]) .mitem.sel { background: #232c40; }
+  :where([data-theme="dark"]) .plan a { background: #1d2536; }
+  :where([data-theme="dark"]) .actionbar { background: linear-gradient(to top, var(--bg) 70%, rgba(15,20,32,0)); }
+  :where([data-theme="dark"]) .micbig { background: #e8ebf3; color: #0f1420; }
+  :where([data-theme="dark"]) td.say:hover { background: #2b2614; }
+  :where([data-theme="dark"]) .sw.close { background: #3a2e12; color: #f6c76b; }
+  :where([data-theme="dark"]) .hero-card { background: #1b2540; }
+
 
 /* ── guidance: page intro, hints, back links ── */
 .pageintro { margin-bottom: 8px; }
@@ -503,13 +503,13 @@ body.modal-open { overflow: hidden; }
 .menu small { color: var(--muted); }
 .menu .go { color: var(--muted); width: 16px; height: 16px; }
 
-@media (prefers-color-scheme: dark) {
-  .hint { background: #1b2540; color: #c9d6f5; }
-  .amount b, .plan a { background: #1d2536; color: var(--ink); }
-  .plan .pn { background: #e8ebf3; color: #0f1420; }
-  .badge.new { background: #1b2a4a; color: #9cc0ff; }
-  .pill { background: var(--card); }
-}
+/* dark (data-theme set by services/theme) */
+  :where([data-theme="dark"]) .hint { background: #1b2540; color: #c9d6f5; }
+  :where([data-theme="dark"]) .amount b, :where([data-theme="dark"]) .plan a { background: #1d2536; color: var(--ink); }
+  :where([data-theme="dark"]) .plan .pn { background: #e8ebf3; color: #0f1420; }
+  :where([data-theme="dark"]) .badge.new { background: #1b2a4a; color: #9cc0ff; }
+  :where([data-theme="dark"]) .pill { background: var(--card); }
+
 a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .stabs { gap: 4px; }
 .stab { padding: 8px 4px; font-size: .82rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -568,11 +568,11 @@ body.in-lesson { padding-bottom: calc(var(--bar-h, 96px) + 28px + env(safe-area-
 .toggle span { display: flex; flex-direction: column; }
 .unitvideo > .btn.big { margin: 4px 0 8px; }
 
-@media (prefers-color-scheme: dark) {
-  .roundbtn + .roundbtn { background: #1d2536; }
-  .micbtn2 { background: #e8ebf3; color: #0f1420; }
-  .actionbar.sheet { box-shadow: 0 -8px 30px rgba(0,0,0,.5); }
-}
+/* dark (data-theme set by services/theme) */
+  :where([data-theme="dark"]) .roundbtn + .roundbtn { background: #1d2536; }
+  :where([data-theme="dark"]) .micbtn2 { background: #e8ebf3; color: #0f1420; }
+  :where([data-theme="dark"]) .actionbar.sheet { box-shadow: 0 -8px 30px rgba(0,0,0,.5); }
+
 
 /* ── listening polish: shadowing + sound tips ── */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -586,7 +586,8 @@ body.in-lesson { padding-bottom: calc(var(--bar-h, 96px) + 28px + env(safe-area-
 .tips { margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(127,127,127,.35); color: var(--ink-2); }
 .tips ul { margin: 4px 0 0; padding-inline-start: 18px; }
 .tips li { font-size: .9rem; }
-@media (prefers-color-scheme: dark) { .shadowtag { background: #e8ebf3; color: #0f1420; } }
+/* dark (data-theme set by services/theme) */ :where([data-theme="dark"]) .shadowtag { background: #e8ebf3; color: #0f1420; }
+
 .pageload { min-height: 60vh; }
 /* dev: German audio QA */
 table.qa td, table.qa th { white-space: nowrap; text-align: start; }
@@ -626,11 +627,11 @@ table.qa th, table.qa td { padding: 6px 8px; }
 .chips.tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .build .wchip { min-width: 44px; min-height: 44px; }
 .badge.warn { background: #fff1d6; color: #7a4b00; }
-@media (prefers-color-scheme: dark) {
-  .tipline { background: #2b2410; color: #f4d27a; }
-  .visual.swatch { border-color: rgba(255, 255, 255, .35); }
-  .badge.warn { background: #3a2a10; color: #f4d27a; }
-}
+/* dark (data-theme set by services/theme) */
+  :where([data-theme="dark"]) .tipline { background: #2b2410; color: #f4d27a; }
+  :where([data-theme="dark"]) .visual.swatch { border-color: rgba(255, 255, 255, .35); }
+  :where([data-theme="dark"]) .badge.warn { background: #3a2a10; color: #f4d27a; }
+
 .styles .amount { grid-template-columns: 1fr; }
 
 /* ---- Flexible pace (2026-12-24): Continue, blocks, plan, packs, class video, AI setup ---- */
@@ -665,11 +666,11 @@ video.player { display: block; height: auto; }
 .billing h3 { display: flex; align-items: center; gap: 8px; color: inherit; margin-top: 0; }
 .planest { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: #fff4cc; color: var(--accent-ink); }
 .menu.topics small { font-variant-numeric: tabular-nums; }
-@media (prefers-color-scheme: dark) {
-  .planest { background: #3a3110; color: #ffe08a; }
-  .introtext { background: #12301f; }
-  .goalcard > .ic:first-child, .planline > .ic:first-child, .checkask .eyebrow { color: var(--accent); }
-}
+/* dark (data-theme set by services/theme) */
+  :where([data-theme="dark"]) .planest { background: #3a3110; color: #ffe08a; }
+  :where([data-theme="dark"]) .introtext { background: #12301f; }
+  :where([data-theme="dark"]) .goalcard > .ic:first-child, :where([data-theme="dark"]) .planline > .ic:first-child, :where([data-theme="dark"]) .checkask .eyebrow { color: var(--accent); }
+
 /* Two choices in the bottom bar (Continue / Finish, Start learning / Check): the main one gets the room. */
 .barrow > .btn.big.ghost { flex: 0 1 auto; width: auto; }
 .barrow > .btn.big.grow { flex: 1 1 60%; }
@@ -893,3 +894,16 @@ body.in-lesson:has(.actionbar.sticky) { padding-bottom: 24px; }
 .ring text { font-size: 13px; font-weight: 700; fill: var(--ink); }
 .ring.full .track { stroke: var(--good); }
 .ring .tick { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Phase UX: readable sizes, AA contrast, 44 px touch targets ── */
+.tab { font-size: .82rem; }
+.lesson .lek { font-size: .82rem; color: var(--accent-ink) !important; }
+.barcol small, .grade .btn small, .stat span, th, .shadowtag { font-size: .82rem; }
+.btn.small, .chip, .pbtn, .langbtn, .backbtn, button.link, a.link { min-height: 44px; }
+.chip, .pbtn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.iconbtn { width: 44px; height: 44px; }
+.iconbtn.sm { width: 44px; height: 44px; }
+:where([data-theme="dark"]) .goal small, :where([data-theme="dark"]) .lesson .lek { color: var(--accent) !important; }
+:where([data-theme="dark"]) .checkask .eyebrow { color: var(--accent); }
+:where([data-theme="dark"]) .statsline > .ic:first-child { color: var(--accent); }
+:where([data-theme="dark"]) .unit-actions .btn:not(.ghost) { background: var(--accent); color: #0f1420; }
