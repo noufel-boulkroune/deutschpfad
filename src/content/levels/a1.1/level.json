@@ -210,6 +210,10 @@
         {
           "id": "a11-21",
           "label": "Vorschau 1"
+        },
+        {
+          "id": "a11-22",
+          "label": "Vorschau 2"
         }
       ]
     }
