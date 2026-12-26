@@ -1,0 +1,549 @@
+{
+  "id": "a11-27",
+  "title": "Auf dem Markt",
+  "subtitle": {
+    "en": "Shopping: food, quantities and prices",
+    "ar": "التسوّق: الطعام والكميات والأسعار"
+  },
+  "goal": {
+    "en": "I can buy food at a market and understand the price.",
+    "ar": "أستطيع شراء الطعام في السوق وفهم السعر."
+  },
+  "words": [
+    {
+      "de": "der Markt",
+      "en": "market",
+      "ar": "السوق"
+    },
+    {
+      "de": "der Apfel",
+      "en": "apple",
+      "ar": "التفاحة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍎"
+      }
+    },
+    {
+      "de": "die Banane",
+      "en": "banana",
+      "ar": "الموزة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍌"
+      }
+    },
+    {
+      "de": "die Tomate",
+      "en": "tomato",
+      "ar": "الطماطم",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍅"
+      }
+    },
+    {
+      "de": "die Kartoffel",
+      "en": "potato",
+      "ar": "البطاطا",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥔"
+      }
+    },
+    {
+      "de": "die Zwiebel",
+      "en": "onion",
+      "ar": "البصل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧅"
+      }
+    },
+    {
+      "de": "das Brot",
+      "en": "bread",
+      "ar": "الخبز",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍞"
+      }
+    },
+    {
+      "de": "der Käse",
+      "en": "cheese",
+      "ar": "الجبن",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧀"
+      }
+    },
+    {
+      "de": "das Ei",
+      "en": "egg",
+      "ar": "البيضة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥚"
+      }
+    },
+    {
+      "de": "das Fleisch",
+      "en": "meat",
+      "ar": "اللحم",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥩"
+      }
+    },
+    {
+      "de": "der Fisch",
+      "en": "fish",
+      "ar": "السمك",
+      "visual": {
+        "kind": "emoji",
+        "value": "🐟"
+      }
+    },
+    {
+      "de": "das Kilo",
+      "en": "kilo",
+      "ar": "الكيلو"
+    },
+    {
+      "de": "das Gramm",
+      "en": "gram",
+      "ar": "الغرام"
+    },
+    {
+      "de": "die Flasche",
+      "en": "bottle",
+      "ar": "القارورة"
+    },
+    {
+      "de": "die Packung",
+      "en": "pack",
+      "ar": "العلبة"
+    },
+    {
+      "de": "das Stück",
+      "en": "piece",
+      "ar": "القطعة"
+    },
+    {
+      "de": "kosten",
+      "en": "to cost",
+      "ar": "يكلّف"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich hätte gern ein Kilo Tomaten.",
+      "en": "I'd like a kilo of tomatoes.",
+      "ar": "أريد كيلو طماطم من فضلك."
+    },
+    {
+      "de": "Eine Flasche Milch, bitte.",
+      "en": "A bottle of milk, please.",
+      "ar": "زجاجة حليب من فضلك."
+    },
+    {
+      "de": "Ich nehme einen Apfel und zwei Bananen.",
+      "en": "I'll take an apple and two bananas.",
+      "ar": "سآخذ تفاحة وموزتين."
+    },
+    {
+      "de": "Was kostet der Käse?",
+      "en": "How much is the cheese?",
+      "ar": "كم ثمن الجبن؟"
+    },
+    {
+      "de": "Was kosten die Äpfel?",
+      "en": "How much are the apples?",
+      "ar": "كم ثمن التفاح؟"
+    },
+    {
+      "de": "Das macht drei Euro zwanzig.",
+      "en": "That's €3.20.",
+      "ar": "المبلغ 3.20 يورو."
+    },
+    {
+      "de": "Sonst noch etwas?",
+      "en": "Anything else?",
+      "ar": "هل تريد شيئًا آخر؟"
+    },
+    {
+      "de": "Nein, danke, das ist alles.",
+      "en": "No, thanks, that's all.",
+      "ar": "لا، شكرًا، هذا كل شيء."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Quantity + noun (no „of“)",
+        "ar": "الكمية + الاسم (بدون «من»)"
+      },
+      "body": {
+        "en": "Put the food straight after the quantity: ein Kilo Äpfel = a kilo of apples. Half a kilo = ein halbes Kilo.",
+        "ar": "ضع اسم الطعام بعد الكمية مباشرة: ‏ein Kilo Äpfel = كيلو تفاح. ونصف كيلو = ein halbes Kilo."
+      },
+      "table": {
+        "rows": [
+          [
+            "Menge",
+            "Beispiel"
+          ],
+          [
+            "ein Kilo",
+            "ein Kilo Kartoffeln"
+          ],
+          [
+            "ein halbes Kilo",
+            "ein halbes Kilo Tomaten"
+          ],
+          [
+            "hundert Gramm",
+            "hundert Gramm Käse"
+          ],
+          [
+            "eine Flasche",
+            "eine Flasche Wasser"
+          ],
+          [
+            "eine Packung",
+            "eine Packung Reis"
+          ],
+          [
+            "ein Stück",
+            "ein Stück Kuchen"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Prices: euros, then cents",
+        "ar": "الأسعار: اليورو ثم السنت"
+      },
+      "body": {
+        "en": "Say the euros, then the cents: €2.50 = zwei Euro fünfzig. Under one euro, say Cent: €0.99 = neunundneunzig Cent. Euro and Cent don't take a plural -s.",
+        "ar": "قل اليورو ثم السنت: ‏2.50 يورو = zwei Euro fünfzig. وأقلّ من يورو واحد قل Cent: ‏0.99 يورو = neunundneunzig Cent. الكلمتان Euro و Cent لا تأخذان s في الجمع."
+      },
+      "table": {
+        "rows": [
+          [
+            "€",
+            "Deutsch"
+          ],
+          [
+            "€1.00",
+            "ein Euro"
+          ],
+          [
+            "€2.50",
+            "zwei Euro fünfzig"
+          ],
+          [
+            "€5.25",
+            "fünf Euro fünfundzwanzig"
+          ],
+          [
+            "€12.80",
+            "zwölf Euro achtzig"
+          ],
+          [
+            "€0.99",
+            "neunundneunzig Cent"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "kostet or kosten?",
+        "ar": "‏kostet أم kosten؟"
+      },
+      "body": {
+        "en": "One thing: Was kostet der Käse? More than one: Was kosten die Äpfel? The total: Das macht … = That's …",
+        "ar": "شيء واحد: ‏Was kostet der Käse? أكثر من شيء: ‏Was kosten die Äpfel? والمجموع: ‏Das macht … = المبلغ …"
+      },
+      "table": {
+        "rows": [
+          [
+            "Singular",
+            "Plural"
+          ],
+          [
+            "Was kostet das Brot?",
+            "Was kosten die Tomaten?"
+          ],
+          [
+            "Was kostet der Fisch?",
+            "Was kosten die Eier?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Ich nehme … + Akkusativ",
+        "ar": "‏Ich nehme … + Akkusativ"
+      },
+      "body": {
+        "en": "After Ich nehme … / Ich hätte gern … / Ich kaufe …, der-words change: einen Apfel, einen Fisch. die and das stay: eine Banane, ein Brot.",
+        "ar": "بعد Ich nehme … / Ich hätte gern … / Ich kaufe … تتغيّر كلمات der: ‏einen Apfel، ‏einen Fisch. أما die و das فلا تتغيّر: ‏eine Banane، ‏ein Brot."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Was kostet der Käse?",
+      "options": [
+        {
+          "en": "How much is the cheese?",
+          "ar": "كم ثمن الجبن؟"
+        },
+        {
+          "en": "Do you have cheese?",
+          "ar": "هل عندكم جبن؟"
+        },
+        {
+          "en": "I'd like cheese.",
+          "ar": "أريد جبنًا."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Was kostet …? = How much is …?",
+        "ar": "‏Was kostet …? = كم ثمن …؟"
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "zwei Euro fünfzig",
+      "options": [
+        "€2.15",
+        "€2.50",
+        "€12.50"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "zwei Euro = €2, fünfzig = 50 cents → €2.50.",
+        "ar": "‏zwei Euro = يوروان، ‏fünfzig = خمسون سنتًا ← 2.50 يورو."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Apfel",
+          "en": "apple",
+          "ar": "التفاحة",
+          "visual": {
+            "kind": "emoji",
+            "value": "🍎"
+          }
+        },
+        {
+          "de": "die Banane",
+          "en": "banana",
+          "ar": "الموزة",
+          "visual": {
+            "kind": "emoji",
+            "value": "🍌"
+          }
+        },
+        {
+          "de": "der Käse",
+          "en": "cheese",
+          "ar": "الجبن",
+          "visual": {
+            "kind": "emoji",
+            "value": "🧀"
+          }
+        },
+        {
+          "de": "das Brot",
+          "en": "bread",
+          "ar": "الخبز",
+          "visual": {
+            "kind": "emoji",
+            "value": "🍞"
+          }
+        },
+        {
+          "de": "das Ei",
+          "en": "egg",
+          "ar": "البيضة",
+          "visual": {
+            "kind": "emoji",
+            "value": "🥚"
+          }
+        },
+        {
+          "de": "der Fisch",
+          "en": "fish",
+          "ar": "السمك",
+          "visual": {
+            "kind": "emoji",
+            "value": "🐟"
+          }
+        }
+      ],
+      "explain": {
+        "en": "Learn each food with its article: der Apfel, die Banane, das Brot.",
+        "ar": "تعلّم كل طعام مع أداته: ‏der Apfel، ‏die Banane، ‏das Brot."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich nehme ___ Apfel.",
+      "options": [
+        "ein",
+        "einen",
+        "eine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "der Apfel → einen Apfel (Akkusativ after nehmen).",
+        "ar": "‏der Apfel ← einen Apfel (Akkusativ بعد nehmen)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Was ___ die Tomaten?",
+      "options": [
+        "kostet",
+        "kosten",
+        "macht"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Tomaten is plural → kosten.",
+        "ar": "‏die Tomaten جمع ← kosten."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "€0.99 = ?",
+        "ar": "0.99 يورو = ؟"
+      },
+      "options": [
+        "neunzehn Cent",
+        "neunundneunzig Cent",
+        "neunzig Cent"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "neun-und-neunzig = 9 and 90 = 99.",
+        "ar": "‏neun-und-neunzig = تسعة وتسعون = 99."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "The seller wants to know if you need more. What does she say?",
+        "ar": "البائعة تريد أن تعرف إن كنت تحتاج شيئًا آخر. ماذا تقول؟"
+      },
+      "options": [
+        "Das macht fünf Euro.",
+        "Sonst noch etwas?",
+        "Was kostet das?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Sonst noch etwas? = Anything else?",
+        "ar": "‏Sonst noch etwas? = هل تريد شيئًا آخر؟"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich hätte gern hundert ___ Käse.",
+      "accept": [
+        "Gramm"
+      ],
+      "explain": {
+        "en": "hundert Gramm = 100 g.",
+        "ar": "‏hundert Gramm = مئة غرام."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Eine ___ Milch, bitte. (bottle)",
+        "ar": "‏Eine ___ Milch, bitte. (قارورة)"
+      },
+      "accept": [
+        "Flasche"
+      ],
+      "explain": {
+        "en": "die Flasche = bottle → eine Flasche Milch.",
+        "ar": "‏die Flasche = القارورة ← eine Flasche Milch."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "hätte",
+        "gern",
+        "ein",
+        "Kilo",
+        "Tomaten",
+        "."
+      ],
+      "translation": {
+        "en": "I'd like a kilo of tomatoes.",
+        "ar": "أريد كيلو طماطم من فضلك."
+      },
+      "explain": {
+        "en": "Quantity first, then the food: ein Kilo Tomaten.",
+        "ar": "الكمية أولًا ثم الطعام: ‏ein Kilo Tomaten."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Was",
+        "kosten",
+        "die",
+        "Äpfel",
+        "?"
+      ],
+      "translation": {
+        "en": "How much are the apples?",
+        "ar": "كم ثمن التفاح؟"
+      },
+      "explain": {
+        "en": "W-question: Was first, the verb second.",
+        "ar": "سؤال W: ‏Was أولًا والفعل في المكان الثاني."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Nein, danke, das ist alles.",
+      "explain": {
+        "en": "das ist alles = that's all: the polite end of your shopping.",
+        "ar": "‏das ist alles = هذا كل شيء: نهاية مهذّبة لمشترياتك."
+      },
+      "translation": {
+        "en": "No, thanks, that's all.",
+        "ar": "لا، شكرًا، هذا كل شيء."
+      }
+    }
+  ]
+}
