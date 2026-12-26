@@ -1,6 +1,6 @@
 /**
- * All class recordings in one place, in class order: watch a Stunde here, then practise it on
- * the same page (Watch & practise), with its lessons and the teacher's notes one tap away.
+ * Me → Class (#/me/class): the class code, all class recordings in class order (watch a Stunde here,
+ * then practise it on its Stunde page) and the learner's own class links. Was the "Videos" tab.
  */
 import { Link } from "react-router";
 import { getLesson, getLevel } from "../../content";
@@ -11,6 +11,8 @@ import { useApp } from "../../store";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+import { BackLink } from "../../shared/ui/BackLink";
+import { MyLinks } from "../me/MePage";
 import { unitLabel } from "../course/unitLabel";
 import { ClassVideo } from "./ClassVideo";
 import { UnlockClass } from "./UnlockClass";
@@ -26,7 +28,8 @@ export function VideosPage() {
   const needsCode = !cls.data && cls.lockedUnits.length > 0;
   return (
     <>
-      <PageIntro title={t.videos} hint={t.videosHint} />
+      <BackLink to="/me" label={t.meTitle} />
+      <PageIntro title={t.meClass} hint={t.classHint} />
       {needsCode && <UnlockClass />}
       {units.map((u) => {
         const title = `${unitLabel(u, L)} · ${L(u.name)}`;
@@ -53,6 +56,7 @@ export function VideosPage() {
           </section>
         );
       })}
+      <MyLinks />
     </>
   );
 }

@@ -26,6 +26,10 @@ const P = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   infinity: '<path d="M7 9a3 3 0 100 6c2 0 3-1.5 5-3s3-3 5-3a3 3 0 110 6c-2 0-3-1.5-5-3S9 9 7 9z"/>',
   back: '<path d="M15 6l-6 6 6 6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+  circle: '<circle cx="12" cy="12" r="9"/>',
+  done: '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-7" stroke="var(--on-good, #fff)"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
 } as const;
 
 export type IconName = keyof typeof P;

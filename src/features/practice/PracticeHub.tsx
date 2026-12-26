@@ -13,6 +13,7 @@ import { dayKey } from "../../domain/journey";
 import { formatDay } from "../plan/format";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+import { useTutorReady } from "../../services/tutor";
 
 export function PracticeHub() {
   const t = useT();
@@ -23,6 +24,7 @@ export function PracticeHub() {
   const last = useApp((st) => st.units["test:weekly"]);
   const lang = useLang();
   const met = learnedCount(s);
+  const tutorReady = useTutorReady((st) => st.ready);
   return (
     <>
       <PageIntro title={t.practiceTitle} hint={t.practiceHint} />
@@ -62,6 +64,15 @@ export function PracticeHub() {
             <Icon name="arrow" className="flip go" />
           </Link>
         </li>
+        {tutorReady && (
+          <li>
+            <Link to="/tutor">
+              <Icon name="chat" />
+              <span><b>{t.tutorTitle}</b><small>{t.tutorSub}</small></span>
+              <Icon name="arrow" className="flip go" />
+            </Link>
+          </li>
+        )}
         <li>
           <Link to="/test">
             <Icon name="target" />

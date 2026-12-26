@@ -51,7 +51,7 @@ function ClassSession({ unitId }: { unitId: string }) {
   if (step === "practise") {
     return (
       <>
-        <div className="lesson-top"><BackLink to="/videos" label={t.videos} /></div>
+        <div className="lesson-top"><BackLink to="/course" label={t.tabLearn} /></div>
         <div className="lt-title"><small>{title}</small><b>{t.practiseUnit}</b></div>
         <p className="hint"><Icon name="info" /> {t.practiseHint}</p>
         <ExerciseRunner
@@ -83,7 +83,7 @@ function ClassSession({ unitId }: { unitId: string }) {
   }
   return (
     <>
-      <BackLink to="/videos" label={t.videos} />
+      <BackLink to="/course" label={t.tabLearn} />
       <PageIntro title={title} hint={t.unitHint} />
       <ClassVideo unitId={unitId} title={title} />
       {notes > 0 && <p><Link className="chip" to={`/class/${unitId}`}><Icon name="doc" /> {t.notes}</Link></p>}

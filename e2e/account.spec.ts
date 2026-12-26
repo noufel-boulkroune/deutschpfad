@@ -25,8 +25,8 @@ test("sign up uploads this device's progress; another device signs in and gets i
     st.state.lessons = { "a11-02": { step: 4, done: true, best: 90, updatedAt: 5 } };
     localStorage.setItem("deutschpfad.store", JSON.stringify(st));
   });
-  await page.goto("/#/settings");
-  await page.locator('a[href="#/account"]').click();
+  await page.goto("/#/me");
+  await page.locator('.accountcard a[href="#/account"]').click();
   await page.locator('[role=tab]').nth(1).click(); // Create account
   await page.locator('input[type=email]').fill("nawfel@example.com");
   await page.locator('input[type=password]').fill("geheim123");

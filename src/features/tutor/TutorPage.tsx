@@ -90,9 +90,9 @@ export function TutorPage() {
   if (!ready) {
     return (
       <>
-        <BackLink to="/more" label={t.more} />
+        <BackLink to="/practice" label={t.practiceTitle} />
         <PageIntro title={t.tutorTitle} hint={t.tutorNotSetUp} />
-        <div className="col narrow"><Link className="btn big" to="/settings/ai">{t.aiSetupTitle} <Icon name="arrow" className="flip" /></Link></div>
+        <div className="col narrow"><Link className="btn big" to="/me/ai">{t.aiSetupTitle} <Icon name="arrow" className="flip" /></Link></div>
         <CopyPrompt />
       </>
     );
@@ -132,7 +132,7 @@ export function TutorPage() {
       <div className="msgs">
         {shown.map((m, i) => (
           <div key={i} className={`msg ${m.role === "user" ? "me" : "bot"} ${m.error ? "err" : ""}`}>
-            {m.role === "user" ? <p dir="auto">{m.content}</p> : m.error ? <p dir="auto">⚠️ {errorText(t, m.error)}{m.error === "auth" || m.error === "model" ? <> <Link to="/settings/ai">{t.aiSetupTitle}</Link></> : null}</p> : m.content ? <TutorText text={m.content} /> : <p className="muted">{t.tutorThinking}</p>}
+            {m.role === "user" ? <p dir="auto">{m.content}</p> : m.error ? <p dir="auto">⚠️ {errorText(t, m.error)}{m.error === "auth" || m.error === "model" ? <> <Link to="/me/ai">{t.aiSetupTitle}</Link></> : null}</p> : m.content ? <TutorText text={m.content} /> : <p className="muted">{t.tutorThinking}</p>}
           </div>
         ))}
         <div ref={end} />

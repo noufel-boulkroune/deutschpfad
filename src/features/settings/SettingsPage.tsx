@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { audio, tts } from "../../services/audio";
 import { useAssess } from "../../services/speech/assess";
 import { useApp } from "../../store";
-import { dayKey } from "../../domain/journey";
-import { Link } from "react-router";
 import { NEW_WORDS_OPTIONS } from "../../domain/plan";
 import { lessonProgress, newWordsInfo } from "../../store/selectors";
 import { itemsOf } from "../skip/SkipSheet";
+import { useBackup } from "./backup";
+import { useDevice, type ThemeChoice } from "../../services/device";
 import { useShallow } from "zustand/react/shallow";
 import { useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -19,8 +19,9 @@ export function SettingsPage() {
   const settings = useApp((s) => s.settings);
   const assessAvailable = useAssess((s) => s.available && !s.demo);
   const setSettings = useApp((s) => s.setSettings);
-  const exportData = useApp((s) => s.exportData);
-  const importData = useApp((s) => s.importData);
+  const { doExport, doImport } = useBackup();
+  const theme = useDevice((s) => s.theme);
+  const setTheme = useDevice((s) => s.setTheme);
   const resetProgress = useApp((s) => s.resetProgress);
   const resetSkipped = useApp((s) => s.resetSkipped);
   const skipped = useApp((s) => lessonProgress(s).skipped);
@@ -31,17 +32,6 @@ export function SettingsPage() {
   useEffect(() => () => clearTimeout(armTimer.current), []);
   const current = tts.pick(settings.voice);
 
-  const doExport = () => {
-    const blob = new Blob([exportData()], { type: "application/json" });
-    const u = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = u; a.download = `deutschpfad-progress-${dayKey()}.json`; a.click();
-    URL.revokeObjectURL(u);
-  };
-  const doImport = async (f: File | undefined) => {
-    if (!f) return;
-    try { importData(JSON.parse(await f.text())); toast(t.imported); } catch { toast(t.importFailed); }
-  };
   const doReset = () => {
     if (!armed) { setArmed(true); armTimer.current = setTimeout(() => setArmed(false), 4000); return; }
     resetProgress(); setArmed(false);
@@ -49,13 +39,23 @@ export function SettingsPage() {
 
   return (
     <>
-      <BackLink to="/more" label={t.more} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.settings} hint={t.settingsHint} />
       <section className="card">
         <h3>{t.language}</h3>
         <div className="row gap">
           <button type="button" className={`chip ${settings.lang === "en" ? "on" : ""}`} onClick={() => setSettings({ lang: "en" })}>English</button>
           <button type="button" className={`chip ${settings.lang === "ar" ? "on" : ""}`} onClick={() => setSettings({ lang: "ar" })}>العربية</button>
+        </div>
+      </section>
+      <section className="card">
+        <h3>{t.appearance}</h3>
+        <div className="row gap wrap" role="radiogroup" aria-label={t.appearance}>
+          {(["system", "light", "dark"] as ThemeChoice[]).map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={theme === k} className={`chip ${theme === k ? "on" : ""}`} onClick={() => setTheme(k)}>
+              {k === "system" ? t.themeSystem : k === "light" ? t.themeLight : t.themeDark}
+            </button>
+          ))}
         </div>
       </section>
       <section className="card">
@@ -78,12 +78,6 @@ export function SettingsPage() {
         ) : <p className="warnbox">{t.noVoice}</p>}
       </section>
       <NewWordsSetting />
-      <ul className="menu">
-        <li><Link to="/plan"><Icon name="chart" /><span><b>{t.planTitle}</b><small>{t.planMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
-        <li><Link to="/account"><Icon name="link" /><span><b>{t.account}</b><small>{t.accountMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
-        <li><Link to="/settings/ai"><Icon name="chat" /><span><b>{t.aiSetupTitle}</b><small>{t.aiSetupMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
-        <li><Link to="/about"><Icon name="info" /><span><b>{t.aboutTitle}</b><small>{t.aboutMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
-      </ul>
       <section className="card">
         <h3>{t.resetSkipped}</h3>
         <p className="muted small">{skipped > 0 ? `${t.resetSkippedHint} (${t.skippedCount(skipped)})` : t.noneSkipped}</p>

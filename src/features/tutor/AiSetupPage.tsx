@@ -62,7 +62,7 @@ export function AiSetupPage() {
   const model = ai.models[provider] || info.defaultModel;
   return (
     <>
-      <BackLink to="/settings" label={t.settings} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.aiSetupTitle} hint={t.aiSetupHint} />
       {builtin && <p className="okbox"><Icon name="check" /> {t.aiBuiltin}</p>}
 

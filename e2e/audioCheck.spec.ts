@@ -21,8 +21,8 @@ test("QA page plays items through each provider and reports n/a where one can't"
   await page.screenshot({ path: `test-results/shots/${info.project.name}-qa.png`, fullPage: false });
 });
 
-test("QA page is reachable from More (dev)", async ({ app: page }) => {
-  await page.goto("/#/more");
+test("QA page is reachable from Me (dev)", async ({ app: page }) => {
+  await page.goto("/#/me");
   await page.locator('.menu a[href="#/dev/audio-check"]').click();
   await expect(page.locator("table.qa").first()).toBeVisible();
 });

@@ -19,9 +19,11 @@ import { initAssess } from "./services/speech/assess";
 import { initTutor } from "./services/tutor";
 import { useApp } from "./store";
 import { initSync } from "./services/sync";
+import { initTheme } from "./services/theme";
 import "./styles/global.css";
 
 async function start() {
+  initTheme(); // light / dark before anything is drawn
   await initSrs();
 
   // Keep the audio service in sync with the learner's settings.

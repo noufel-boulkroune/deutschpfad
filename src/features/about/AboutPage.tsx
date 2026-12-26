@@ -15,7 +15,7 @@ export function AboutPage() {
   ];
   return (
     <>
-      <BackLink to="/more" label={t.more} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.aboutTitle} hint={t.aboutHint} />
       {sections.map(([h, p]) => (
         <section className="card" key={h}>

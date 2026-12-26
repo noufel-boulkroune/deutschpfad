@@ -18,7 +18,7 @@ export function AccountPage() {
   const sync = useSync();
   return (
     <>
-      <BackLink to="/settings" label={t.settings} />
+      <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.account} hint={t.accountHint} />
       {!syncConfigured ? <p className="muted">{t.accountOff}</p>
         : sync.recovery ? <NewPassword />
