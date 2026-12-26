@@ -92,8 +92,9 @@ function SignedIn() {
       {switched && <p className="small authnote">{t.accountSwitched}</p>}
       {error === "newer" && <p className="small autherr" role="alert">{t.syncNewer}</p>}
       {error && error !== "newer" && status === "error" && <p className="small autherr" role="alert">{t.authErr[error]}</p>}
+      <p className="small muted">{t.autoSync}</p>
+      {(status === "error" || status === "offline") && <button type="button" className="link small" onClick={() => void syncNow()}>{t.syncRetry}</button>}
       <div className="row gap wrap">
-        <button type="button" className="btn small" disabled={status === "syncing"} onClick={() => void syncNow()}>{t.syncNow}</button>
         <button type="button" className="btn small ghost" onClick={() => void signOut().then(() => toast(t.signOutNote))}>{t.signOut}</button>
       </div>
       <button type="button" className="link small" onClick={() => void signOut({ removeLocal: true })}>{t.signOutRemove}</button>

@@ -304,7 +304,7 @@ export const en = {
   signIn: "Sign in", signUp: "Create account", emailLabel: "E-mail", passwordLabel: "Password", passwordHint: "At least 6 characters.",
   magicLink: "E-mail me a sign-in link instead", forgotPassword: "Forgot your password?", sendReset: "Send a reset link", continueWithout: "Continue without an account",
   checkEmail: "Check your e-mail and tap the link to confirm. Then you're signed in.", linkSent: "Link sent. Check your e-mail.",
-  signedInAs: (email: string) => `Signed in as ${email}`, syncNow: "Sync now", signOut: "Sign out", signOutNote: "Your progress stays on this device and in your account.",
+  signedInAs: (email: string) => `Signed in as ${email}`, syncRetry: "Try again now", autoSync: "Your progress saves to your account automatically — on every change and when you come back. Nothing to remember.", signOut: "Sign out", signOutNote: "Your progress stays on this device and in your account.",
   syncState: { off: "", signedOut: "", syncing: "Syncing…", synced: "Up to date", offline: "Offline — your changes sync when you're back online.", error: "Sync failed. It will try again." },
   signOutRemove: "Sign out and remove my progress from this device", accountSwitched: "This device had another account's progress. It now shows this account's progress (nothing was mixed).",
   syncNewer: "Your account was saved by a newer version of DeutschPfad. Reload the page to update, then sync again.",
