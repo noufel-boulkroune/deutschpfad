@@ -8,7 +8,9 @@ import { useShallow } from "zustand/react/shallow";
 import { findEntry, getPacks, getTopics } from "../../content";
 import { useApp } from "../../store";
 import { dueCardIds, learnedCount } from "../../store/selectors";
-import { useL, useT } from "../../shared/i18n";
+import { useL, useLang, useT } from "../../shared/i18n";
+import { dayKey } from "../../domain/journey";
+import { formatDay } from "../plan/format";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
 
@@ -17,6 +19,8 @@ export function PracticeHub() {
   const L = useL();
   const s = useApp(useShallow((st) => ({ cards: st.cards, lessons: st.lessons, days: st.days, settings: st.settings, mistakes: st.mistakes, packs: st.packs })));
   const due = dueCardIds(s).length;
+  const last = useApp((st) => st.units["test:weekly"]);
+  const lang = useLang();
   const met = learnedCount(s);
   return (
     <>
@@ -26,6 +30,13 @@ export function PracticeHub() {
           <Link to="/practice/review">
             <Icon name="cards" />
             <span><b>{t.repeatWords}</b><small>{due ? t.repeatWordsDue : met ? t.repeatWordsFree : t.repeatWordsNone}</small></span>
+            <Icon name="arrow" className="flip go" />
+          </Link>
+        </li>
+        <li>
+          <Link to="/test">
+            <Icon name="target" />
+            <span><b>{t.weeklyTest}</b><small>{last?.practised ? t.weeklyTestLast(formatDay(dayKey(last.practised), lang), last.best ?? 0) : t.weeklyTestSub}</small></span>
             <Icon name="arrow" className="flip go" />
           </Link>
         </li>

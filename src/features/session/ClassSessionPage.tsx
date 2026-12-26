@@ -7,6 +7,8 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { getLesson, getUnit } from "../../content";
 import { buildUnitQueue } from "../../domain/unitPractice";
+import { mixedReview } from "../../domain/exercisePool";
+import { itemWeight } from "../../domain/skills";
 import { audio } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { lessonStatus } from "../../domain/lessonStatus";
@@ -54,7 +56,12 @@ function ClassSession({ unitId }: { unitId: string }) {
         <p className="hint"><Icon name="info" /> {t.practiseHint}</p>
         <ExerciseRunner
           sessionKey={key}
-          build={() => buildUnitQueue(unitId, unit.lessons.map((l) => getLesson(l.id)!.lesson), { speaking: recognitionSupported() })}
+          build={() => {
+            const ls = unit.lessons.map((l) => getLesson(l.id)!.lesson);
+            const speaking = recognitionSupported();
+            // U3.3: the Stunde's words, speaking and sentence building + a mixed review of all its lessons (leaning to mistakes)
+            return [...buildUnitQueue(unitId, ls, { speaking }), ...mixedReview(ls, { size: 8, speaking: false, weight: (k) => itemWeight(useApp.getState().mistakes[k]) })];
+          }}
           onFinish={(sc) => { completeUnit(unitId, sc); reset(key); setScore(sc); setStep("done"); }}
         />
       </>
