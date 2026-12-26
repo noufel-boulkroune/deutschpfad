@@ -7,7 +7,7 @@ import { allListening, getLessons, getLevel, getPacks, getTopics, LEVELS } from 
 import { numberToGerman } from "../domain/german";
 import type { Entry } from "./types";
 import { manifest } from "../services/audio/manifest";
-import { audioKey, collectAudioTexts } from "./audioTexts";
+import { audioKey, collectAudioTexts, storyWords } from "./audioTexts";
 import type { Text } from "./types";
 
 const lessons = getLessons();
@@ -131,4 +131,29 @@ it("MEET example sentences come from the course and have recorded audio", async 
   for (const ex of withExample) expect(manifest.clips[ex], ex).toBeDefined();
   expect(exampleSentence({ de: "das Wasser", group: "a11-10" })).toBe("Ein Glas Wasser, bitte.");
   expect(exampleSentence({ de: "wo", group: "a11-01" })).not.toMatch(/–/);
+});
+
+describe("listening content (U5)", () => {
+  const units = allListening();
+  it("one dialogue + story per Stunde 1–9, valid questions, dictation lines, both languages", () => {
+    expect(units.map((u) => u.unitId).sort()).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"]);
+    for (const u of units) {
+      const qs = [...u.dialogue.questions, ...u.story.questions];
+      for (const q of qs) {
+        expect(q.prompt.en && q.prompt.ar, u.unitId).toBeTruthy();
+        expect(q.answer, u.unitId).toBeGreaterThanOrEqual(0);
+        expect(q.answer, u.unitId).toBeLessThan(q.options.length);
+        expect(new Set(q.options.map((o) => o.en)).size, u.unitId).toBe(q.options.length);
+      }
+      for (const i of u.dialogue.dictation) expect(u.dialogue.lines[i], `${u.unitId} dictation ${i}`).toBeDefined();
+      for (const l of [...u.dialogue.lines, ...u.story.sentences]) { expect(l.en && l.ar, l.de).toBeTruthy(); expect(/\d/.test(l.de), l.de).toBe(false); }
+      expect(new Set(u.dialogue.lines.map((l) => l.speaker))).toEqual(new Set(["A", "B"]));
+    }
+  });
+  it("every story word can be tapped: it has a meaning (geht's → geht)", () => {
+    for (const u of units) for (const s of u.story.sentences) for (const w of storyWords(s.de)) {
+      const k = w.toLowerCase();
+      expect(u.story.glossary[k] ?? u.story.glossary[k.replace(/['’]s$/, "")], `${u.unitId}: ${w}`).toBeDefined();
+    }
+  });
 });

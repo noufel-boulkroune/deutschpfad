@@ -208,7 +208,7 @@
           },
           "ist": {
             "en": "is",
-            "ar": "يكون / هو"
+            "ar": "يكون (فعل الكينونة)"
           },
           "ahmed": {
             "en": "Ahmed (a man's name)",
@@ -603,7 +603,7 @@
           },
           "ist": {
             "en": "is",
-            "ar": "يكون / هو"
+            "ar": "يكون (فعل الكينونة)"
           },
           "student": {
             "en": "student (a man)",
@@ -1339,7 +1339,7 @@
           {
             "de": "Familie Haddad hat ein Haus in Tlemcen.",
             "en": "The Haddad family has a house in Tlemcen.",
-            "ar": "لعائلة حدّاد بيت في تلمسان."
+            "ar": "لعائلة حداد بيت في تلمسان."
           },
           {
             "de": "Das Haus ist alt, aber schön.",
@@ -1390,11 +1390,11 @@
         "glossary": {
           "familie": {
             "en": "family; Familie Haddad = the Haddad family",
-            "ar": "عائلة؛ Familie Haddad = عائلة حدّاد"
+            "ar": "عائلة؛ Familie Haddad = عائلة حداد"
           },
           "haddad": {
             "en": "Haddad (a family name)",
-            "ar": "حدّاد (اسم عائلة)"
+            "ar": "حداد (اسم عائلة)"
           },
           "hat": {
             "en": "has (sie hat)",
@@ -1422,7 +1422,7 @@
           },
           "ist": {
             "en": "is",
-            "ar": "يكون / هو"
+            "ar": "يكون (فعل الكينونة)"
           },
           "alt": {
             "en": "old",

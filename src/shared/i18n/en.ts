@@ -288,7 +288,7 @@ export const en = {
   listenNone: "No dialogue for this Stunde yet.", tapWord: "tap a word", translationLabel: "Translation", listenOther: "Other Stunden",
   // Progress (U5.3)
   statWords: "words & phrases known", statMinutes: "minutes studied", statListened: "minutes listened", statSpoken: "sentences spoken",
-  statWeek: (n: number) => (n === 1 ? "1 day studied this week" : `${n} days studied this week`), statLongest: (n: number) => (n === 1 ? "Longest run: 1 day" : `Longest run: ${n} days`),
+  statWeek: (n: number) => (n === 1 ? "1 day studied in the last 7 days" : `${n} days studied in the last 7 days`), statLongest: (n: number) => (n === 1 ? "Longest run: 1 day" : `Longest run: ${n} days`),
   statLessons: (finished: number, total: number, skipped: number) => `${finished} of ${total} lessons finished${skipped ? ` (${skipped} skipped)` : ""}`, bestSoundsTitle: "Sounds you say well",
   // Today's plan (U5.4)
   planToday: (min: number) => `Today's plan · about ${min} min`, planDoneAll: "Today's plan is done. Great work! You can keep going any time.",

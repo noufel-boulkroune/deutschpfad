@@ -43,6 +43,18 @@ test("Home shows today's plan; the progress page shows the same numbers + gentle
   await expect(page.locator(".todayplan li.next")).toContainText(/Learn|تعلّم/);
   const lessons = (await page.locator(".stats .stat").first().locator("b").innerText()).trim();
   await page.goto("/#/journey");
-  await expect(page.locator(".progressstats")).toContainText(/days studied this week|هذا الأسبوع/);
+  await expect(page.locator(".progressstats")).toBeVisible();
+  await expect(page.locator(".progressstats")).not.toContainText(/days studied|آخر ٧ أيام/); // a new learner sees no "0 days" streak line
   await expect(page.locator(".progressstats")).toContainText(lessons.split("/")[1]); // same total as Home
+});
+
+test("line by line: one line at a time, the rest stays hidden", async ({ app: page }) => {
+  await page.goto("/#/listen/s2");
+  await page.locator(".actionbar .btn.ghost").click(); // Line by line
+  await expect(page.locator(".dialogue .dl").first().locator("b[lang=de]")).toBeVisible();
+  await page.waitForTimeout(1200); // the line + gap have played
+  await expect(page.locator(".dialogue .dl").nth(1).locator(".hidden-line")).toBeVisible();
+  await page.locator(".actionbar .btn.ghost").click(); // Next line
+  await expect(page.locator(".dialogue .dl").nth(1).locator("b[lang=de]")).toBeVisible();
+  await expect(page.locator(".dialogue .dl").nth(2).locator(".hidden-line")).toBeVisible();
 });

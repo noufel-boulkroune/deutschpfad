@@ -563,7 +563,7 @@
           {
             "de": "„Nicht so gut. Ich bin müde!“",
             "en": "“Not so good. I am tired!”",
-            "ar": "«لستُ بخير كثيرًا. أنا متعبة!»"
+            "ar": "«لستُ على ما يرام. أنا متعبة!»"
           },
           {
             "de": "„Tschüss, Tom! Bis morgen!“",
@@ -699,10 +699,6 @@
           "hallo": {
             "en": "hello, hi",
             "ar": "مرحبًا"
-          },
-          "s": {
-            "en": "it (short for es: geht's = geht es)",
-            "ar": "هو (اختصار es: geht's = geht es)"
           },
           "nicht": {
             "en": "not",

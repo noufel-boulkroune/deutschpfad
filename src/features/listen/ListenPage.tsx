@@ -33,7 +33,7 @@ export function ListenPage() {
 /** Log listened seconds for a played clip (recorded clip length, else a rough estimate). */
 const useLogListen = () => {
   const logActivity = useApp((s) => s.logActivity);
-  return (text: string, slow = false) => logActivity({ listened: audio.clipSeconds(text, slow) ?? Math.max(1, text.split(/\s+/).length * 0.5) });
+  return (text: string, slow = false, male = false) => logActivity({ listened: audio.clipSeconds(text, slow, male) ?? Math.max(1, text.split(/\s+/).length * 0.5) });
 };
 
 function Listen({ data }: { data: ListeningUnit }) {
@@ -77,8 +77,8 @@ function DialogueView({ data }: { data: ListeningUnit }) {
     stop.current();
     const lines = only ? [d.lines[from]] : d.lines.slice(from);
     stop.current = audio.playSequence(lines.map((l) => ({ text: l.de, slow, male: l.speaker === "B", gapAfterMs: 450 })), {
-      onItem: (i, phase) => { if (phase === "play") { setLine(from + i); logListen(lines[i].de, slow); } },
-      onDone: () => { setLine(null); setShowText(true); },
+      onItem: (i, phase) => { if (phase === "play") setLine(from + i); else logListen(lines[i].de, slow, lines[i].speaker === "B"); }, // counted once heard to the end
+      onDone: () => { setLine(null); if (!only) setShowText(true); }, // one line (line by line / ▶) never reveals the rest
       onCancel: () => setLine(null),
     });
   };
@@ -175,13 +175,12 @@ function StoryView({ data }: { data: ListeningUnit }) {
     const dur = audio.clipSeconds(s.sentences[si].de, slow) ?? words.length * 0.45;
     wordTimings(words, dur).forEach((tm, wi) => timers.current.push(setTimeout(() => setCur({ s: si, w: wi }), tm.start * 1000)));
     setCur({ s: si, w: 0 });
-    logListen(s.sentences[si].de, slow);
   };
   const play = (from: number, slow: boolean, only = false) => {
     stop.current(); clearTimers();
     const list = only ? [s.sentences[from]] : s.sentences.slice(from);
     stop.current = audio.playSequence(list.map((x) => ({ text: x.de, slow, gapAfterMs: 500 })), {
-      onItem: (i, phase) => { if (phase === "play") follow(from + i, slow); },
+      onItem: (i, phase) => { if (phase === "play") follow(from + i, slow); else logListen(list[i].de, slow); },
       onDone: () => { clearTimers(); setCur(null); },
       onCancel: () => { clearTimers(); setCur(null); },
     });
