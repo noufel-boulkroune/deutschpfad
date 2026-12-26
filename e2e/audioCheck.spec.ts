@@ -26,3 +26,15 @@ test("QA page is reachable from More (dev)", async ({ app: page }) => {
   await page.locator('.menu a[href="#/dev/audio-check"]').click();
   await expect(page.locator("table.qa").first()).toBeVisible();
 });
+
+test("QA page: 'Listen to one lesson' lists a lesson's German and plays it from the recording", async ({ app: page }) => {
+  await page.goto("/#/dev/audio-check");
+  await page.locator("#qa-lesson").selectOption("a11-21");
+  const table = page.locator("#qa-lesson ~ .tablewrap table.qa");
+  await expect(table.locator("td b", { hasText: /^Es ist halb acht\.$/ })).toBeVisible();
+  expect(await table.locator("tbody tr").count()).toBeGreaterThan(20);
+  const row = table.locator("tr", { has: page.locator("td b", { hasText: /^Wie spät ist es\?$/ }) });
+  await row.locator("td").nth(1).locator("button").click();
+  await expect(row.locator("td").nth(1).locator("small.good")).toBeVisible();
+  expect(await audioUsed(page)).toContainEqual({ text: "Wie spät ist es?", provider: "pack" });
+});

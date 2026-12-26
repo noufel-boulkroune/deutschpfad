@@ -137,6 +137,7 @@ export const en = {
     title: "German audio check", hint: "Tap ▶ in each column and listen: every item must sound like a native German speaker. “n/a” = that source can't play it here.",
     worker: "TTS Worker", notConfigured: "not configured (set VITE_TTS_URL)", claude: "Claude voice", approved: "approved", testing: "not approved yet (you can test it here)",
     onlyPrivate: "only inside the private Claude copy", browserVoice: "Browser German voice", none: "none", slow: "Slow", german: "German", played: "played", na: "n/a",
+    lessonPick: "Listen to one lesson", lessonNone: "— choose a lesson —", lessonItems: (n: number) => `${n} German texts in this lesson`,
     cols: { pack: "Recording", worker: "Worker", claude: "Claude", browser: "Browser" },
     groups: { wv: "W / V", eiie: "ei / ie / eu", umlaut: "ü / ö / ä", ch: "ch", spst: "sp / st", letters: "Letters A–Z, Ä Ö Ü ß", lookalike: "Letters vs numbers (X ≠ neun)", numbers: "Numbers", short: "Short words" },
   },

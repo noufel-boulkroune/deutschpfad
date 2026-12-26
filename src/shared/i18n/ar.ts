@@ -130,6 +130,7 @@ export const ar: Messages = {
     title: "فحص الصوت الألماني", hint: "اضغط ▶ في كل عمود واستمع: يجب أن يبدو كل عنصر كمتحدّث ألماني أصلي. «n/a» = هذا المصدر لا يستطيع تشغيله هنا.",
     worker: "خدمة TTS", notConfigured: "غير مُعدّة (اضبط VITE_TTS_URL)", claude: "صوت Claude", approved: "مُعتمد", testing: "غير مُعتمد بعد (يمكنك تجربته هنا)",
     onlyPrivate: "فقط داخل نسختك الخاصة على Claude", browserVoice: "الصوت الألماني في المتصفح", none: "لا يوجد", slow: "ببطء", german: "الألمانية", played: "شُغّل", na: "n/a",
+    lessonPick: "استمع إلى درس واحد", lessonNone: "— اختر درسًا —", lessonItems: (n) => `${n} نصًّا ألمانيًّا في هذا الدرس`,
     cols: { pack: "التسجيل", worker: "الخدمة", claude: "Claude", browser: "المتصفح" },
     groups: { wv: "W / V", eiie: "ei / ie / eu", umlaut: "ü / ö / ä", ch: "ch", spst: "sp / st", letters: "الحروف A–Z و Ä Ö Ü ß", lookalike: "حروف وأعداد (X ≠ neun)", numbers: "الأعداد", short: "كلمات قصيرة" },
   },
