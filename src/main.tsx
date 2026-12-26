@@ -17,6 +17,7 @@ import { initClass } from "./services/class";
 import { initAssess } from "./services/speech/assess";
 import { initTutor } from "./services/tutor";
 import { useApp } from "./store";
+import { initSync } from "./services/sync";
 import "./styles/global.css";
 
 async function start() {
@@ -32,6 +33,7 @@ async function start() {
   // Dev-only: e2e tests read the exercise on screen to answer it right or wrong on purpose (e2e/skip.spec.ts).
   if (import.meta.env.DEV) void import("./features/lesson/practiceSession").then((m) => { (window as unknown as { __dpPractice?: unknown }).__dpPractice = m.usePractice; });
 
+  initSync(); // optional account + progress sync (only with VITE_SUPABASE_URL); also finishes links from e-mails
   void initClass(useApp.getState().classCode);
   initAssess();
   void initTutor();

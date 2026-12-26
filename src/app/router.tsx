@@ -48,6 +48,7 @@ export const router = createHashRouter([
       { path: "journey", lazy: lazy(() => import("../features/journey/JourneyPage"), "JourneyPage") },
       { path: "more", lazy: lazy(() => import("../features/more/MorePage"), "MorePage") },
       { path: "settings", lazy: lazy(() => import("../features/settings/SettingsPage"), "SettingsPage") },
+      { path: "account", lazy: lazy(() => import("../features/account/AccountPage"), "AccountPage") },
       { path: "settings/ai", lazy: lazy(() => import("../features/tutor/AiSetupPage"), "AiSetupPage") },
       { path: "tutor", lazy: lazy(() => import("../features/tutor/TutorPage"), "TutorPage") },
       // German audio QA (roadmap 2.5): dev server and the owner's private build only.

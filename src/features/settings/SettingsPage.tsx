@@ -80,6 +80,7 @@ export function SettingsPage() {
       <NewWordsSetting />
       <ul className="menu">
         <li><Link to="/plan"><Icon name="chart" /><span><b>{t.planTitle}</b><small>{t.planMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
+        <li><Link to="/account"><Icon name="link" /><span><b>{t.account}</b><small>{t.accountMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
         <li><Link to="/settings/ai"><Icon name="chat" /><span><b>{t.aiSetupTitle}</b><small>{t.aiSetupMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
         <li><Link to="/about"><Icon name="info" /><span><b>{t.aboutTitle}</b><small>{t.aboutMenuSub}</small></span><Icon name="arrow" className="flip go" /></Link></li>
       </ul>

@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 import { contentSecurityPolicy, cspMeta } from "./tools/seo/csp";
 import { VitePWA } from "vite-plugin-pwa";
@@ -52,7 +53,9 @@ function contentSecurity(): Plugin {
     apply: "build",
     transformIndexHtml(html) {
       if (process.env.PRIVATE) return html;
-      return html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    ${cspMeta(contentSecurityPolicy({ kind: "app", ttsUrl: process.env.VITE_TTS_URL }))}`);
+      // .env.local is read too (loadEnv), so a local build has the same CSP as CI (which passes real env vars).
+      const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
+      return html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    ${cspMeta(contentSecurityPolicy({ kind: "app", ttsUrl: env.VITE_TTS_URL, supabaseUrl: env.VITE_SUPABASE_URL }))}`);
     },
   };
 }
