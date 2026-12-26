@@ -65,16 +65,16 @@ test("'Can I do this?': taking the check shows a result, then the path goes on",
   expect(Object.keys(saved.mistakes)).toEqual([]); // check answers never count as "missed exercises"
 });
 
-test("optional plan → estimated finish date on Home; removable", async ({ app: page }) => {
+test("optional plan → estimated finish date on Me → My progress; removable", async ({ app: page }) => {
   await page.goto("/#/plan");
   await page.locator(".planedit fieldset").last().locator(".chip").nth(3).click(); // 20 min
   await expect(page.locator(".planest b")).toContainText(/20\d\d/);
   await page.locator(".planedit .btn.big").click();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/#\/me\/progress$/);
   await expect(page.locator(".planline b")).toContainText(/20\d\d/);
   await page.goto("/#/plan");
   await page.locator("main button.link").click(); // Remove my plan
-  await page.goto("/#/");
+  await page.goto("/#/me/progress");
   await expect(page.locator(".planline b")).not.toContainText(/20\d\d/);
 });
 

@@ -39,9 +39,9 @@ test("speaker B uses the male recording", async ({ app: page }) => {
 
 test("Home shows today's plan; the progress page shows the same numbers + gentle streak", async ({ app: page }) => {
   await page.goto("/#/");
-  await expect(page.locator(".todayplan .plansteps li")).toHaveCount(4);
-  await expect(page.locator(".todayplan li.next")).toContainText(/Learn|تعلّم/);
-  const lessons = (await page.locator(".stats .stat").first().locator("b").innerText()).trim();
+  await expect(page.locator(".checklist li")).toHaveCount(2); // Listen, Speak (Review only once there are words; Learn = the main card)
+  await expect(page.locator(".checklist li.done")).toHaveCount(0);
+  const lessons = (await page.locator(".statsline").innerText()).match(/\d+\/\d+/)![0];
   await page.goto("/#/journey");
   await expect(page.locator(".progressstats")).toBeVisible();
   await expect(page.locator(".progressstats")).not.toContainText(/days studied|آخر ٧ أيام/); // a new learner sees no "0 days" streak line

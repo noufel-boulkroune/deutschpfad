@@ -830,3 +830,24 @@ table.conj td { padding: 4px 8px; }
 .accountcard h2 .ic { color: var(--good); }
 .accountcard .syncstate { display: flex; align-items: center; gap: 6px; }
 .accountcard .btn:not(.small) { margin-top: 6px; }
+
+/* ── Phase UX: Today ── */
+.hero-card h2 { font-size: 1.55rem; line-height: 1.25; margin: 4px 0 2px; overflow-wrap: anywhere; }
+.hero-card .sub { color: rgba(255,255,255,.85); margin: 2px 0; font-size: .95rem; }
+.hero-card .goalline { display: flex; align-items: center; gap: 6px; color: var(--accent); }
+.hero-card .goalline .ic { width: 16px; height: 16px; }
+.hero-card .herolink { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 10px 4px; min-height: 44px; color: #fff; font-weight: 600; }
+.checklist h3 { margin-bottom: 4px; }
+.checklist ul { list-style: none; margin: 0; padding: 0; }
+.checklist li + li { border-top: 1px solid var(--line); }
+.checklist a { display: flex; align-items: center; gap: 12px; padding: 10px 2px; min-height: 52px; text-decoration: none; }
+.checklist a > .ic:first-child { width: 24px; height: 24px; color: var(--muted); }
+.checklist li.done a > .ic:first-child { color: var(--good); --on-good: var(--card); }
+.checklist li.done b { color: var(--muted); }
+.checklist span:not(.sr-only) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.checklist small { color: var(--muted); font-size: .85rem; }
+.checklist .go { width: 16px; height: 16px; color: var(--muted); }
+.statsline { display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 48px; border-radius: 14px; text-decoration: none; color: var(--ink-2); font-size: .95rem; }
+.statsline > .ic:first-child { color: var(--accent-ink); }
+.statsline span { flex: 1; }
+.statsline .go { width: 16px; height: 16px; color: var(--muted); }

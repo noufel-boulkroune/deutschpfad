@@ -57,7 +57,7 @@ export const ar: Messages = {
   notFound: "هذه الصفحة غير موجودة.", offline: "أنت غير متصل. الدروس تعمل رغم ذلك.",
   updateReady: "نسخة جديدة جاهزة.", reload: "حدّث",
   practiceTab: "التدريب", videos: "الفيديوهات", topic: "موضوع",
-  homeHint: "اضغط «تابِع». الموقع يختار خطوتك التالية. أنجز جزءًا واحدًا أو عشرين، وتوقّف متى شئت.",
+  homeHint: "اضغط الزر الكبير: الموقع يختار خطوتك التالية. أنجز جزءًا واحدًا أو عشرين، وتوقّف متى شئت.",
   nextStep: "خطوتك التالية", continueLesson: "تابِع الدرس", startLesson: "ابدأ الدرس",
   courseHint: "كل الدروس بترتيب قسمك. افتح أي درس لتدرسه بحرية، أو اضغط «تابِع» في الرئيسية.",
   stepHint: {
@@ -315,5 +315,4 @@ export const ar: Messages = {
   todo: "للقيام به", doneLabel: "تمّ", classVideoLink: "فيديو الحصة",
   statsLine: (l, n, w, m) => `${l}/${n} دروس · ${w} كلمة · ${m} دقيقة`,
   quickCheck: "اختبار سريع", skipUnitClear: "أعرف هذا — تخطَّ", speakingPractice: "تدريب على النطق", unitProgress: (d, n) => `${d} من ${n} دروس مكتملة`,
-  planCardMake: "ضع خطة (اختياري)",
 };
