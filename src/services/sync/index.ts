@@ -39,11 +39,21 @@ export const syncConfigured = !!URL_ && !!KEY;
 
 const AUTH_KEY = "dp.auth";
 const OWNER_KEY = "dp.sync.owner";
+/** The learner chose "Continue without an account" on the start screen (this device only). */
+const GATE_KEY = "dp.authGate";
 type Status = "off" | "signedOut" | "syncing" | "synced" | "offline" | "error";
 
-export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean }>(() => ({
-  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false,
+const gateSkippedAtStart = (() => { try { return localStorage.getItem("dp.authGate") === "skipped"; } catch { return false; } })();
+
+export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean; gateSkipped: boolean }>(() => ({
+  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false, gateSkipped: gateSkippedAtStart,
 }));
+
+/** Start screen: "Continue without an account" (remembered on this device; Settings → Account & sync to sign in later). */
+export function skipAuthGate() {
+  try { localStorage.setItem(GATE_KEY, "skipped"); } catch { /* private mode: asked again next visit */ }
+  useSync.setState({ gateSkipped: true });
+}
 
 let client: SupabaseClient | null = syncConfigured ? createSupabase({ url: URL_, anonKey: KEY }) : null;
 let session: Session | null = null;
