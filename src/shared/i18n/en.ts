@@ -268,5 +268,12 @@ export const en = {
   loopTry: "Try again", loopNext: "Next", loopTries: (n: number, max: number) => `Try ${n} of ${max}`, demoScore: "Demo score — not a real measurement yet",
   coachMe: "Coach me", loopNoMic: "Your browser can't check speech here. Record yourself, compare, then judge:", loopSame: "Sounded the same", loopNotSame: "Not yet",
   drillDone: "Drill finished", drillAgain: "Another sound", keySound: "Key sound",
+  // Voice conversation (U4.2)
+  talkTitle: "Talk with your teacher", talkMenuSub: "Speak German by voice; your teacher corrects you and asks the next question.",
+  talkHint: "Hands-free: you speak, your teacher answers (corrected German first, a short reason, then the next question), our German voice reads it, then it listens again.",
+  talkModes: { guided: "Role-play (guided)", half: "Half-guided", free: "Free chat" }, talkTopic: (topic: string) => `Topic: ${topic}`,
+  talkStart: "Start talking", talkEnd: "End and save", talkListening: "Listening… speak now", talkThinking: "Your teacher is thinking…", talkSpeaking: "Listen…",
+  talkPaused: "Tap the microphone when you're ready.", talkSaved: "Conversation saved on this device.", talkHistory: "Earlier conversations (this device)",
+  talkYou: "You", talkTeacher: "Teacher", talkPrivateOnly: "Voice conversation works in the private Claude copy of DeutschPfad. Here you can practise with your own AI instead:",
 };
 export type Messages = typeof en;

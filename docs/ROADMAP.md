@@ -28,7 +28,7 @@ Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per
 
 ### U4 — Speaking and pronunciation
 - [x] U4.1 Pronunciation loop: native (normal → slow) → repeat → record → compare learner + native back to back → score. Strict pass (key sounds must pass; fail → slow replay + retry). Weak-sounds tracker + short daily drills (W/V, ü, ö, ä, ch, r, ei/ie, sp/st). Azure Pronunciation Assessment behind a flag with a mock (check Microsoft docs: de-DE phoneme- or word-level? note it in CLAUDE.md); mock labelled "demo". Private: Claude turns the score report into coaching (mouth position, tip, one retry phrase)
-- [ ] U4.2 Voice conversation (private only), hands-free: speak → dictation → Claude as teacher (corrected German first, one-line reason, next question) → German reply read by OUR German voice chain (never Claude's voice) → listens again. Modes: guided role-play, half-guided, free chat; topics follow the current Stunde; transcript with corrections saved locally; practises recurring mistakes from the U3.4 log
+- [x] U4.2 Voice conversation (private only), hands-free: speak → dictation → Claude as teacher (corrected German first, one-line reason, next question) → German reply read by OUR German voice chain (never Claude's voice) → listens again. Modes: guided role-play, half-guided, free chat; topics follow the current Stunde; transcript with corrections saved locally; practises recurring mistakes from the U3.4 log
 - [ ] U4.3 "Send 3 recordings to my teacher": download or share recordings (no upload anywhere)
 - [ ] U4.R Reviewer → fixes → report
 
