@@ -20,6 +20,7 @@ The owner's 7-phase upgrade (U1 content · U2 AI teacher · U3 exercises · U4 s
 - Work on `dev`, one commit per step, never push/merge `main`. Each phase: plan → owner says "go" → build → one fresh reviewer (code + German + Arabic) → STOP with a 5-line report; the owner `/clear`s and says "continue with the next phase".
 - Teacher's order stays untouched: new A1.1 topics go into a unit **"Extra A1.1 — Vorschau" after Revision**; the Foundations unit **"Grundlagen" goes before Stunde 0** (skippable via the skip feature). New lessons get new ids; existing ids never change.
 - Claude-only features (`sample` / `dictation`) run only in the private Claude-hosted copy; the public site shows the static explanation + "Practise with your AI". Static explanations are written once and saved as content, never generated live.
+- **Start screen (owner 2026-12-26):** when accounts are configured, the site opens on sign in / create account with "Continue without an account" (remembered on the device, `dp.authGate`); the Account page (e-mail links) is never blocked. Accounts stay optional.
 - No accounts or keys before U7: Supabase / Azure / Cloudflare code is built behind config flags with mock providers and tests; mocks are labelled "demo".
 - German content: correct A1, original (other courses' topic lists only as a coverage checklist); the reviewer lists uncertain German/Arabic for the owner.
 - U5.3 streak: the owner chose a **gentle streak** (2026-12-26): "days studied this week" + "longest run" on the progress page only.

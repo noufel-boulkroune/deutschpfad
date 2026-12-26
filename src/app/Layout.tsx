@@ -7,6 +7,8 @@ import { useT } from "../shared/i18n";
 import { Icon, type IconName } from "../shared/ui/Icon";
 import { Toaster } from "../shared/ui/toast";
 import { Onboarding } from "./Onboarding";
+import { AuthGate } from "../features/account/AuthGate";
+import { syncConfigured, useSync } from "../services/sync";
 import { UpdateBanner } from "./UpdateBanner";
 
 export function Layout() {
@@ -16,6 +18,8 @@ export function Layout() {
   const toggleLang = useApp((s) => s.toggleLang);
   const tutorReady = useTutorReady((s) => s.ready);
   const welcomed = useApp((s) => s.settings.welcomed);
+  const signedIn = useSync((s) => !!s.email);
+  const gateSkipped = useSync((s) => s.gateSkipped);
   const section = pathname.split("/")[1] || "home";
   // Focus screens: no bottom tabs, so the action bar owns the bottom of the screen.
   const sub = pathname.split("/")[2];
@@ -41,6 +45,10 @@ export function Layout() {
   ];
   const SECTION_TAB: Record<string, string> = { lesson: "course", class: "videos", session: "videos", continue: "home", plan: "home", review: "practice", words: "more", journey: "more", settings: "more", about: "more" };
   const active = SECTION_TAB[section] ?? section;
+
+  // Start screen (accounts configured, not signed in, not skipped on this device). The Account page itself
+  // (e-mail links, password reset) is never blocked.
+  if (syncConfigured && !signedIn && !gateSkipped && section !== "account") return <><AuthGate /><Toaster /></>;
 
   return (
     <>

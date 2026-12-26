@@ -812,3 +812,10 @@ table.conj td { padding: 4px 8px; }
 .authcard .form input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--card); color: var(--ink); }
 .autherr { color: #c0392b; margin: 0; } .authnote { color: var(--good); margin: 0; }
 .authlinks { align-items: flex-start; gap: 6px; margin-top: 10px; }
+
+/* Start screen (auth gate) */
+.authgate { min-height: 100vh; display: grid; place-items: start center; padding: 32px 16px; background: var(--bg, #f6f5f1); }
+.authgate-in { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
+.authgate .brand.big { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; color: var(--ink); }
+.authgate h1 { margin: 6px 0 0; }
+.gate-skip { width: 100%; }

@@ -310,5 +310,6 @@ export const en = {
   syncNewer: "Your account was saved by a newer version of DeutschPfad. Reload the page to update, then sync again.",
   lastSynced: (time: string) => `Last synced: ${time}`, newPassword: "Choose a new password", savePassword: "Save password", passwordSaved: "Password saved.",
   authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
+  gateTitle: "Welcome to DeutschPfad", gateHint: "Free German A1 with English and Arabic. Sign in to keep your progress on all your devices — or start right away without an account.",
 };
 export type Messages = typeof en;

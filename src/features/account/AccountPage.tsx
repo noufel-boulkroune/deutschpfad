@@ -41,7 +41,7 @@ function useAuthAction() {
   return { busy, run, errText: err ? t.authErr[err] : null };
 }
 
-function SignInForm() {
+export function SignInForm({ onContinueWithout }: { onContinueWithout?: () => void } = {}) {
   const t = useT();
   const [mode, setMode] = useState<"in" | "up" | "reset">("in");
   const [email, setEmail] = useState("");
@@ -75,7 +75,7 @@ function SignInForm() {
       <div className="col authlinks">
         {mode === "in" && <button type="button" className="link" onClick={() => setMode("reset")}>{t.forgotPassword}</button>}
         {mode !== "reset" && <button type="button" className="link" disabled={busy || !email} onClick={() => void run(() => sendMagicLink(email).then(() => true)).then((ok) => { if (ok) setNote(t.linkSent); })}>{t.magicLink}</button>}
-        <Link className="link" to="/">{t.continueWithout}</Link>
+        {onContinueWithout ? null : <Link className="link" to="/">{t.continueWithout}</Link>}
       </div>
     </section>
   );
