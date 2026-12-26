@@ -26,7 +26,8 @@
     "mcp:build": "esbuild mcp/server.ts --bundle --platform=node --format=esm --target=node20 --outfile=mcp/dist/server.mjs --log-level=warning",
     "mcp:test": "npm run mcp:build && tsx mcp/test/smoke.ts",
     "syllables": "tsx tools/content/syllables.ts",
-    "audio:check": "tsx tools/audio/check-collisions.ts"
+    "audio:check": "tsx tools/audio/check-collisions.ts",
+    "screens": "SCREENS=1 playwright test e2e/ux.spec.ts -g screenshots"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
