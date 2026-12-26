@@ -34,6 +34,13 @@ export function PracticeHub() {
           </Link>
         </li>
         <li>
+          <Link to="/speak">
+            <Icon name="mic" />
+            <span><b>{t.pronTitle}</b><small>{t.pronMenuSub}</small></span>
+            <Icon name="arrow" className="flip go" />
+          </Link>
+        </li>
+        <li>
           <Link to="/test">
             <Icon name="target" />
             <span><b>{t.weeklyTest}</b><small>{last?.practised ? t.weeklyTestLast(formatDay(dayKey(last.practised), lang), last.best ?? 0) : t.weeklyTestSub}</small></span>

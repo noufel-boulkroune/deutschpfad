@@ -746,3 +746,15 @@ table.conj td { padding: 4px 8px; }
 .sortbin .binhead:disabled { cursor: default; }
 .sortbin button.sorted { background: none; border: 0; font: inherit; color: var(--ink); padding: 2px 6px; border-radius: 8px; }
 .sortbin button.sorted:hover:not(:disabled) { background: var(--line); }
+
+/* Pronunciation loop (U4.1) */
+.pronloop { display: flex; flex-direction: column; gap: 6px; }
+.pron-target { font-size: 1.45rem; margin: 8px 0 0; }
+.pron-target .key { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.pron-target .st-ok { color: var(--good); } .pron-target .st-close { color: #b26b00; } .pron-target .st-missed { color: #c0392b; }
+.keydot { display: inline-block; width: 18px; height: 3px; background: var(--accent); vertical-align: middle; }
+.pron-status { font-weight: 600; }
+.pron-score b { font-size: 1.6rem; }
+.badge.demo { background: #fdebd0; color: #8a4b00; margin-inline-start: 6px; white-space: normal; }
+.drillgrid { display: flex; flex-wrap: wrap; gap: 8px; }
+.drillstart { width: 100%; text-align: start; border: 0; cursor: pointer; }

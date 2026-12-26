@@ -104,7 +104,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
         const { blob } = await r.result;
         if (recording.current === rec) recording.current = null;
         if (!current()) return;
-        const a = await assessPronunciation(blob, target);
+        const a = await assessPronunciation(blob, target, undefined, browser);
         if (!current()) return; // left the screen / new sentence while scoring: never answer twice
         finish(a ? assessmentToResult(target, a, browser) : browser);
       },
