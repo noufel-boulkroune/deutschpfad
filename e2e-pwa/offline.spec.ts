@@ -90,3 +90,15 @@ test("visitors don't download the encrypted class file until they try a class co
   expect(fetched.filter((u) => u.includes("class-locked.js"))).toHaveLength(1);
   expect(fetched.some((u) => u.includes("class-private.js"))).toBe(false);
 });
+
+test("without accounts (no Supabase in the build), Me says progress is saved on this device + Export/Import", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: "en", welcomed: true, sfx: false } }, version: 4 }));
+  });
+  await page.goto("/#/me");
+  const card = page.locator('.accountcard[data-account="local"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("saved on this device");
+  await expect(card.locator("button", { hasText: /Export/ })).toBeVisible();
+  await expect(card.locator("label", { hasText: /Import/ })).toBeVisible();
+});
