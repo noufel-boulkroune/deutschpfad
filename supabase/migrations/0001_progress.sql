@@ -10,6 +10,15 @@ create table if not exists public.progress (
   updated_at timestamptz not null default now()
 );
 
+-- At most ~2 MB of progress per learner (sign-up is open: nobody can store unlimited data).
+do $$ begin
+  alter table public.progress add constraint progress_size check (octet_length(data::text) < 2000000);
+exception when duplicate_object then null; end $$;
+
+-- Only signed-in learners may touch the table at all (RLS below narrows it to their own row).
+revoke all on public.progress from anon;
+grant select, insert, update, delete on public.progress to authenticated;
+
 -- Row level security: every learner can read and write ONLY their own row.
 alter table public.progress enable row level security;
 
@@ -22,7 +31,7 @@ create policy "own progress" on public.progress
 
 -- Keep updated_at honest on every write.
 create or replace function public.progress_touch() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;

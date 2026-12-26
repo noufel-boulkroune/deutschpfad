@@ -88,6 +88,15 @@ function logDay(s: PersistedData, add: Partial<Omit<DayLog, "updatedAt">>): Pick
   return { days: { ...s.days, [today]: d } };
 }
 
+/** Meta with tombstones for cards removed on purpose (so a sync doesn't bring them back). Keeps the newest 500. */
+function withRemoved(s: PersistedData, before: Record<string, WordCard>, after: Record<string, WordCard>): PersistedData["meta"] {
+  const t = now();
+  const removed = { ...(s.meta.removedCards ?? {}) };
+  for (const id of Object.keys(before)) if (!after[id]) removed[id] = t;
+  const kept = Object.fromEntries(Object.entries(removed).sort((a, b) => b[1] - a[1]).slice(0, 500));
+  return { ...s.meta, updatedAt: t, removedCards: kept };
+}
+
 const lessonOf = (s: PersistedData, id: string): LessonProgress => s.lessons[id] ?? { step: 0, done: false, best: 0 };
 
 /** Queue a lesson's words and phrases as cards (not met yet). Returns the new cards and how many were added. */
@@ -120,9 +129,9 @@ export const useApp = create<AppState>()(
     (set, get) => ({
       ...defaultData(),
 
-      setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch }, ...touched(s) })),
-      toggleLang: () => set((s) => ({ settings: { ...s.settings, lang: (s.settings.lang === "ar" ? "en" : "ar") as Lang }, ...touched(s) })),
-      setPlan: (plan) => set((s) => ({ plan: plan ? { ...plan, updatedAt: now() } : null, ...touched(s) })),
+      setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch, updatedAt: now() }, ...touched(s) })),
+      toggleLang: () => set((s) => ({ settings: { ...s.settings, lang: (s.settings.lang === "ar" ? "en" : "ar") as Lang, updatedAt: now() }, ...touched(s) })),
+      setPlan: (plan) => set((s) => (plan ? { plan: { ...plan, updatedAt: now() }, ...touched(s) } : { plan: null, meta: { ...s.meta, updatedAt: now(), planClearedAt: now() } })),
 
       reachStep: (lessonId, step) =>
         set((s) => {
@@ -233,12 +242,15 @@ export const useApp = create<AppState>()(
           const t = now();
           return { lessons: passLessons(s.lessons, ids, score, t), ...(items?.length ? { cards: addKnownCards(s.cards, items, t, dayKey()) } : {}), ...touched(s) };
         }),
-      unskipLesson: (id, items) => set((s) => ({ lessons: unskipLessons(s.lessons, [id], now()), cards: dropSkipCards(s.cards, items ?? [], s.lessons[id]?.skipped), ...touched(s) })),
+      unskipLesson: (id, items) => set((s) => {
+        const cards = dropSkipCards(s.cards, items ?? [], s.lessons[id]?.skipped);
+        return { lessons: unskipLessons(s.lessons, [id], now()), cards, meta: withRemoved(s, s.cards, cards) };
+      }),
       resetSkipped: (items) =>
         set((s) => {
           let cards = s.cards;
           for (const [id, l] of Object.entries(s.lessons)) if (l.skipped) cards = dropSkipCards(cards, items?.[id] ?? [], l.skipped);
-          return { lessons: unskipLessons(s.lessons, null, now()), cards, ...touched(s) };
+          return { lessons: unskipLessons(s.lessons, null, now()), cards, meta: withRemoved(s, s.cards, cards) };
         }),
       dismissSkipOffer: (id) => set((s) => ({ lessons: markSkipAsked(s.lessons, id, now()), ...touched(s) })),
 
@@ -259,14 +271,15 @@ export const useApp = create<AppState>()(
           return { packs: { ...s.packs, [packId]: { done: true, best: Math.max(p?.best ?? 0, score), completedAt: p?.completedAt ?? t, updatedAt: t } }, ...touched(s) };
         }),
 
-      addLink: (title, url) => set((s) => ({ links: [...s.links, { title, url }], ...touched(s) })),
-      removeLink: (i) => set((s) => ({ links: s.links.filter((_, j) => j !== i), ...touched(s) })),
+      addLink: (title, url) => set((s) => ({ links: [...s.links, { title, url }], meta: { ...s.meta, updatedAt: now(), linksAt: now() } })),
+      removeLink: (i) => set((s) => ({ links: s.links.filter((_, j) => j !== i), meta: { ...s.meta, updatedAt: now(), linksAt: now() } })),
       setClassCode: (classCode) => set((s) => ({ classCode, ...touched(s) })),
 
       resetProgress: () =>
         set((s) => {
           const fresh = defaultData();
-          return { ...fresh, meta: { ...s.meta, updatedAt: now() }, settings: { ...s.settings }, links: s.links, classCode: s.classCode };
+          // resetAt: a sync with the account drops everything older (the reset isn't undone by the next sync)
+          return { ...fresh, meta: { deviceId: s.meta.deviceId, createdAt: s.meta.createdAt, updatedAt: now(), resetAt: now(), linksAt: s.meta.linksAt }, settings: { ...s.settings }, links: s.links, classCode: s.classCode };
         }),
 
       applySync: (data) => set((s) => ({ ...data, meta: { ...data.meta, deviceId: s.meta.deviceId } })),

@@ -306,6 +306,8 @@ export const en = {
   checkEmail: "Check your e-mail and tap the link to confirm. Then you're signed in.", linkSent: "Link sent. Check your e-mail.",
   signedInAs: (email: string) => `Signed in as ${email}`, syncNow: "Sync now", signOut: "Sign out", signOutNote: "Your progress stays on this device and in your account.",
   syncState: { off: "", signedOut: "", syncing: "Syncing…", synced: "Up to date", offline: "Offline — your changes sync when you're back online.", error: "Sync failed. It will try again." },
+  signOutRemove: "Sign out and remove my progress from this device", accountSwitched: "This device had another account's progress. It now shows this account's progress (nothing was mixed).",
+  syncNewer: "Your account was saved by a newer version of DeutschPfad. Reload the page to update, then sync again.",
   lastSynced: (time: string) => `Last synced: ${time}`, newPassword: "Choose a new password", savePassword: "Save password", passwordSaved: "Password saved.",
   authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
 };

@@ -57,7 +57,7 @@ export function sessionFromHash(hash: string): { session: Session | null; type: 
 /** Map GoTrue / PostgREST error replies to our codes (the UI shows a friendly message per code). */
 function errorCode(status: number, body: { error_code?: string; code?: string; msg?: string; error_description?: string; message?: string }): SupaErrorCode {
   const text = `${body.error_code ?? body.code ?? ""} ${body.msg ?? body.error_description ?? body.message ?? ""}`.toLowerCase();
-  if (status === 429 || text.includes("rate")) return "rate";
+  if (status === 429 || /rate.?limit|too many/.test(text)) return "rate";
   if (text.includes("not confirmed") || text.includes("email_not_confirmed")) return "confirm";
   if (text.includes("already") || text.includes("user_already_exists")) return "exists";
   if (text.includes("weak") || text.includes("password should")) return "weak";
@@ -102,7 +102,8 @@ export function createSupabase(cfg: SupabaseConfig) {
     magicLink: (email: string, redirectTo?: string) => call<unknown>(`/auth/v1/otp${redirect(redirectTo)}`, { method: "POST", body: JSON.stringify({ email, create_user: true }) }).then(() => undefined),
     recover: (email: string, redirectTo?: string) => call<unknown>(`/auth/v1/recover${redirect(redirectTo)}`, { method: "POST", body: JSON.stringify({ email }) }).then(() => undefined),
     updatePassword: (s: Session, password: string) => call<unknown>(`/auth/v1/user`, { method: "PUT", token: s.accessToken, body: JSON.stringify({ password }) }).then(() => undefined),
-    signOut: (s: Session) => call<unknown>(`/auth/v1/logout`, { method: "POST", token: s.accessToken }).then(() => undefined).catch(() => undefined),
+    /** Sign out THIS device only (scope=local): the learner's other devices stay signed in. */
+    signOut: (s: Session) => call<unknown>(`/auth/v1/logout?scope=local`, { method: "POST", token: s.accessToken }).then(() => undefined).catch(() => undefined),
 
     /** The learner's progress row (RLS returns only their own), or null if there is none yet. */
     async getProgress(s: Session): Promise<RemoteProgress | null> {

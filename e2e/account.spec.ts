@@ -67,3 +67,45 @@ test("with e-mail confirmation on, sign-up asks to check the inbox", async ({ ap
   await expect(page.locator(".authnote")).toBeVisible();
   expect(fake.sent).toEqual([{ kind: "confirm", email: "neu@example.com" }]);
 });
+
+test("a password-reset link from the e-mail opens the new-password form (not 'page doesn't exist')", async ({ app: page }) => {
+  const fake = new FakeSupabase({ anonKey: "test-anon" });
+  await useFake(page, fake);
+  const r = fake.handle({ method: "POST", url: `${HOST}/auth/v1/signup`, headers: { apikey: "test-anon" }, body: JSON.stringify({ email: "reset@example.com", password: "altes123" }) });
+  const tok = r.body as { access_token: string; refresh_token: string };
+  await page.goto(`/#access_token=${tok.access_token}&refresh_token=${tok.refresh_token}&expires_in=3600&type=recovery`);
+  await expect(page).toHaveURL(/#\/account$/);
+  await page.locator('input[autocomplete="new-password"]').fill("neues1234");
+  await page.locator(".authcard .btn.big").click();
+  await expect.poll(() => fake.users.get("reset@example.com")?.password).toBe("neues1234");
+});
+
+test("a second account on the same device never gets the first account's progress", async ({ app: page }) => {
+  const fake = new FakeSupabase({ anonKey: "test-anon" });
+  await useFake(page, fake);
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("seeded-acc2")) return;
+    sessionStorage.setItem("seeded-acc2", "1");
+    const st = JSON.parse(localStorage.getItem("deutschpfad.store")!);
+    st.state.lessons = { "a11-05": { step: 4, done: true, best: 80, updatedAt: 5 } };
+    localStorage.setItem("deutschpfad.store", JSON.stringify(st));
+  });
+  const signUpAs = async (email: string) => {
+    await page.goto("/#/account");
+    await page.locator('[role=tab]').nth(1).click();
+    await page.locator('input[type=email]').fill(email);
+    await page.locator('input[type=password]').fill("geheim123");
+    await page.locator(".authcard .btn.big").click();
+    await expect(page.locator(".syncstate")).toContainText(/Up to date|محدَّث/);
+  };
+  await signUpAs("anna@example.com");
+  await page.locator(".authcard .btn.ghost").click(); // sign out (progress stays on the device)
+  await signUpAs("ben@example.com");
+  await expect(page.locator(".authnote")).toBeVisible(); // "this device had another account's progress"
+  const rows = [...fake.rows.entries()];
+  const anna = [...fake.users.entries()].find(([e]) => e === "anna@example.com")![1].id;
+  const ben = [...fake.users.entries()].find(([e]) => e === "ben@example.com")![1].id;
+  expect((rows.find(([id]) => id === anna)![1].data as { lessons: Record<string, unknown> }).lessons["a11-05"]).toBeDefined();
+  expect((rows.find(([id]) => id === ben)![1].data as { lessons: Record<string, unknown> }).lessons["a11-05"]).toBeUndefined();
+  expect((await store(page)).lessons["a11-05"]).toBeUndefined();
+});
