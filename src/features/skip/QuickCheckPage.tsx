@@ -35,7 +35,8 @@ function QuickCheck({ kind, id }: { kind: SkipKind; id: string }) {
   const skipLessons = useApp((s) => s.skipLessons);
   const reset = usePractice((s) => s.reset);
   // Fixed when the page opens: passing marks them done, and the result screen still needs them.
-  const [ids] = useState(() => skipTargets(kind, id, useApp.getState().lessons));
+  // A fresh set of questions every time the page opens (an unfinished old session is dropped).
+  const [ids] = useState(() => { usePractice.getState().reset(`quick:${kind}:${id}`); return skipTargets(kind, id, useApp.getState().lessons); });
   const [score, setScore] = useState<number | null>(null);
   const sessionKey = `quick:${kind}:${id}`;
 

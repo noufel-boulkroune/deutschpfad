@@ -66,7 +66,7 @@ export function UnskipSheet({ lessonId, onClose, onStudy }: { lessonId: string; 
     <Dialog title={t.skippedTitle} onClose={onClose}>
       <p><b lang="de" dir="ltr">{title}</b></p>
       <p className="muted">{t.skippedText}</p>
-      <button type="button" className="btn big" onClick={() => { unskip(lessonId); onClose(); onStudy?.(); }}>{t.studyThis} <Icon name="arrow" className="flip" /></button>
+      <button type="button" className="btn big" onClick={() => { unskip(lessonId, itemsOf([lessonId])); onClose(); onStudy?.(); }}>{t.studyThis} <Icon name="arrow" className="flip" /></button>
       <button type="button" className="link" onClick={onClose}>{t.close}</button>
     </Dialog>
   );
@@ -93,7 +93,7 @@ export function SkippedBadge({ lessonId }: { lessonId: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="badge skipped" onClick={() => setOpen(true)}>{t.skippedBadge}</button>
+      <button type="button" className="badge skipped" aria-label={`${t.skippedBadge}: ${getLesson(lessonId)?.lesson.title ?? ""}`} onClick={() => setOpen(true)}>{t.skippedBadge}</button>
       {open && <UnskipSheet lessonId={lessonId} onClose={() => setOpen(false)} onStudy={() => navigate(`/lesson/${lessonId}`)} />}
     </>
   );
