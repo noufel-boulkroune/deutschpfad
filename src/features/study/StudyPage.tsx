@@ -64,7 +64,7 @@ function Study({ start }: { start: Block | null }) {
   const done = (s: BlockSummary) => {
     audio.stop();
     if (s.straightOn) { next(block.kind); return; }
-    logBlock((Date.now() - startedAt.current) / 1000);
+    logBlock((Date.now() - startedAt.current) / 1000, block.kind);
     setLast(block.kind);
     setSummary(s);
     window.scrollTo({ top: 0 });

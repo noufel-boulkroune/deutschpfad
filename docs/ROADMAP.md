@@ -37,7 +37,7 @@ Owner's brief, 7 phases in order. **How to work:** on `dev` only; one commit per
 - [x] U5.2 One graded mini story per Stunde (known words only): tap a word to hear + translate, karaoke highlighting, sentence-by-sentence listening, 3 questions
 - [x] U5.3 Progress page: words known, minutes listened, sentences spoken, best/weakest sounds, streak, lessons done/skipped; Home and Progress agree (note: overrides the 2026-12-24 "no streak" decision — confirm with the owner when planning U5)
 - [x] U5.4 Home = today's plan: Learn → Listen → Speak → Review, ~15–20 min, from position + mistakes
-- [ ] U5.R Reviewer → fixes → report
+- [x] U5.R Reviewer → fixes → report. Fixed: "Line by line" / a line's ▶ revealed the whole dialogue; today's plan ticked Learn after a review block and Review after a learning block (Learn now counts path blocks via `learned`, Review = no words waiting); listening goal 40 s (content is ~40–55 s) and logged only after a clip played to the end; "min" translated; streak line hidden at 0 and labelled "last 7 days"; Home/Progress use the same "words & phrases" label; listening content test; small Arabic fixes. **Owner to check:** listen to "Café" vs "Kaffee" (allowed as near-homophones, UNVERIFIED); several dialogue/story words are known only via the Grundlagen (learners who skipped them meet a few words early — every word is tap-to-translate)
 
 ### U6 — Accounts and sync (code only, no real account)
 - [ ] U6.1 `SyncProvider` interface, adapters `local` (today) + `supabase` (off until `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` exist)

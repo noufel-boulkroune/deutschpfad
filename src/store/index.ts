@@ -58,7 +58,7 @@ interface Actions {
   /** U5: seconds of German listened to and sentences said out loud (for the progress page and today's plan). */
   logActivity(add: { listened?: number; spoken?: number }): void;
   /** Any learning block finished (for the plan and the accuracy-based suggestion). */
-  logBlock(seconds: number): void;
+  logBlock(seconds: number, kind?: string): void;
   /** Finished a whole-Stunde practice session. */
   completeUnit(unitId: string, score: number): void;
   /** Finished an extra practice pack. */
@@ -241,7 +241,7 @@ export const useApp = create<AppState>()(
       dismissSkipOffer: (id) => set((s) => ({ lessons: markSkipAsked(s.lessons, id, now()), ...touched(s) })),
 
       logActivity: (add) => set((s) => ({ ...logDay(s, { ...(add.listened ? { listened: Math.round(add.listened) } : {}), ...(add.spoken ? { spoken: add.spoken } : {}) }), ...touched(s) })),
-      logBlock: (seconds) => set((s) => ({ ...logDay(s, { blocks: 1, seconds: Math.max(0, Math.round(seconds)) }), ...touched(s) })),
+      logBlock: (seconds, kind) => set((s) => ({ ...logDay(s, { blocks: 1, seconds: Math.max(0, Math.round(seconds)), ...(kind && kind !== "review" && kind !== "free" ? { learned: 1 } : {}) }), ...touched(s) })),
 
       completeUnit: (unitId, score) =>
         set((s) => {

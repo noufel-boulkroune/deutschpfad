@@ -56,7 +56,7 @@ export function HomePage() {
             <li key={st.id} className={`${st.done ? "done" : ""} ${nextStep?.id === st.id ? "next" : ""}`}>
               <Link to={st.href}>
                 <Icon name={st.done ? "check" : st.id === "learn" ? "path" : st.id === "listen" ? "play" : st.id === "speak" ? "mic" : "cards"} />
-                <span><b>{t.planStep[st.id]}</b><small>{t.planStepSub[st.id]} · {st.minutes} min</small></span>
+                <span><b>{t.planStep[st.id]}</b><small>{t.planStepSub[st.id]} · {t.minutesShort(st.minutes)}</small></span>
               </Link>
             </li>
           ))}

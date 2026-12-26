@@ -35,13 +35,13 @@ export function JourneyPage() {
       <PageIntro title={t.journeyTitle} hint={t.journeyHint} />
       <section className="card progressstats">
         <div className="pstats">
-          <div><b>{learnedCount(s)}</b><span>{t.statWords}</span></div>
+          <div><b>{learnedCount(s)}</b><span>{t.wordsLearned}</span></div>
           <div><b>{studiedMinutes(s)}</b><span>{t.statMinutes}</span></div>
           <div><b>{totalMinutes(s.days, "listened")}</b><span>{t.statListened}</span></div>
           <div><b>{totalSpoken(s.days)}</b><span>{t.statSpoken}</span></div>
         </div>
         {/* gentle streak (owner's decision 2026-12-26): days this week + longest run, never a broken-streak message */}
-        <p className="small">{t.statWeek(daysThisWeek(s.days, dayKey()))} · {t.statLongest(longestRun(s.days))}</p>
+        {longestRun(s.days) > 0 && <p className="small">{t.statWeek(daysThisWeek(s.days, dayKey()))} · {t.statLongest(longestRun(s.days))}</p>}
         <p className="small">{t.statLessons(lp.finished, lp.total, lp.skipped)}</p>
         {best.length > 0 && <p className="small"><b>{t.bestSoundsTitle}:</b> {best.map((id) => t.drillSound[id as keyof typeof t.drillSound] ?? id).join(" · ")}</p>}
       </section>

@@ -57,6 +57,8 @@ export interface DayLog {
   seconds: number;
   /** Seconds of German listened to in dialogues / stories (U5, v8). */
   listened?: number;
+  /** Learning blocks on the path (not review / free practice) — "Learn" in today's plan (U5). */
+  learned?: number;
   /** Sentences the learner said out loud (pronunciation loop, "Say it", voice conversation) (U5, v8). */
   spoken?: number;
   updatedAt?: number;

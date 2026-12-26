@@ -7,7 +7,7 @@
  * UI code only calls `audio.play(text, { slow })` (and playSequence/playAll/stop).
  */
 import { create } from "zustand";
-import { findClip, manifest } from "./manifest";
+import { findClip, MALE_PREFIX, manifest } from "./manifest";
 import { player, PlaybackCancelled } from "./player";
 import { checkTtsText } from "../../domain/germanSpeech";
 import { loadPack, PROVIDERS, providerById, stopClaudeTts, TTS_URL, ttsUrl, type PlayJob, type ProviderId } from "./providers";
@@ -150,8 +150,8 @@ export const audio = {
   },
 
   /** Seconds a recorded clip lasts at the current speed (undefined without a recording). */
-  clipSeconds(text: string, slow = false): number | undefined {
-    const c = findClip(text.trim());
+  clipSeconds(text: string, slow = false, male = false): number | undefined {
+    const c = (male && findClip(MALE_PREFIX + text.trim())) || findClip(text.trim());
     if (!c) return undefined;
     return slow ? c[4] : c[2] / (settings.rate || 1);
   },

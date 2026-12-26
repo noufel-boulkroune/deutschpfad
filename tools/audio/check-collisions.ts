@@ -79,7 +79,7 @@ export const HOMOPHONES: [string, string, string][] = [
   ["T", "Tee", "letter T is named \"Teh\", like Tee"],
   ["wi", "wie", "the syllable wi and the word wie are both [viː]"],
   ["man", "Mann", "man and Mann are pronounced the same"],
-  ["Kaffee", "Café", "only the stress differs (KAffee / CaFÉ); a voice may make them sound alike"],
+  ["Kaffee", "Café", "UNVERIFIED: they differ in stress and vowel length (ˈkafe / kaˈfeː); owner to listen on #/dev/audio-check (lesson a11-10 and the s5 story) — if Café sounds like Kaffee, respell it for the voice"],
 ];
 const allowed = (a: string, b: string) => HOMOPHONES.some(([x, y]) => (same(a) === same(x) && same(b) === same(y)) || (same(a) === same(y) && same(b) === same(x)));
 

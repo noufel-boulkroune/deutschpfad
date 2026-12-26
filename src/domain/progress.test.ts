@@ -22,13 +22,17 @@ describe("today's plan (U5.4)", () => {
     expect(planMinutes(plan)).toBeGreaterThanOrEqual(15);
     expect(planMinutes(plan)).toBeLessThanOrEqual(20);
     expect(nextPlanStep(plan)?.href).toBe("/continue");
-    const later = todayPlan({ today: { blocks: 1, listened: 120 }, listenUnit: "s3", reviewDue: true });
+    const later = todayPlan({ today: { blocks: 1, learned: 1, listened: 120 }, listenUnit: "s3", reviewDue: true });
     expect(nextPlanStep(later)?.id).toBe("speak");
-    const done = todayPlan({ today: { blocks: 1, listened: 120, spoken: 3, answers: 8 }, listenUnit: "s3", reviewDue: true });
+    const done = todayPlan({ today: { blocks: 1, learned: 1, listened: 120, spoken: 3, answers: 8 }, listenUnit: "s3", reviewDue: false });
     expect(nextPlanStep(done)).toBeNull();
+    // a review block isn't "learn"; answers in a learning block aren't "review"
+    const reviewOnly = todayPlan({ today: { blocks: 1, answers: 12 }, listenUnit: "s3", reviewDue: true });
+    expect(reviewOnly.find((s) => s.id === "learn")!.done).toBe(false);
+    expect(reviewOnly.find((s) => s.id === "review")!.done).toBe(false);
   });
   it("no listening content → no listen step; nothing to review → review counts as done", () => {
-    const plan = todayPlan({ today: { blocks: 1, spoken: 4 }, listenUnit: null, reviewDue: false });
+    const plan = todayPlan({ today: { blocks: 1, learned: 1, spoken: 4 }, listenUnit: null, reviewDue: false });
     expect(plan.map((s) => s.id)).toEqual(["learn", "speak", "review"]);
     expect(nextPlanStep(plan)).toBeNull();
   });
