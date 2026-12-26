@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { initSrs, newCard } from "../domain/srs";
 import { exportEnvelope, fromLegacyV1, importAny, migrate } from "./migrations";
-import { defaultData, STORE_VERSION } from "./types";
+import { defaultData, FOUNDATION_LESSON_IDS, STORE_VERSION } from "./types";
 
 beforeAll(() => initSrs());
 
@@ -104,8 +104,23 @@ describe("v3: learning ladder stages", () => {
     expect("skipped" in d.lessons.a).toBe(false);
     expect(d.lessons.b).toMatchObject({ skipped: 123, skipAsked: true });
     expect("skipped" in d.lessons.c || "skipAsked" in d.lessons.c).toBe(false);
-    expect(STORE_VERSION).toBe(5);
+    expect(STORE_VERSION).toBeGreaterThanOrEqual(5);
     const back = importAny(JSON.parse(JSON.stringify(exportEnvelope(d))));
     expect(back.lessons.b.skipped).toBe(123);
+  });
+});
+
+describe("v6: Grundlagen for learners who already started", () => {
+  it("skips the new foundations unit only for learners with progress, keeping everything else", () => {
+    const started = migrate({ lessons: { "a11-05": { step: 2, done: false, best: 0 } } }, 5, 7);
+    for (const id of FOUNDATION_LESSON_IDS) expect(started.lessons[id]).toMatchObject({ skipped: 7, done: false });
+    expect(started.lessons["a11-05"]).toMatchObject({ step: 2 });
+    const cardsOnly = migrate({ cards: { "w:rot": { ...newCard(1), stage: 1 } } }, 4, 7);
+    expect(cardsOnly.lessons["a11-g01"]?.skipped).toBe(7);
+    const fresh = migrate({ settings: { lang: "ar" } }, 5, 7);
+    expect(Object.keys(fresh.lessons)).toHaveLength(0);
+    // already v6: untouched
+    expect(migrate({ lessons: { "a11-05": { step: 1, done: false, best: 0 } } }, 6, 7).lessons["a11-g01"]).toBeUndefined();
+    expect(STORE_VERSION).toBe(6);
   });
 });

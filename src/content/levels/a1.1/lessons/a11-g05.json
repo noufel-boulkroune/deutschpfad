@@ -1,0 +1,238 @@
+{
+  "id": "a11-g05",
+  "title": "du oder Sie?",
+  "subtitle": {
+    "en": "Informal and polite \"you\"",
+    "ar": "«أنت» غير الرسمية و«حضرتك» الرسمية"
+  },
+  "goal": {
+    "en": "I know when to say du and when to say Sie.",
+    "ar": "أعرف متى أقول du ومتى أقول Sie."
+  },
+  "words": [
+    {
+      "de": "du",
+      "en": "you",
+      "ar": "أنت"
+    },
+    {
+      "de": "Sie",
+      "en": "you (formal)",
+      "ar": "حضرتك (رسمي)"
+    },
+    {
+      "de": "der Freund",
+      "en": "friend (man)",
+      "ar": "الصديق"
+    },
+    {
+      "de": "die Familie",
+      "en": "family",
+      "ar": "العائلة"
+    },
+    {
+      "de": "das Kind",
+      "en": "child",
+      "ar": "الطفل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧒"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wie heißt du?",
+      "en": "What's your name? (informal)",
+      "ar": "ما اسمك؟ (غير رسمي)"
+    },
+    {
+      "de": "Wie heißen Sie?",
+      "en": "What's your name? (formal)",
+      "ar": "ما اسمك؟ (رسمي)"
+    },
+    {
+      "de": "Woher kommst du?",
+      "en": "Where are you from? (informal)",
+      "ar": "من أين أنت؟ (غير رسمي)"
+    },
+    {
+      "de": "Woher kommen Sie?",
+      "en": "Where are you from? (formal)",
+      "ar": "من أين حضرتك؟ (رسمي)"
+    },
+    {
+      "de": "Wie geht's?",
+      "en": "How are you?",
+      "ar": "كيف الحال؟"
+    },
+    {
+      "de": "Wie geht es Ihnen?",
+      "en": "How are you? (formal)",
+      "ar": "كيف حالك؟ (رسمي)"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Two words for \"you\"",
+        "ar": "كلمتان لـ «أنت»"
+      },
+      "body": {
+        "en": "German has two words for \"you\" (one person): du is informal, Sie is polite. It works just like French tu and vous. Arabic أنتَ / أنتِ changes for a man or a woman; du and Sie change with how well you know the person.",
+        "ar": "في الألمانية كلمتان لـ «أنت» (لشخص واحد): ‏du غير رسمية، و Sie مهذّبة (رسمية). وهذا تمامًا مثل tu و vous في الفرنسية. في العربية تتغيّر «أنتَ / أنتِ» حسب الرجل أو المرأة؛ أمّا du و Sie فتتغيّران حسب معرفتك بالشخص."
+      },
+      "table": {
+        "rows": [
+          [
+            "du",
+            "Sie"
+          ],
+          [
+            "Wie heißt du?",
+            "Wie heißen Sie?"
+          ],
+          [
+            "Woher kommst du?",
+            "Woher kommen Sie?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "When du, when Sie?",
+        "ar": "متى du ومتى Sie؟"
+      },
+      "body": {
+        "en": "du: family, friends, children, classmates, and usually online. Sie: people you don't know, in a shop, at an office, and your teacher at first. Not sure? Say Sie: it is always polite.",
+        "ar": "‏du: العائلة والأصدقاء والأطفال وزملاء الدراسة، وغالبًا على الإنترنت. ‏Sie: الأشخاص الذين لا تعرفهم، وفي المتجر، وفي المكتب، ومع المعلّم في البداية. لست متأكّدًا؟ قل Sie: فهي مهذّبة دائمًا."
+      }
+    },
+    {
+      "heading": {
+        "en": "Sie: capital S, verb like \"they\"",
+        "ar": "‏Sie: حرف S كبير، والفعل مثل «هم»"
+      },
+      "body": {
+        "en": "Polite Sie always has a capital S, even in the middle of a sentence. Its verb has the same form as sie (they): Sie kommen, Sie heißen.",
+        "ar": "‏Sie الرسمية تُكتب دائمًا بحرف S كبير، حتى في وسط الجملة. والفعل معها له نفس صيغة sie (هم): ‏Sie kommen و Sie heißen."
+      },
+      "table": {
+        "rows": [
+          [
+            "du",
+            "Sie"
+          ],
+          [
+            "du kommst",
+            "Sie kommen"
+          ],
+          [
+            "du heißt",
+            "Sie heißen"
+          ],
+          [
+            "du wohnst",
+            "Sie wohnen"
+          ],
+          [
+            "du bist",
+            "Sie sind"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Wie heißen Sie?",
+      "options": [
+        {
+          "en": "What's your name? (formal)",
+          "ar": "ما اسمك؟ (رسمي)"
+        },
+        {
+          "en": "What's your name? (informal)",
+          "ar": "ما اسمك؟ (غير رسمي)"
+        },
+        {
+          "en": "Where are you from? (formal)",
+          "ar": "من أين حضرتك؟ (رسمي)"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "heißen Sie = polite. Informal: Wie heißt du?",
+        "ar": "‏heißen Sie = رسمي. وغير الرسمي: ‏Wie heißt du?"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You talk to a child. What do you ask?",
+        "ar": "تتكلّم مع طفل. ماذا تسأل؟"
+      },
+      "options": [
+        "Wie heißt du?",
+        "Wie heißen Sie?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "With children you say du.",
+        "ar": "مع الأطفال تقول du."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You talk to a stranger in a shop. What do you ask?",
+        "ar": "تتكلّم مع شخص لا تعرفه في متجر. ماذا تسأل؟"
+      },
+      "options": [
+        "Woher kommst du?",
+        "Woher kommen Sie?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "With people you don't know you say Sie.",
+        "ar": "مع الأشخاص الذين لا تعرفهم تقول Sie."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Woher ___ Sie? (to come)",
+        "ar": "‏Woher ___ Sie? (يأتي)"
+      },
+      "accept": [
+        "kommen"
+      ],
+      "explain": {
+        "en": "Sie has the same verb form as \"they\": Sie kommen.",
+        "ar": "‏Sie لها نفس صيغة الفعل مع «هم»: ‏Sie kommen."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Wie heißen Sie?",
+      "translation": {
+        "en": "What's your name? (formal)",
+        "ar": "ما اسمك؟ (رسمي)"
+      },
+      "explain": {
+        "en": "Polite question: Sie with the verb heißen.",
+        "ar": "سؤال رسمي: ‏Sie مع الفعل heißen."
+      }
+    }
+  ]
+}

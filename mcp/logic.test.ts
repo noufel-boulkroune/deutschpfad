@@ -8,7 +8,8 @@ describe("MCP tool logic", () => {
   it("course overview lists units and lessons in class order", () => {
     const o = courseOverview(course);
     expect(o[0].level).toBe("A1.1");
-    expect(o[0].units[0].lessons[0].id).toBe("a11-00");
+    expect(o[0].units[0].lessons[0].id).toBe("a11-g01"); // Grundlagen first, then Stunde 0
+    expect(o[0].units[1].lessons[0].id).toBe("a11-00");
     expect(o[0].vocabularyTopics.length).toBeGreaterThan(5);
   });
   it("get_lesson by title, in English or Arabic, without answer keys", () => {

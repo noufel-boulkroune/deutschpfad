@@ -82,7 +82,7 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page).toHaveURL(/#\/continue/);
 
   // The first topic starts with "Can I do this?" — the obvious step is "Start learning"
-  await expect(page.locator(".checkask h2")).toContainText("Das Alphabet");
+  await expect(page.locator(".checkask h2")).toContainText("der, die, das"); // Grundlagen come first
   await page.screenshot({ path: `test-results/shots/${info.project.name}-check.png` });
   await page.locator(".actionbar .btn.grow").click();
 
@@ -100,7 +100,7 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page.locator(".hero-card .btn.big")).toBeVisible();
   // saved: the alphabet's first letters were met, the check was answered
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
-  expect(saved.lessons["a11-00"].check.skipped).toBe(true);
+  expect(saved.lessons["a11-g01"].check.skipped).toBe(true);
   expect(Object.values(saved.cards as Record<string, { stage: number }>).filter((c) => c.stage >= 1).length).toBeGreaterThanOrEqual(4);
   expect(saved.days[Object.keys(saved.days)[0]].blocks).toBeGreaterThanOrEqual(1);
 });
@@ -139,7 +139,7 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   await page.goto("/#/course");
   await page.reload();
   await expect(page.locator(".lesson.done").first()).toBeVisible();
-  // and Continue now teaches the lesson's words not met yet
+  // and Continue starts with the first Grundlagen idea (they come before Stunde 0 and weren't done)
   await page.goto("/#/continue");
-  await expect(page.locator(".flashcard.meet")).toBeVisible();
+  await expect(page.locator(".checkask h2")).toContainText("der, die, das");
 });

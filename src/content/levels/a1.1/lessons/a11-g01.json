@@ -1,0 +1,287 @@
+{
+  "id": "a11-g01",
+  "title": "der, die, das",
+  "subtitle": {
+    "en": "Every noun has a gender",
+    "ar": "لكلّ اسم جنس"
+  },
+  "goal": {
+    "en": "I know that every German noun has der, die or das, and I learn it with the noun.",
+    "ar": "أعرف أنّ لكلّ اسم ألماني أداة der أو die أو das، وأحفظها مع الاسم."
+  },
+  "words": [
+    {
+      "de": "der Tisch",
+      "en": "table",
+      "ar": "الطاولة"
+    },
+    {
+      "de": "die Lampe",
+      "en": "lamp",
+      "ar": "المصباح",
+      "visual": {
+        "kind": "emoji",
+        "value": "💡"
+      }
+    },
+    {
+      "de": "das Buch",
+      "en": "book",
+      "ar": "الكتاب",
+      "visual": {
+        "kind": "emoji",
+        "value": "📕"
+      }
+    },
+    {
+      "de": "der Mann",
+      "en": "man",
+      "ar": "الرجل",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨"
+      }
+    },
+    {
+      "de": "die Frau",
+      "en": "woman",
+      "ar": "المرأة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👩"
+      }
+    },
+    {
+      "de": "das Kind",
+      "en": "child",
+      "ar": "الطفل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧒"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Der Tisch ist groß.",
+      "en": "The table is big.",
+      "ar": "الطاولة كبيرة."
+    },
+    {
+      "de": "Er ist groß.",
+      "en": "It is big. (the table)",
+      "ar": "هي كبيرة. (الطاولة)"
+    },
+    {
+      "de": "Die Lampe ist neu.",
+      "en": "The lamp is new.",
+      "ar": "المصباح جديد."
+    },
+    {
+      "de": "Sie ist neu.",
+      "en": "It is new. (the lamp)",
+      "ar": "هو جديد. (المصباح)"
+    },
+    {
+      "de": "Das Buch ist gut.",
+      "en": "The book is good.",
+      "ar": "الكتاب جيّد."
+    },
+    {
+      "de": "Es ist gut.",
+      "en": "It is good. (the book)",
+      "ar": "هو جيّد. (الكتاب)"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Three genders: der, die, das",
+        "ar": "ثلاثة أجناس: der و die و das"
+      },
+      "body": {
+        "en": "In English every noun just takes \"the\". Arabic and French have two genders (masculine and feminine). German has three: der (masculine), die (feminine) and das (neuter, \"neither\"). Every noun has one, and it often does not match Arabic or French: der Tisch is masculine, but الطاولة and la table are feminine.",
+        "ar": "في الإنجليزية يأخذ كلّ اسم the فقط. وفي العربية والفرنسية جنسان (مذكّر ومؤنّث). أمّا الألمانية ففيها ثلاثة: der (مذكّر) و die (مؤنّث) و das (محايد، «لا مذكّر ولا مؤنّث»). لكلّ اسم جنس واحد، وكثيرًا ما يختلف عن العربية والفرنسية: ‏der Tisch مذكّر، أمّا «الطاولة» و la table فمؤنّثتان."
+      },
+      "table": {
+        "rows": [
+          [
+            "der",
+            "die",
+            "das"
+          ],
+          [
+            "der Tisch",
+            "die Lampe",
+            "das Buch"
+          ],
+          [
+            "der Mann",
+            "die Frau",
+            "das Kind"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "er, sie, es: also for things",
+        "ar": "‏er و sie و es: للأشياء أيضًا"
+      },
+      "body": {
+        "en": "The word for \"he / she / it\" follows der, die or das, not \"person or thing\". der Tisch → er, die Lampe → sie, das Buch → es. In English a table is \"it\", but in German it is er. This is like Arabic, where you say هي for الطاولة.",
+        "ar": "الضمير يتبع der أو die أو das، لا «إنسان أم شيء». ‏der Tisch ← er، ‏die Lampe ← sie، ‏das Buch ← es. في الإنجليزية الطاولة it، أمّا في الألمانية فهي er. وهذا يشبه العربية، حيث تقول «هي» عن الطاولة."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nomen",
+            "Pronomen"
+          ],
+          [
+            "der Tisch",
+            "er"
+          ],
+          [
+            "die Lampe",
+            "sie"
+          ],
+          [
+            "das Buch",
+            "es"
+          ],
+          [
+            "der Mann",
+            "er"
+          ],
+          [
+            "die Frau",
+            "sie"
+          ],
+          [
+            "das Kind",
+            "es"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Tip: learn every noun with its article",
+        "ar": "نصيحة: احفظ كلّ اسم مع أداته"
+      },
+      "body": {
+        "en": "Don't learn \"Tisch\", learn \"der Tisch\". Say the article out loud every time. Many learners use colours on their word cards: blue for der, red for die, green for das.",
+        "ar": "لا تحفظ Tisch وحدها، بل احفظ der Tisch. قل الأداة بصوت عالٍ في كلّ مرّة. كثير من المتعلّمين يستعملون الألوان في بطاقات الكلمات: الأزرق لـ der، والأحمر لـ die، والأخضر لـ das."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Die Lampe ist neu.",
+      "options": [
+        {
+          "en": "The lamp is new.",
+          "ar": "المصباح جديد."
+        },
+        {
+          "en": "The table is new.",
+          "ar": "الطاولة جديدة."
+        },
+        {
+          "en": "The book is new.",
+          "ar": "الكتاب جديد."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "die Lampe = the lamp; neu = new.",
+        "ar": "‏die Lampe = المصباح؛ ‏neu = جديد."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Tisch",
+          "en": "table",
+          "ar": "الطاولة"
+        },
+        {
+          "de": "die Lampe",
+          "en": "lamp",
+          "ar": "المصباح"
+        },
+        {
+          "de": "das Buch",
+          "en": "book",
+          "ar": "الكتاب"
+        },
+        {
+          "de": "die Frau",
+          "en": "woman",
+          "ar": "المرأة"
+        },
+        {
+          "de": "das Kind",
+          "en": "child",
+          "ar": "الطفل"
+        }
+      ],
+      "explain": {
+        "en": "Learn each noun together with der, die or das.",
+        "ar": "احفظ كلّ اسم مع der أو die أو das."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Buch",
+      "options": [
+        "der",
+        "die",
+        "das"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "das Buch: Buch is neuter.",
+        "ar": "‏das Buch: كلمة Buch محايدة."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wo ist der Tisch? ___ ist hier.",
+      "options": [
+        "Er",
+        "Sie",
+        "Es"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Tisch → er, even though a table is a thing.",
+        "ar": "‏der Tisch ← er، مع أنّ الطاولة شيء."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Das Buch ist gut.",
+      "translation": {
+        "en": "The book is good.",
+        "ar": "الكتاب جيّد."
+      },
+      "explain": {
+        "en": "das Buch → es: Es ist gut.",
+        "ar": "‏das Buch ← es: ‏Es ist gut."
+      }
+    }
+  ]
+}

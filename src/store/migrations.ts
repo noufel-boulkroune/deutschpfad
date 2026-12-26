@@ -5,7 +5,7 @@
  */
 import { stageOf, type WordCard } from "../domain/ladder";
 import { fromLegacyBox, type SrsCard } from "../domain/srs";
-import { defaultData, defaultSettings, emptyDay, newId, STORE_VERSION, type DayLog, type LessonProgress, type Meta, type PersistedData, type Settings } from "./types";
+import { defaultData, defaultSettings, emptyDay, FOUNDATION_LESSON_IDS, newId, STORE_VERSION, type DayLog, type LessonProgress, type Meta, type PersistedData, type Settings } from "./types";
 
 interface LegacyV1 {
   lang?: string;
@@ -83,8 +83,24 @@ function metaOf(raw: unknown, now: number): Meta {
   };
 }
 
+/**
+ * v6: the Grundlagen unit is new and comes first. Learners who already started (any lesson or card)
+ * get it as skipped, so Continue doesn't send them back to the beginning; they can open it any time.
+ */
+export function withFoundationsSkipped(d: PersistedData, now: number): PersistedData {
+  if (!Object.keys(d.lessons).length && !Object.keys(d.cards).length) return d;
+  const lessons = { ...d.lessons };
+  for (const id of FOUNDATION_LESSON_IDS) if (!lessons[id]) lessons[id] = { step: 0, done: false, best: 0, skipped: now, updatedAt: now };
+  return { ...d, lessons };
+}
+
 /** Store versions → current. Add a case for every future version bump. */
 export function migrate(persisted: unknown, version: number, now = Date.now()): PersistedData {
+  const d = migrateData(persisted, version, now);
+  return version < 6 ? withFoundationsSkipped(d, now) : d;
+}
+
+function migrateData(persisted: unknown, version: number, now: number): PersistedData {
   if (version < 2) return fromLegacyV1((persisted ?? {}) as LegacyV1, now);
   const p = isObj(persisted) ? persisted : {};
   const base = defaultData(now);

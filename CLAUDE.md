@@ -74,6 +74,7 @@ Teacher's source files: `/Users/mac/Downloads/GR` (Stunde 1–9 .docx notes, Üb
 ## Course structure (`level.json` units)
 | Unit | Teacher's lessons | Site lessons (ids) |
 |---|---|---|
+| Grundlagen (`g0`, before Stunde 0; not the teacher's, skippable) | 10 big ideas | a11-g01 der/die/das · g02 Nomen groß · g03 Verb auf Platz 2 · g04 Ja/Nein-Fragen · g05 du/Sie · g06 Verbendungen · g07 Fall · g08 ein/kein/nicht · g09 trennbare Verben · g10 Laute (store v6 skips them for learners who already had progress) |
 | Stunde 0 | (pre-course) alphabet, sounds, syllables | a11-00 Alphabet, a11-01 Laute & Silben |
 | Stunde 1 | Lektion 1 Erste Kontakte | a11-02 |
 | Stunde 2 | Zahlen, Lektion 2 Sie/du | a11-03, a11-04 |

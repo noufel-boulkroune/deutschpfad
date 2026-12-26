@@ -6,6 +6,56 @@
   },
   "units": [
     {
+      "id": "g0",
+      "number": null,
+      "name": {
+        "en": "Grundlagen — the big ideas",
+        "ar": "Grundlagen — الأفكار الكبرى"
+      },
+      "lessons": [
+        {
+          "id": "a11-g01",
+          "label": "Idee 1"
+        },
+        {
+          "id": "a11-g02",
+          "label": "Idee 2"
+        },
+        {
+          "id": "a11-g03",
+          "label": "Idee 3"
+        },
+        {
+          "id": "a11-g04",
+          "label": "Idee 4"
+        },
+        {
+          "id": "a11-g05",
+          "label": "Idee 5"
+        },
+        {
+          "id": "a11-g06",
+          "label": "Idee 6"
+        },
+        {
+          "id": "a11-g07",
+          "label": "Idee 7"
+        },
+        {
+          "id": "a11-g08",
+          "label": "Idee 8"
+        },
+        {
+          "id": "a11-g09",
+          "label": "Idee 9"
+        },
+        {
+          "id": "a11-g10",
+          "label": "Idee 10"
+        }
+      ]
+    },
+    {
       "id": "s0",
       "number": 0,
       "name": {
