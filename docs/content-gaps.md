@@ -12,7 +12,7 @@ Note: her numbers don't match the Hueber book "Deutsch üben – Wortschatz & Gr
 | 2 | 2 | numbers 0–100 (before Lektion 2) |
 | 3 | 3, 5, 7 | — |
 | 4 | 8, 9 | — |
-| 5 | 10 | articles ("Lektion: Die Artikel", no number) |
+| 5 | 10 | articles (a Lektion without a number) |
 | 6 | 11, 17 | — |
 | 7 | 12, 14 | — |
 | 8 | 15 | negation (separate exercise sheet) |
@@ -35,12 +35,12 @@ Note: her numbers don't match the Hueber book "Deutsch üben – Wortschatz & Gr
 
 ### Lektion 13 (between 12 "Hobbys" and 14 "W-Fragen")
 - **Likely topic (medium–high confidence):** time of the week: weekdays, clock times, "am Montag / um 18 Uhr", how often (jeden Tag, zweimal in der Woche), maybe the verb *spielen / fahren* (vowel change). The revision reading asks exactly these questions about hobbies (when, how often, how long, since when), with weekdays and clock times. That vocabulary was used without a numbered Lektion.
-- **On the site already:** vocabulary topic "Days & time" (extra words); planned in U1.2: **a11-21 Wie spät ist es?** and **a11-22 Tage, Monate, Datum** (Vorschau unit).
+- **On the site already:** vocabulary topic "Days & time" (extra words); added in U1.2: **a11-21 Wie spät ist es?** and **a11-22 Tage, Monate, Datum** (Vorschau unit).
 - **To check:** in the Stunde 7 recording, between the hobbies part and the W-questions: weekdays, "Uhr", "wie oft"? And in the Revision recording: does she explain the times as if they were new?
 
 ### Lektion 16 (between 15 "Im Restaurant" and 17 "Possessivpronomen")
 - **Likely topic (medium confidence):** shopping and food with prices, or the accusative (ein**en** Kaffee, ich nehme d**en** Fisch), which ordering in a restaurant needs. **Other candidates:** negation (nicht / kein). It sits right after the restaurant in Stunde 8 and has its own exercise sheet without a number, so it could be "Lektion 16".
-- **On the site already:** a11-15 nicht oder kein?, a11-16 Im Restaurant; planned in U1.2: **a11-25 Den Kaffee, bitte! (Akkusativ)** and **a11-27 Auf dem Markt**.
+- **On the site already:** a11-15 nicht oder kein?, a11-16 Im Restaurant; added in U1.2: **a11-25 Den Kaffee, bitte! (Akkusativ)** and **a11-27 Auf dem Markt**.
 - **To check:** in the Stunde 8 recording, look at the slide titles after the restaurant part (negation? "Akkusativ"? "Einkaufen"?). In the Stunde 6 recording, check whether she mentions skipping 16 when starting the possessives (17).
 
 ## Checklist for the owner

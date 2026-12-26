@@ -503,8 +503,8 @@
       "type": "speak",
       "text": "Ich brauche einen Stift.",
       "explain": {
-        "en": "einen Stift: der Stift becomes einen after brauchen.",
-        "ar": "‏einen Stift: ‏der Stift تصبح einen بعد brauchen."
+        "en": "ein Stift → einen Stift after brauchen (der Stift is a der-word).",
+        "ar": "‏ein Stift ← einen Stift بعد brauchen (لأن der Stift مذكّر)."
       },
       "translation": {
         "en": "I need a pen.",
