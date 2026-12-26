@@ -38,6 +38,23 @@ async function playPractice(page: Page) {
         for (const r of await ex.locator(".mcol").last().locator(".mitem:not(:disabled)").all()) { await r.click(); if (await left.nth(k).isDisabled()) break; await left.nth(k).click(); }
       }
     } else if (type === "speak") await page.locator(".barlink").click();
+    else if (type === "pairs" || type === "picture") await ex.locator(".opt").first().click();
+    else if (type === "dictation") { await ex.locator("input.fill").fill("x"); await page.locator(".actionbar .btn.grow").click(); }
+    else if (type === "mistake") await ex.locator(".wchip").first().click();
+    else if (type === "sort") {
+      while (await ex.locator(".chips .wchip").count()) { await ex.locator(".chips .wchip").first().click(); await ex.locator(".sortbin").first().click(); }
+      await page.locator(".actionbar .btn.big").click();
+    } else if (type === "conjugate") {
+      for (const inp of await ex.locator("input.fill").all()) await inp.fill("x");
+      await page.locator(".actionbar .btn.big").click();
+    } else if (type === "dialogue") {
+      for (const q of await ex.locator(".dq").all()) await q.locator(".opt").first().click();
+      await page.locator(".actionbar .btn.grow").click();
+    } else if (type === "write") {
+      await ex.locator("textarea").fill("Ich heiße Karim.");
+      await page.locator(".actionbar .btn.grow").click();
+      await page.locator(".actionbar .btn.grow").click();
+    }
     await page.waitForTimeout(60);
   }
   throw new Error("practice did not finish");
