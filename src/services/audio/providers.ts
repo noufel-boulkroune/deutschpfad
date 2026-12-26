@@ -9,7 +9,7 @@
  */
 import { checkTtsText, germanize } from "../../domain/germanSpeech";
 import { inClaude } from "../claude/runtime";
-import { findClip, manifest, type Clip } from "./manifest";
+import { findClip, MALE_PREFIX, manifest, type Clip } from "./manifest";
 import { player } from "./player";
 import { tts } from "./tts";
 import { sliceToWav } from "./wav";
@@ -29,7 +29,12 @@ export interface PlayJob {
   qa?: boolean;
   /** Aborted by audio.stop() / a newer play(): stop loading, never start late. */
   signal?: AbortSignal;
+  /** Dialogue speaker B (U5.1): use the male German recording ("m:" clip) when there is one. */
+  male?: boolean;
 }
+
+/** The recorded clip for a job: the male version for speaker B if recorded, else the normal one. */
+export const clipKey = (job: Pick<PlayJob, "text" | "male">) => (job.male && findClip(MALE_PREFIX + job.text) ? MALE_PREFIX + job.text : job.text);
 
 /** Wait for `p`, but give up (AbortError) as soon as the job is stopped. */
 export function abortable<T>(p: Promise<T>, signal?: AbortSignal): Promise<T> {
@@ -83,10 +88,11 @@ async function clipUrl(text: string, clip: Clip, slow: boolean): Promise<string>
 
 const packProvider: AudioProvider = {
   id: "pack",
-  canPlay: (job) => player.available && !!findClip(job.text),
+  canPlay: (job) => player.available && !!findClip(clipKey(job)),
   async play(job) {
     // the pack may still be downloading/decoding: stop waiting the moment the learner moves on
-    const url = await abortable(clipUrl(job.text, findClip(job.text)!, job.slow), job.signal);
+    const key = clipKey(job);
+    const url = await abortable(clipUrl(key, findClip(key)!, job.slow), job.signal);
     if (!job.isCurrent()) return;
     await player.play(url, job.slow ? 1 : job.rate);
   },

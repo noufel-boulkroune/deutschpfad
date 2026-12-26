@@ -1,0 +1,42 @@
+{
+  "id": "pack-du-er-ihr",
+  "after": "a11-07",
+  "title": "du, er oder ihr?",
+  "subtitle": { "en": "Who is who: du, er, ihr", "ar": "من هو من: du و er و ihr" },
+  "goal": { "en": "Choose **du**, **er** or **ihr** and the right verb ending.", "ar": "اختر **du** أو **er** أو **ihr** ونهاية الفعل الصحيحة." },
+  "words": [
+    { "de": "du", "en": "you (one person you know)", "ar": "أنتَ / أنتِ (شخص واحد تعرفه)" },
+    { "de": "er", "en": "he", "ar": "هو" },
+    { "de": "ihr", "en": "you (two or more people you know)", "ar": "أنتم (شخصان أو أكثر تعرفهم)" },
+    { "de": "sie", "en": "she / they", "ar": "هي / هم" }
+  ],
+  "phrases": [
+    { "de": "Woher kommst du?", "en": "Where are you from? (one person)", "ar": "من أين أنت؟ (شخص واحد)" },
+    { "de": "Woher kommt er?", "en": "Where is he from?", "ar": "من أين هو؟" },
+    { "de": "Woher kommt ihr?", "en": "Where are you from? (two or more people)", "ar": "من أين أنتم؟" }
+  ],
+  "grammar": [
+    {
+      "heading": { "en": "du, er, ihr", "ar": "du و er و ihr" },
+      "body": { "en": "**du** = one person you talk to (a friend). **er** = one man or boy you talk about (he). **ihr** = two or more people you talk to. Careful: **er** and **ihr** have the same ending **-t**: er kommt, ihr kommt. Listen to the start: **ihr** has a long i (like English \"ear\"), **er** a long e (like English \"air\").", "ar": "‏**du** = شخص واحد تخاطبه (صديق). ‏**er** = رجل أو ولد تتحدّث عنه (هو). ‏**ihr** = شخصان أو أكثر تخاطبهم. انتبه: ‏**er** و **ihr** لهما نفس النهاية **‎-t‎**: ‏er kommt، ihr kommt. استمع إلى البداية: ‏**ihr** بـ i طويلة (مثل «ear» بالإنجليزية)، و **er** بـ e طويلة (مثل «air»)." },
+      "table": {
+        "rows": [["Person", "kommen", "wohnen", "heißen"], ["ich", "komme", "wohne", "heiße"], ["du", "kommst", "wohnst", "heißt"], ["er / sie / es", "kommt", "wohnt", "heißt"], ["wir", "kommen", "wohnen", "heißen"], ["ihr", "kommt", "wohnt", "heißt"], ["sie / Sie", "kommen", "wohnen", "heißen"]],
+        "germanColumns": [0, 1, 2, 3]
+      }
+    }
+  ],
+  "exercises": [
+    { "type": "choice", "prompt": "___ kommst aus Syrien.", "options": ["Du", "Er", "Ihr"], "answer": 0, "explain": { "en": "The ending -st goes with du: du kommst.", "ar": "النهاية ‎-st‎ تأتي مع du: ‏du kommst." } },
+    { "type": "choice", "prompt": "Das ist Omar. ___ wohnt in Berlin.", "options": ["Er", "Ihr", "Du"], "answer": 0, "explain": { "en": "Omar is one man you talk about → er (he): er wohnt.", "ar": "عمر رجل واحد تتحدّث عنه ← er (هو): ‏er wohnt." } },
+    { "type": "choice", "prompt": "Anna und Tom, woher kommt ___?", "options": ["ihr", "er", "du"], "answer": 0, "explain": { "en": "You talk TO two people → ihr: woher kommt ihr?", "ar": "تخاطب شخصين ← ihr: ‏woher kommt ihr?" } },
+    { "type": "choice", "prompt": "Hallo, ich bin Lina. Wie heißt ___?", "options": ["du", "ihr", "er"], "answer": 0, "explain": { "en": "You ask one person you talk to → du.", "ar": "تسأل شخصًا واحدًا تخاطبه ← du." } },
+    { "type": "listen", "audio": "Wo wohnt ihr?", "options": [{ "en": "Where do you (all) live?", "ar": "أين تسكنون؟" }, { "en": "Where does he live?", "ar": "أين يسكن هو؟" }, { "en": "Where do you live? (one person)", "ar": "أين تسكن؟ (شخص واحد)" }], "answer": 0, "explain": { "en": "ihr = you, two or more people. Listen for the long i at the start.", "ar": "‏ihr = أنتم. استمع إلى i الطويلة في البداية." } },
+    { "type": "listen", "audio": "Wo wohnt er?", "options": [{ "en": "Where do you (all) live?", "ar": "أين تسكنون؟" }, { "en": "Where does he live?", "ar": "أين يسكن هو؟" }, { "en": "Where do you live? (one person)", "ar": "أين تسكن؟ (شخص واحد)" }], "answer": 1, "explain": { "en": "er = he. Listen for the long e.", "ar": "‏er = هو. استمع إلى e الطويلة." } },
+    { "type": "listen", "audio": "ihr", "options": ["ihr", "er"], "answer": 0, "explain": { "en": "ihr: long i, like English \"ear\".", "ar": "‏ihr: ‏i طويلة، مثل «ear» بالإنجليزية." } },
+    { "type": "fill", "prompt": "Du ___ in Hamburg. (wohnen)", "accept": ["wohnst"], "explain": { "en": "du → -st: du wohnst.", "ar": "‏du ← ‎-st‎: ‏du wohnst." } },
+    { "type": "fill", "prompt": "Ihr ___ aus Marokko. (kommen)", "accept": ["kommt"], "explain": { "en": "ihr → -t: ihr kommt (the same ending as er).", "ar": "‏ihr ← ‎-t‎: ‏ihr kommt (نفس نهاية er)." } },
+    { "type": "fill", "prompt": "Er ___ Ali. (heißen)", "accept": ["heißt", "heisst"], "explain": { "en": "er → -t: er heißt. (heiß- already ends in ß, so only t is added.)", "ar": "‏er ← ‎-t‎: ‏er heißt. (الجذر heiß- ينتهي بـ ß فنضيف t فقط.)" } },
+    { "type": "speak", "text": "Woher kommt ihr?", "translation": { "en": "Where are you (all) from?", "ar": "من أين أنتم؟" }, "explain": { "en": "ihr with a long i, like \"ear\".", "ar": "‏ihr بـ i طويلة، مثل «ear»." } },
+    { "type": "speak", "text": "Er heißt Omar.", "translation": { "en": "He is called Omar.", "ar": "اسمه عمر." }, "explain": { "en": "er with a long e, like \"air\".", "ar": "‏er بـ e طويلة، مثل «air»." } }
+  ]
+}

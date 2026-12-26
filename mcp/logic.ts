@@ -161,7 +161,7 @@ export function pronounce(course: LoadedLevel[], text: string, env: { ttsUrl?: s
   const site = env.siteUrl?.replace(/\/+$/, "");
   const hit = searchAll(course, clean).find((r) => r.german.toLowerCase() === clean.toLowerCase());
   if (site && hit) {
-    const ref = /\((a\d+-\d+)\)$/.exec(hit.where)?.[1];
+    const ref = /\((a\d+-[a-z]?\d+)\)$/.exec(hit.where)?.[1];
     const found = ref ? findLesson(course, ref) : null;
     if (found) links.push({ kind: "lesson in the app (tap the word to hear it)", url: `${site}/#/lesson/${found.lesson.lesson.id}` });
   }

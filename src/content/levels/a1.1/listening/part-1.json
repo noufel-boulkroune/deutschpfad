@@ -1,0 +1,2025 @@
+{
+  "units": [
+    {
+      "unitId": "s1",
+      "dialogue": {
+        "title": {
+          "en": "A new classmate",
+          "ar": "زميل جديد في الصف"
+        },
+        "names": {
+          "A": "Sara",
+          "B": "Yanis"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo! Ich heiße Sara. Wie heißt du?",
+            "en": "Hello! My name is Sara. What's your name?",
+            "ar": "مرحبًا! اسمي سارة. ما اسمك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Hallo! Ich heiße Yanis.",
+            "en": "Hello! My name is Yanis.",
+            "ar": "مرحبًا! اسمي يانيس."
+          },
+          {
+            "speaker": "A",
+            "de": "Freut mich, Yanis!",
+            "en": "Nice to meet you, Yanis!",
+            "ar": "تشرّفتُ بك يا يانيس!"
+          },
+          {
+            "speaker": "B",
+            "de": "Freut mich auch! Bist du Studentin?",
+            "en": "Nice to meet you too! Are you a student?",
+            "ar": "وأنا أيضًا تشرّفت! هل أنتِ طالبة؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ja, ich bin Studentin.",
+            "en": "Yes, I am a student.",
+            "ar": "نعم، أنا طالبة."
+          },
+          {
+            "speaker": "B",
+            "de": "Wer ist das?",
+            "en": "Who is that?",
+            "ar": "من هذه؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Das ist Frau Weber. Sie ist Lehrerin.",
+            "en": "That is Ms Weber. She is a teacher.",
+            "ar": "هذه السيدة فيبر. هي معلّمة."
+          },
+          {
+            "speaker": "B",
+            "de": "Danke, Sara! Tschüss!",
+            "en": "Thank you, Sara! Bye!",
+            "ar": "شكرًا يا سارة! مع السلامة!"
+          },
+          {
+            "speaker": "A",
+            "de": "Tschüss, Yanis!",
+            "en": "Bye, Yanis!",
+            "ar": "مع السلامة يا يانيس!"
+          }
+        ],
+        "dictation": [
+          1,
+          4,
+          5
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is the man's name?",
+              "ar": "ما اسم الرجل؟"
+            },
+            "options": [
+              {
+                "en": "Yanis",
+                "ar": "يانيس"
+              },
+              {
+                "en": "Weber",
+                "ar": "فيبر"
+              },
+              {
+                "en": "Sara",
+                "ar": "سارة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is Sara?",
+              "ar": "ماذا تعمل سارة؟"
+            },
+            "options": [
+              {
+                "en": "A teacher",
+                "ar": "معلّمة"
+              },
+              {
+                "en": "A student",
+                "ar": "طالبة"
+              },
+              {
+                "en": "A doctor",
+                "ar": "طبيبة"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Who is Ms Weber?",
+              "ar": "من هي السيدة فيبر؟"
+            },
+            "options": [
+              {
+                "en": "A student",
+                "ar": "طالبة"
+              },
+              {
+                "en": "Sara's friend",
+                "ar": "صديقة سارة"
+              },
+              {
+                "en": "A teacher",
+                "ar": "معلّمة"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Hallo, ich bin Lina!",
+        "titleTr": {
+          "en": "Hello, I'm Lina!",
+          "ar": "مرحبًا، أنا لينا!"
+        },
+        "sentences": [
+          {
+            "de": "Hallo! Ich heiße Lina Haddad.",
+            "en": "Hello! My name is Lina Haddad.",
+            "ar": "مرحبًا! اسمي لينا حداد."
+          },
+          {
+            "de": "Ich bin Studentin.",
+            "en": "I am a student.",
+            "ar": "أنا طالبة."
+          },
+          {
+            "de": "Ich lerne heute Deutsch.",
+            "en": "Today I am learning German.",
+            "ar": "أتعلّم اليوم الألمانية."
+          },
+          {
+            "de": "Das ist Herr Klein.",
+            "en": "This is Mr Klein.",
+            "ar": "هذا السيد كلاين."
+          },
+          {
+            "de": "Herr Klein wohnt in Berlin.",
+            "en": "Mr Klein lives in Berlin.",
+            "ar": "يسكن السيد كلاين في برلين."
+          },
+          {
+            "de": "Das ist Frau Weber.",
+            "en": "This is Ms Weber.",
+            "ar": "هذه السيدة فيبر."
+          },
+          {
+            "de": "Frau Weber ist Lehrerin.",
+            "en": "Ms Weber is a teacher.",
+            "ar": "السيدة فيبر معلّمة."
+          },
+          {
+            "de": "Sie spricht Deutsch.",
+            "en": "She speaks German.",
+            "ar": "هي تتكلّم الألمانية."
+          },
+          {
+            "de": "Guten Tag, Frau Weber! Freut mich!",
+            "en": "Hello, Ms Weber! Nice to meet you!",
+            "ar": "نهارك سعيد يا سيدة فيبر! تشرّفت!"
+          }
+        ],
+        "glossary": {
+          "hallo": {
+            "en": "hello",
+            "ar": "مرحبًا"
+          },
+          "ich": {
+            "en": "I",
+            "ar": "أنا"
+          },
+          "heiße": {
+            "en": "am called (my name is)",
+            "ar": "اسمي / أُسمّى"
+          },
+          "lina": {
+            "en": "Lina (a woman's name)",
+            "ar": "لينا (اسم امرأة)"
+          },
+          "haddad": {
+            "en": "Haddad (a family name)",
+            "ar": "حداد (اسم عائلة)"
+          },
+          "bin": {
+            "en": "am",
+            "ar": "أكون (أنا)"
+          },
+          "studentin": {
+            "en": "student (woman)",
+            "ar": "طالبة"
+          },
+          "lerne": {
+            "en": "learn, am learning",
+            "ar": "أتعلّم"
+          },
+          "heute": {
+            "en": "today",
+            "ar": "اليوم"
+          },
+          "deutsch": {
+            "en": "German (the language)",
+            "ar": "الألمانية (اللغة)"
+          },
+          "das": {
+            "en": "this, that",
+            "ar": "هذا / هذه"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون / تكون"
+          },
+          "herr": {
+            "en": "Mr",
+            "ar": "السيد"
+          },
+          "klein": {
+            "en": "Klein (a family name)",
+            "ar": "كلاين (اسم عائلة)"
+          },
+          "wohnt": {
+            "en": "lives",
+            "ar": "يسكن"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "berlin": {
+            "en": "Berlin (a city)",
+            "ar": "برلين (مدينة)"
+          },
+          "frau": {
+            "en": "Ms, Mrs",
+            "ar": "السيدة"
+          },
+          "weber": {
+            "en": "Weber (a family name)",
+            "ar": "فيبر (اسم عائلة)"
+          },
+          "lehrerin": {
+            "en": "teacher (woman)",
+            "ar": "معلّمة"
+          },
+          "sie": {
+            "en": "she",
+            "ar": "هي"
+          },
+          "spricht": {
+            "en": "speaks",
+            "ar": "تتكلّم"
+          },
+          "guten": {
+            "en": "good (in greetings)",
+            "ar": "طيّب (في التحية)"
+          },
+          "tag": {
+            "en": "day (Guten Tag = hello)",
+            "ar": "نهار (Guten Tag = نهارك سعيد)"
+          },
+          "freut": {
+            "en": "pleases (Freut mich = nice to meet you)",
+            "ar": "يُسعد (Freut mich = تشرّفت)"
+          },
+          "mich": {
+            "en": "me",
+            "ar": "ني (أنا)"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Lina do today?",
+              "ar": "ماذا تفعل لينا اليوم؟"
+            },
+            "options": [
+              {
+                "en": "She learns German.",
+                "ar": "تتعلّم الألمانية."
+              },
+              {
+                "en": "She works.",
+                "ar": "تعمل."
+              },
+              {
+                "en": "She lives in Berlin.",
+                "ar": "تسكن في برلين."
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Where does Mr Klein live?",
+              "ar": "أين يسكن السيد كلاين؟"
+            },
+            "options": [
+              {
+                "en": "In Vienna",
+                "ar": "في فيينا"
+              },
+              {
+                "en": "In Berlin",
+                "ar": "في برلين"
+              },
+              {
+                "en": "In Cologne",
+                "ar": "في كولونيا"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Who is the teacher?",
+              "ar": "من المعلّمة؟"
+            },
+            "options": [
+              {
+                "en": "Lina",
+                "ar": "لينا"
+              },
+              {
+                "en": "Mr Klein",
+                "ar": "السيد كلاين"
+              },
+              {
+                "en": "Ms Weber",
+                "ar": "السيدة فيبر"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s2",
+      "dialogue": {
+        "title": {
+          "en": "How old are you?",
+          "ar": "كم عمرك؟"
+        },
+        "names": {
+          "A": "Anna",
+          "B": "Malik"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo, Malik! Wie geht's?",
+            "en": "Hi, Malik! How are you?",
+            "ar": "مرحبًا يا مالك! كيف حالك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Danke, gut. Und dir?",
+            "en": "Fine, thanks. And you?",
+            "ar": "بخير، شكرًا. وأنتِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Es geht. Ich bin müde.",
+            "en": "So-so. I am tired.",
+            "ar": "لا بأس. أنا متعبة."
+          },
+          {
+            "speaker": "B",
+            "de": "Wie alt bist du, Anna?",
+            "en": "How old are you, Anna?",
+            "ar": "كم عمركِ يا آنا؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich bin zweiundzwanzig Jahre alt. Und du?",
+            "en": "I am twenty-two years old. And you?",
+            "ar": "عمري اثنان وعشرون عامًا. وأنت؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin dreißig Jahre alt.",
+            "en": "I am thirty years old.",
+            "ar": "عمري ثلاثون عامًا."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie ist deine Telefonnummer?",
+            "en": "What is your phone number?",
+            "ar": "ما رقم هاتفك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Meine Nummer ist null, fünf, fünf, acht, zwei, vier.",
+            "en": "My number is zero, five, five, eight, two, four.",
+            "ar": "رقمي هو صفر، خمسة، خمسة، ثمانية، اثنان، أربعة."
+          },
+          {
+            "speaker": "A",
+            "de": "Danke! Bis morgen, Malik!",
+            "en": "Thanks! See you tomorrow, Malik!",
+            "ar": "شكرًا! إلى الغد يا مالك!"
+          },
+          {
+            "speaker": "B",
+            "de": "Tschüss, Anna! Bis morgen!",
+            "en": "Bye, Anna! See you tomorrow!",
+            "ar": "مع السلامة يا آنا! إلى الغد!"
+          }
+        ],
+        "dictation": [
+          2,
+          5,
+          8
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How is Anna?",
+              "ar": "كيف حال آنا؟"
+            },
+            "options": [
+              {
+                "en": "Very good",
+                "ar": "بخير جدًا"
+              },
+              {
+                "en": "So-so, she is tired",
+                "ar": "لا بأس، هي متعبة"
+              },
+              {
+                "en": "Bad, she is ill",
+                "ar": "سيئة، هي مريضة"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "How old is Malik?",
+              "ar": "كم عمر مالك؟"
+            },
+            "options": [
+              {
+                "en": "Thirty",
+                "ar": "ثلاثون"
+              },
+              {
+                "en": "Twenty-two",
+                "ar": "اثنان وعشرون"
+              },
+              {
+                "en": "Thirteen",
+                "ar": "ثلاثة عشر"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Do Anna and Malik say 'du' or 'Sie'?",
+              "ar": "هل تستعمل آنا ومالك «du» أم «Sie»؟"
+            },
+            "options": [
+              {
+                "en": "Sie (formal)",
+                "ar": "‏Sie (رسمي)"
+              },
+              {
+                "en": "Only Malik says du",
+                "ar": "مالك فقط يقول du"
+              },
+              {
+                "en": "du (informal)",
+                "ar": "‏du (غير رسمي)"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Am Montag",
+        "titleTr": {
+          "en": "On Monday",
+          "ar": "يوم الاثنين"
+        },
+        "sentences": [
+          {
+            "de": "Lina ist zwanzig Jahre alt.",
+            "en": "Lina is twenty years old.",
+            "ar": "عمر لينا عشرون عامًا."
+          },
+          {
+            "de": "Am Montag ist sie sehr müde.",
+            "en": "On Monday she is very tired.",
+            "ar": "يوم الاثنين هي متعبة جدًا."
+          },
+          {
+            "de": "Da ist Herr Becker, er ist sechzig.",
+            "en": "There is Mr Becker, he is sixty.",
+            "ar": "هناك السيد بيكر، عمره ستون عامًا."
+          },
+          {
+            "de": "„Guten Tag, Frau Haddad! Wie geht es Ihnen?“",
+            "en": "“Hello, Ms Haddad! How are you?”",
+            "ar": "«نهارك سعيد يا سيدة حداد! كيف حالكِ؟»"
+          },
+          {
+            "de": "„Es geht, danke. Und Ihnen?“",
+            "en": "“So-so, thank you. And you?”",
+            "ar": "«لا بأس، شكرًا. وأنت؟»"
+          },
+          {
+            "de": "„Sehr gut, danke!“",
+            "en": "“Very good, thank you!”",
+            "ar": "«بخير جدًا، شكرًا!»"
+          },
+          {
+            "de": "Da ist auch Tom, ein Freund.",
+            "en": "Tom, a friend, is there too.",
+            "ar": "وهناك أيضًا توم، وهو صديق."
+          },
+          {
+            "de": "Tom ist zweiundzwanzig Jahre alt.",
+            "en": "Tom is twenty-two years old.",
+            "ar": "عمر توم اثنان وعشرون عامًا."
+          },
+          {
+            "de": "„Hallo, Lina! Wie geht's?“",
+            "en": "“Hi, Lina! How are you?”",
+            "ar": "«مرحبًا يا لينا! كيف حالكِ؟»"
+          },
+          {
+            "de": "„Nicht so gut. Ich bin müde!“",
+            "en": "“Not so good. I am tired!”",
+            "ar": "«لستُ على ما يرام. أنا متعبة!»"
+          },
+          {
+            "de": "„Tschüss, Tom! Bis morgen!“",
+            "en": "“Bye, Tom! See you tomorrow!”",
+            "ar": "«مع السلامة يا توم! إلى الغد!»"
+          }
+        ],
+        "glossary": {
+          "lina": {
+            "en": "Lina (a woman's name)",
+            "ar": "لينا (اسم امرأة)"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون / تكون"
+          },
+          "zwanzig": {
+            "en": "twenty",
+            "ar": "عشرون"
+          },
+          "jahre": {
+            "en": "years",
+            "ar": "سنوات / أعوام"
+          },
+          "alt": {
+            "en": "old",
+            "ar": "عمره / كبير في السن"
+          },
+          "am": {
+            "en": "on (the)",
+            "ar": "في (يوم)"
+          },
+          "montag": {
+            "en": "Monday",
+            "ar": "الاثنين"
+          },
+          "sie": {
+            "en": "she",
+            "ar": "هي"
+          },
+          "sehr": {
+            "en": "very",
+            "ar": "جدًا"
+          },
+          "müde": {
+            "en": "tired",
+            "ar": "متعب / متعبة"
+          },
+          "da": {
+            "en": "there",
+            "ar": "هناك"
+          },
+          "herr": {
+            "en": "Mr",
+            "ar": "السيد"
+          },
+          "becker": {
+            "en": "Becker (a family name)",
+            "ar": "بيكر (اسم عائلة)"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "sechzig": {
+            "en": "sixty",
+            "ar": "ستون"
+          },
+          "guten": {
+            "en": "good (in greetings)",
+            "ar": "طيّب (في التحية)"
+          },
+          "tag": {
+            "en": "day (Guten Tag = hello)",
+            "ar": "نهار (Guten Tag = نهارك سعيد)"
+          },
+          "frau": {
+            "en": "Ms, Mrs",
+            "ar": "السيدة"
+          },
+          "haddad": {
+            "en": "Haddad (a family name)",
+            "ar": "حداد (اسم عائلة)"
+          },
+          "wie": {
+            "en": "how",
+            "ar": "كيف"
+          },
+          "geht": {
+            "en": "goes (Wie geht es? = How are you?)",
+            "ar": "يسير (Wie geht es? = كيف الحال؟)"
+          },
+          "es": {
+            "en": "it",
+            "ar": "هو (للأشياء)"
+          },
+          "ihnen": {
+            "en": "you, to you (formal)",
+            "ar": "لكَ / لكِ (رسمي)"
+          },
+          "danke": {
+            "en": "thank you",
+            "ar": "شكرًا"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "gut": {
+            "en": "good, well",
+            "ar": "جيّد / بخير"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "tom": {
+            "en": "Tom (a man's name)",
+            "ar": "توم (اسم رجل)"
+          },
+          "ein": {
+            "en": "a, an",
+            "ar": "(أداة نكرة) واحد"
+          },
+          "freund": {
+            "en": "friend",
+            "ar": "صديق"
+          },
+          "zweiundzwanzig": {
+            "en": "twenty-two",
+            "ar": "اثنان وعشرون"
+          },
+          "hallo": {
+            "en": "hello, hi",
+            "ar": "مرحبًا"
+          },
+          "nicht": {
+            "en": "not",
+            "ar": "لا / ليس"
+          },
+          "so": {
+            "en": "so",
+            "ar": "إلى هذا الحد"
+          },
+          "ich": {
+            "en": "I",
+            "ar": "أنا"
+          },
+          "bin": {
+            "en": "am",
+            "ar": "أكون (أنا)"
+          },
+          "tschüss": {
+            "en": "bye",
+            "ar": "مع السلامة"
+          },
+          "bis": {
+            "en": "until (Bis morgen = see you tomorrow)",
+            "ar": "حتى (Bis morgen = إلى الغد)"
+          },
+          "morgen": {
+            "en": "tomorrow",
+            "ar": "غدًا"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "How old is Mr Becker?",
+              "ar": "كم عمر السيد بيكر؟"
+            },
+            "options": [
+              {
+                "en": "Twenty",
+                "ar": "عشرون"
+              },
+              {
+                "en": "Twenty-two",
+                "ar": "اثنان وعشرون"
+              },
+              {
+                "en": "Sixty",
+                "ar": "ستون"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "Does Lina say 'du' or 'Sie' to Mr Becker?",
+              "ar": "هل تقول لينا «du» أم «Sie» للسيد بيكر؟"
+            },
+            "options": [
+              {
+                "en": "Sie (formal)",
+                "ar": "‏Sie (رسمي)"
+              },
+              {
+                "en": "du (informal)",
+                "ar": "‏du (غير رسمي)"
+              },
+              {
+                "en": "She does not talk to him",
+                "ar": "لا تكلّمه"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How is Lina on Monday?",
+              "ar": "كيف حال لينا يوم الاثنين؟"
+            },
+            "options": [
+              {
+                "en": "Very good",
+                "ar": "بخير جدًا"
+              },
+              {
+                "en": "Not so good, she is tired",
+                "ar": "ليست بخير كثيرًا، هي متعبة"
+              },
+              {
+                "en": "Very bad, she is ill",
+                "ar": "سيئة جدًا، هي مريضة"
+              }
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s3",
+      "dialogue": {
+        "title": {
+          "en": "Where are you from?",
+          "ar": "من أين أنت؟"
+        },
+        "names": {
+          "A": "Meriem",
+          "B": "Paul"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo! Ich heiße Meriem. Wie heißt du?",
+            "en": "Hello! My name is Meriem. What's your name?",
+            "ar": "مرحبًا! اسمي مريم. ما اسمك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich heiße Paul. Woher kommst du?",
+            "en": "My name is Paul. Where are you from?",
+            "ar": "اسمي باول. من أين أنتِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich komme aus Algerien. Und du?",
+            "en": "I come from Algeria. And you?",
+            "ar": "أنا من الجزائر. وأنت؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich komme aus Deutschland, aus Köln.",
+            "en": "I come from Germany, from Cologne.",
+            "ar": "أنا من ألمانيا، من كولونيا."
+          },
+          {
+            "speaker": "A",
+            "de": "Wo wohnst du?",
+            "en": "Where do you live?",
+            "ar": "أين تسكن؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich wohne in Berlin. Welche Sprachen sprichst du?",
+            "en": "I live in Berlin. Which languages do you speak?",
+            "ar": "أسكن في برلين. ما اللغات التي تتكلّمينها؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Arabisch, Französisch und ein bisschen Deutsch.",
+            "en": "Arabic, French and a little German.",
+            "ar": "العربية والفرنسية وقليلًا من الألمانية."
+          },
+          {
+            "speaker": "B",
+            "de": "Was bist du von Beruf?",
+            "en": "What is your job?",
+            "ar": "ما مهنتكِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich bin Ärztin. Und du?",
+            "en": "I am a doctor. And you?",
+            "ar": "أنا طبيبة. وأنت؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich arbeite als Entwickler.",
+            "en": "I work as a developer.",
+            "ar": "أعمل مطوّرًا."
+          }
+        ],
+        "dictation": [
+          2,
+          4,
+          7
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where is Paul from?",
+              "ar": "من أين باول؟"
+            },
+            "options": [
+              {
+                "en": "From Algeria",
+                "ar": "من الجزائر"
+              },
+              {
+                "en": "From Germany",
+                "ar": "من ألمانيا"
+              },
+              {
+                "en": "From France",
+                "ar": "من فرنسا"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Which languages does Meriem speak?",
+              "ar": "ما اللغات التي تتكلّمها مريم؟"
+            },
+            "options": [
+              {
+                "en": "Arabic, French and a little German",
+                "ar": "العربية والفرنسية وقليلًا من الألمانية"
+              },
+              {
+                "en": "Arabic and English",
+                "ar": "العربية والإنجليزية"
+              },
+              {
+                "en": "Only German",
+                "ar": "الألمانية فقط"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is Paul's job?",
+              "ar": "ما مهنة باول؟"
+            },
+            "options": [
+              {
+                "en": "Doctor",
+                "ar": "طبيب"
+              },
+              {
+                "en": "Teacher",
+                "ar": "معلّم"
+              },
+              {
+                "en": "Developer",
+                "ar": "مطوّر"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Yasmina und Marco",
+        "titleTr": {
+          "en": "Yasmina and Marco",
+          "ar": "ياسمينة وماركو"
+        },
+        "sentences": [
+          {
+            "de": "Das ist Yasmina.",
+            "en": "This is Yasmina.",
+            "ar": "هذه ياسمينة."
+          },
+          {
+            "de": "Sie kommt aus Tunesien.",
+            "en": "She comes from Tunisia.",
+            "ar": "هي من تونس."
+          },
+          {
+            "de": "Sie wohnt in Frankreich, in Lyon.",
+            "en": "She lives in France, in Lyon.",
+            "ar": "تسكن في فرنسا، في ليون."
+          },
+          {
+            "de": "Yasmina ist Ingenieurin.",
+            "en": "Yasmina is an engineer.",
+            "ar": "ياسمينة مهندسة."
+          },
+          {
+            "de": "Sie spricht Arabisch und Französisch.",
+            "en": "She speaks Arabic and French.",
+            "ar": "تتكلّم العربية والفرنسية."
+          },
+          {
+            "de": "Sie lernt auch Englisch.",
+            "en": "She is also learning English.",
+            "ar": "وتتعلّم أيضًا الإنجليزية."
+          },
+          {
+            "de": "Das ist Marco.",
+            "en": "This is Marco.",
+            "ar": "هذا ماركو."
+          },
+          {
+            "de": "Er kommt aus Italien.",
+            "en": "He comes from Italy.",
+            "ar": "هو من إيطاليا."
+          },
+          {
+            "de": "Er arbeitet als Koch in Lyon.",
+            "en": "He works as a cook in Lyon.",
+            "ar": "يعمل طبّاخًا في ليون."
+          },
+          {
+            "de": "Er spricht Italienisch, Französisch und ein bisschen Spanisch.",
+            "en": "He speaks Italian, French and a little Spanish.",
+            "ar": "يتكلّم الإيطالية والفرنسية وقليلًا من الإسبانية."
+          },
+          {
+            "de": "Yasmina und Marco sprechen Französisch.",
+            "en": "Yasmina and Marco speak French (together).",
+            "ar": "ياسمينة وماركو يتكلّمان الفرنسية (معًا)."
+          }
+        ],
+        "glossary": {
+          "das": {
+            "en": "this",
+            "ar": "هذا / هذه"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون / تكون"
+          },
+          "yasmina": {
+            "en": "Yasmina (a woman's name)",
+            "ar": "ياسمينة (اسم امرأة)"
+          },
+          "sie": {
+            "en": "she",
+            "ar": "هي"
+          },
+          "kommt": {
+            "en": "comes",
+            "ar": "يأتي / تأتي"
+          },
+          "aus": {
+            "en": "from",
+            "ar": "من"
+          },
+          "tunesien": {
+            "en": "Tunisia",
+            "ar": "تونس"
+          },
+          "wohnt": {
+            "en": "lives",
+            "ar": "يسكن / تسكن"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "frankreich": {
+            "en": "France",
+            "ar": "فرنسا"
+          },
+          "lyon": {
+            "en": "Lyon (a city in France)",
+            "ar": "ليون (مدينة في فرنسا)"
+          },
+          "ingenieurin": {
+            "en": "engineer (woman)",
+            "ar": "مهندسة"
+          },
+          "spricht": {
+            "en": "speaks",
+            "ar": "يتكلّم / تتكلّم"
+          },
+          "arabisch": {
+            "en": "Arabic",
+            "ar": "العربية"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "französisch": {
+            "en": "French (the language)",
+            "ar": "الفرنسية"
+          },
+          "lernt": {
+            "en": "learns, is learning",
+            "ar": "تتعلّم"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "englisch": {
+            "en": "English (the language)",
+            "ar": "الإنجليزية"
+          },
+          "marco": {
+            "en": "Marco (a man's name)",
+            "ar": "ماركو (اسم رجل)"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "italien": {
+            "en": "Italy",
+            "ar": "إيطاليا"
+          },
+          "arbeitet": {
+            "en": "works",
+            "ar": "يعمل"
+          },
+          "als": {
+            "en": "as",
+            "ar": "بصفة / كـ"
+          },
+          "koch": {
+            "en": "cook",
+            "ar": "طبّاخ"
+          },
+          "italienisch": {
+            "en": "Italian (the language)",
+            "ar": "الإيطالية"
+          },
+          "ein": {
+            "en": "a (ein bisschen = a little)",
+            "ar": "(ein bisschen = قليلًا)"
+          },
+          "bisschen": {
+            "en": "bit (ein bisschen = a little)",
+            "ar": "قليل (ein bisschen = قليلًا)"
+          },
+          "spanisch": {
+            "en": "Spanish (the language)",
+            "ar": "الإسبانية"
+          },
+          "sprechen": {
+            "en": "speak",
+            "ar": "يتكلّمان / يتكلّمون"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where does Yasmina come from?",
+              "ar": "من أين ياسمينة؟"
+            },
+            "options": [
+              {
+                "en": "From Tunisia",
+                "ar": "من تونس"
+              },
+              {
+                "en": "From Italy",
+                "ar": "من إيطاليا"
+              },
+              {
+                "en": "From France",
+                "ar": "من فرنسا"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is Marco's job?",
+              "ar": "ما مهنة ماركو؟"
+            },
+            "options": [
+              {
+                "en": "Engineer",
+                "ar": "مهندس"
+              },
+              {
+                "en": "Cook",
+                "ar": "طبّاخ"
+              },
+              {
+                "en": "Teacher",
+                "ar": "معلّم"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Which language do Yasmina and Marco speak together?",
+              "ar": "ما اللغة التي تتكلّمها ياسمينة وماركو معًا؟"
+            },
+            "options": [
+              {
+                "en": "English",
+                "ar": "الإنجليزية"
+              },
+              {
+                "en": "Arabic",
+                "ar": "العربية"
+              },
+              {
+                "en": "French",
+                "ar": "الفرنسية"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s4",
+      "dialogue": {
+        "title": {
+          "en": "Filling in a form",
+          "ar": "ملء استمارة"
+        },
+        "names": {
+          "A": "Petra",
+          "B": "Samir"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag! Wie ist Ihr Familienname?",
+            "en": "Hello! What is your family name?",
+            "ar": "نهارك سعيد! ما اسم عائلتك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Familienname ist Benali.",
+            "en": "My family name is Benali.",
+            "ar": "اسم عائلتي بن علي."
+          },
+          {
+            "speaker": "A",
+            "de": "Können Sie das bitte buchstabieren?",
+            "en": "Can you spell that, please?",
+            "ar": "هل يمكنك تهجئة ذلك من فضلك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "B – E – N – A – L – I.",
+            "en": "B – E – N – A – L – I.",
+            "ar": "‏B – E – N – A – L – I."
+          },
+          {
+            "speaker": "A",
+            "de": "Danke. Und Ihr Vorname?",
+            "en": "Thank you. And your first name?",
+            "ar": "شكرًا. واسمك الأول؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Vorname ist Samir.",
+            "en": "My first name is Samir.",
+            "ar": "اسمي الأول سمير."
+          },
+          {
+            "speaker": "A",
+            "de": "Wo sind Sie geboren?",
+            "en": "Where were you born?",
+            "ar": "أين وُلدتَ؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin in Oran geboren.",
+            "en": "I was born in Oran.",
+            "ar": "وُلدتُ في وهران."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie ist Ihre Adresse?",
+            "en": "What is your address?",
+            "ar": "ما عنوانك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Lindenstraße zwölf, in Köln.",
+            "en": "Lindenstraße twelve, in Cologne.",
+            "ar": "‏Lindenstraße رقم اثني عشر، في كولونيا."
+          }
+        ],
+        "dictation": [
+          5,
+          6,
+          7
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is the man's family name?",
+              "ar": "ما اسم عائلة الرجل؟"
+            },
+            "options": [
+              {
+                "en": "Samir",
+                "ar": "سمير"
+              },
+              {
+                "en": "Benali",
+                "ar": "بن علي"
+              },
+              {
+                "en": "Oran",
+                "ar": "وهران"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Where was Samir born?",
+              "ar": "أين وُلد سمير؟"
+            },
+            "options": [
+              {
+                "en": "In Oran",
+                "ar": "في وهران"
+              },
+              {
+                "en": "In Cologne",
+                "ar": "في كولونيا"
+              },
+              {
+                "en": "In Algiers",
+                "ar": "في الجزائر العاصمة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Where does Samir live?",
+              "ar": "أين يسكن سمير؟"
+            },
+            "options": [
+              {
+                "en": "In Oran",
+                "ar": "في وهران"
+              },
+              {
+                "en": "In Berlin",
+                "ar": "في برلين"
+              },
+              {
+                "en": "In Cologne",
+                "ar": "في كولونيا"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Wir lernen Deutsch",
+        "titleTr": {
+          "en": "We are learning German",
+          "ar": "نحن نتعلّم الألمانية"
+        },
+        "sentences": [
+          {
+            "de": "Ich heiße Nadia, ich bin Studentin.",
+            "en": "My name is Nadia, I am a student.",
+            "ar": "اسمي نادية، أنا طالبة."
+          },
+          {
+            "de": "Ich wohne in Algier.",
+            "en": "I live in Algiers.",
+            "ar": "أسكن في الجزائر العاصمة."
+          },
+          {
+            "de": "Ali ist ein Freund.",
+            "en": "Ali is a friend.",
+            "ar": "علي صديق."
+          },
+          {
+            "de": "Er ist Mechaniker und hat ein Auto.",
+            "en": "He is a mechanic and has a car.",
+            "ar": "هو ميكانيكي ولديه سيارة."
+          },
+          {
+            "de": "Am Montag lernen wir Deutsch.",
+            "en": "On Monday we learn German.",
+            "ar": "يوم الاثنين نتعلّم الألمانية."
+          },
+          {
+            "de": "Die Lehrerin heißt Frau Weber.",
+            "en": "The teacher's name is Ms Weber.",
+            "ar": "اسم المعلّمة السيدة فيبر."
+          },
+          {
+            "de": "Sie ist sehr nett.",
+            "en": "She is very nice.",
+            "ar": "هي لطيفة جدًا."
+          },
+          {
+            "de": "Heute haben wir ein Formular.",
+            "en": "Today we have a form.",
+            "ar": "اليوم لدينا استمارة."
+          },
+          {
+            "de": "Ali ist sehr müde.",
+            "en": "Ali is very tired.",
+            "ar": "علي متعب جدًا."
+          },
+          {
+            "de": "Und ihr? Was macht ihr heute?",
+            "en": "And you (all)? What are you doing today?",
+            "ar": "وأنتم؟ ماذا تفعلون اليوم؟"
+          }
+        ],
+        "glossary": {
+          "ich": {
+            "en": "I",
+            "ar": "أنا"
+          },
+          "heiße": {
+            "en": "am called (my name is)",
+            "ar": "اسمي / أُسمّى"
+          },
+          "nadia": {
+            "en": "Nadia (a woman's name)",
+            "ar": "نادية (اسم امرأة)"
+          },
+          "bin": {
+            "en": "am",
+            "ar": "أكون (أنا)"
+          },
+          "studentin": {
+            "en": "student (woman)",
+            "ar": "طالبة"
+          },
+          "wohne": {
+            "en": "live",
+            "ar": "أسكن"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "algier": {
+            "en": "Algiers",
+            "ar": "الجزائر العاصمة"
+          },
+          "ali": {
+            "en": "Ali (a man's name)",
+            "ar": "علي (اسم رجل)"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون / تكون"
+          },
+          "ein": {
+            "en": "a, an",
+            "ar": "(أداة نكرة) واحد"
+          },
+          "freund": {
+            "en": "friend",
+            "ar": "صديق"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "mechaniker": {
+            "en": "mechanic",
+            "ar": "ميكانيكي"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "hat": {
+            "en": "has",
+            "ar": "لديه"
+          },
+          "auto": {
+            "en": "car",
+            "ar": "سيارة"
+          },
+          "am": {
+            "en": "on (the)",
+            "ar": "في (يوم)"
+          },
+          "montag": {
+            "en": "Monday",
+            "ar": "الاثنين"
+          },
+          "lernen": {
+            "en": "learn",
+            "ar": "نتعلّم"
+          },
+          "wir": {
+            "en": "we",
+            "ar": "نحن"
+          },
+          "deutsch": {
+            "en": "German (the language)",
+            "ar": "الألمانية (اللغة)"
+          },
+          "die": {
+            "en": "the (feminine)",
+            "ar": "الـ (مؤنث)"
+          },
+          "lehrerin": {
+            "en": "teacher (woman)",
+            "ar": "معلّمة"
+          },
+          "heißt": {
+            "en": "is called",
+            "ar": "اسمها / تُسمّى"
+          },
+          "frau": {
+            "en": "Ms, Mrs",
+            "ar": "السيدة"
+          },
+          "weber": {
+            "en": "Weber (a family name)",
+            "ar": "فيبر (اسم عائلة)"
+          },
+          "sie": {
+            "en": "she",
+            "ar": "هي"
+          },
+          "sehr": {
+            "en": "very",
+            "ar": "جدًا"
+          },
+          "nett": {
+            "en": "nice, kind",
+            "ar": "لطيف / لطيفة"
+          },
+          "heute": {
+            "en": "today",
+            "ar": "اليوم"
+          },
+          "haben": {
+            "en": "have",
+            "ar": "لدينا"
+          },
+          "formular": {
+            "en": "form (to fill in)",
+            "ar": "استمارة"
+          },
+          "müde": {
+            "en": "tired",
+            "ar": "متعب"
+          },
+          "ihr": {
+            "en": "you (plural, informal)",
+            "ar": "أنتم"
+          },
+          "was": {
+            "en": "what",
+            "ar": "ماذا"
+          },
+          "macht": {
+            "en": "do (ihr macht = you all do)",
+            "ar": "تفعلون"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is Ali's job?",
+              "ar": "ما مهنة علي؟"
+            },
+            "options": [
+              {
+                "en": "Mechanic",
+                "ar": "ميكانيكي"
+              },
+              {
+                "en": "Student",
+                "ar": "طالب"
+              },
+              {
+                "en": "Teacher",
+                "ar": "معلّم"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What do they do in class today?",
+              "ar": "ماذا يفعلون في الدرس اليوم؟"
+            },
+            "options": [
+              {
+                "en": "They drink coffee.",
+                "ar": "يشربون القهوة."
+              },
+              {
+                "en": "They work on a form.",
+                "ar": "يعملون على استمارة."
+              },
+              {
+                "en": "They buy a car.",
+                "ar": "يشترون سيارة."
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What is Ms Weber like?",
+              "ar": "كيف هي السيدة فيبر؟"
+            },
+            "options": [
+              {
+                "en": "Very tired",
+                "ar": "متعبة جدًا"
+              },
+              {
+                "en": "Not nice",
+                "ar": "غير لطيفة"
+              },
+              {
+                "en": "Very nice",
+                "ar": "لطيفة جدًا"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s5",
+      "dialogue": {
+        "title": {
+          "en": "At the café",
+          "ar": "في المقهى"
+        },
+        "names": {
+          "A": "Julia",
+          "B": "Omar"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag! Was möchten Sie trinken?",
+            "en": "Hello! What would you like to drink?",
+            "ar": "نهارك سعيد! ماذا تريد أن تشرب؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich hätte gern einen Kaffee mit Milch.",
+            "en": "I would like a coffee with milk.",
+            "ar": "أودّ قهوة بالحليب."
+          },
+          {
+            "speaker": "A",
+            "de": "Mit Zucker?",
+            "en": "With sugar?",
+            "ar": "بالسكر؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ohne Zucker, bitte. Und ein Glas Wasser.",
+            "en": "No, without sugar, please. And a glass of water.",
+            "ar": "لا، بدون سكر من فضلك. وكأس ماء."
+          },
+          {
+            "speaker": "A",
+            "de": "Möchten Sie auch etwas essen?",
+            "en": "Would you also like something to eat?",
+            "ar": "هل تريد أن تأكل شيئًا أيضًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, danke.",
+            "en": "No, thank you.",
+            "ar": "لا، شكرًا."
+          },
+          {
+            "speaker": "A",
+            "de": "Bitte schön, der Kaffee und das Wasser.",
+            "en": "Here you are, the coffee and the water.",
+            "ar": "تفضّل، القهوة والماء."
+          },
+          {
+            "speaker": "B",
+            "de": "Danke schön! Der Kaffee ist sehr gut.",
+            "en": "Thank you very much! The coffee is very good.",
+            "ar": "شكرًا جزيلًا! القهوة لذيذة جدًا."
+          },
+          {
+            "speaker": "A",
+            "de": "Das freut mich!",
+            "en": "I'm glad!",
+            "ar": "يسعدني ذلك!"
+          }
+        ],
+        "dictation": [
+          2,
+          4,
+          5
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Omar drink?",
+              "ar": "ماذا يشرب عمر؟"
+            },
+            "options": [
+              {
+                "en": "Coffee with milk, no sugar",
+                "ar": "قهوة بالحليب، بدون سكر"
+              },
+              {
+                "en": "Tea with sugar",
+                "ar": "شاي بالسكر"
+              },
+              {
+                "en": "Orange juice",
+                "ar": "عصير برتقال"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What else does Omar order?",
+              "ar": "ماذا يطلب عمر أيضًا؟"
+            },
+            "options": [
+              {
+                "en": "A cake",
+                "ar": "كعكة"
+              },
+              {
+                "en": "A glass of water",
+                "ar": "كأس ماء"
+              },
+              {
+                "en": "A bottle of cola",
+                "ar": "قارورة كولا"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Does Omar eat something?",
+              "ar": "هل يأكل عمر شيئًا؟"
+            },
+            "options": [
+              {
+                "en": "Yes, a cake",
+                "ar": "نعم، كعكة"
+              },
+              {
+                "en": "Yes, two cakes",
+                "ar": "نعم، كعكتين"
+              },
+              {
+                "en": "No",
+                "ar": "لا"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Im Café",
+        "titleTr": {
+          "en": "At the café",
+          "ar": "في المقهى"
+        },
+        "sentences": [
+          {
+            "de": "Lina und Tom sind im Café.",
+            "en": "Lina and Tom are at the café.",
+            "ar": "لينا وتوم في المقهى."
+          },
+          {
+            "de": "Der Tisch ist groß, die Lampe ist neu.",
+            "en": "The table is big, the lamp is new.",
+            "ar": "الطاولة كبيرة، والمصباح جديد."
+          },
+          {
+            "de": "Der Kellner heißt Max.",
+            "en": "The waiter's name is Max.",
+            "ar": "اسم النادل ماكس."
+          },
+          {
+            "de": "Lina trinkt einen Tee mit Zucker.",
+            "en": "Lina drinks a tea with sugar.",
+            "ar": "تشرب لينا شايًا بالسكر."
+          },
+          {
+            "de": "Tom trinkt einen Orangensaft.",
+            "en": "Tom drinks an orange juice.",
+            "ar": "يشرب توم عصير برتقال."
+          },
+          {
+            "de": "Sie essen auch Kuchen.",
+            "en": "They also eat cake.",
+            "ar": "ويأكلان أيضًا كعكًا."
+          },
+          {
+            "de": "Der Kuchen ist sehr gut.",
+            "en": "The cake is very good.",
+            "ar": "الكعك لذيذ جدًا."
+          },
+          {
+            "de": "Lina hat ein Handy.",
+            "en": "Lina has a mobile phone.",
+            "ar": "لدى لينا هاتف محمول."
+          },
+          {
+            "de": "Das Handy ist neu.",
+            "en": "The phone is new.",
+            "ar": "الهاتف جديد."
+          },
+          {
+            "de": "Tom hat eine Tasche.",
+            "en": "Tom has a bag.",
+            "ar": "لدى توم حقيبة."
+          },
+          {
+            "de": "Die Tasche ist alt.",
+            "en": "The bag is old.",
+            "ar": "الحقيبة قديمة."
+          }
+        ],
+        "glossary": {
+          "lina": {
+            "en": "Lina (a woman's name)",
+            "ar": "لينا (اسم امرأة)"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "tom": {
+            "en": "Tom (a man's name)",
+            "ar": "توم (اسم رجل)"
+          },
+          "sind": {
+            "en": "are",
+            "ar": "يكونان / يكونون"
+          },
+          "im": {
+            "en": "in the, at the",
+            "ar": "في الـ"
+          },
+          "café": {
+            "en": "café",
+            "ar": "مقهى"
+          },
+          "der": {
+            "en": "the (masculine)",
+            "ar": "الـ (مذكّر)"
+          },
+          "tisch": {
+            "en": "table",
+            "ar": "طاولة"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون / تكون"
+          },
+          "groß": {
+            "en": "big",
+            "ar": "كبير"
+          },
+          "die": {
+            "en": "the (feminine)",
+            "ar": "الـ (مؤنث)"
+          },
+          "lampe": {
+            "en": "lamp",
+            "ar": "مصباح"
+          },
+          "neu": {
+            "en": "new",
+            "ar": "جديد"
+          },
+          "kellner": {
+            "en": "waiter",
+            "ar": "نادل"
+          },
+          "heißt": {
+            "en": "is called",
+            "ar": "اسمه / يُسمّى"
+          },
+          "max": {
+            "en": "Max (a man's name)",
+            "ar": "ماكس (اسم رجل)"
+          },
+          "trinkt": {
+            "en": "drinks",
+            "ar": "يشرب / تشرب"
+          },
+          "einen": {
+            "en": "a (masculine, after a verb)",
+            "ar": "(أداة نكرة للمذكّر بعد الفعل)"
+          },
+          "tee": {
+            "en": "tea",
+            "ar": "شاي"
+          },
+          "mit": {
+            "en": "with",
+            "ar": "مع / بـ"
+          },
+          "zucker": {
+            "en": "sugar",
+            "ar": "سكر"
+          },
+          "orangensaft": {
+            "en": "orange juice",
+            "ar": "عصير برتقال"
+          },
+          "sie": {
+            "en": "they",
+            "ar": "هم / هما"
+          },
+          "essen": {
+            "en": "eat",
+            "ar": "يأكلان / يأكلون"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "kuchen": {
+            "en": "cake",
+            "ar": "كعك / كعكة"
+          },
+          "sehr": {
+            "en": "very",
+            "ar": "جدًا"
+          },
+          "gut": {
+            "en": "good",
+            "ar": "جيّد / لذيذ"
+          },
+          "hat": {
+            "en": "has",
+            "ar": "لديه / لديها"
+          },
+          "ein": {
+            "en": "a, an (neuter)",
+            "ar": "(أداة نكرة للمحايد)"
+          },
+          "handy": {
+            "en": "mobile phone",
+            "ar": "هاتف محمول"
+          },
+          "das": {
+            "en": "the (neuter)",
+            "ar": "الـ (محايد)"
+          },
+          "eine": {
+            "en": "a, an (feminine)",
+            "ar": "(أداة نكرة للمؤنث)"
+          },
+          "tasche": {
+            "en": "bag",
+            "ar": "حقيبة"
+          },
+          "alt": {
+            "en": "old",
+            "ar": "قديم"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Lina drink?",
+              "ar": "ماذا تشرب لينا؟"
+            },
+            "options": [
+              {
+                "en": "Coffee with milk",
+                "ar": "قهوة بالحليب"
+              },
+              {
+                "en": "Orange juice",
+                "ar": "عصير برتقال"
+              },
+              {
+                "en": "Tea with sugar",
+                "ar": "شاي بالسكر"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "Who is Max?",
+              "ar": "من هو ماكس؟"
+            },
+            "options": [
+              {
+                "en": "The waiter",
+                "ar": "النادل"
+              },
+              {
+                "en": "Tom's friend",
+                "ar": "صديق توم"
+              },
+              {
+                "en": "A cook",
+                "ar": "طبّاخ"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is new?",
+              "ar": "ما الشيء الجديد؟"
+            },
+            "options": [
+              {
+                "en": "Tom's bag",
+                "ar": "حقيبة توم"
+              },
+              {
+                "en": "Lina's phone",
+                "ar": "هاتف لينا"
+              },
+              {
+                "en": "The cake",
+                "ar": "الكعك"
+              }
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ]
+}

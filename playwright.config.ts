@@ -32,7 +32,8 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     // A fake TTS Worker host; tests answer its requests with page.route (see fixtures.ts).
-    env: { VITE_TTS_URL: "http://tts.test" },
+    // …and a fake Supabase host (accounts + sync are answered by FakeSupabase in e2e/account.spec.ts).
+    env: { VITE_TTS_URL: "http://tts.test", VITE_SUPABASE_URL: "http://supabase.test", VITE_SUPABASE_ANON_KEY: "test-anon" },
     timeout: 60_000,
   },
 });

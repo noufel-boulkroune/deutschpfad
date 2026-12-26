@@ -25,8 +25,8 @@ export function DoneStep({ lesson }: { lesson: Lesson }) {
       <div className="col">
         {nxt
           ? <Link className="btn big" to={`/lesson/${nxt.lesson.id}`}>{t.nextLesson} <Icon name="arrow" className="flip" /></Link>
-          : <Link className="btn big" to="/practice">{t.reviewBtn}</Link>}
-        {nxt && <Link className="btn ghost" to="/practice">{t.reviewBtn}</Link>}
+          : <Link className="btn big" to="/continue">{t.cont}</Link>}
+        {nxt && <Link className="btn ghost" to="/continue">{t.continuePath}</Link>}
         <Link className="btn ghost" to={`/lesson/${lesson.id}/practice`} onClick={() => reset(lesson.id)}>{t.restart}</Link>
         <Link className="link" to="/course">{t.backToCourse}</Link>
       </div>

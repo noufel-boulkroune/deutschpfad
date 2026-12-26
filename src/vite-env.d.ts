@@ -6,7 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_TTS_URL?: string;
   /** "1" in the owner's private build: enables the German audio QA page (#/dev/audio-check). */
   readonly VITE_QA?: string;
-  /** Set by `npm run build:private`: the owner's copy with class-private.js. */
+  /** Set by `npm run build:private`: the owner's Claude-hosted copy (class-private.js, built-in Claude tutor, no strict CSP). */
   readonly VITE_PRIVATE?: string;
 }
 

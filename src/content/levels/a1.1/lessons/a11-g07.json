@@ -1,0 +1,215 @@
+{
+  "id": "a11-g07",
+  "title": "Was ist ein Fall?",
+  "subtitle": {
+    "en": "A case shows a noun's role in the sentence",
+    "ar": "الحالة (Fall) تُظهر دور الاسم في الجملة"
+  },
+  "goal": {
+    "en": "I know the difference between der Mann and den Mann.",
+    "ar": "أعرف الفرق بين der Mann و den Mann."
+  },
+  "words": [
+    {
+      "de": "der Mann",
+      "en": "man",
+      "ar": "الرجل",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨"
+      }
+    },
+    {
+      "de": "die Frau",
+      "en": "woman",
+      "ar": "المرأة",
+      "visual": {
+        "kind": "emoji",
+        "value": "👩"
+      }
+    },
+    {
+      "de": "das Kind",
+      "en": "child",
+      "ar": "الطفل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🧒"
+      }
+    },
+    {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "ar": "القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "der Hund",
+      "en": "dog",
+      "ar": "الكلب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🐕"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Der Mann trinkt Kaffee.",
+      "en": "The man drinks coffee.",
+      "ar": "الرجل يشرب القهوة."
+    },
+    {
+      "de": "Ich sehe den Mann.",
+      "en": "I see the man.",
+      "ar": "أرى الرجل."
+    },
+    {
+      "de": "Ich sehe die Frau.",
+      "en": "I see the woman.",
+      "ar": "أرى المرأة."
+    },
+    {
+      "de": "Ich sehe das Kind.",
+      "en": "I see the child.",
+      "ar": "أرى الطفل."
+    },
+    {
+      "de": "Der Mann sieht den Hund.",
+      "en": "The man sees the dog.",
+      "ar": "الرجل يرى الكلب."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "A case shows the role",
+        "ar": "الحالة تُظهر الدور"
+      },
+      "body": {
+        "en": "In a sentence, every noun has a role: is it the one who does something, or the thing it is done to? German shows this role with the article (der, den …). This is called a case (Fall). Arabic does the same with ⁧إعراب⁩: ⁧جاء الرجلُ (مرفوع) – رأيتُ الرجلَ (منصوب)⁩. In German, the article changes, not the last vowel.",
+        "ar": "في الجملة لكلّ اسم دور: هل هو الذي يقوم بالفعل، أم الشيء الذي يقع عليه الفعل؟ الألمانية تُظهر هذا الدور بأداة التعريف (der و den …). يُسمّى هذا حالة (Fall). العربية تفعل الشيء نفسه بالإعراب: جاء الرجلُ (مرفوع) – رأيتُ الرجلَ (منصوب). في الألمانية تتغيّر الأداة، لا الحركة في آخر الكلمة."
+      }
+    },
+    {
+      "heading": {
+        "en": "Nominativ and Akkusativ",
+        "ar": "الـ Nominativ والـ Akkusativ"
+      },
+      "body": {
+        "en": "Nominativ = who does it (the subject, like ⁧مرفوع)⁩: Der Mann trinkt Kaffee. Akkusativ = whom or what it is done to (the object, like ⁧منصوب)⁩: Ich sehe den Mann. Only der changes: der → den. die and das stay the same. German has more cases; you will meet them later.",
+        "ar": "الـ Nominativ = مَن يقوم بالفعل (الفاعل، مثل المرفوع): ‏Der Mann trinkt Kaffee. الـ Akkusativ = مَن أو ما يقع عليه الفعل (المفعول به، مثل المنصوب): ‏Ich sehe den Mann. تتغيّر der فقط: ‏der ← den. أما die و das فلا تتغيّران. في الألمانية حالات أخرى ستتعرّف عليها لاحقًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nominativ",
+            "Akkusativ"
+          ],
+          [
+            "der Mann",
+            "den Mann"
+          ],
+          [
+            "die Frau",
+            "die Frau"
+          ],
+          [
+            "das Kind",
+            "das Kind"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich sehe den Mann.",
+      "options": [
+        {
+          "en": "I see the man.",
+          "ar": "أرى الرجل."
+        },
+        {
+          "en": "The man sees me.",
+          "ar": "الرجل يراني."
+        },
+        {
+          "en": "The man drinks coffee.",
+          "ar": "الرجل يشرب القهوة."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "den Mann = the man is the one I see (Akkusativ).",
+        "ar": "‏den Mann = الرجل هو الذي أراه (Akkusativ)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Der Mann sieht den Hund. Who sees?",
+        "ar": "‏Der Mann sieht den Hund. مَن الذي يرى؟"
+      },
+      "options": [
+        "der Mann",
+        "den Hund"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Mann = Nominativ: the one who does it. den Hund = Akkusativ: the one who is seen.",
+        "ar": "‏der Mann = Nominativ: الفاعل. ‏den Hund = Akkusativ: الذي يقع عليه الفعل."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ Mann trinkt Kaffee.",
+      "options": [
+        "Der",
+        "Den",
+        "Das"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The man is the one who drinks → Nominativ: der Mann.",
+        "ar": "الرجل هو الذي يشرب ← Nominativ: ‏der Mann."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich sehe ___ Mann.",
+      "options": [
+        "der",
+        "den",
+        "das"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "I see the man → Akkusativ: der → den.",
+        "ar": "أرى الرجل ← Akkusativ: ‏der ← den."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich sehe ___ Frau.",
+      "options": [
+        "der",
+        "den",
+        "die"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "die Frau: die-words don't change.",
+        "ar": "‏die Frau: كلمات die لا تتغيّر."
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { Choice } from "./Choice";
 import { Fill } from "./Fill";
 import { Match } from "./Match";
 import { Order } from "./Order";
+import { Conjugate, Dialogue, Dictation, Mistake, Pairs, Picture, Sort, Write } from "./NewTypes";
 import { Speak } from "./Speak";
 import type { AnswerResult } from "./types";
 
@@ -22,6 +23,14 @@ export function ExerciseView({ ex, locked, onAnswer }: { ex: Exercise; locked: b
         : ex.type === "fill" ? <Fill ex={ex} locked={locked} onAnswer={onAnswer} />
         : ex.type === "order" ? <Order ex={ex} locked={locked} onAnswer={onAnswer} />
         : ex.type === "match" ? <Match ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "dictation" ? <Dictation ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "pairs" ? <Pairs ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "sort" ? <Sort ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "mistake" ? <Mistake ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "conjugate" ? <Conjugate ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "picture" ? <Picture ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "dialogue" ? <Dialogue ex={ex} locked={locked} onAnswer={onAnswer} />
+        : ex.type === "write" ? <Write ex={ex} locked={locked} onAnswer={onAnswer} />
         : <Speak ex={ex} locked={locked} onAnswer={onAnswer} />}
     </div>
   );

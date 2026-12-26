@@ -3,11 +3,11 @@
  * lesson file never reaches learners.
  */
 import { describe, expect, it } from "vitest";
-import { getLessons, getLevel, getTopics, LEVELS } from ".";
+import { allListening, getLessons, getLevel, getPacks, getTopics, LEVELS } from ".";
 import { numberToGerman } from "../domain/german";
 import type { Entry } from "./types";
 import { manifest } from "../services/audio/manifest";
-import { collectAudioTexts } from "./audioTexts";
+import { audioKey, collectAudioTexts, storyWords } from "./audioTexts";
 import type { Text } from "./types";
 
 const lessons = getLessons();
@@ -24,7 +24,17 @@ describe("course content", () => {
     }
   });
 
-  it.each(lessons.map((l) => [l.lesson.id, l.lesson] as const))("%s is well-formed", (_, lesson) => {
+  it("extra packs follow a real lesson, have unique ids and every exercise explains itself", () => {
+    const packs = getPacks();
+    expect(packs.map((p) => p.id).sort()).toEqual(["pack-du-er-ihr", "pack-intro", "pack-wv"]);
+    for (const p of packs) {
+      expect(lessons.some((l) => l.lesson.id === p.after), p.id).toBe(true);
+      expect(lessons.some((l) => l.lesson.id === p.id), "pack ids must not clash with lesson ids").toBe(false);
+      for (const ex of p.exercises) expect(ex.explain, p.id).toBeDefined();
+    }
+  });
+
+  it.each([...lessons.map((l) => [l.lesson.id, l.lesson] as const), ...getPacks().map((p) => [p.id, p] as const)])("%s is well-formed", (_, lesson) => {
     expect(lesson.title).toBeTruthy();
     expect(lesson.goal.en && lesson.goal.ar).toBeTruthy();
     for (const e of [...lesson.words, ...lesson.phrases]) expect(e.de && e.en && e.ar, e.de).toBeTruthy();
@@ -108,7 +118,7 @@ describe("course content", () => {
 
   it("every German text has natural recorded audio", () => {
     if (!Object.keys(manifest.clips).length) return; // audio not generated yet
-    const missing = collectAudioTexts(lessons.map((l) => l.lesson), getTopics()).filter((x) => !manifest.clips[x.text]).map((x) => x.text);
+    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks()], getTopics(), allListening()).filter((x) => !manifest.clips[audioKey(x)]).map((x) => audioKey(x));
     expect(missing, "run `npm run audio`").toEqual([]);
   });
 });
@@ -121,4 +131,29 @@ it("MEET example sentences come from the course and have recorded audio", async 
   for (const ex of withExample) expect(manifest.clips[ex], ex).toBeDefined();
   expect(exampleSentence({ de: "das Wasser", group: "a11-10" })).toBe("Ein Glas Wasser, bitte.");
   expect(exampleSentence({ de: "wo", group: "a11-01" })).not.toMatch(/–/);
+});
+
+describe("listening content (U5)", () => {
+  const units = allListening();
+  it("one dialogue + story per Stunde 1–9, valid questions, dictation lines, both languages", () => {
+    expect(units.map((u) => u.unitId).sort()).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"]);
+    for (const u of units) {
+      const qs = [...u.dialogue.questions, ...u.story.questions];
+      for (const q of qs) {
+        expect(q.prompt.en && q.prompt.ar, u.unitId).toBeTruthy();
+        expect(q.answer, u.unitId).toBeGreaterThanOrEqual(0);
+        expect(q.answer, u.unitId).toBeLessThan(q.options.length);
+        expect(new Set(q.options.map((o) => o.en)).size, u.unitId).toBe(q.options.length);
+      }
+      for (const i of u.dialogue.dictation) expect(u.dialogue.lines[i], `${u.unitId} dictation ${i}`).toBeDefined();
+      for (const l of [...u.dialogue.lines, ...u.story.sentences]) { expect(l.en && l.ar, l.de).toBeTruthy(); expect(/\d/.test(l.de), l.de).toBe(false); }
+      expect(new Set(u.dialogue.lines.map((l) => l.speaker))).toEqual(new Set(["A", "B"]));
+    }
+  });
+  it("every story word can be tapped: it has a meaning (geht's → geht)", () => {
+    for (const u of units) for (const s of u.story.sentences) for (const w of storyWords(s.de)) {
+      const k = w.toLowerCase();
+      expect(u.story.glossary[k] ?? u.story.glossary[k.replace(/['’]s$/, "")], `${u.unitId}: ${w}`).toBeDefined();
+    }
+  });
 });

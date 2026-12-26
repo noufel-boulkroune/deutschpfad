@@ -5,6 +5,8 @@
  * (The Claude voice is only enabled in the app after it passes here.)
  */
 import { useEffect, useState } from "react";
+import { getLessons } from "../../content";
+import { collectAudioTexts } from "../../content/audioTexts";
 import { AUDIO_QA } from "../../domain/audioQa";
 import { audio, CLAUDE_TTS_APPROVED, TTS_URL, tts, type ProviderId } from "../../services/audio";
 import { inClaude } from "../../services/claude/runtime";
@@ -22,6 +24,10 @@ export function AudioCheckPage() {
   const [slow, setSlow] = useState(false);
   const [cells, setCells] = useState<Record<string, Cell>>({});
   const [voice, setVoice] = useState<string>("…");
+  // "Listen to one lesson": every German text of the lesson, exactly as `npm run audio` voices it.
+  const [lessonId, setLessonId] = useState("");
+  const lesson = getLessons().find((l) => l.lesson.id === lessonId)?.lesson;
+  const lessonItems = lesson ? collectAudioTexts([lesson]).map((x) => x.text) : [];
   useEffect(() => {
     const upd = () => setVoice(tts.pick("")?.name ?? "");
     upd();
@@ -46,14 +52,34 @@ export function AudioCheckPage() {
         <p><b>{t.qa.browserVoice}:</b> <span dir="ltr">{voice || t.qa.none}</span></p>
         <label className="toggle"><input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} /> <span><b>{t.qa.slow}</b></span></label>
       </section>
+      <section className="card">
+        <h3><label htmlFor="qa-lesson">{t.qa.lessonPick}</label></h3>
+        <select id="qa-lesson" value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
+          <option value="">{t.qa.lessonNone}</option>
+          {getLessons().map(({ lesson: l, label }) => <option key={l.id} value={l.id}>{label} · {l.title}</option>)}
+        </select>
+        {lesson && <p className="muted small">{t.qa.lessonItems(lessonItems.length)}</p>}
+        {lesson && <QaTable items={lessonItems} cells={cells} play={play} />}
+      </section>
       {AUDIO_QA.map((g) => (
         <section className="card" key={g.id}>
           <h3>{t.qa.groups[g.id]}</h3>
+          <QaTable items={g.items} cells={cells} play={play} />
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** One row per German text, one ▶ per audio source. */
+function QaTable({ items, cells, play }: { items: string[]; cells: Record<string, Cell>; play: (p: ProviderId, text: string) => Promise<void> }) {
+  const t = useT();
+  return (
           <div className="tablewrap" dir="ltr">
             <table className="qa">
               <thead><tr><th>{t.qa.german}</th>{COLS.map((c) => <th key={c}>{t.qa.cols[c]}</th>)}</tr></thead>
               <tbody>
-                {g.items.map((item) => (
+                {items.map((item) => (
                   <tr key={item}>
                     <td lang="de"><b>{item}</b></td>
                     {COLS.map((c) => {
@@ -72,8 +98,5 @@ export function AudioCheckPage() {
               </tbody>
             </table>
           </div>
-        </section>
-      ))}
-    </>
   );
 }

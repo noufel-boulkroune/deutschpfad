@@ -2,32 +2,49 @@ import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { findEntry, getLesson } from "../../content";
 import { useApp } from "../../store";
-import { masteryBuckets, recentDays, weakCardIds } from "../../store/selectors";
+import { learnedCount, lessonProgress, masteryBuckets, studiedMinutes, weakCardIds } from "../../store/selectors";
+import { dayKey } from "../../domain/journey";
+import { daysThisWeek, longestRun, totalMinutes, totalSpoken } from "../../domain/progress";
 import { useMeaning, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+import { bestSkills, weakSounds } from "../../domain/skills";
 import { PlayButton } from "../../shared/ui/Say";
 
 /** Where the learner is: card mastery, activity, weak words, missed exercises. */
 export function JourneyPage() {
   const t = useT();
   const meaning = useMeaning();
-  const s = useApp(useShallow((st) => ({ lessons: st.lessons, cards: st.cards, days: st.days, streak: st.streak, settings: st.settings, mistakes: st.mistakes })));
+  const s = useApp(useShallow((st) => ({ lessons: st.lessons, cards: st.cards, days: st.days, settings: st.settings, mistakes: st.mistakes })));
+  const skills = useApp((st) => st.skills);
   const m = masteryBuckets(s);
   const total = Math.max(1, m.new + m.learning + m.known + m.mastered);
-  const days = recentDays(s, 14);
-  const maxXp = Math.max(s.settings.dailyGoal, ...days.map((d) => d.xp));
   const weak = weakCardIds(s, 15);
   // Missed exercises, grouped by lesson.
   const byLesson = new Map<string, number>();
-  for (const [key, v] of Object.entries(s.mistakes)) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
+  for (const [key, v] of Object.entries(s.mistakes)) if (v.count > 0 && getLesson(key.split("#")[0])) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
+  const sounds = weakSounds(skills);
+  const best = bestSkills(skills, "sound:");
+  const lp = lessonProgress(s);
   const missed = [...byLesson].sort((a, b) => b[1] - a[1]).slice(0, 8);
 
   return (
     <>
       <BackLink to="/more" label={t.more} />
       <PageIntro title={t.journeyTitle} hint={t.journeyHint} />
+      <section className="card progressstats">
+        <div className="pstats">
+          <div><b>{learnedCount(s)}</b><span>{t.wordsLearned}</span></div>
+          <div><b>{studiedMinutes(s)}</b><span>{t.statMinutes}</span></div>
+          <div><b>{totalMinutes(s.days, "listened")}</b><span>{t.statListened}</span></div>
+          <div><b>{totalSpoken(s.days)}</b><span>{t.statSpoken}</span></div>
+        </div>
+        {/* gentle streak (owner's decision 2026-12-26): days this week + longest run, never a broken-streak message */}
+        {longestRun(s.days) > 0 && <p className="small">{t.statWeek(daysThisWeek(s.days, dayKey()))} · {t.statLongest(longestRun(s.days))}</p>}
+        <p className="small">{t.statLessons(lp.finished, lp.total, lp.skipped)}</p>
+        {best.length > 0 && <p className="small"><b>{t.bestSoundsTitle}:</b> {best.map((id) => t.drillSound[id as keyof typeof t.drillSound] ?? id).join(" · ")}</p>}
+      </section>
       <section className="card">
         <h3>{t.mastery}</h3>
         <div className="mbar" role="img" aria-label={`${t.mNew} ${m.new}, ${t.mLearning} ${m.learning}, ${t.mKnown} ${m.known}, ${t.mMastered} ${m.mastered}`}>
@@ -39,24 +56,13 @@ export function JourneyPage() {
           <span><i className="known" />{t.mKnown} <b>{m.known}</b></span>
           <span><i className="mastered" />{t.mMastered} <b>{m.mastered}</b></span>
         </div>
-      </section>
-
-      <section className="card">
-        <h3>{t.last14}</h3>
-        <div className="bars" dir="ltr">
-          {days.map((d) => (
-            <div key={d.day} className="barcol" title={`${d.day}: ${d.xp} XP`}>
-              <i className={d.xp >= s.settings.dailyGoal ? "met" : ""} style={{ height: Math.max(3, (d.xp / maxXp) * 100) + "%" }} />
-              <small>{Number(d.day.slice(8))}</small>
-            </div>
-          ))}
-        </div>
+        <p className="muted small">{t.minutesTotal(studiedMinutes(s))}</p>
       </section>
 
       <section className="card">
         <div className="row between">
           <h3>{t.weakWords}</h3>
-          {weak.length > 0 && <Link className="btn small" to="/practice">{t.practiceWeak}</Link>}
+          {weak.length > 0 && <Link className="btn small" to="/practice/review">{t.practiceWeak}</Link>}
         </div>
         {weak.length ? (
           <ul className="wlist flat">
@@ -75,6 +81,12 @@ export function JourneyPage() {
         ) : <p className="muted">{t.noWeak}</p>}
       </section>
 
+      {sounds.length > 0 && (
+        <section className="card">
+          <h3>{t.weakSoundsTitle}</h3>
+          <ul className="small">{sounds.map((id) => <li key={id}>{t.sound[id]}</li>)}</ul>
+        </section>
+      )}
       {missed.length > 0 && (
         <section className="card">
           <h3>{t.mistakes}</h3>

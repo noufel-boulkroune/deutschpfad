@@ -1,24 +1,41 @@
 import { useEffect, useRef, useState } from "react";
-import { getLessons } from "../../content";
+import { Link } from "react-router";
+import { DEFAULT_LEVEL, getLessons } from "../../content";
 import { audio } from "../../services/audio";
 import { getDictation } from "../../services/claude/runtime";
-import { resetTutor, sendToTutor, startTutor, TUTOR_MODES, useTutor, useTutorReady, type LearnerContext, type TutorMode } from "../../services/tutor";
+import { resetTutor, sendToTutor, startTutor, stopTutor, TUTOR_MODES, useTutor, useTutorReady, type LearnerContext, type TutorMode, type TutorMsg } from "../../services/tutor";
 import { useApp } from "../../store";
+import { isFinished } from "../../domain/lessonStatus";
 import { nextLesson, weakCardIds } from "../../store/selectors";
-import { localize, useT } from "../../shared/i18n";
+import { localize, useT, type Messages } from "../../shared/i18n";
+import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
+import { PageIntro } from "../../shared/ui/PageIntro";
 import { toast } from "../../shared/ui/toast";
+import { CopyPrompt } from "../ai/CopyPrompt";
 
-function learnerContext(): LearnerContext {
+/** What the tutor knows: level, finished lessons, the current lesson and weak words. Nothing personal. */
+export function learnerContext(): LearnerContext {
   const s = useApp.getState();
-  const finished = getLessons().filter((l) => s.lessons[l.lesson.id]?.done).map((l) => ({ title: l.lesson.title, words: l.lesson.words.map((w) => w.de) }));
   const cur = nextLesson(s);
+  const plain = (x: string) => x.replace(/\*\*/g, "");
   return {
     lang: s.settings.lang,
-    finished,
-    current: cur ? { title: cur.lesson.title, subtitle: localize("en", cur.lesson.subtitle), words: cur.lesson.words.map((w) => w.de) } : null,
-    weakWords: weakCardIds(s, 10).map((id) => id.slice(2)),
+    level: DEFAULT_LEVEL,
+    finished: getLessons().filter((l) => isFinished(s.lessons[l.lesson.id])).map((l) => l.lesson.title),
+    current: cur ? {
+      title: cur.lesson.title,
+      subtitle: localize("en", cur.lesson.subtitle),
+      goal: plain(localize("en", cur.lesson.goal)),
+      words: cur.lesson.words.slice(0, 30).map((w) => `${w.de} (${w.en})`),
+      phrases: cur.lesson.phrases.slice(0, 10).map((p) => p.de),
+    } : null,
+    weakWords: weakCardIds(s, 12).map((id) => id.slice(2)),
   };
+}
+
+function errorText(t: Messages, code: NonNullable<TutorMsg["error"]>): string {
+  return t.aiErrors[code === "busy" ? "other" : code];
 }
 
 /** Lines starting with "> " are German to repeat; "✏️" is a correction. */
@@ -55,7 +72,7 @@ export function TutorPage() {
   const end = useRef<HTMLDivElement>(null);
 
   const send = async (msg: string, hidden = false) => {
-    const reply = await sendToTutor(msg, learnerContext(), { hidden, errorText: t.tutorErr });
+    const reply = await sendToTutor(msg, learnerContext(), { hidden });
     const firstDe = reply?.match(/^>\s*(.+)$/m)?.[1];
     if (firstDe) void audio.play(firstDe.replace(/\*\*/g, ""));
   };
@@ -65,11 +82,21 @@ export function TutorPage() {
     useTutor.setState({ pending: null });
     startTutor("correct");
     void send(pending);
-  }, [ready, pending]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, pending]);
 
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [msgs]);
+  // braces: newer browsers return a Promise from scrollIntoView, and an effect may only return a cleanup function
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs]);
 
-  if (!ready) return <><h1>{t.tutor}</h1><div className="card empty"><p className="muted">{t.tutorErr}</p></div></>;
+  if (!ready) {
+    return (
+      <>
+        <BackLink to="/more" label={t.more} />
+        <PageIntro title={t.tutorTitle} hint={t.tutorNotSetUp} />
+        <div className="col narrow"><Link className="btn big" to="/settings/ai">{t.aiSetupTitle} <Icon name="arrow" className="flip" /></Link></div>
+        <CopyPrompt />
+      </>
+    );
+  }
 
   const pick = (m: TutorMode) => { startTutor(m); void send(m === "correct" ? "Hallo! Ich möchte üben. Bitte korrigieren Sie meine Sätze." : "Hallo!", true); };
 
@@ -105,7 +132,7 @@ export function TutorPage() {
       <div className="msgs">
         {shown.map((m, i) => (
           <div key={i} className={`msg ${m.role === "user" ? "me" : "bot"} ${m.error ? "err" : ""}`}>
-            {m.role === "user" ? <p dir="auto">{m.content}</p> : m.content ? <TutorText text={m.content} /> : <p className="muted">{t.tutorThinking}</p>}
+            {m.role === "user" ? <p dir="auto">{m.content}</p> : m.error ? <p dir="auto">⚠️ {errorText(t, m.error)}{m.error === "auth" || m.error === "model" ? <> <Link to="/settings/ai">{t.aiSetupTitle}</Link></> : null}</p> : m.content ? <TutorText text={m.content} /> : <p className="muted">{t.tutorThinking}</p>}
           </div>
         ))}
         <div ref={end} />
@@ -115,7 +142,7 @@ export function TutorPage() {
         <textarea ref={box} rows={1} value={text} placeholder={t.typeMsg} dir="auto" lang="de"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-        <button className="btn" disabled={busy}>{t.send}</button>
+        {busy ? <button type="button" className="btn ghost" onClick={stopTutor}>{t.stop}</button> : <button className="btn">{t.send}</button>}
       </form>
       <div className="umlauts tuml">
         {["ä", "ö", "ü", "ß"].map((c) => <button key={c} type="button" className="uml" onClick={() => { setText(text + c); box.current?.focus(); }}>{c}</button>)}

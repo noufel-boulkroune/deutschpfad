@@ -1,7 +1,8 @@
 /**
  * Bootstrap: start services, then render.
- *   store (zustand, persisted) → services (audio, class, tutor) → router → pages
+ *   store (zustand, saved through a ProgressRepository) → services (audio, class materials, tutor) → router → pages
  */
+import "./services/sync/linkCapture"; // must run before the router reads the hash (Supabase e-mail links)
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
@@ -17,6 +18,7 @@ import { initClass } from "./services/class";
 import { initAssess } from "./services/speech/assess";
 import { initTutor } from "./services/tutor";
 import { useApp } from "./store";
+import { initSync } from "./services/sync";
 import "./styles/global.css";
 
 async function start() {
@@ -29,7 +31,10 @@ async function start() {
   onAudioFailure(() => toast(messages(useApp.getState().settings.lang).audioFailed));
   // Dev-only test hook (stripped from production builds): e2e tests drive the audio service directly.
   if (import.meta.env.DEV) (window as unknown as { __dpAudio?: typeof audio }).__dpAudio = audio;
+  // Dev-only: e2e tests read the exercise on screen to answer it right or wrong on purpose (e2e/skip.spec.ts).
+  if (import.meta.env.DEV) void import("./features/lesson/practiceSession").then((m) => { (window as unknown as { __dpPractice?: unknown }).__dpPractice = m.usePractice; });
 
+  initSync(); // optional account + progress sync (only with VITE_SUPABASE_URL); also finishes links from e-mails
   void initClass(useApp.getState().classCode);
   initAssess();
   void initTutor();

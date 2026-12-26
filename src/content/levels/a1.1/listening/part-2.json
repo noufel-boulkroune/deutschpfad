@@ -1,0 +1,1616 @@
+{
+  "units": [
+    {
+      "unitId": "s6",
+      "dialogue": {
+        "title": {
+          "en": "Lina's family photo",
+          "ar": "صورة عائلة لينا"
+        },
+        "names": {
+          "A": "Lina",
+          "B": "Karim"
+        },
+        "lines": [
+          {
+            "speaker": "B",
+            "de": "Lina, wer ist das?",
+            "en": "Lina, who is that?",
+            "ar": "لينا، من هذه؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Das ist meine Mutter.",
+            "en": "That is my mother.",
+            "ar": "هذه أمّي."
+          },
+          {
+            "speaker": "B",
+            "de": "Ist deine Mutter Lehrerin?",
+            "en": "Is your mother a teacher?",
+            "ar": "هل أمّكِ معلّمة؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ja. Und das ist mein Vater.",
+            "en": "Yes. And that is my father.",
+            "ar": "نعم. وهذا أبي."
+          },
+          {
+            "speaker": "B",
+            "de": "Hast du Geschwister?",
+            "en": "Do you have brothers or sisters?",
+            "ar": "هل لديكِ إخوة؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ja, ich habe zwei Brüder. Und du?",
+            "en": "Yes, I have two brothers. And you?",
+            "ar": "نعم، لديّ أخوان. وأنت؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich habe eine Schwester. Sie heißt Sara.",
+            "en": "I have one sister. She is called Sara.",
+            "ar": "لديّ أخت واحدة. اسمها سارة."
+          },
+          {
+            "speaker": "A",
+            "de": "Bist du verheiratet, Karim?",
+            "en": "Are you married, Karim?",
+            "ar": "هل أنت متزوّج يا كريم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ich bin ledig.",
+            "en": "No, I am single.",
+            "ar": "لا، أنا أعزب."
+          }
+        ],
+        "dictation": [
+          1,
+          4,
+          8
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is Lina's mother's job?",
+              "ar": "ما مهنة أمّ لينا؟"
+            },
+            "options": [
+              {
+                "en": "She is a teacher.",
+                "ar": "هي معلّمة."
+              },
+              {
+                "en": "She is a doctor.",
+                "ar": "هي طبيبة."
+              },
+              {
+                "en": "She is a student.",
+                "ar": "هي طالبة."
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How many brothers does Lina have?",
+              "ar": "كم أخًا للينا؟"
+            },
+            "options": [
+              {
+                "en": "one",
+                "ar": "واحد"
+              },
+              {
+                "en": "two",
+                "ar": "اثنان"
+              },
+              {
+                "en": "three",
+                "ar": "ثلاثة"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Is Karim married?",
+              "ar": "هل كريم متزوّج؟"
+            },
+            "options": [
+              {
+                "en": "Yes, he is married.",
+                "ar": "نعم، هو متزوّج."
+              },
+              {
+                "en": "He is divorced.",
+                "ar": "هو مطلّق."
+              },
+              {
+                "en": "No, he is single.",
+                "ar": "لا، هو أعزب."
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Ahmeds Familie",
+        "titleTr": {
+          "en": "Ahmed's family",
+          "ar": "عائلة أحمد"
+        },
+        "sentences": [
+          {
+            "de": "Das ist Ahmed.",
+            "en": "This is Ahmed.",
+            "ar": "هذا أحمد."
+          },
+          {
+            "de": "Ahmed wohnt in Oran.",
+            "en": "Ahmed lives in Oran.",
+            "ar": "يسكن أحمد في وهران."
+          },
+          {
+            "de": "Er ist verheiratet.",
+            "en": "He is married.",
+            "ar": "هو متزوّج."
+          },
+          {
+            "de": "Ahmeds Frau heißt Nadia.",
+            "en": "Ahmed's wife is called Nadia.",
+            "ar": "زوجة أحمد اسمها نادية."
+          },
+          {
+            "de": "Nadia ist Ärztin.",
+            "en": "Nadia is a doctor.",
+            "ar": "نادية طبيبة."
+          },
+          {
+            "de": "Sie haben zwei Kinder.",
+            "en": "They have two children.",
+            "ar": "لديهما طفلان."
+          },
+          {
+            "de": "Der Sohn heißt Yanis.",
+            "en": "The son is called Yanis.",
+            "ar": "الابن اسمه يانيس."
+          },
+          {
+            "de": "Die Tochter heißt Amira.",
+            "en": "The daughter is called Amira.",
+            "ar": "البنت اسمها أميرة."
+          },
+          {
+            "de": "Ahmeds Eltern wohnen auch in Oran.",
+            "en": "Ahmed's parents also live in Oran.",
+            "ar": "والدا أحمد يسكنان أيضًا في وهران."
+          },
+          {
+            "de": "Die Oma ist sehr nett.",
+            "en": "The grandma is very nice.",
+            "ar": "الجدّة لطيفة جدًّا."
+          },
+          {
+            "de": "Die Familie ist groß.",
+            "en": "The family is big.",
+            "ar": "العائلة كبيرة."
+          }
+        ],
+        "glossary": {
+          "das": {
+            "en": "this",
+            "ar": "هذا"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون (فعل الكينونة)"
+          },
+          "ahmed": {
+            "en": "Ahmed (a man's name)",
+            "ar": "أحمد (اسم رجل)"
+          },
+          "wohnt": {
+            "en": "lives (er wohnt)",
+            "ar": "يسكن (er wohnt)"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "oran": {
+            "en": "Oran (a city in Algeria)",
+            "ar": "وهران (مدينة في الجزائر)"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "verheiratet": {
+            "en": "married",
+            "ar": "متزوّج"
+          },
+          "ahmeds": {
+            "en": "Ahmed's (name + s)",
+            "ar": "الخاصّ بأحمد (Ahmed + s)"
+          },
+          "frau": {
+            "en": "wife (also: woman)",
+            "ar": "زوجة (وأيضًا: امرأة)"
+          },
+          "heißt": {
+            "en": "is called (er/sie heißt)",
+            "ar": "اسمه / اسمها (er/sie heißt)"
+          },
+          "nadia": {
+            "en": "Nadia (a woman's name)",
+            "ar": "نادية (اسم امرأة)"
+          },
+          "ärztin": {
+            "en": "doctor (a woman)",
+            "ar": "طبيبة"
+          },
+          "sie": {
+            "en": "they",
+            "ar": "هم / هما"
+          },
+          "haben": {
+            "en": "have (sie haben)",
+            "ar": "لديهم (sie haben)"
+          },
+          "zwei": {
+            "en": "two",
+            "ar": "اثنان"
+          },
+          "kinder": {
+            "en": "children (plural of das Kind)",
+            "ar": "أطفال (جمع das Kind)"
+          },
+          "der": {
+            "en": "the (der-word)",
+            "ar": "الـ (أداة der)"
+          },
+          "sohn": {
+            "en": "son",
+            "ar": "ابن"
+          },
+          "yanis": {
+            "en": "Yanis (a boy's name)",
+            "ar": "يانيس (اسم ولد)"
+          },
+          "die": {
+            "en": "the (die-word or plural)",
+            "ar": "الـ (أداة die أو الجمع)"
+          },
+          "tochter": {
+            "en": "daughter",
+            "ar": "بنت / ابنة"
+          },
+          "amira": {
+            "en": "Amira (a girl's name)",
+            "ar": "أميرة (اسم بنت)"
+          },
+          "eltern": {
+            "en": "parents",
+            "ar": "الوالدان"
+          },
+          "wohnen": {
+            "en": "live (sie wohnen)",
+            "ar": "يسكنون (sie wohnen)"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "oma": {
+            "en": "grandma",
+            "ar": "الجدّة"
+          },
+          "sehr": {
+            "en": "very",
+            "ar": "جدًّا"
+          },
+          "nett": {
+            "en": "nice, kind",
+            "ar": "لطيف / لطيفة"
+          },
+          "familie": {
+            "en": "family",
+            "ar": "عائلة"
+          },
+          "groß": {
+            "en": "big",
+            "ar": "كبير / كبيرة"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where does Ahmed live?",
+              "ar": "أين يسكن أحمد؟"
+            },
+            "options": [
+              {
+                "en": "in Oran",
+                "ar": "في وهران"
+              },
+              {
+                "en": "in Algiers",
+                "ar": "في الجزائر العاصمة"
+              },
+              {
+                "en": "in Berlin",
+                "ar": "في برلين"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is Nadia's job?",
+              "ar": "ما مهنة نادية؟"
+            },
+            "options": [
+              {
+                "en": "She is a teacher.",
+                "ar": "هي معلّمة."
+              },
+              {
+                "en": "She is a doctor.",
+                "ar": "هي طبيبة."
+              },
+              {
+                "en": "She is an engineer.",
+                "ar": "هي مهندسة."
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What is the daughter called?",
+              "ar": "ما اسم البنت؟"
+            },
+            "options": [
+              {
+                "en": "Nadia",
+                "ar": "نادية"
+              },
+              {
+                "en": "Yanis",
+                "ar": "يانيس"
+              },
+              {
+                "en": "Amira",
+                "ar": "أميرة"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s7",
+      "dialogue": {
+        "title": {
+          "en": "What do you do in your free time?",
+          "ar": "ماذا تفعل في وقت فراغك؟"
+        },
+        "names": {
+          "A": "Amina",
+          "B": "Samir"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Samir, was machst du in deiner Freizeit?",
+            "en": "Samir, what do you do in your free time?",
+            "ar": "سمير، ماذا تفعل في وقت فراغك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich spiele gern Fußball.",
+            "en": "I like playing football.",
+            "ar": "أحبّ لعب كرة القدم."
+          },
+          {
+            "speaker": "A",
+            "de": "Wann spielst du Fußball?",
+            "en": "When do you play football?",
+            "ar": "متى تلعب كرة القدم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Am Wochenende. Und was ist dein Hobby?",
+            "en": "At the weekend. And what is your hobby?",
+            "ar": "في عطلة نهاية الأسبوع. وما هوايتكِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich lese gern Bücher.",
+            "en": "I like reading books.",
+            "ar": "أحبّ قراءة الكتب."
+          },
+          {
+            "speaker": "B",
+            "de": "Wie viele Bücher hast du?",
+            "en": "How many books do you have?",
+            "ar": "كم كتابًا لديكِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich habe hundert Bücher!",
+            "en": "I have a hundred books!",
+            "ar": "لديّ مئة كتاب!"
+          },
+          {
+            "speaker": "B",
+            "de": "Hundert! Tanzt du auch gern?",
+            "en": "A hundred! Do you also like dancing?",
+            "ar": "مئة! هل تحبّين الرقص أيضًا؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Nein, ich tanze nicht gern. Ich koche gern.",
+            "en": "No, I don't like dancing. I like cooking.",
+            "ar": "لا، لا أحبّ الرقص. أحبّ الطبخ."
+          },
+          {
+            "speaker": "B",
+            "de": "Ich koche auch gern.",
+            "en": "I like cooking too.",
+            "ar": "أنا أيضًا أحبّ الطبخ."
+          }
+        ],
+        "dictation": [
+          1,
+          4,
+          9
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "When does Samir play football?",
+              "ar": "متى يلعب سمير كرة القدم؟"
+            },
+            "options": [
+              {
+                "en": "at the weekend",
+                "ar": "في عطلة نهاية الأسبوع"
+              },
+              {
+                "en": "on Monday",
+                "ar": "يوم الاثنين"
+              },
+              {
+                "en": "today",
+                "ar": "اليوم"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How many books does Amina have?",
+              "ar": "كم كتابًا لدى أمينة؟"
+            },
+            "options": [
+              {
+                "en": "ten",
+                "ar": "عشرة"
+              },
+              {
+                "en": "a hundred",
+                "ar": "مئة"
+              },
+              {
+                "en": "twenty",
+                "ar": "عشرون"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What does Amina not like doing?",
+              "ar": "ماذا لا تحبّ أمينة أن تفعل؟"
+            },
+            "options": [
+              {
+                "en": "cooking",
+                "ar": "الطبخ"
+              },
+              {
+                "en": "reading",
+                "ar": "القراءة"
+              },
+              {
+                "en": "dancing",
+                "ar": "الرقص"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Das Wochenende",
+        "titleTr": {
+          "en": "The weekend",
+          "ar": "عطلة نهاية الأسبوع"
+        },
+        "sentences": [
+          {
+            "de": "Yanis ist Student in Algier.",
+            "en": "Yanis is a student in Algiers.",
+            "ar": "يانيس طالب في الجزائر العاصمة."
+          },
+          {
+            "de": "Er lernt Deutsch und Englisch.",
+            "en": "He is learning German and English.",
+            "ar": "هو يتعلّم الألمانية والإنجليزية."
+          },
+          {
+            "de": "Am Wochenende hat er Zeit.",
+            "en": "At the weekend he has time.",
+            "ar": "في عطلة نهاية الأسبوع لديه وقت."
+          },
+          {
+            "de": "Was macht Yanis am Wochenende?",
+            "en": "What does Yanis do at the weekend?",
+            "ar": "ماذا يفعل يانيس في عطلة نهاية الأسبوع؟"
+          },
+          {
+            "de": "Er spielt gern Fußball.",
+            "en": "He likes playing football.",
+            "ar": "هو يحبّ لعب كرة القدم."
+          },
+          {
+            "de": "Er hört auch gern Musik.",
+            "en": "He also likes listening to music.",
+            "ar": "ويحبّ أيضًا الاستماع إلى الموسيقى."
+          },
+          {
+            "de": "Er tanzt nicht gern.",
+            "en": "He doesn't like dancing.",
+            "ar": "هو لا يحبّ الرقص."
+          },
+          {
+            "de": "Wann lernt er Deutsch?",
+            "en": "When does he learn German?",
+            "ar": "متى يتعلّم الألمانية؟"
+          },
+          {
+            "de": "Er lernt am Montag Deutsch.",
+            "en": "He learns German on Monday.",
+            "ar": "يتعلّم الألمانية يوم الاثنين."
+          },
+          {
+            "de": "Yanis reist auch sehr gern.",
+            "en": "Yanis also really likes travelling.",
+            "ar": "ويانيس يحبّ السفر كثيرًا أيضًا."
+          }
+        ],
+        "glossary": {
+          "yanis": {
+            "en": "Yanis (a man's name)",
+            "ar": "يانيس (اسم رجل)"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون (فعل الكينونة)"
+          },
+          "student": {
+            "en": "student (a man)",
+            "ar": "طالب"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "algier": {
+            "en": "Algiers",
+            "ar": "الجزائر العاصمة"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "lernt": {
+            "en": "learns (er lernt)",
+            "ar": "يتعلّم (er lernt)"
+          },
+          "deutsch": {
+            "en": "German (the language)",
+            "ar": "الألمانية (اللغة)"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "englisch": {
+            "en": "English (the language)",
+            "ar": "الإنجليزية (اللغة)"
+          },
+          "am": {
+            "en": "on / at the (am Montag, am Wochenende)",
+            "ar": "في / يوم (am Montag، am Wochenende)"
+          },
+          "wochenende": {
+            "en": "weekend",
+            "ar": "عطلة نهاية الأسبوع"
+          },
+          "hat": {
+            "en": "has (er hat)",
+            "ar": "لديه (er hat)"
+          },
+          "zeit": {
+            "en": "time",
+            "ar": "وقت"
+          },
+          "was": {
+            "en": "what",
+            "ar": "ماذا / ما"
+          },
+          "macht": {
+            "en": "does (er macht)",
+            "ar": "يفعل (er macht)"
+          },
+          "spielt": {
+            "en": "plays (er spielt)",
+            "ar": "يلعب (er spielt)"
+          },
+          "gern": {
+            "en": "likes to (verb + gern)",
+            "ar": "يحبّ (الفعل + gern)"
+          },
+          "fußball": {
+            "en": "football",
+            "ar": "كرة القدم"
+          },
+          "hört": {
+            "en": "listens to (er hört)",
+            "ar": "يستمع إلى (er hört)"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "musik": {
+            "en": "music",
+            "ar": "موسيقى"
+          },
+          "tanzt": {
+            "en": "dances (er tanzt)",
+            "ar": "يرقص (er tanzt)"
+          },
+          "nicht": {
+            "en": "not",
+            "ar": "لا / ليس"
+          },
+          "wann": {
+            "en": "when",
+            "ar": "متى"
+          },
+          "montag": {
+            "en": "Monday",
+            "ar": "الاثنين"
+          },
+          "reist": {
+            "en": "travels (er reist)",
+            "ar": "يسافر (er reist)"
+          },
+          "sehr": {
+            "en": "very; sehr gern = really likes",
+            "ar": "جدًّا؛ sehr gern = يحبّ كثيرًا"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "Which languages is Yanis learning?",
+              "ar": "ما اللغات التي يتعلّمها يانيس؟"
+            },
+            "options": [
+              {
+                "en": "German and English",
+                "ar": "الألمانية والإنجليزية"
+              },
+              {
+                "en": "French and Arabic",
+                "ar": "الفرنسية والعربية"
+              },
+              {
+                "en": "Spanish and Italian",
+                "ar": "الإسبانية والإيطالية"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "When does Yanis learn German?",
+              "ar": "متى يتعلّم يانيس الألمانية؟"
+            },
+            "options": [
+              {
+                "en": "at the weekend",
+                "ar": "في عطلة نهاية الأسبوع"
+              },
+              {
+                "en": "on Monday",
+                "ar": "يوم الاثنين"
+              },
+              {
+                "en": "today",
+                "ar": "اليوم"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What does Yanis not like doing?",
+              "ar": "ماذا لا يحبّ يانيس أن يفعل؟"
+            },
+            "options": [
+              {
+                "en": "playing football",
+                "ar": "لعب كرة القدم"
+              },
+              {
+                "en": "listening to music",
+                "ar": "الاستماع إلى الموسيقى"
+              },
+              {
+                "en": "dancing",
+                "ar": "الرقص"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s8",
+      "dialogue": {
+        "title": {
+          "en": "Dinner at the restaurant",
+          "ar": "عشاء في المطعم"
+        },
+        "names": {
+          "A": "Nadia",
+          "B": "Omar"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Abend! Was möchten Sie trinken?",
+            "en": "Good evening! What would you like to drink?",
+            "ar": "مساء الخير! ماذا تريد أن تشرب؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ein Glas Wasser, bitte.",
+            "en": "A glass of water, please.",
+            "ar": "كأس ماء، من فضلك."
+          },
+          {
+            "speaker": "A",
+            "de": "Und was möchten Sie essen?",
+            "en": "And what would you like to eat?",
+            "ar": "وماذا تريد أن تأكل؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich hätte gern den Fisch.",
+            "en": "I'd like the fish.",
+            "ar": "أودّ السمك."
+          },
+          {
+            "speaker": "A",
+            "de": "Leider haben wir heute keinen Fisch.",
+            "en": "Sorry, we have no fish today.",
+            "ar": "للأسف ليس لدينا سمك اليوم."
+          },
+          {
+            "speaker": "B",
+            "de": "Gut. Ich nehme das Hähnchen mit Salat.",
+            "en": "OK. I'll take the chicken with salad.",
+            "ar": "حسنًا. سآخذ الدجاج مع السلطة."
+          },
+          {
+            "speaker": "A",
+            "de": "Möchten Sie auch eine Nachspeise?",
+            "en": "Would you also like a dessert?",
+            "ar": "هل تريد حلوى أيضًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, danke. Ich bin satt. Die Rechnung, bitte.",
+            "en": "No, thank you. I'm full. The bill, please.",
+            "ar": "لا، شكرًا. أنا شبعان. الحساب، من فضلك."
+          },
+          {
+            "speaker": "A",
+            "de": "Das macht zwölf Euro.",
+            "en": "That's twelve euros.",
+            "ar": "المجموع اثنا عشر يورو."
+          }
+        ],
+        "dictation": [
+          1,
+          4,
+          8
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Omar drink?",
+              "ar": "ماذا يشرب عمر؟"
+            },
+            "options": [
+              {
+                "en": "water",
+                "ar": "ماء"
+              },
+              {
+                "en": "coffee",
+                "ar": "قهوة"
+              },
+              {
+                "en": "tea",
+                "ar": "شاي"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "Why doesn't Omar get the fish?",
+              "ar": "لماذا لا يأخذ عمر السمك؟"
+            },
+            "options": [
+              {
+                "en": "He doesn't like fish.",
+                "ar": "هو لا يحبّ السمك."
+              },
+              {
+                "en": "There is no fish today.",
+                "ar": "لا يوجد سمك اليوم."
+              },
+              {
+                "en": "The fish is not good.",
+                "ar": "السمك ليس جيّدًا."
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Does Omar want a dessert?",
+              "ar": "هل يريد عمر حلوى؟"
+            },
+            "options": [
+              {
+                "en": "Yes, a cake.",
+                "ar": "نعم، كعكة."
+              },
+              {
+                "en": "Yes, a soup.",
+                "ar": "نعم، حساء."
+              },
+              {
+                "en": "No, he is full.",
+                "ar": "لا، هو شبعان."
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Lina und Tom im Restaurant",
+        "titleTr": {
+          "en": "At the restaurant",
+          "ar": "في المطعم"
+        },
+        "sentences": [
+          {
+            "de": "Lina und Tom haben Hunger.",
+            "en": "Lina and Tom are hungry.",
+            "ar": "لينا وتوم جائعان."
+          },
+          {
+            "de": "Sie sind im Restaurant.",
+            "en": "They are at the restaurant.",
+            "ar": "هما في المطعم."
+          },
+          {
+            "de": "Tom möchte kein Fleisch.",
+            "en": "Tom doesn't want any meat.",
+            "ar": "توم لا يريد لحمًا."
+          },
+          {
+            "de": "Er bestellt eine Suppe und einen Salat.",
+            "en": "He orders a soup and a salad.",
+            "ar": "هو يطلب حساءً وسلطة."
+          },
+          {
+            "de": "Lina hätte gern das Hähnchen mit Pommes.",
+            "en": "Lina would like the chicken with chips.",
+            "ar": "لينا تودّ الدجاج مع البطاطا المقلية."
+          },
+          {
+            "de": "Sie trinkt keinen Kaffee, sie trinkt Tee.",
+            "en": "She doesn't drink coffee, she drinks tea.",
+            "ar": "هي لا تشرب القهوة، بل تشرب الشاي."
+          },
+          {
+            "de": "Die Suppe schmeckt sehr gut.",
+            "en": "The soup tastes very good.",
+            "ar": "طعم الحساء جيّد جدًّا."
+          },
+          {
+            "de": "Aber die Pommes schmecken nicht gut.",
+            "en": "But the chips don't taste good.",
+            "ar": "لكنّ طعم البطاطا المقلية ليس جيّدًا."
+          },
+          {
+            "de": "Lina und Tom bezahlen getrennt.",
+            "en": "Lina and Tom pay separately.",
+            "ar": "لينا وتوم يدفعان كلٌّ على حدة."
+          }
+        ],
+        "glossary": {
+          "lina": {
+            "en": "Lina (a woman's name)",
+            "ar": "لينا (اسم امرأة)"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "tom": {
+            "en": "Tom (a man's name)",
+            "ar": "توم (اسم رجل)"
+          },
+          "haben": {
+            "en": "have; Hunger haben = to be hungry",
+            "ar": "لديهم؛ Hunger haben = يكون جائعًا"
+          },
+          "hunger": {
+            "en": "hunger",
+            "ar": "جوع"
+          },
+          "sie": {
+            "en": "they / she",
+            "ar": "هما / هي"
+          },
+          "sind": {
+            "en": "are (sie sind)",
+            "ar": "يكونون (sie sind)"
+          },
+          "im": {
+            "en": "in the / at the",
+            "ar": "في الـ"
+          },
+          "restaurant": {
+            "en": "restaurant",
+            "ar": "مطعم"
+          },
+          "möchte": {
+            "en": "would like (er möchte)",
+            "ar": "يريد / يودّ (er möchte)"
+          },
+          "kein": {
+            "en": "no, not any (das-word)",
+            "ar": "لا … أيّ (مع das)"
+          },
+          "fleisch": {
+            "en": "meat",
+            "ar": "لحم"
+          },
+          "er": {
+            "en": "he",
+            "ar": "هو"
+          },
+          "bestellt": {
+            "en": "orders (er bestellt)",
+            "ar": "يطلب (er bestellt)"
+          },
+          "eine": {
+            "en": "a (die-word)",
+            "ar": "أداة النكرة مع die"
+          },
+          "suppe": {
+            "en": "soup",
+            "ar": "حساء / شوربة"
+          },
+          "einen": {
+            "en": "a (der-word after a verb like bestellen)",
+            "ar": "أداة النكرة مع der بعد فعل مثل bestellen"
+          },
+          "salat": {
+            "en": "salad",
+            "ar": "سلطة"
+          },
+          "hätte": {
+            "en": "would have; hätte gern = would like",
+            "ar": "‏hätte gern = يودّ"
+          },
+          "gern": {
+            "en": "gladly; hätte gern = would like",
+            "ar": "بكلّ سرور؛ hätte gern = يودّ"
+          },
+          "das": {
+            "en": "the (das-word)",
+            "ar": "الـ (أداة das)"
+          },
+          "hähnchen": {
+            "en": "chicken",
+            "ar": "دجاج"
+          },
+          "mit": {
+            "en": "with",
+            "ar": "مع"
+          },
+          "pommes": {
+            "en": "chips, French fries",
+            "ar": "بطاطا مقلية"
+          },
+          "trinkt": {
+            "en": "drinks (sie trinkt)",
+            "ar": "تشرب (sie trinkt)"
+          },
+          "keinen": {
+            "en": "no, not any (der-word after a verb)",
+            "ar": "لا … أيّ (أداة der بعد الفعل)"
+          },
+          "kaffee": {
+            "en": "coffee",
+            "ar": "قهوة"
+          },
+          "tee": {
+            "en": "tea",
+            "ar": "شاي"
+          },
+          "die": {
+            "en": "the (die-word or plural)",
+            "ar": "الـ (أداة die أو الجمع)"
+          },
+          "schmeckt": {
+            "en": "tastes (one thing)",
+            "ar": "طعمه (لشيء واحد)"
+          },
+          "sehr": {
+            "en": "very",
+            "ar": "جدًّا"
+          },
+          "gut": {
+            "en": "good",
+            "ar": "جيّد"
+          },
+          "aber": {
+            "en": "but",
+            "ar": "لكن"
+          },
+          "schmecken": {
+            "en": "taste (plural)",
+            "ar": "طعمها (للجمع)"
+          },
+          "nicht": {
+            "en": "not",
+            "ar": "لا / ليس"
+          },
+          "bezahlen": {
+            "en": "pay (sie bezahlen)",
+            "ar": "يدفعون (sie bezahlen)"
+          },
+          "getrennt": {
+            "en": "separately",
+            "ar": "كلٌّ على حدة"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "What doesn't Tom want?",
+              "ar": "ماذا لا يريد توم؟"
+            },
+            "options": [
+              {
+                "en": "meat",
+                "ar": "اللحم"
+              },
+              {
+                "en": "soup",
+                "ar": "الحساء"
+              },
+              {
+                "en": "salad",
+                "ar": "السلطة"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What doesn't taste good?",
+              "ar": "ما الذي طعمه ليس جيّدًا؟"
+            },
+            "options": [
+              {
+                "en": "the soup",
+                "ar": "الحساء"
+              },
+              {
+                "en": "the chips",
+                "ar": "البطاطا المقلية"
+              },
+              {
+                "en": "the tea",
+                "ar": "الشاي"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "How do Lina and Tom pay?",
+              "ar": "كيف يدفع توم ولينا؟"
+            },
+            "options": [
+              {
+                "en": "together",
+                "ar": "معًا"
+              },
+              {
+                "en": "Lina pays for both.",
+                "ar": "لينا تدفع عن الاثنين."
+              },
+              {
+                "en": "separately",
+                "ar": "كلٌّ على حدة"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "s9",
+      "dialogue": {
+        "title": {
+          "en": "Malik's flat",
+          "ar": "شقّة مالك"
+        },
+        "names": {
+          "A": "Sara",
+          "B": "Malik"
+        },
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Malik, wie ist deine Wohnung?",
+            "en": "Malik, what is your flat like?",
+            "ar": "مالك، كيف هي شقّتك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Sie ist groß und hell.",
+            "en": "It is big and bright.",
+            "ar": "إنها كبيرة ومضيئة."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie viele Zimmer hat die Wohnung?",
+            "en": "How many rooms does the flat have?",
+            "ar": "كم غرفة في الشقّة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Drei Zimmer, eine Küche und ein Bad.",
+            "en": "Three rooms, a kitchen and a bathroom.",
+            "ar": "ثلاث غرف ومطبخ وحمّام."
+          },
+          {
+            "speaker": "A",
+            "de": "Gibt es einen Balkon?",
+            "en": "Is there a balcony?",
+            "ar": "هل توجد شرفة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, es gibt keinen Balkon.",
+            "en": "No, there is no balcony.",
+            "ar": "لا، لا توجد شرفة."
+          },
+          {
+            "speaker": "A",
+            "de": "Hast du ein Arbeitszimmer?",
+            "en": "Do you have a study?",
+            "ar": "هل لديك غرفة مكتب؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja. Mein Arbeitszimmer ist klein, aber gemütlich.",
+            "en": "Yes. My study is small but cosy.",
+            "ar": "نعم. غرفة مكتبي صغيرة لكنها مريحة."
+          },
+          {
+            "speaker": "A",
+            "de": "Und die Küche?",
+            "en": "And the kitchen?",
+            "ar": "والمطبخ؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Die Küche ist modern. Es gibt vier Stühle.",
+            "en": "The kitchen is modern. There are four chairs.",
+            "ar": "المطبخ عصري. وفيه أربعة كراسٍ."
+          }
+        ],
+        "dictation": [
+          1,
+          5,
+          6
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How many rooms does Malik's flat have?",
+              "ar": "كم غرفة في شقّة مالك؟"
+            },
+            "options": [
+              {
+                "en": "two",
+                "ar": "اثنتان"
+              },
+              {
+                "en": "three",
+                "ar": "ثلاث"
+              },
+              {
+                "en": "four",
+                "ar": "أربع"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Is there a balcony?",
+              "ar": "هل توجد شرفة؟"
+            },
+            "options": [
+              {
+                "en": "No, there isn't.",
+                "ar": "لا، لا توجد."
+              },
+              {
+                "en": "Yes, a big one.",
+                "ar": "نعم، شرفة كبيرة."
+              },
+              {
+                "en": "Yes, two.",
+                "ar": "نعم، شرفتان."
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What is Malik's study like?",
+              "ar": "كيف هي غرفة مكتب مالك؟"
+            },
+            "options": [
+              {
+                "en": "big and bright",
+                "ar": "كبيرة ومضيئة"
+              },
+              {
+                "en": "old and dark",
+                "ar": "قديمة ومظلمة"
+              },
+              {
+                "en": "small but cosy",
+                "ar": "صغيرة لكنها مريحة"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      },
+      "story": {
+        "title": "Ein Haus in Tlemcen",
+        "titleTr": {
+          "en": "A house in Tlemcen",
+          "ar": "بيت في تلمسان"
+        },
+        "sentences": [
+          {
+            "de": "Familie Haddad hat ein Haus in Tlemcen.",
+            "en": "The Haddad family has a house in Tlemcen.",
+            "ar": "لعائلة حداد بيت في تلمسان."
+          },
+          {
+            "de": "Das Haus ist alt, aber schön.",
+            "en": "The house is old but beautiful.",
+            "ar": "البيت قديم لكنه جميل."
+          },
+          {
+            "de": "Im Erdgeschoss gibt es eine Küche und ein Wohnzimmer.",
+            "en": "On the ground floor there is a kitchen and a living room.",
+            "ar": "في الطابق الأرضي يوجد مطبخ وغرفة جلوس."
+          },
+          {
+            "de": "Im Wohnzimmer gibt es ein Sofa und zwei Lampen.",
+            "en": "In the living room there is a sofa and two lamps.",
+            "ar": "في غرفة الجلوس توجد أريكة ومصباحان."
+          },
+          {
+            "de": "Es gibt auch drei Schlafzimmer.",
+            "en": "There are also three bedrooms.",
+            "ar": "وتوجد أيضًا ثلاث غرف نوم."
+          },
+          {
+            "de": "Die Kinder haben ein Kinderzimmer.",
+            "en": "The children have a children's room.",
+            "ar": "للأطفال غرفة أطفال."
+          },
+          {
+            "de": "Im Kinderzimmer gibt es viele Bücher.",
+            "en": "In the children's room there are many books.",
+            "ar": "في غرفة الأطفال توجد كتب كثيرة."
+          },
+          {
+            "de": "Das Badezimmer ist klein.",
+            "en": "The bathroom is small.",
+            "ar": "الحمّام صغير."
+          },
+          {
+            "de": "Der Keller ist dunkel.",
+            "en": "The cellar is dark.",
+            "ar": "القبو مظلم."
+          },
+          {
+            "de": "Die Haustür ist rot.",
+            "en": "The front door is red.",
+            "ar": "باب البيت أحمر."
+          }
+        ],
+        "glossary": {
+          "familie": {
+            "en": "family; Familie Haddad = the Haddad family",
+            "ar": "عائلة؛ Familie Haddad = عائلة حداد"
+          },
+          "haddad": {
+            "en": "Haddad (a family name)",
+            "ar": "حداد (اسم عائلة)"
+          },
+          "hat": {
+            "en": "has (sie hat)",
+            "ar": "لديها (sie hat)"
+          },
+          "ein": {
+            "en": "a (das-word)",
+            "ar": "أداة النكرة مع das"
+          },
+          "haus": {
+            "en": "house",
+            "ar": "بيت"
+          },
+          "in": {
+            "en": "in",
+            "ar": "في"
+          },
+          "tlemcen": {
+            "en": "Tlemcen (a city in Algeria)",
+            "ar": "تلمسان (مدينة في الجزائر)"
+          },
+          "das": {
+            "en": "the (das-word)",
+            "ar": "الـ (أداة das)"
+          },
+          "ist": {
+            "en": "is",
+            "ar": "يكون (فعل الكينونة)"
+          },
+          "alt": {
+            "en": "old",
+            "ar": "قديم"
+          },
+          "aber": {
+            "en": "but",
+            "ar": "لكن"
+          },
+          "schön": {
+            "en": "beautiful, nice",
+            "ar": "جميل"
+          },
+          "im": {
+            "en": "in the / on the",
+            "ar": "في الـ"
+          },
+          "erdgeschoss": {
+            "en": "ground floor",
+            "ar": "الطابق الأرضي"
+          },
+          "gibt": {
+            "en": "es gibt = there is / there are",
+            "ar": "‏es gibt = يوجد / توجد"
+          },
+          "es": {
+            "en": "es gibt = there is / there are",
+            "ar": "‏es gibt = يوجد / توجد"
+          },
+          "eine": {
+            "en": "a (die-word)",
+            "ar": "أداة النكرة مع die"
+          },
+          "küche": {
+            "en": "kitchen",
+            "ar": "مطبخ"
+          },
+          "und": {
+            "en": "and",
+            "ar": "و"
+          },
+          "wohnzimmer": {
+            "en": "living room (wohnen + Zimmer)",
+            "ar": "غرفة الجلوس (wohnen + Zimmer)"
+          },
+          "sofa": {
+            "en": "sofa",
+            "ar": "أريكة"
+          },
+          "zwei": {
+            "en": "two",
+            "ar": "اثنان"
+          },
+          "lampen": {
+            "en": "lamps (plural of die Lampe)",
+            "ar": "مصابيح (جمع die Lampe)"
+          },
+          "auch": {
+            "en": "also, too",
+            "ar": "أيضًا"
+          },
+          "drei": {
+            "en": "three",
+            "ar": "ثلاثة"
+          },
+          "schlafzimmer": {
+            "en": "bedrooms (plural = singular)",
+            "ar": "غرف نوم (الجمع = المفرد)"
+          },
+          "die": {
+            "en": "the (die-word or plural)",
+            "ar": "الـ (أداة die أو الجمع)"
+          },
+          "kinder": {
+            "en": "children (plural of das Kind)",
+            "ar": "أطفال (جمع das Kind)"
+          },
+          "haben": {
+            "en": "have (sie haben)",
+            "ar": "لديهم (sie haben)"
+          },
+          "kinderzimmer": {
+            "en": "children's room (Kinder + Zimmer)",
+            "ar": "غرفة الأطفال (Kinder + Zimmer)"
+          },
+          "viele": {
+            "en": "many",
+            "ar": "كثيرة / كثير من"
+          },
+          "bücher": {
+            "en": "books (plural of das Buch)",
+            "ar": "كتب (جمع das Buch)"
+          },
+          "badezimmer": {
+            "en": "bathroom (Bad + e + Zimmer)",
+            "ar": "حمّام (Bad + e + Zimmer)"
+          },
+          "klein": {
+            "en": "small",
+            "ar": "صغير"
+          },
+          "der": {
+            "en": "the (der-word)",
+            "ar": "الـ (أداة der)"
+          },
+          "keller": {
+            "en": "cellar, basement",
+            "ar": "قبو"
+          },
+          "dunkel": {
+            "en": "dark",
+            "ar": "مظلم"
+          },
+          "haustür": {
+            "en": "front door (Haus + Tür)",
+            "ar": "باب البيت (Haus + Tür)"
+          },
+          "rot": {
+            "en": "red",
+            "ar": "أحمر"
+          }
+        },
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where is the kitchen?",
+              "ar": "أين المطبخ؟"
+            },
+            "options": [
+              {
+                "en": "on the ground floor",
+                "ar": "في الطابق الأرضي"
+              },
+              {
+                "en": "in the cellar",
+                "ar": "في القبو"
+              },
+              {
+                "en": "There is no kitchen.",
+                "ar": "لا يوجد مطبخ."
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "How many bedrooms are there?",
+              "ar": "كم غرفة نوم في البيت؟"
+            },
+            "options": [
+              {
+                "en": "two",
+                "ar": "اثنتان"
+              },
+              {
+                "en": "three",
+                "ar": "ثلاث"
+              },
+              {
+                "en": "four",
+                "ar": "أربع"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What colour is the front door?",
+              "ar": "ما لون باب البيت؟"
+            },
+            "options": [
+              {
+                "en": "white",
+                "ar": "أبيض"
+              },
+              {
+                "en": "black",
+                "ar": "أسود"
+              },
+              {
+                "en": "red",
+                "ar": "أحمر"
+              }
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    }
+  ]
+}

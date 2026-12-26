@@ -1,0 +1,1329 @@
+{
+  "items": [
+    {
+      "lessonId": "a11-02",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Morgen! Ich heiße Anna.",
+            "en": "Good morning! My name is Anna.",
+            "ar": "صباح الخير! اسمي آنا."
+          },
+          {
+            "speaker": "B",
+            "de": "Hallo, Anna! Mein Name ist Karim.",
+            "en": "Hello, Anna! My name is Karim.",
+            "ar": "مرحبًا يا آنا! اسمي كريم."
+          },
+          {
+            "speaker": "A",
+            "de": "Freut mich, Karim!",
+            "en": "Nice to meet you, Karim!",
+            "ar": "تشرّفت بمعرفتك يا كريم!"
+          },
+          {
+            "speaker": "B",
+            "de": "Freut mich auch! Wer ist das?",
+            "en": "Nice to meet you too! Who is that?",
+            "ar": "وأنا أيضًا تشرّفت! من هذه؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Das ist Frau Weber.",
+            "en": "That is Mrs Weber.",
+            "ar": "هذه السيدة فيبر."
+          },
+          {
+            "speaker": "B",
+            "de": "Danke! Tschüss, Anna!",
+            "en": "Thank you! Bye, Anna!",
+            "ar": "شكرًا! إلى اللقاء يا آنا!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is B's name?",
+              "ar": "ما اسم الشخص B؟"
+            },
+            "options": [
+              {
+                "en": "Karim",
+                "ar": "كريم"
+              },
+              {
+                "en": "Anna",
+                "ar": "آنا"
+              },
+              {
+                "en": "Mrs Weber",
+                "ar": "السيدة فيبر"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "prompt": {
+              "en": "What time of day is it?",
+              "ar": "في أي وقت من اليوم تجري المحادثة؟"
+            },
+            "options": [
+              {
+                "en": "In the evening",
+                "ar": "في المساء"
+              },
+              {
+                "en": "In the morning",
+                "ar": "في الصباح"
+              },
+              {
+                "en": "At night",
+                "ar": "في الليل"
+              }
+            ],
+            "answer": 1
+          }
+        ],
+        "explain": {
+          "en": "Two people meet: they greet, say their names and say \"Freut mich!\".",
+          "ar": "شخصان يتعارفان: يُحيّيان، ويذكران اسميهما، ويقولان Freut mich!."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-02",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 4 short sentences: greet, say your name, introduce a person (Das ist …), say goodbye.",
+          "ar": "اكتب 4 جمل قصيرة: حيِّ، واذكر اسمك، وقدِّم شخصًا (Das ist …)، ثم ودِّع."
+        },
+        "model": "Guten Tag! Ich heiße Karim. Das ist Herr Becker. Auf Wiedersehen!",
+        "checklist": [
+          {
+            "en": "I start with a greeting and end with a goodbye.",
+            "ar": "بدأتُ بتحية وختمتُ بوداع."
+          },
+          {
+            "en": "I wrote \"ich heiße\" (with -e at the end).",
+            "ar": "كتبتُ ich heiße (بـ -e في الآخر)."
+          },
+          {
+            "en": "Names and \"Herr\"/\"Frau\" start with a capital letter.",
+            "ar": "الأسماء وكلمتا Herr وFrau تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Greetings and introducing yourself and others.",
+          "ar": "التحيات وتقديم نفسك وتقديم الآخرين."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-03",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo! Wie heißt du?",
+            "en": "Hello! What is your name?",
+            "ar": "مرحبًا! ما اسمك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich heiße Tom. Wie heißt du?",
+            "en": "My name is Tom. What is your name?",
+            "ar": "اسمي توم. وما اسمك أنت؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich heiße Sara. Wie alt bist du?",
+            "en": "My name is Sara. How old are you?",
+            "ar": "اسمي سارة. كم عمرك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin zwanzig Jahre alt.",
+            "en": "I am twenty years old.",
+            "ar": "عمري عشرون سنة."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie ist deine Telefonnummer?",
+            "en": "What is your phone number?",
+            "ar": "ما رقم هاتفك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Meine Nummer ist null, eins, sieben, drei, acht.",
+            "en": "My number is zero, one, seven, three, eight.",
+            "ar": "رقمي هو صفر، واحد، سبعة، ثلاثة، ثمانية."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How old is Tom?",
+              "ar": "كم عمر توم؟"
+            },
+            "options": [
+              {
+                "en": "Twelve",
+                "ar": "اثنتا عشرة سنة"
+              },
+              {
+                "en": "Thirty",
+                "ar": "ثلاثون سنة"
+              },
+              {
+                "en": "Twenty",
+                "ar": "عشرون سنة"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "What does Sara ask at the end?",
+              "ar": "ماذا تسأل سارة في النهاية؟"
+            },
+            "options": [
+              {
+                "en": "Tom's phone number",
+                "ar": "رقم هاتف توم"
+              },
+              {
+                "en": "Tom's address",
+                "ar": "عنوان توم"
+              },
+              {
+                "en": "Tom's country",
+                "ar": "بلد توم"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Asking someone's age and phone number; numbers are said one by one.",
+          "ar": "السؤال عن العمر ورقم الهاتف؛ أرقام الهاتف تُقال رقمًا رقمًا."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-03",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: your name, your age, your phone number. Write the numbers as words.",
+          "ar": "اكتب 3 جمل: اسمك، وعمرك، ورقم هاتفك. اكتب الأرقام بالحروف."
+        },
+        "model": "Ich heiße Karim. Ich bin fünfundzwanzig Jahre alt. Meine Nummer ist null, sechs, sechs, eins, vier.",
+        "checklist": [
+          {
+            "en": "All numbers are written as words, not digits.",
+            "ar": "كل الأرقام مكتوبة بالحروف، لا بالأرقام."
+          },
+          {
+            "en": "For my age I wrote \"Ich bin … Jahre alt\" (not \"ich habe\").",
+            "ar": "كتبتُ عمري بـ Ich bin … Jahre alt (وليس ich habe)."
+          },
+          {
+            "en": "Each sentence ends with a full stop.",
+            "ar": "كل جملة تنتهي بنقطة."
+          }
+        ],
+        "explain": {
+          "en": "Numbers in real life: your age and your phone number.",
+          "ar": "الأرقام في الحياة اليومية: عمرك ورقم هاتفك."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-04",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag, Frau Weber!",
+            "en": "Good day, Mrs Weber!",
+            "ar": "نهارك سعيد يا سيدة فيبر!"
+          },
+          {
+            "speaker": "B",
+            "de": "Guten Tag, Herr Becker! Wie geht es Ihnen?",
+            "en": "Good day, Mr Becker! How are you?",
+            "ar": "نهارك سعيد يا سيد بيكر! كيف حالك؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Danke, gut. Und Ihnen?",
+            "en": "Fine, thank you. And you?",
+            "ar": "بخير، شكرًا. وأنتِ؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Es geht. Ich bin müde.",
+            "en": "So-so. I am tired.",
+            "ar": "لا بأس. أنا متعبة."
+          },
+          {
+            "speaker": "A",
+            "de": "Auf Wiedersehen, Frau Weber!",
+            "en": "Goodbye, Mrs Weber!",
+            "ar": "إلى اللقاء يا سيدة فيبر!"
+          },
+          {
+            "speaker": "B",
+            "de": "Auf Wiedersehen! Bis morgen!",
+            "en": "Goodbye! See you tomorrow!",
+            "ar": "إلى اللقاء! إلى الغد!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How is Mrs Weber?",
+              "ar": "كيف حال السيدة فيبر؟"
+            },
+            "options": [
+              {
+                "en": "Very good",
+                "ar": "بخير جدًا"
+              },
+              {
+                "en": "So-so, she is tired",
+                "ar": "لا بأس، هي متعبة"
+              },
+              {
+                "en": "She is ill",
+                "ar": "هي مريضة"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "How do they speak to each other?",
+              "ar": "كيف يخاطب أحدهما الآخر؟"
+            },
+            "options": [
+              {
+                "en": "Formally, with Sie",
+                "ar": "بشكل رسمي، بـ Sie"
+              },
+              {
+                "en": "Informally, with du",
+                "ar": "بشكل غير رسمي، بـ du"
+              },
+              {
+                "en": "She says du, he says Sie",
+                "ar": "هي تقول du وهو يقول Sie"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "A formal chat: with Sie you ask \"Wie geht es Ihnen?\".",
+          "ar": "محادثة رسمية: مع Sie نسأل Wie geht es Ihnen?."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-04",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 4 short sentences to a friend (du): greet, ask how they are, say how you are, say goodbye.",
+          "ar": "اكتب 4 جمل قصيرة لصديق (du): حيِّه، واسأله عن حاله، وقل كيف حالك، ثم ودِّعه."
+        },
+        "model": "Hallo, Tom! Wie geht es dir? Mir geht es gut. Bis bald!",
+        "checklist": [
+          {
+            "en": "To a friend I wrote \"dir\", not \"Ihnen\".",
+            "ar": "لصديق كتبتُ dir وليس Ihnen."
+          },
+          {
+            "en": "\"Mir geht es …\" starts with \"Mir\".",
+            "ar": "جملة Mir geht es … تبدأ بـ Mir."
+          },
+          {
+            "en": "The question ends with a question mark.",
+            "ar": "السؤال ينتهي بعلامة استفهام."
+          }
+        ],
+        "explain": {
+          "en": "Asking and answering \"How are you?\" in the informal du form.",
+          "ar": "السؤال عن الحال والإجابة بصيغة du غير الرسمية."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-05",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo, ich bin Karim. Woher kommst du?",
+            "en": "Hello, I am Karim. Where are you from?",
+            "ar": "مرحبًا، أنا كريم. من أين أنتِ؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin Elif. Ich komme aus der Türkei.",
+            "en": "I am Elif. I come from Turkey.",
+            "ar": "أنا إليف. أنا من تركيا."
+          },
+          {
+            "speaker": "A",
+            "de": "Ich komme aus Algerien.",
+            "en": "I come from Algeria.",
+            "ar": "أنا من الجزائر."
+          },
+          {
+            "speaker": "B",
+            "de": "Wo wohnst du, Karim?",
+            "en": "Where do you live, Karim?",
+            "ar": "أين تسكن يا كريم؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich wohne in Constantine. Und du?",
+            "en": "I live in Constantine. And you?",
+            "ar": "أسكن في قسنطينة. وأنتِ؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich wohne in Berlin.",
+            "en": "I live in Berlin.",
+            "ar": "أسكن في برلين."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Where does Karim come from?",
+              "ar": "من أين كريم؟"
+            },
+            "options": [
+              {
+                "en": "From Turkey",
+                "ar": "من تركيا"
+              },
+              {
+                "en": "From Algeria",
+                "ar": "من الجزائر"
+              },
+              {
+                "en": "From Berlin",
+                "ar": "من برلين"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Where does Elif live?",
+              "ar": "أين تسكن إليف؟"
+            },
+            "options": [
+              {
+                "en": "In Berlin",
+                "ar": "في برلين"
+              },
+              {
+                "en": "In Constantine",
+                "ar": "في قسنطينة"
+              },
+              {
+                "en": "In Turkey",
+                "ar": "في تركيا"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "\"Woher?\" asks where someone comes from, \"Wo?\" where they live.",
+          "ar": "‏Woher? تسأل من أين جاء الشخص، وWo? تسأل أين يسكن."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-05",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: your name, where you come from, where you live.",
+          "ar": "اكتب 3 جمل: اسمك، ومن أين أنت، وأين تسكن."
+        },
+        "model": "Ich heiße Karim. Ich komme aus Algerien. Ich wohne in Constantine.",
+        "checklist": [
+          {
+            "en": "I used \"aus\" for my country and \"in\" for the town where I live.",
+            "ar": "استعملتُ aus مع بلدي وin مع المدينة التي أسكن فيها."
+          },
+          {
+            "en": "The verb is in position 2 in each sentence.",
+            "ar": "الفعل في المرتبة الثانية في كل جملة."
+          },
+          {
+            "en": "Countries and towns start with a capital letter.",
+            "ar": "أسماء البلدان والمدن تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Saying where you come from and where you live.",
+          "ar": "التعبير عن أصلك وعن مكان سكنك."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-06",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Welche Sprachen sprichst du, Karim?",
+            "en": "Which languages do you speak, Karim?",
+            "ar": "ما اللغات التي تتكلمها يا كريم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich spreche Arabisch und Französisch.",
+            "en": "I speak Arabic and French.",
+            "ar": "أتكلم العربية والفرنسية."
+          },
+          {
+            "speaker": "A",
+            "de": "Sprichst du auch Englisch?",
+            "en": "Do you speak English too?",
+            "ar": "هل تتكلم الإنجليزية أيضًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein. Ich spreche ein bisschen Deutsch. Und du?",
+            "en": "No. I speak a little German. And you?",
+            "ar": "لا. أتكلم قليلًا من الألمانية. وأنتِ؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich spreche Deutsch, Englisch und Italienisch.",
+            "en": "I speak German, English and Italian.",
+            "ar": "أتكلم الألمانية والإنجليزية والإيطالية."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "Which two languages does Karim speak well?",
+              "ar": "ما اللغتان اللتان يتكلمهما كريم جيدًا؟"
+            },
+            "options": [
+              {
+                "en": "Arabic and English",
+                "ar": "العربية والإنجليزية"
+              },
+              {
+                "en": "German and Italian",
+                "ar": "الألمانية والإيطالية"
+              },
+              {
+                "en": "Arabic and French",
+                "ar": "العربية والفرنسية"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "Does Karim speak English?",
+              "ar": "هل يتكلم كريم الإنجليزية؟"
+            },
+            "options": [
+              {
+                "en": "No",
+                "ar": "لا"
+              },
+              {
+                "en": "Yes, a little",
+                "ar": "نعم، قليلًا"
+              },
+              {
+                "en": "Yes, very well",
+                "ar": "نعم، جيدًا جدًا"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Talking about languages with \"sprechen\": ich spreche, du sprichst.",
+          "ar": "الكلام عن اللغات بالفعل sprechen: ich spreche، du sprichst."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-06",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: where you come from, which languages you speak, which languages people speak in your country.",
+          "ar": "اكتب 3 جمل: من أين أنت، وما اللغات التي تتكلمها، وما اللغات التي يتكلمها الناس في بلدك."
+        },
+        "model": "Ich komme aus Algerien. Ich spreche Arabisch, Französisch und ein bisschen Deutsch. In Algerien spricht man Arabisch und Tamazight.",
+        "checklist": [
+          {
+            "en": "Languages start with a capital letter (Arabisch, Deutsch).",
+            "ar": "أسماء اللغات تبدأ بحرف كبير (Arabisch، Deutsch)."
+          },
+          {
+            "en": "I wrote \"ich spreche\" but \"man spricht\".",
+            "ar": "كتبتُ ich spreche لكن man spricht."
+          },
+          {
+            "en": "In a list, \"und\" comes before the last language.",
+            "ar": "في القائمة تأتي und قبل اللغة الأخيرة."
+          }
+        ],
+        "explain": {
+          "en": "Countries, languages and the verb sprechen.",
+          "ar": "البلدان واللغات والفعل sprechen."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-08",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Was bist du von Beruf, Sara?",
+            "en": "What do you do for a living, Sara?",
+            "ar": "ما مهنتكِ يا سارة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin Ärztin. Und du, Karim?",
+            "en": "I am a doctor. And you, Karim?",
+            "ar": "أنا طبيبة. وأنت يا كريم؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ich arbeite als Entwickler.",
+            "en": "I work as a developer.",
+            "ar": "أعمل مطوّرًا."
+          },
+          {
+            "speaker": "B",
+            "de": "Was ist deine Mutter von Beruf?",
+            "en": "What does your mother do for a living?",
+            "ar": "ما مهنة أمك؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Meine Mutter ist Lehrerin.",
+            "en": "My mother is a teacher.",
+            "ar": "أمي معلّمة."
+          },
+          {
+            "speaker": "B",
+            "de": "Oh, meine Mutter ist auch Lehrerin!",
+            "en": "Oh, my mother is a teacher too!",
+            "ar": "آه، أمي أيضًا معلّمة!"
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is Sara's job?",
+              "ar": "ما مهنة سارة؟"
+            },
+            "options": [
+              {
+                "en": "Teacher",
+                "ar": "معلّمة"
+              },
+              {
+                "en": "Doctor",
+                "ar": "طبيبة"
+              },
+              {
+                "en": "Developer",
+                "ar": "مطوّرة"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What is Karim's mother's job?",
+              "ar": "ما مهنة أم كريم؟"
+            },
+            "options": [
+              {
+                "en": "Teacher",
+                "ar": "معلّمة"
+              },
+              {
+                "en": "Doctor",
+                "ar": "طبيبة"
+              },
+              {
+                "en": "Engineer",
+                "ar": "مهندسة"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Asking and saying jobs: no \"ein/eine\" before the job.",
+          "ar": "السؤال عن المهنة وذكرها: بدون ein/eine قبل المهنة."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-08",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3 sentences: your name, your job (or \"Ich bin Student/Studentin\"), the job of one person in your family.",
+          "ar": "اكتب 3 جمل: اسمك، ومهنتك (أو Ich bin Student/Studentin)، ومهنة شخص من عائلتك."
+        },
+        "model": "Ich heiße Karim. Ich arbeite als Entwickler. Meine Mutter ist Lehrerin.",
+        "checklist": [
+          {
+            "en": "No \"ein/eine\" before the job (\"Ich bin Ärztin\").",
+            "ar": "لا ein/eine قبل المهنة (Ich bin Ärztin)."
+          },
+          {
+            "en": "A woman's job ends in -in (Lehrerin, Ärztin).",
+            "ar": "مهنة المرأة تنتهي بـ -in (Lehrerin، Ärztin)."
+          },
+          {
+            "en": "Jobs are nouns, so they start with a capital letter.",
+            "ar": "المهن أسماء، لذلك تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Talking about jobs for men and women.",
+          "ar": "الكلام عن المهن للرجال والنساء."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-07",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hallo, Sara! Wer ist das?",
+            "en": "Hello, Sara! Who is that?",
+            "ar": "مرحبًا يا سارة! من هذا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Das ist Tom. Wir lernen Deutsch.",
+            "en": "This is Tom. We are learning German.",
+            "ar": "هذا توم. نحن نتعلم الألمانية."
+          },
+          {
+            "speaker": "A",
+            "de": "Ihr lernt Deutsch? Ich auch!",
+            "en": "You are learning German? Me too!",
+            "ar": "أنتما تتعلمان الألمانية؟ وأنا أيضًا!"
+          },
+          {
+            "speaker": "B",
+            "de": "Was machst du, Karim? Arbeitest du?",
+            "en": "What do you do, Karim? Do you work?",
+            "ar": "ماذا تفعل يا كريم؟ هل تعمل؟"
+          },
+          {
+            "speaker": "A",
+            "de": "Ja, ich arbeite in Algier.",
+            "en": "Yes, I work in Algiers.",
+            "ar": "نعم، أعمل في الجزائر العاصمة."
+          },
+          {
+            "speaker": "B",
+            "de": "Tom arbeitet auch in Algier.",
+            "en": "Tom works in Algiers too.",
+            "ar": "توم يعمل أيضًا في الجزائر العاصمة."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What do Sara and Tom do together?",
+              "ar": "ماذا تفعل سارة وتوم معًا؟"
+            },
+            "options": [
+              {
+                "en": "They learn Arabic.",
+                "ar": "يتعلمان العربية."
+              },
+              {
+                "en": "They learn German.",
+                "ar": "يتعلمان الألمانية."
+              },
+              {
+                "en": "They are teachers.",
+                "ar": "هما معلّمان."
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Where does Karim work?",
+              "ar": "أين يعمل كريم؟"
+            },
+            "options": [
+              {
+                "en": "In Algiers",
+                "ar": "في الجزائر العاصمة"
+              },
+              {
+                "en": "In Constantine",
+                "ar": "في قسنطينة"
+              },
+              {
+                "en": "In Berlin",
+                "ar": "في برلين"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "The verb changes with the person: ich lerne, ihr lernt, wir lernen, er arbeitet.",
+          "ar": "الفعل يتغير حسب الضمير: ich lerne، ihr lernt، wir lernen، er arbeitet."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-07",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3–4 sentences: what you do, what a friend does (er/sie), what you both do (wir).",
+          "ar": "اكتب 3 إلى 4 جمل: ماذا تفعل أنت، وماذا يفعل صديق (er/sie)، وماذا تفعلان معًا (wir)."
+        },
+        "model": "Ich bin Entwickler. Sara ist Studentin. Sie lernt Deutsch. Wir lernen auch Englisch.",
+        "checklist": [
+          {
+            "en": "The verb ending fits the person: ich -e, er/sie -t, wir -en.",
+            "ar": "نهاية الفعل تناسب الضمير: ich -e، er/sie -t، wir -en."
+          },
+          {
+            "en": "The verb is in position 2 in each sentence.",
+            "ar": "الفعل في المرتبة الثانية في كل جملة."
+          },
+          {
+            "en": "I used \"bin\" with ich and \"ist\" with er/sie.",
+            "ar": "استعملتُ bin مع ich وist مع er/sie."
+          }
+        ],
+        "explain": {
+          "en": "Personal pronouns and present-tense verb endings.",
+          "ar": "الضمائر الشخصية ونهايات الأفعال في المضارع."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-09",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag! Wie ist Ihr Familienname?",
+            "en": "Good day! What is your family name?",
+            "ar": "نهارك سعيد! ما اسم عائلتك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Familienname ist Haddad.",
+            "en": "My family name is Haddad.",
+            "ar": "اسم عائلتي حداد."
+          },
+          {
+            "speaker": "A",
+            "de": "Und wie ist Ihr Vorname?",
+            "en": "And what is your first name?",
+            "ar": "وما اسمك الشخصي؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Vorname ist Karim.",
+            "en": "My first name is Karim.",
+            "ar": "اسمي الشخصي كريم."
+          },
+          {
+            "speaker": "A",
+            "de": "Wo sind Sie geboren, Herr Haddad?",
+            "en": "Where were you born, Mr Haddad?",
+            "ar": "أين وُلدتَ يا سيد حداد؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich bin in Oran geboren.",
+            "en": "I was born in Oran.",
+            "ar": "وُلدتُ في وهران."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What is his family name?",
+              "ar": "ما اسم عائلته؟"
+            },
+            "options": [
+              {
+                "en": "Karim",
+                "ar": "كريم"
+              },
+              {
+                "en": "Oran",
+                "ar": "وهران"
+              },
+              {
+                "en": "Haddad",
+                "ar": "حداد"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "Where was he born?",
+              "ar": "أين وُلد؟"
+            },
+            "options": [
+              {
+                "en": "In Oran",
+                "ar": "في وهران"
+              },
+              {
+                "en": "In Algiers",
+                "ar": "في الجزائر العاصمة"
+              },
+              {
+                "en": "In Berlin",
+                "ar": "في برلين"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Filling in a form by talking: formal questions with \"Ihr\".",
+          "ar": "ملء استمارة بالكلام: أسئلة رسمية بـ Ihr."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-09",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 4 sentences as if you answer a form: your first name, your family name, where you were born, where you live.",
+          "ar": "اكتب 4 جمل كأنك تجيب على استمارة: اسمك الشخصي، واسم عائلتك، وأين وُلدت، وأين تسكن."
+        },
+        "model": "Mein Vorname ist Karim. Mein Familienname ist Haddad. Ich bin in Oran geboren. Ich wohne in Algier.",
+        "checklist": [
+          {
+            "en": "\"geboren\" is at the end of the sentence.",
+            "ar": "كلمة geboren في آخر الجملة."
+          },
+          {
+            "en": "I wrote \"Mein Vorname ist …\" and \"Mein Familienname ist …\".",
+            "ar": "كتبتُ Mein Vorname ist … وMein Familienname ist …."
+          },
+          {
+            "en": "Names and towns start with a capital letter.",
+            "ar": "الأسماء والمدن تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Personal details for a form.",
+          "ar": "البيانات الشخصية لاستمارة."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-10",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Guten Tag! Was möchten Sie trinken?",
+            "en": "Good day! What would you like to drink?",
+            "ar": "نهارك سعيد! ماذا تريد أن تشرب؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ich hätte gern einen Tee, bitte.",
+            "en": "I would like a tea, please.",
+            "ar": "أريد شايًا من فضلك."
+          },
+          {
+            "speaker": "A",
+            "de": "Mit Zucker?",
+            "en": "With sugar?",
+            "ar": "بالسكر؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Nein, ohne Zucker. Und ein Glas Wasser.",
+            "en": "No, without sugar. And a glass of water.",
+            "ar": "لا، بدون سكر. وكأس ماء."
+          },
+          {
+            "speaker": "A",
+            "de": "Möchten Sie auch etwas essen?",
+            "en": "Would you also like something to eat?",
+            "ar": "هل تريد أن تأكل شيئًا أيضًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, ich nehme einen Kuchen.",
+            "en": "Yes, I'll have a cake.",
+            "ar": "نعم، سآخذ قطعة كعك."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does the guest drink?",
+              "ar": "ماذا يشرب الزبون؟"
+            },
+            "options": [
+              {
+                "en": "Coffee with milk",
+                "ar": "قهوة بالحليب"
+              },
+              {
+                "en": "Tea without sugar, and a glass of water",
+                "ar": "شاي بدون سكر، وكأس ماء"
+              },
+              {
+                "en": "Orange juice",
+                "ar": "عصير برتقال"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "What does the guest eat?",
+              "ar": "ماذا يأكل الزبون؟"
+            },
+            "options": [
+              {
+                "en": "Cake",
+                "ar": "كعكة"
+              },
+              {
+                "en": "Nothing",
+                "ar": "لا شيء"
+              },
+              {
+                "en": "A sandwich",
+                "ar": "شطيرة"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "Ordering in a café: \"Ich hätte gern …\", \"Ich nehme …\", mit / ohne.",
+          "ar": "الطلب في المقهى: Ich hätte gern … وIch nehme … ومع mit / ohne."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-10",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "You are in a café. Write your order in 3 sentences: a drink, with or without something, and something to eat.",
+          "ar": "أنت في مقهى. اكتب طلبك في 3 جمل: مشروب، مع شيء أو بدونه، وشيء للأكل."
+        },
+        "model": "Ich hätte gern einen Kaffee mit Milch. Ich nehme auch ein Glas Wasser. Und einen Kuchen, bitte.",
+        "checklist": [
+          {
+            "en": "\"der\" words become \"einen\" in an order (einen Kaffee, einen Tee).",
+            "ar": "كلمات der تصبح einen في الطلب (einen Kaffee، einen Tee)."
+          },
+          {
+            "en": "I used \"mit\" or \"ohne\".",
+            "ar": "استعملتُ mit أو ohne."
+          },
+          {
+            "en": "I was polite: \"bitte\" or \"Ich hätte gern\".",
+            "ar": "كنتُ مهذبًا: bitte أو Ich hätte gern."
+          }
+        ],
+        "explain": {
+          "en": "Ordering drinks and food politely.",
+          "ar": "طلب المشروبات والأكل بأدب."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-11",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Was ist das, Anna?",
+            "en": "What is that, Anna?",
+            "ar": "ما هذا يا آنا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Das ist eine Tasche.",
+            "en": "That is a bag.",
+            "ar": "هذه حقيبة."
+          },
+          {
+            "speaker": "A",
+            "de": "Die Tasche ist schön! Ist die Tasche neu?",
+            "en": "The bag is nice! Is the bag new?",
+            "ar": "الحقيبة جميلة! هل الحقيبة جديدة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja. Und das ist ein Handy.",
+            "en": "Yes. And this is a mobile phone.",
+            "ar": "نعم. وهذا هاتف محمول."
+          },
+          {
+            "speaker": "A",
+            "de": "Ist das Handy auch neu?",
+            "en": "Is the phone new too?",
+            "ar": "هل الهاتف جديد أيضًا؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, das Handy ist auch neu.",
+            "en": "Yes, the phone is new too.",
+            "ar": "نعم، الهاتف جديد أيضًا."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "What does Anna show first?",
+              "ar": "ماذا تُري آنا أولًا؟"
+            },
+            "options": [
+              {
+                "en": "A book",
+                "ar": "كتابًا"
+              },
+              {
+                "en": "A key",
+                "ar": "مفتاحًا"
+              },
+              {
+                "en": "A bag",
+                "ar": "حقيبة"
+              }
+            ],
+            "answer": 2
+          },
+          {
+            "prompt": {
+              "en": "What is new?",
+              "ar": "ما الجديد؟"
+            },
+            "options": [
+              {
+                "en": "The bag and the phone",
+                "ar": "الحقيبة والهاتف"
+              },
+              {
+                "en": "Only the bag",
+                "ar": "الحقيبة فقط"
+              },
+              {
+                "en": "Only the phone",
+                "ar": "الهاتف فقط"
+              }
+            ],
+            "answer": 0
+          }
+        ],
+        "explain": {
+          "en": "\"eine Tasche\" becomes \"die Tasche\", \"ein Handy\" becomes \"das Handy\".",
+          "ar": "‏eine Tasche تصبح die Tasche، وein Handy يصبح das Handy."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-11",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Look around you. Write 2 pairs: \"Das ist ein/eine …\" and then \"Der/Die/Das … ist …\".",
+          "ar": "انظر حولك. اكتب زوجين من الجمل: Das ist ein/eine … ثم Der/Die/Das … ist …."
+        },
+        "model": "Das ist ein Tisch. Der Tisch ist groß. Das ist eine Lampe. Die Lampe ist neu.",
+        "checklist": [
+          {
+            "en": "\"ein\" goes with der/das words, \"eine\" with die words.",
+            "ar": "‏ein مع كلمات der/das، وeine مع كلمات die."
+          },
+          {
+            "en": "The second sentence uses der, die or das.",
+            "ar": "الجملة الثانية فيها der أو die أو das."
+          },
+          {
+            "en": "Every noun starts with a capital letter.",
+            "ar": "كل اسم يبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Articles: ein/eine first, then der/die/das.",
+          "ar": "أدوات التعريف والتنكير: ein/eine أولًا، ثم der/die/das."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-12",
+      "exercise": {
+        "type": "dialogue",
+        "lines": [
+          {
+            "speaker": "A",
+            "de": "Hast du Geschwister, Karim?",
+            "en": "Do you have brothers or sisters, Karim?",
+            "ar": "هل لديك إخوة يا كريم؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, ich habe einen Bruder und eine Schwester.",
+            "en": "Yes, I have a brother and a sister.",
+            "ar": "نعم، لديّ أخ وأخت."
+          },
+          {
+            "speaker": "A",
+            "de": "Wie heißt dein Bruder?",
+            "en": "What is your brother's name?",
+            "ar": "ما اسم أخيك؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Mein Bruder heißt Yacine. Er ist Student.",
+            "en": "My brother's name is Yacine. He is a student.",
+            "ar": "اسم أخي ياسين. هو طالب."
+          },
+          {
+            "speaker": "A",
+            "de": "Und deine Schwester? Ist sie verheiratet?",
+            "en": "And your sister? Is she married?",
+            "ar": "وأختك؟ هل هي متزوجة؟"
+          },
+          {
+            "speaker": "B",
+            "de": "Ja, sie ist verheiratet. Sie hat eine Tochter.",
+            "en": "Yes, she is married. She has a daughter.",
+            "ar": "نعم، هي متزوجة. ولديها بنت."
+          }
+        ],
+        "questions": [
+          {
+            "prompt": {
+              "en": "How many brothers and sisters does Karim have?",
+              "ar": "كم أخًا وأختًا لكريم؟"
+            },
+            "options": [
+              {
+                "en": "Two brothers",
+                "ar": "أخوان"
+              },
+              {
+                "en": "One brother and one sister",
+                "ar": "أخ واحد وأخت واحدة"
+              },
+              {
+                "en": "None",
+                "ar": "لا أحد"
+              }
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": {
+              "en": "Who has a daughter?",
+              "ar": "من لديه بنت؟"
+            },
+            "options": [
+              {
+                "en": "Karim's brother",
+                "ar": "أخو كريم"
+              },
+              {
+                "en": "Karim",
+                "ar": "كريم"
+              },
+              {
+                "en": "Karim's sister",
+                "ar": "أخت كريم"
+              }
+            ],
+            "answer": 2
+          }
+        ],
+        "explain": {
+          "en": "Talking about family with mein/dein (der words) and meine/deine (die words).",
+          "ar": "الكلام عن العائلة بـ mein/dein (لكلمات der) وmeine/deine (لكلمات die)."
+        }
+      }
+    },
+    {
+      "lessonId": "a11-12",
+      "exercise": {
+        "type": "write",
+        "task": {
+          "en": "Write 3–4 sentences about your family: brothers and sisters, your father's and mother's names, one job.",
+          "ar": "اكتب 3 إلى 4 جمل عن عائلتك: الإخوة والأخوات، واسم أبيك وأمك، ومهنة واحدة."
+        },
+        "model": "Ich habe zwei Brüder und eine Schwester. Mein Vater heißt Ahmed. Meine Mutter heißt Leila. Sie ist Lehrerin.",
+        "checklist": [
+          {
+            "en": "\"mein\" with der words (Vater, Bruder), \"meine\" with die words (Mutter, Schwester).",
+            "ar": "‏mein مع كلمات der (Vater، Bruder)، وmeine مع كلمات die (Mutter، Schwester)."
+          },
+          {
+            "en": "I used \"Ich habe …\" for brothers and sisters.",
+            "ar": "استعملتُ Ich habe … للإخوة والأخوات."
+          },
+          {
+            "en": "Family words start with a capital letter.",
+            "ar": "كلمات العائلة تبدأ بحرف كبير."
+          }
+        ],
+        "explain": {
+          "en": "Describing your family with possessives.",
+          "ar": "وصف عائلتك باستعمال ضمائر الملكية."
+        }
+      }
+    }
+  ]
+}

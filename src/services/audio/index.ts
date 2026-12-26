@@ -7,7 +7,7 @@
  * UI code only calls `audio.play(text, { slow })` (and playSequence/playAll/stop).
  */
 import { create } from "zustand";
-import { findClip, manifest } from "./manifest";
+import { findClip, MALE_PREFIX, manifest } from "./manifest";
 import { player, PlaybackCancelled } from "./player";
 import { checkTtsText } from "../../domain/germanSpeech";
 import { loadPack, PROVIDERS, providerById, stopClaudeTts, TTS_URL, ttsUrl, type PlayJob, type ProviderId } from "./providers";
@@ -15,6 +15,8 @@ import { tts } from "./tts";
 
 interface PlayOptions {
   slow?: boolean;
+  /** Dialogue speaker B: the male German recording when there is one (U5.1). */
+  male?: boolean;
   onEnd?: () => void;
 }
 
@@ -41,6 +43,7 @@ const cancelSequence = () => { const s = activeSeq; activeSeq = null; s?.cancel(
 export interface SequenceItem {
   text: string;
   slow?: boolean;
+  male?: boolean;
   /** Silence after this item, in ms (e.g. time for the learner to repeat). */
   gapAfterMs: number;
 }
@@ -92,7 +95,7 @@ async function playOne(text: string, opts: PlayOptions = {}, only?: ProviderId):
   // Dev-only test hook (removed from production builds): e2e tests read what was played.
   if (import.meta.env.DEV) (globalThis as unknown as { __dpAudioLog?: { text: string; slow: boolean }[] }).__dpAudioLog?.push({ text: clean, slow: !!opts.slow });
   useAudioState.setState({ playing: clean });
-  const job: PlayJob = { text: clean, slow: !!opts.slow, rate: settings.rate, voice: settings.voice, isCurrent: () => t === token, qa, signal: controller.signal };
+  const job: PlayJob = { text: clean, slow: !!opts.slow, male: !!opts.male, rate: settings.rate, voice: settings.voice, isCurrent: () => t === token, qa, signal: controller.signal };
   const used = await runChain(job, only);
   if (import.meta.env.DEV) (globalThis as unknown as { __dpAudioUsed?: { text: string; provider: ProviderId | null }[] }).__dpAudioUsed?.push({ text: clean, provider: used });
   if (!used && t === token && !qa) onFailure("unavailable"); // the QA page shows "n/a" itself
@@ -134,6 +137,7 @@ export const audio = {
       cb.onItem?.(i, "play");
       void playOne(items[i].text, {
         slow: items[i].slow,
+        male: items[i].male,
         onEnd: () => {
           if (cancelled) return;
           cb.onItem?.(i, "gap");
@@ -146,8 +150,8 @@ export const audio = {
   },
 
   /** Seconds a recorded clip lasts at the current speed (undefined without a recording). */
-  clipSeconds(text: string, slow = false): number | undefined {
-    const c = findClip(text.trim());
+  clipSeconds(text: string, slow = false, male = false): number | undefined {
+    const c = (male && findClip(MALE_PREFIX + text.trim())) || findClip(text.trim());
     if (!c) return undefined;
     return slow ? c[4] : c[2] / (settings.rate || 1);
   },

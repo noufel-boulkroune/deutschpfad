@@ -47,11 +47,34 @@ test("study pages are real pages, not the app shell", async ({ page }) => {
   await expect(page.locator("#root")).toHaveCount(0);
 });
 
+test("production build: strict CSP, no CSP violations on the main screens, no class files", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (m) => { if (/Content.Security.Policy|Refused to/i.test(m.text())) problems.push(m.text()); });
+  page.on("pageerror", (e) => problems.push(e.message));
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: "en", welcomed: true, sfx: false } }, version: 4 }));
+  });
+  const res = await page.goto("/");
+  expect(await res!.text()).not.toMatch(/class-locked|class-private/);
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  expect(csp).toMatch(/script-src 'self';/);
+  expect(csp).toContain("connect-src 'self' http://tts.test https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com");
+  for (const route of ["#/", "#/continue", "#/course", "#/lesson/a11-02/phrases", "#/practice", "#/plan", "#/settings/ai", "#/about", "#/session/s1"]) {
+    await page.goto("/" + route);
+    await expect(page.locator("main h1, main h2, main .lt-title").first()).toBeVisible();
+  }
+  await page.goto("/learn/a1-1/hallo-ich-heisse/");
+  await expect(page.locator("h1")).toBeVisible();
+  await page.goto("/about/");
+  await expect(page.locator("h1")).toContainText("Arabic and English speakers");
+  expect(problems).toEqual([]);
+});
+
 test("visitors don't download the encrypted class file until they try a class code", async ({ page }) => {
   const fetched: string[] = [];
   page.on("request", (r) => { if (r.url().includes("class-locked.js") || r.url().includes("class-private.js")) fetched.push(r.url()); });
   await page.addInitScript(() => {
-    if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: "en", welcomed: true, newPerDayChosen: true, sfx: false } }, version: 3 }));
+    if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: "en", welcomed: true, sfx: false } }, version: 4 }));
   });
   await page.goto("/#/");
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });

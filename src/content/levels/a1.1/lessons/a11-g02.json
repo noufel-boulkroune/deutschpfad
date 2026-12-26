@@ -1,0 +1,286 @@
+{
+  "id": "a11-g02",
+  "title": "Nomen groß",
+  "subtitle": {
+    "en": "Nouns start with a capital letter",
+    "ar": "الأسماء تبدأ بحرف كبير"
+  },
+  "goal": {
+    "en": "I know that every German noun starts with a capital letter, and I can spot nouns when I read.",
+    "ar": "أعرف أنّ كلّ اسم ألماني يبدأ بحرف كبير، وأستطيع أن أتعرّف على الأسماء عندما أقرأ."
+  },
+  "words": [
+    {
+      "de": "die Stadt",
+      "en": "city",
+      "ar": "المدينة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏙️"
+      }
+    },
+    {
+      "de": "das Wasser",
+      "en": "water",
+      "ar": "الماء",
+      "visual": {
+        "kind": "emoji",
+        "value": "💧"
+      }
+    },
+    {
+      "de": "das Haus",
+      "en": "house",
+      "ar": "المنزل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🏠"
+      }
+    },
+    {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "ar": "القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "die Milch",
+      "en": "milk",
+      "ar": "الحليب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥛"
+      }
+    },
+    {
+      "de": "der Name",
+      "en": "name",
+      "ar": "الاسم"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich trinke Wasser.",
+      "en": "I drink water.",
+      "ar": "أشرب الماء."
+    },
+    {
+      "de": "Ich trinke Kaffee.",
+      "en": "I drink coffee.",
+      "ar": "أشرب القهوة."
+    },
+    {
+      "de": "Die Stadt ist schön.",
+      "en": "The city is beautiful.",
+      "ar": "المدينة جميلة."
+    },
+    {
+      "de": "Das Haus ist groß.",
+      "en": "The house is big.",
+      "ar": "المنزل كبير."
+    },
+    {
+      "de": "Wie heißen Sie?",
+      "en": "What's your name? (formal)",
+      "ar": "ما اسمك؟ (رسمي)"
+    },
+    {
+      "de": "Wo wohnt sie?",
+      "en": "Where does she live?",
+      "ar": "أين تسكن هي؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Every noun starts with a capital letter",
+        "ar": "كلّ اسم يبدأ بحرف كبير"
+      },
+      "body": {
+        "en": "A noun is a word for a person, a thing or a place. In German every noun starts with a capital letter, always, even in the middle of a sentence: Ich trinke Wasser. In English only names do this (Berlin, Anna). Tip: a capital letter in the middle of a sentence is almost always a noun or a name.",
+        "ar": "الاسم كلمة تدلّ على شخص أو شيء أو مكان. في الألمانية يبدأ كلّ اسم بحرف كبير دائمًا، حتى في وسط الجملة: ‏Ich trinke Wasser. في الإنجليزية لا يحدث هذا إلّا مع أسماء العلم (Berlin و Anna). نصيحة: الحرف الكبير في وسط الجملة يدلّ غالبًا على اسم أو اسم علم."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nomen",
+            "Satz"
+          ],
+          [
+            "Wasser",
+            "Ich trinke Wasser."
+          ],
+          [
+            "Kaffee",
+            "Ich trinke Kaffee."
+          ],
+          [
+            "Stadt",
+            "Die Stadt ist schön."
+          ],
+          [
+            "Haus",
+            "Das Haus ist groß."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Verbs and adjectives start small",
+        "ar": "الأفعال والصفات تبدأ بحرف صغير"
+      },
+      "body": {
+        "en": "Verbs (action words like trinken = to drink) and adjectives (describing words like schön = beautiful) start with a small letter. The first word of a sentence also always starts with a capital letter.",
+        "ar": "الأفعال (كلمات الحركة مثل trinken = يشرب) والصفات (كلمات الوصف مثل schön = جميل) تبدأ بحرف صغير. والكلمة الأولى في الجملة تبدأ دائمًا بحرف كبير أيضًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nomen",
+            "Verb",
+            "Adjektiv"
+          ],
+          [
+            "das Wasser",
+            "trinken",
+            "kalt"
+          ],
+          [
+            "das Haus",
+            "wohnen",
+            "groß"
+          ],
+          [
+            "die Stadt",
+            "kommen",
+            "schön"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Sie or sie?",
+        "ar": "‏Sie أم sie؟"
+      },
+      "body": {
+        "en": "Sie with a capital S means \"you\" (polite). sie with a small s means \"she\" or \"they\". At the start of a sentence both have a capital letter, so the rest of the sentence helps you.",
+        "ar": "‏Sie بحرف S كبير تعني «حضرتك» (رسمي). و sie بحرف s صغير تعني «هي» أو «هم». في بداية الجملة تبدأ الكلمتان بحرف كبير، فيساعدك باقي الجملة على الفهم."
+      },
+      "table": {
+        "rows": [
+          [
+            "Sie",
+            "sie"
+          ],
+          [
+            "Wie heißen Sie?",
+            "Wo wohnt sie?"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich trinke Kaffee.",
+      "options": [
+        {
+          "en": "I drink coffee.",
+          "ar": "أشرب القهوة."
+        },
+        {
+          "en": "I drink water.",
+          "ar": "أشرب الماء."
+        },
+        {
+          "en": "I drink milk.",
+          "ar": "أشرب الحليب."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Kaffee = coffee. Kaffee is a noun, so it has a capital K.",
+        "ar": "‏der Kaffee = القهوة. ‏Kaffee اسم، لذلك يبدأ بحرف K كبير."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which sentence is written correctly?",
+        "ar": "أيّ جملة مكتوبة بشكل صحيح؟"
+      },
+      "options": [
+        "Ich trinke wasser.",
+        "Ich trinke Wasser.",
+        "Ich Trinke Wasser."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Wasser is a noun: capital W. trinke is a verb: small t.",
+        "ar": "‏Wasser اسم: حرف W كبير. ‏trinke فعل: حرف t صغير."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Wie heißen ___? (you, polite)",
+        "ar": "‏Wie heißen ___? (حضرتك، رسمي)"
+      },
+      "options": [
+        "sie",
+        "Sie",
+        "du"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Polite \"you\" is always Sie with a capital S.",
+        "ar": "«حضرتك» تُكتب دائمًا Sie بحرف S كبير."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Die ___ ist schön. (city)",
+        "ar": "‏Die ___ ist schön. (المدينة)"
+      },
+      "accept": [
+        "Stadt"
+      ],
+      "explain": {
+        "en": "die Stadt: a noun, so a capital S.",
+        "ar": "‏die Stadt: اسم، لذلك حرف S كبير."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich trinke Wasser.",
+      "translation": {
+        "en": "I drink water.",
+        "ar": "أشرب الماء."
+      },
+      "explain": {
+        "en": "Wasser is a noun, so it is written with a capital W.",
+        "ar": "‏Wasser اسم، لذلك يُكتب بحرف W كبير."
+      }
+    }
+  ]
+}

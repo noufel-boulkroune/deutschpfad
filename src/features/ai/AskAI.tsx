@@ -5,12 +5,14 @@
  */
 import { AI_PROVIDERS, aiLink, lessonPrompt, type AiProvider } from "../../domain/aiPrompt";
 import { studyPagePath, type Lesson } from "../../content";
-import { useLang, useT } from "../../shared/i18n";
+import { useApp } from "../../store";
+import { weakCardIds } from "../../store/selectors";
+import { useLang, useT, type Messages } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { toast } from "../../shared/ui/toast";
 
 /** Start copying NOW (synchronously inside the tap, before a new tab steals focus), finish asynchronously. */
-function copy(text: string): Promise<boolean> {
+export function copy(text: string): Promise<boolean> {
   const started = navigator.clipboard?.writeText(text);
   return (started ?? Promise.reject(new Error("no clipboard"))).then(() => true, () => fallbackCopy(text));
 }
@@ -26,24 +28,30 @@ function fallbackCopy(text: string): boolean {
   }
 }
 
+/** Copy the prompt (while the page has focus), then open the AI site in a new tab; toast what happened. */
+export function openInAi(p: AiProvider, name: string, prompt: string, t: Messages) {
+  const { url, prefilled } = aiLink(p, prompt);
+  const copied = copy(prompt);
+  window.open(url, "_blank", "noopener");
+  void copied.then((ok) => toast(prefilled ? (ok ? t.aiOpened : t.aiOpenedNoCopy) : ok ? t.aiPaste(name) : t.aiCopyFailed));
+}
+
 export function AskAI({ lesson }: { lesson: Lesson }) {
   const t = useT();
   const lang = useLang();
-  const prompt = lessonPrompt(lesson, lang);
+  // Weak words make the prompt personal; read once (a prompt shouldn't change while it's being copied).
+  const prompt = lessonPrompt(lesson, lang, { weakWords: weakCardIds(useApp.getState(), 8).map((id) => id.slice(2)) });
   const study = studyPagePath(lesson.id);
-  const open = (p: AiProvider, name: string) => {
-    const { url, prefilled } = aiLink(p, prompt);
-    const copied = copy(prompt); // 1) copy while this page still has focus
-    window.open(url, "_blank", "noopener"); // 2) open, still inside the tap so it isn't blocked
-    void copied.then((ok) => toast(prefilled ? (ok ? t.aiOpened : t.aiOpenedNoCopy) : ok ? t.aiPaste(name) : t.aiCopyFailed));
-  };
+  // copy first while this page still has focus, then open inside the tap so it isn't blocked
+  const open = (p: AiProvider, name: string) => openInAi(p, name, prompt, t);
   return (
     <section className="card askai" aria-labelledby="askai-h">
       <h3 id="askai-h"><Icon name="chat" /> {t.aiTitle}</h3>
       <p className="muted small">{t.aiSub}</p>
+      <button type="button" className="btn small" onClick={() => void copy(prompt).then((ok) => toast(ok ? t.aiCopied : t.aiCopyFailed))}><Icon name="doc" /> {t.aiCopyPrompt}</button>
       <div className="row gap wrap">
         {AI_PROVIDERS.map((p) => (
-          <button key={p.id} type="button" className="btn small" onClick={() => open(p.id, p.name)}>{p.name}</button>
+          <button key={p.id} type="button" className="btn ghost small" onClick={() => open(p.id, p.name)}>{p.name}</button>
         ))}
       </div>
       <details className="small">

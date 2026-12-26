@@ -1,0 +1,340 @@
+{
+  "id": "a11-g10",
+  "title": "Laute: anders als Englisch und Arabisch",
+  "subtitle": {
+    "en": "The German sounds that surprise you",
+    "ar": "الأصوات الألمانية التي قد تفاجئك"
+  },
+  "goal": {
+    "en": "I know how W, V, ei, ie, ü, ö, ch and r sound in German.",
+    "ar": "أعرف كيف تُنطق W و V و ei و ie و ü و ö و ch و r في الألمانية."
+  },
+  "words": [
+    {
+      "de": "das Wasser",
+      "en": "water",
+      "ar": "الماء",
+      "visual": {
+        "kind": "emoji",
+        "value": "💧"
+      }
+    },
+    {
+      "de": "der Vater",
+      "en": "father",
+      "ar": "الأب",
+      "visual": {
+        "kind": "emoji",
+        "value": "👨"
+      }
+    },
+    {
+      "de": "nein",
+      "en": "no",
+      "ar": "لا"
+    },
+    {
+      "de": "Wien",
+      "en": "Vienna",
+      "ar": "فيينا"
+    },
+    {
+      "de": "die Tür",
+      "en": "door",
+      "ar": "الباب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚪"
+      }
+    },
+    {
+      "de": "das Mädchen",
+      "en": "girl",
+      "ar": "البنت",
+      "visual": {
+        "kind": "emoji",
+        "value": "👧"
+      }
+    },
+    {
+      "de": "das Buch",
+      "en": "book",
+      "ar": "الكتاب",
+      "visual": {
+        "kind": "emoji",
+        "value": "📖"
+      }
+    },
+    {
+      "de": "rot",
+      "en": "red",
+      "ar": "أحمر",
+      "visual": {
+        "kind": "color",
+        "value": "#d32f2f"
+      }
+    },
+    {
+      "de": "zehn",
+      "en": "10",
+      "ar": "عشرة",
+      "visual": {
+        "kind": "digits",
+        "value": "10"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich spreche Deutsch.",
+      "en": "I speak German.",
+      "ar": "أتكلّم الألمانية."
+    },
+    {
+      "de": "Ich trinke Wasser.",
+      "en": "I drink water.",
+      "ar": "أشرب الماء."
+    },
+    {
+      "de": "Nein, danke.",
+      "en": "No, thank you.",
+      "ar": "لا، شكرًا."
+    },
+    {
+      "de": "Ja, bitte.",
+      "en": "Yes, please.",
+      "ar": "نعم، من فضلك."
+    },
+    {
+      "de": "Guten Tag!",
+      "en": "Good day! (formal hello)",
+      "ar": "نهارك سعيد! (تحية رسمية)"
+    },
+    {
+      "de": "Das ist schön.",
+      "en": "That is beautiful.",
+      "ar": "هذا جميل."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Letters that sound different",
+        "ar": "حروف تُنطق بشكل مختلف"
+      },
+      "body": {
+        "en": "W sounds like English v: Wasser. V usually sounds like f: Vater. z sounds like “ts”: zehn. j sounds like English y: ja. At the start of a word, sp and st sound like “schp” and “scht”: sprechen, Straße. At the end of a word, b, d and g sound like p, t and k: halb, und, Tag.",
+        "ar": "‏W تُنطق مثل v الإنجليزية: ‏Wasser. ‏V تُنطق غالبًا مثل f (ف): ‏Vater. ‏z تُنطق «تس»: ‏zehn. ‏j تُنطق مثل الياء: ‏ja. في أوّل الكلمة تُنطق sp و st «شب» و«شت»: ‏sprechen، ‏Straße. في آخر الكلمة تُنطق b و d و g مثل p و t و k: ‏halb، ‏und، ‏Tag."
+      },
+      "table": {
+        "rows": [
+          [
+            "Buchstabe",
+            "Beispiel",
+            "Laut"
+          ],
+          [
+            "W",
+            "Wasser",
+            "[v]"
+          ],
+          [
+            "V",
+            "Vater",
+            "[f]"
+          ],
+          [
+            "z",
+            "zehn",
+            "[ts]"
+          ],
+          [
+            "j",
+            "ja",
+            "[j]"
+          ],
+          [
+            "sp / st",
+            "sprechen, Straße",
+            "[ʃp] / [ʃt]"
+          ],
+          [
+            "b / d / g",
+            "halb, und, Tag",
+            "[p] / [t] / [k]"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Vowels, ch and r",
+        "ar": "الحروف المتحرّكة و ch و r"
+      },
+      "body": {
+        "en": "ei sounds like “ai”: nein, drei. ie is a long “i”: Wien, die. Tip: say the second letter. eu sounds like “oi”: Deutsch, neun. ä is like the open e of French père: Mädchen. For ö and ü, round your lips: schön (like French eu), Tür (like French u). ch after i or e is soft and hissing: ich. ch after a, o or u is like Arabic خ: acht, Buch. r is made in the throat, close to Arabic غ but softer: rot.",
+        "ar": "‏ei تُنطق «آي»: ‏nein، ‏drei. ‏ie تُنطق ياءً طويلة «إي»: ‏Wien، ‏die. نصيحة: انطق الحرف الثاني. ‏eu تُنطق «أوي»: ‏Deutsch، ‏neun. ‏ä تُنطق مثل e المفتوحة في الفرنسية (père): ‏Mädchen. في ö و ü دوِّر شفتيك: ‏schön (مثل eu الفرنسية)، ‏Tür (مثل u الفرنسية). ‏ch بعد i أو e صوت خفيف مهموس بين الشين والهاء: ‏ich. ‏ch بعد a أو o أو u مثل الخاء: ‏acht، ‏Buch. ‏r تُنطق من الحلق، قريبة من الغين لكن أخفّ: ‏rot."
+      },
+      "table": {
+        "rows": [
+          [
+            "Buchstabe",
+            "Beispiel",
+            "Laut"
+          ],
+          [
+            "ei",
+            "nein, drei",
+            "[aɪ]"
+          ],
+          [
+            "ie",
+            "Wien, die",
+            "[iː]"
+          ],
+          [
+            "ä",
+            "Mädchen",
+            "[ɛː]"
+          ],
+          [
+            "ö",
+            "schön",
+            "[øː]"
+          ],
+          [
+            "ü",
+            "Tür",
+            "[yː]"
+          ],
+          [
+            "ch",
+            "ich",
+            "[ç]"
+          ],
+          [
+            "ch",
+            "acht, Buch",
+            "[x]"
+          ],
+          [
+            "r",
+            "rot",
+            "[ʁ]"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "nein",
+      "options": [
+        {
+          "en": "no",
+          "ar": "لا"
+        },
+        {
+          "en": "Vienna",
+          "ar": "فيينا"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ei = “ai”: nein = no. Wien (Vienna) has ie = a long “i”.",
+        "ar": "‏ei تُنطق «اي»: ‏nein = لا. أما ‏Wien (فيينا) ففيها ie = «ي» طويلة."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Wien",
+      "options": [
+        {
+          "en": "no",
+          "ar": "لا"
+        },
+        {
+          "en": "Vienna",
+          "ar": "فيينا"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ie = a long “i”: Wien = Vienna.",
+        "ar": "‏ie = «إي» طويلة: ‏Wien = فيينا."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "der Vater",
+      "options": [
+        {
+          "en": "water",
+          "ar": "الماء"
+        },
+        {
+          "en": "father",
+          "ar": "الأب"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "V sounds like f: Vater = father. Wasser (water) starts with a v-sound.",
+        "ar": "‏V تُنطق مثل f: ‏Vater = الأب. أما Wasser (الماء) فتبدأ بصوت v."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "das Wasser",
+          "en": "water",
+          "ar": "الماء"
+        },
+        {
+          "de": "der Vater",
+          "en": "father",
+          "ar": "الأب"
+        },
+        {
+          "de": "die Tür",
+          "en": "door",
+          "ar": "الباب"
+        },
+        {
+          "de": "das Buch",
+          "en": "book",
+          "ar": "الكتاب"
+        },
+        {
+          "de": "das Mädchen",
+          "en": "girl",
+          "ar": "البنت"
+        }
+      ],
+      "explain": {
+        "en": "W = v, V = f, ü with round lips, ch in Buch like خ, ä like French è.",
+        "ar": "‏W = v، ‏V = f، ‏ü بشفتين مدوّرتين، ‏ch في Buch مثل الخاء، ‏ä مثل e المفتوحة في الفرنسية (è)."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich spreche Deutsch.",
+      "explain": {
+        "en": "ich: soft ch. spreche: sp = “schp”. Deutsch: eu = “oi”.",
+        "ar": "‏ich: ‏ch خفيفة. ‏spreche: ‏sp = «شب». ‏Deutsch: ‏eu = «أوي»."
+      },
+      "translation": {
+        "en": "I speak German.",
+        "ar": "أتكلّم الألمانية."
+      }
+    }
+  ]
+}

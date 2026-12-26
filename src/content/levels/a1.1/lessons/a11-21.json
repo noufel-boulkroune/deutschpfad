@@ -1,0 +1,571 @@
+{
+  "id": "a11-21",
+  "title": "Wie spät ist es?",
+  "subtitle": {
+    "en": "Telling the time",
+    "ar": "قول الوقت"
+  },
+  "goal": {
+    "en": "I can ask and say what time it is.",
+    "ar": "أستطيع أن أسأل عن الوقت وأن أقوله."
+  },
+  "words": [
+    {
+      "de": "die Uhr",
+      "en": "clock / watch",
+      "ar": "الساعة (أداة)",
+      "visual": {
+        "kind": "emoji",
+        "value": "⏰"
+      }
+    },
+    {
+      "de": "die Stunde",
+      "en": "hour",
+      "ar": "الساعة (مدة)"
+    },
+    {
+      "de": "die Minute",
+      "en": "minute",
+      "ar": "الدقيقة"
+    },
+    {
+      "de": "halb",
+      "en": "half",
+      "ar": "نصف"
+    },
+    {
+      "de": "das Viertel",
+      "en": "quarter",
+      "ar": "الربع"
+    },
+    {
+      "de": "nach",
+      "en": "past (after)",
+      "ar": "بعد"
+    },
+    {
+      "de": "vor",
+      "en": "to (before)",
+      "ar": "قبل / إلّا"
+    },
+    {
+      "de": "halb acht",
+      "en": "half past seven (7:30)",
+      "ar": "السابعة والنصف (7:30)",
+      "visual": {
+        "kind": "emoji",
+        "value": "🕢"
+      }
+    },
+    {
+      "de": "der Morgen",
+      "en": "morning",
+      "ar": "الصباح",
+      "visual": {
+        "kind": "emoji",
+        "value": "🌅"
+      }
+    },
+    {
+      "de": "der Vormittag",
+      "en": "late morning (before noon)",
+      "ar": "الضحى (قبل الظهر)"
+    },
+    {
+      "de": "der Mittag",
+      "en": "noon",
+      "ar": "الظهر",
+      "visual": {
+        "kind": "emoji",
+        "value": "☀️"
+      }
+    },
+    {
+      "de": "der Nachmittag",
+      "en": "afternoon",
+      "ar": "بعد الظهر"
+    },
+    {
+      "de": "der Abend",
+      "en": "evening",
+      "ar": "المساء",
+      "visual": {
+        "kind": "emoji",
+        "value": "🌆"
+      }
+    },
+    {
+      "de": "die Nacht",
+      "en": "night",
+      "ar": "الليل",
+      "visual": {
+        "kind": "emoji",
+        "value": "🌙"
+      }
+    },
+    {
+      "de": "morgens",
+      "en": "in the morning (every morning)",
+      "ar": "صباحًا (كل صباح)"
+    },
+    {
+      "de": "abends",
+      "en": "in the evening (every evening)",
+      "ar": "مساءً (كل مساء)"
+    },
+    {
+      "de": "um acht Uhr",
+      "en": "at eight o'clock",
+      "ar": "في الساعة الثامنة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🕗"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Wie spät ist es?",
+      "en": "What time is it?",
+      "ar": "كم الساعة؟"
+    },
+    {
+      "de": "Wie viel Uhr ist es?",
+      "en": "What time is it? (another way)",
+      "ar": "كم الساعة؟ (صيغة أخرى)"
+    },
+    {
+      "de": "Es ist halb acht.",
+      "en": "It is half past seven (7:30).",
+      "ar": "الساعة السابعة والنصف."
+    },
+    {
+      "de": "Es ist Viertel nach drei.",
+      "en": "It is quarter past three (3:15).",
+      "ar": "الساعة الثالثة والربع."
+    },
+    {
+      "de": "Es ist fünf vor zwölf.",
+      "en": "It is five to twelve (11:55).",
+      "ar": "الساعة الثانية عشرة إلّا خمس دقائق."
+    },
+    {
+      "de": "Es ist vierzehn Uhr fünfzehn.",
+      "en": "It is 14:15 (2:15 p.m.).",
+      "ar": "الساعة الثانية والربع بعد الظهر (14:15)."
+    },
+    {
+      "de": "Der Kurs beginnt um achtzehn Uhr.",
+      "en": "The course starts at 18:00 (6 p.m.).",
+      "ar": "تبدأ الدورة في الساعة السادسة مساءً."
+    },
+    {
+      "de": "Ich lerne abends Deutsch.",
+      "en": "I learn German in the evenings.",
+      "ar": "أتعلّم الألمانية مساءً."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Official time: hour + Uhr + minutes",
+        "ar": "الوقت الرسمي: الساعة + Uhr + الدقائق"
+      },
+      "body": {
+        "en": "On the radio, at the station, at work and in class you hear the official time. Count the hours from 0 to 23, say Uhr, then the minutes: 8:30 = acht Uhr dreißig, 14:15 = vierzehn Uhr fünfzehn. Easy: just read the numbers.",
+        "ar": "في الإذاعة والمحطة والعمل والدروس تسمع الوقت الرسمي. نعدّ الساعات من 0 إلى 23، ثم نقول Uhr، ثم الدقائق: ‏8:30 = acht Uhr dreißig، و 14:15 = vierzehn Uhr fünfzehn. الأمر سهل: اقرأ الأرقام فقط."
+      },
+      "table": {
+        "rows": [
+          [
+            "🕒",
+            "offiziell"
+          ],
+          [
+            "8:00",
+            "acht Uhr"
+          ],
+          [
+            "8:30",
+            "acht Uhr dreißig"
+          ],
+          [
+            "14:15",
+            "vierzehn Uhr fünfzehn"
+          ],
+          [
+            "18:45",
+            "achtzehn Uhr fünfundvierzig"
+          ],
+          [
+            "21:10",
+            "einundzwanzig Uhr zehn"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Everyday time — and the trap: halb acht = 7:30!",
+        "ar": "الوقت في الحياة اليومية — والفخّ: halb acht = 7:30!"
+      },
+      "body": {
+        "en": "With friends people use 1 to 12 and the words nach (past), vor (to), Viertel (quarter) and halb (half). Careful: „halb acht“ means half an hour BEFORE eight = 7:30, not 8:30. English says „half past seven“, Arabic says „السابعة والنصف“ — German looks at the next hour: „half (on the way) to eight“.",
+        "ar": "مع الأصدقاء نستعمل الساعات من 1 إلى 12 والكلمات nach (بعد) و vor (إلّا) و Viertel (ربع) و halb (نصف). انتبه: «halb acht» تعني نصف ساعة قبل الثامنة = 7:30، وليس 8:30. نحن نقول «السابعة والنصف»، أما الألمانية فتنظر إلى الساعة القادمة: «نصف الطريق إلى الثامنة»."
+      },
+      "table": {
+        "rows": [
+          [
+            "🕒",
+            "informell"
+          ],
+          [
+            "7:05",
+            "fünf nach sieben"
+          ],
+          [
+            "7:15",
+            "Viertel nach sieben"
+          ],
+          [
+            "7:30",
+            "halb acht"
+          ],
+          [
+            "7:45",
+            "Viertel vor acht"
+          ],
+          [
+            "7:55",
+            "fünf vor acht"
+          ],
+          [
+            "19:30",
+            "halb acht"
+          ]
+        ],
+        "germanColumns": [
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Parts of the day",
+        "ar": "أوقات اليوم"
+      },
+      "body": {
+        "en": "der Morgen = the morning. Add -s for „every morning“: morgens (small letter!). Ich lerne abends Deutsch. = I learn German in the evenings. Careful: morgen (small, no -s) = tomorrow.",
+        "ar": "‏der Morgen = الصباح. أضف ‎-s‎ لمعنى «كل صباح»: ‏morgens (بحرف صغير!). ‏Ich lerne abends Deutsch. = أتعلّم الألمانية مساءً. انتبه: ‏morgen (بحرف صغير وبدون ‎-s‎) = غدًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "Tageszeit",
+            "🕒",
+            "+ s"
+          ],
+          [
+            "der Morgen",
+            "6–10",
+            "morgens"
+          ],
+          [
+            "der Vormittag",
+            "10–12",
+            "vormittags"
+          ],
+          [
+            "der Mittag",
+            "12–14",
+            "mittags"
+          ],
+          [
+            "der Nachmittag",
+            "14–18",
+            "nachmittags"
+          ],
+          [
+            "der Abend",
+            "18–22",
+            "abends"
+          ],
+          [
+            "die Nacht",
+            "22–6",
+            "nachts"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Asking and answering",
+        "ar": "السؤال والجواب"
+      },
+      "body": {
+        "en": "„Wie spät ist es?“ → „Es ist …“ (it is …). „Wann …?“ (when?) → „Um … Uhr“ (at … o'clock).",
+        "ar": "‏„Wie spät ist es?“ ← ‏„Es ist …“ (الساعة …). ‏„Wann …?“ (متى؟) ← ‏„Um … Uhr“ (في الساعة …)."
+      },
+      "table": {
+        "rows": [
+          [
+            "Frage",
+            "Antwort"
+          ],
+          [
+            "Wie spät ist es?",
+            "Es ist halb acht."
+          ],
+          [
+            "Wie viel Uhr ist es?",
+            "Es ist Viertel nach drei."
+          ],
+          [
+            "Wann beginnt der Kurs?",
+            "Um achtzehn Uhr."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Es ist halb acht.",
+      "options": [
+        {
+          "en": "7:30",
+          "ar": "7:30"
+        },
+        {
+          "en": "8:30",
+          "ar": "8:30"
+        },
+        {
+          "en": "8:00",
+          "ar": "8:00"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "halb acht = half an hour before eight = 7:30.",
+        "ar": "‏halb acht = نصف ساعة قبل الثامنة = 7:30."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Es ist Viertel vor neun.",
+      "options": [
+        {
+          "en": "8:45",
+          "ar": "8:45"
+        },
+        {
+          "en": "9:15",
+          "ar": "9:15"
+        },
+        {
+          "en": "9:45",
+          "ar": "9:45"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Viertel vor neun = a quarter to nine = 8:45.",
+        "ar": "‏Viertel vor neun = التاسعة إلّا ربعًا = 8:45."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "der Morgen",
+          "en": "morning",
+          "ar": "الصباح"
+        },
+        {
+          "de": "der Mittag",
+          "en": "noon",
+          "ar": "الظهر"
+        },
+        {
+          "de": "der Nachmittag",
+          "en": "afternoon",
+          "ar": "بعد الظهر"
+        },
+        {
+          "de": "der Abend",
+          "en": "evening",
+          "ar": "المساء"
+        },
+        {
+          "de": "die Nacht",
+          "en": "night",
+          "ar": "الليل"
+        }
+      ],
+      "explain": {
+        "en": "The parts of the day, from morning to night.",
+        "ar": "أوقات اليوم من الصباح إلى الليل."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "How do you say 7:30 with friends?",
+        "ar": "كيف تقول 7:30 مع الأصدقاء؟"
+      },
+      "options": [
+        "halb sieben",
+        "halb acht",
+        "sieben halb"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "German looks at the next hour: 7:30 = halb acht.",
+        "ar": "الألمانية تنظر إلى الساعة القادمة: ‏7:30 = halb acht."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "1:50 → Es ist zehn ___ zwei.",
+        "ar": "1:50 ← Es ist zehn ___ zwei."
+      },
+      "options": [
+        "nach",
+        "vor",
+        "halb"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Ten minutes before two → zehn vor zwei.",
+        "ar": "عشر دقائق قبل الثانية ← zehn vor zwei."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "What time is „vierzehn Uhr fünfzehn“?",
+        "ar": "ما الوقت «vierzehn Uhr fünfzehn»؟"
+      },
+      "options": [
+        {
+          "en": "14:15",
+          "ar": "14:15"
+        },
+        {
+          "en": "4:15",
+          "ar": "4:15"
+        },
+        {
+          "en": "14:50",
+          "ar": "14:50"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Official time: vierzehn (14) Uhr fünfzehn (15) = 14:15.",
+        "ar": "الوقت الرسمي: ‏vierzehn (14) Uhr fünfzehn (15) = 14:15."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Der Film beginnt ___ zwanzig Uhr.",
+      "options": [
+        "um",
+        "ist",
+        "halb"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "At a time → um: um zwanzig Uhr.",
+        "ar": "في ساعة معيّنة ← um: ‏um zwanzig Uhr."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "___ spät ist es?",
+      "accept": [
+        "Wie"
+      ],
+      "explain": {
+        "en": "Wie spät ist es? = What time is it?",
+        "ar": "‏Wie spät ist es? = كم الساعة؟"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "8:15 → Es ist Viertel ___ acht.",
+        "ar": "8:15 ← Es ist Viertel ___ acht."
+      },
+      "accept": [
+        "nach"
+      ],
+      "explain": {
+        "en": "A quarter after eight → Viertel nach acht.",
+        "ar": "ربع ساعة بعد الثامنة ← Viertel nach acht."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich lerne ___ Deutsch. (in the evenings)",
+        "ar": "‏Ich lerne ___ Deutsch. (مساءً)"
+      },
+      "accept": [
+        "abends"
+      ],
+      "explain": {
+        "en": "der Abend + s = abends (every evening), with a small a.",
+        "ar": "‏der Abend + s = abends (كل مساء)، بحرف a صغير."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Der",
+        "Kurs",
+        "beginnt",
+        "um",
+        "achtzehn",
+        "Uhr",
+        "."
+      ],
+      "translation": {
+        "en": "The course starts at 18:00 (6 p.m.).",
+        "ar": "تبدأ الدورة في الساعة السادسة مساءً."
+      },
+      "explain": {
+        "en": "The verb beginnt is second; the time comes after it: um achtzehn Uhr.",
+        "ar": "الفعل beginnt في المرتبة الثانية، والوقت بعده: ‏um achtzehn Uhr."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Es ist halb acht.",
+      "explain": {
+        "en": "halb acht = 7:30. Say „halp“: the b at the end sounds like p.",
+        "ar": "‏halb acht = 7:30. قل «هالب» مع نطق b في آخر الكلمة مثل p."
+      },
+      "translation": {
+        "en": "It is half past seven (7:30).",
+        "ar": "الساعة السابعة والنصف."
+      }
+    }
+  ]
+}

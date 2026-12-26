@@ -1,0 +1,515 @@
+{
+  "id": "a11-25",
+  "title": "Den Kaffee, bitte!",
+  "subtitle": {
+    "en": "The Akkusativ: the thing you have, want or see",
+    "ar": "حالة المفعول به (Akkusativ): الشيء الذي تملكه أو تريده أو تراه"
+  },
+  "goal": {
+    "en": "I can say what I have, need or see, and use mich, dich, ihn.",
+    "ar": "أستطيع أن أقول ما أملكه أو أحتاجه أو أراه، وأستعمل mich و dich و ihn."
+  },
+  "words": [
+    {
+      "de": "haben",
+      "en": "to have",
+      "ar": "يملك"
+    },
+    {
+      "de": "brauchen",
+      "en": "to need",
+      "ar": "يحتاج"
+    },
+    {
+      "de": "suchen",
+      "en": "to look for",
+      "ar": "يبحث عن"
+    },
+    {
+      "de": "sehen",
+      "en": "to see",
+      "ar": "يرى"
+    },
+    {
+      "de": "kaufen",
+      "en": "to buy",
+      "ar": "يشتري"
+    },
+    {
+      "de": "kennen",
+      "en": "to know (a person/place)",
+      "ar": "يعرف (شخصًا/مكانًا)"
+    },
+    {
+      "de": "es gibt",
+      "en": "there is / there are",
+      "ar": "يوجد / توجد"
+    },
+    {
+      "de": "der Schlüssel",
+      "en": "key",
+      "ar": "المفتاح",
+      "visual": {
+        "kind": "emoji",
+        "value": "🔑"
+      }
+    },
+    {
+      "de": "der Stift",
+      "en": "pen / pencil",
+      "ar": "القلم",
+      "visual": {
+        "kind": "emoji",
+        "value": "✏️"
+      }
+    },
+    {
+      "de": "der Hund",
+      "en": "dog",
+      "ar": "الكلب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🐕"
+      }
+    },
+    {
+      "de": "der Regenschirm",
+      "en": "umbrella",
+      "ar": "المظلّة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☂️"
+      }
+    },
+    {
+      "de": "der Bruder",
+      "en": "brother",
+      "ar": "الأخ"
+    },
+    {
+      "de": "mich",
+      "en": "me",
+      "ar": "ـني / إيّاي"
+    },
+    {
+      "de": "dich",
+      "en": "you (object, informal)",
+      "ar": "ـكَ / إيّاك"
+    },
+    {
+      "de": "ihn",
+      "en": "him / it (der-word)",
+      "ar": "ـه / إيّاه"
+    },
+    {
+      "de": "uns",
+      "en": "us",
+      "ar": "ـنا / إيّانا"
+    },
+    {
+      "de": "euch",
+      "en": "you (many, object)",
+      "ar": "ـكم / إيّاكم"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich brauche einen Stift.",
+      "en": "I need a pen.",
+      "ar": "أحتاج إلى قلم."
+    },
+    {
+      "de": "Ich suche den Schlüssel.",
+      "en": "I'm looking for the key.",
+      "ar": "أبحث عن المفتاح."
+    },
+    {
+      "de": "Hast du einen Bruder?",
+      "en": "Do you have a brother?",
+      "ar": "هل لديك أخ؟"
+    },
+    {
+      "de": "Ich habe keinen Hund.",
+      "en": "I don't have a dog.",
+      "ar": "ليس لديّ كلب."
+    },
+    {
+      "de": "Ich kaufe einen Regenschirm.",
+      "en": "I'm buying an umbrella.",
+      "ar": "أشتري مظلّة."
+    },
+    {
+      "de": "Es gibt keinen Kaffee.",
+      "en": "There is no coffee.",
+      "ar": "لا توجد قهوة."
+    },
+    {
+      "de": "Ich sehe dich.",
+      "en": "I see you.",
+      "ar": "أراك."
+    },
+    {
+      "de": "Kennst du ihn?",
+      "en": "Do you know him?",
+      "ar": "هل تعرفه؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Akkusativ = the thing you have, want or see",
+        "ar": "الـ Akkusativ = الشيء الذي تملكه أو تريده أو تراه"
+      },
+      "body": {
+        "en": "In „Ich sehe den Hund“, den Hund is the thing I see: that is the Akkusativ. Ask: Wen? (whom?) or Was? (what?). Only der-words change: der → den, ein → einen, kein → keinen, mein → meinen. die, das and plural stay the same.",
+        "ar": "في «Ich sehe den Hund» الكلب هو الشيء الذي أراه: هذا هو الـ Akkusativ (المفعول به). اسأل: Wen? (مَن؟) أو Was? (ماذا؟). تتغيّر كلمات der فقط: der ← den، ‏ein ← einen، ‏kein ← keinen، ‏mein ← meinen. أما die و das والجمع فلا تتغيّر."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nominativ",
+            "Akkusativ"
+          ],
+          [
+            "der Hund",
+            "den Hund"
+          ],
+          [
+            "ein Hund",
+            "einen Hund"
+          ],
+          [
+            "kein Hund",
+            "keinen Hund"
+          ],
+          [
+            "mein Hund",
+            "meinen Hund"
+          ],
+          [
+            "die Tasche",
+            "die Tasche"
+          ],
+          [
+            "das Auto",
+            "das Auto"
+          ],
+          [
+            "die Kinder",
+            "die Kinder"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Verbs with the Akkusativ",
+        "ar": "أفعال تأخذ الـ Akkusativ"
+      },
+      "body": {
+        "en": "These verbs are followed by the Akkusativ: haben, möchten, nehmen, kaufen, brauchen, suchen, sehen, kennen and es gibt.",
+        "ar": "بعد هذه الأفعال يأتي الـ Akkusativ: ‏haben و möchten و nehmen و kaufen و brauchen و suchen و sehen و kennen و es gibt."
+      },
+      "table": {
+        "rows": [
+          [
+            "Verb",
+            "Beispiel"
+          ],
+          [
+            "brauchen",
+            "Ich brauche einen Stift."
+          ],
+          [
+            "suchen",
+            "Er sucht den Schlüssel."
+          ],
+          [
+            "möchten",
+            "Ich möchte einen Tee."
+          ],
+          [
+            "nehmen",
+            "Wir nehmen den Kuchen."
+          ],
+          [
+            "es gibt",
+            "Hier gibt es einen Park."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "mich, dich, ihn … (pronouns in the Akkusativ)",
+        "ar": "‏mich و dich و ihn … (الضمائر في حالة المفعول به)"
+      },
+      "body": {
+        "en": "Pronouns change too: Ich sehe dich. Kennst du ihn? sie, es and Sie stay the same.",
+        "ar": "الضمائر تتغيّر أيضًا: ‏Ich sehe dich. ‏Kennst du ihn? أما sie و es و Sie فلا تتغيّر."
+      },
+      "table": {
+        "rows": [
+          [
+            "Nominativ",
+            "Akkusativ"
+          ],
+          [
+            "ich",
+            "mich"
+          ],
+          [
+            "du",
+            "dich"
+          ],
+          [
+            "er",
+            "ihn"
+          ],
+          [
+            "sie",
+            "sie"
+          ],
+          [
+            "es",
+            "es"
+          ],
+          [
+            "wir",
+            "uns"
+          ],
+          [
+            "ihr",
+            "euch"
+          ],
+          [
+            "sie / Sie",
+            "sie / Sie"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich suche den Schlüssel.",
+      "options": [
+        {
+          "en": "I'm looking for the key.",
+          "ar": "أبحث عن المفتاح."
+        },
+        {
+          "en": "I need a pen.",
+          "ar": "أحتاج إلى قلم."
+        },
+        {
+          "en": "I see the dog.",
+          "ar": "أرى الكلب."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "suchen = to look for; der Schlüssel → den Schlüssel.",
+        "ar": "‏suchen = يبحث عن؛ ‏der Schlüssel ← den Schlüssel."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Kennst du ihn?",
+      "options": [
+        {
+          "en": "Do you know her?",
+          "ar": "هل تعرفها؟"
+        },
+        {
+          "en": "Do you know him?",
+          "ar": "هل تعرفه؟"
+        },
+        {
+          "en": "Do you see me?",
+          "ar": "هل تراني؟"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "ihn = him (er → ihn).",
+        "ar": "‏ihn = ـه / إيّاه (er ← ihn)."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "mich",
+          "en": "me",
+          "ar": "ـني / إيّاي"
+        },
+        {
+          "de": "dich",
+          "en": "you (object, informal)",
+          "ar": "ـكَ / إيّاك"
+        },
+        {
+          "de": "ihn",
+          "en": "him / it (der-word)",
+          "ar": "ـه / إيّاه"
+        },
+        {
+          "de": "uns",
+          "en": "us",
+          "ar": "ـنا / إيّانا"
+        },
+        {
+          "de": "euch",
+          "en": "you (many, object)",
+          "ar": "ـكم / إيّاكم"
+        }
+      ],
+      "explain": {
+        "en": "ich → mich, du → dich, er → ihn, wir → uns, ihr → euch.",
+        "ar": "‏ich ← mich، ‏du ← dich، ‏er ← ihn، ‏wir ← uns، ‏ihr ← euch."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hast du ___ Bruder?",
+      "options": [
+        "ein",
+        "einen",
+        "eine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "der Bruder → einen Bruder (Akkusativ after haben).",
+        "ar": "‏der Bruder ← einen Bruder (Akkusativ بعد haben)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wir kaufen ___ Lampe.",
+      "options": [
+        "den",
+        "die",
+        "der"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "die Lampe: die-words don't change.",
+        "ar": "‏die Lampe: كلمات die لا تتغيّر."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich sehe ___ Auto.",
+      "options": [
+        "den",
+        "der",
+        "das"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "das Auto: das-words don't change.",
+        "ar": "‏das Auto: كلمات das لا تتغيّر."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das ist Herr Weber. Kennst du ___?",
+      "options": [
+        "er",
+        "ihn",
+        "sie"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Herr Weber = er → Akkusativ: ihn.",
+        "ar": "‏Herr Weber = er ← في حالة المفعول به: ihn."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich brauche ___ Stift. (a)",
+        "ar": "‏Ich brauche ___ Stift. (قلمًا ما)"
+      },
+      "accept": [
+        "einen"
+      ],
+      "explain": {
+        "en": "der Stift → einen Stift.",
+        "ar": "‏der Stift ← einen Stift."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Es gibt ___ Kaffee. (no)",
+        "ar": "‏Es gibt ___ Kaffee. (لا يوجد)"
+      },
+      "accept": [
+        "keinen"
+      ],
+      "explain": {
+        "en": "der Kaffee → keinen Kaffee (es gibt takes the Akkusativ).",
+        "ar": "‏der Kaffee ← keinen Kaffee (بعد es gibt يأتي الـ Akkusativ)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich sehe ___. (you, informal)",
+        "ar": "‏Ich sehe ___. (أنتَ، غير رسمي)"
+      },
+      "accept": [
+        "dich"
+      ],
+      "explain": {
+        "en": "du → dich.",
+        "ar": "‏du ← dich."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "suche",
+        "meinen",
+        "Schlüssel",
+        "."
+      ],
+      "translation": {
+        "en": "I'm looking for my key.",
+        "ar": "أبحث عن مفتاحي."
+      },
+      "explain": {
+        "en": "The verb is in position 2; der Schlüssel → meinen Schlüssel.",
+        "ar": "الفعل في المكان الثاني؛ ‏der Schlüssel ← meinen Schlüssel."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich brauche einen Stift.",
+      "explain": {
+        "en": "ein Stift → einen Stift after brauchen (der Stift is a der-word).",
+        "ar": "‏ein Stift ← einen Stift بعد brauchen (لأن der Stift مذكّر)."
+      },
+      "translation": {
+        "en": "I need a pen.",
+        "ar": "أحتاج إلى قلم."
+      }
+    }
+  ]
+}

@@ -94,3 +94,21 @@ export function assessmentToResult(target: string, a: Assessment, browser: Speec
   const verdict = allOk ? "great" : incomplete ? "incomplete" : score >= 0.55 ? "close" : "retry";
   return { score, verdict, words, extra, transcript: browser?.transcript || a.recognized, source: "azure", scores: a.scores };
 }
+
+/**
+ * DEMO scoring (U4.1, no Azure key yet): a plausible Assessment derived from the browser's word check,
+ * so the scoring UI can be built and tested. Always labelled "demo" in the UI; replaced by the real
+ * Azure result once the Worker reports `assess: true` (owner step U7.2).
+ */
+export function mockAssessment(target: string, browser: SpeechResult): Assessment {
+  const score = (s: string) => (s === "ok" ? 92 : s === "close" ? 68 : 35);
+  const words: AssessedWord[] = browser.words.map((w) => {
+    const n = Math.max(2, Math.min(6, w.word.length));
+    // one weak phoneme in the middle of a not-quite-right word (Azure de-DE gives scores, not names)
+    const phonemes = Array.from({ length: n }, (_, i) => ({ accuracy: w.status === "ok" ? 90 : i === Math.floor(n / 2) ? score(w.status) - 10 : 85 }));
+    return { word: w.word, accuracy: score(w.status), error: w.status === "missed" && !w.heard ? "Omission" : w.status === "ok" ? "None" : "Mispronunciation", phonemes };
+  });
+  const avg = words.length ? Math.round(words.reduce((s, w) => s + w.accuracy, 0) / words.length) : 0;
+  const completeness = Math.round((100 * browser.words.filter((w) => w.status !== "missed").length) / Math.max(1, browser.words.length));
+  return { recognized: target, scores: { accuracy: avg, fluency: avg, completeness, pron: avg }, words };
+}

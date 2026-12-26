@@ -3,11 +3,12 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { audio } from "../services/audio";
 import { useTutorReady } from "../services/tutor";
 import { useApp } from "../store";
-import { dueCardIds } from "../store/selectors";
 import { useT } from "../shared/i18n";
 import { Icon, type IconName } from "../shared/ui/Icon";
 import { Toaster } from "../shared/ui/toast";
 import { Onboarding } from "./Onboarding";
+import { AuthGate } from "../features/account/AuthGate";
+import { syncConfigured, useSync } from "../services/sync";
 import { UpdateBanner } from "./UpdateBanner";
 
 export function Layout() {
@@ -15,12 +16,14 @@ export function Layout() {
   const { pathname } = useLocation();
   const lang = useApp((s) => s.settings.lang);
   const toggleLang = useApp((s) => s.toggleLang);
-  const due = useApp((s) => dueCardIds(s).length);
   const tutorReady = useTutorReady((s) => s.ready);
   const welcomed = useApp((s) => s.settings.welcomed);
+  const signedIn = useSync((s) => !!s.email);
+  const gateSkipped = useSync((s) => s.gateSkipped);
   const section = pathname.split("/")[1] || "home";
   // Focus screens: no bottom tabs, so the action bar owns the bottom of the screen.
-  const inLesson = ["lesson", "practice", "review", "session"].includes(section);
+  const sub = pathname.split("/")[2];
+  const inLesson = ["lesson", "continue", "review", "session"].includes(section) || (section === "practice" && !!sub);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -40,8 +43,12 @@ export function Layout() {
     ["videos", "/videos", "video", "videos"],
     ["more", "/more", "more", "more"],
   ];
-  const SECTION_TAB: Record<string, string> = { lesson: "course", class: "videos", session: "videos", review: "practice", words: "more", journey: "more", settings: "more" };
+  const SECTION_TAB: Record<string, string> = { lesson: "course", class: "videos", session: "videos", continue: "home", plan: "home", review: "practice", words: "more", journey: "more", settings: "more", about: "more" };
   const active = SECTION_TAB[section] ?? section;
+
+  // Start screen (accounts configured, not signed in, not skipped on this device). The Account page itself
+  // (e-mail links, password reset) is never blocked.
+  if (syncConfigured && !signedIn && !gateSkipped && section !== "account") return <><AuthGate /><Toaster /></>;
 
   return (
     <>
@@ -53,11 +60,11 @@ export function Layout() {
             {tabs.map(([key, to, icon, label]) => (
               <NavLink key={key} to={to} className={`tab ${active === key ? "on" : ""}`} aria-current={active === key ? "page" : undefined}>
                 <Icon name={icon} /><span>{t[label] as string}</span>
-                {key === "practice" && due > 0 && <em className="dot">{due > 99 ? "99+" : due}</em>}
               </NavLink>
             ))}
           </nav>
           <div className="tools">
+            <Link to="/search" className={`iconbtn ${section === "search" ? "on" : ""}`} aria-label={t.searchTitle}><Icon name="search" /></Link>
             <button type="button" className="langbtn" onClick={toggleLang} aria-label={t.switchLanguage}>{lang === "ar" ? "EN" : "عربي"}</button>
             <Link to="/settings" className={`iconbtn ${section === "settings" ? "on" : ""}`} aria-label={t.settings}><Icon name="gear" /></Link>
           </div>

@@ -2,7 +2,9 @@ import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
+import { contentSecurityPolicy, cspMeta } from "./tools/seo/csp";
 import { VitePWA } from "vite-plugin-pwa";
 
 const PRIVATE_FILE = resolve(import.meta.dirname, "private/class-private.js");
@@ -42,6 +44,23 @@ function privateClassFile(): Plugin {
 }
 
 /**
+ * Strict Content Security Policy for the public build (tools/seo/csp.ts). Not in dev (Vite's dev
+ * server injects inline scripts) and not in the owner's Claude-hosted copy (the host adds its own).
+ */
+function contentSecurity(): Plugin {
+  return {
+    name: "content-security-policy",
+    apply: "build",
+    transformIndexHtml(html) {
+      if (process.env.PRIVATE) return html;
+      // .env.local is read too (loadEnv), so a local build has the same CSP as CI (which passes real env vars).
+      const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
+      return html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    ${cspMeta(contentSecurityPolicy({ kind: "app", ttsUrl: env.VITE_TTS_URL, supabaseUrl: env.VITE_SUPABASE_URL }))}`);
+    },
+  };
+}
+
+/**
  * Study pages (public/learn/…/index.html, from `npm run seo`) are plain HTML. Static hosts serve a
  * folder's index.html; Vite's dev/preview servers would answer with the app instead. This does it locally too.
  */
@@ -63,7 +82,7 @@ function studyPages(): Plugin {
   const serve = (root: string) => (req: { url?: string }, res: { setHeader(k: string, v: string): void; end(b: Buffer): void }, next: () => void) => {
     let path: string;
     try { path = decodeURIComponent((req.url ?? "").split("?")[0]); } catch { return next(); }
-    if (!path.startsWith("/learn")) return next();
+    if (!path.startsWith("/learn") && !path.startsWith("/about")) return next();
     const file = resolve(root, "." + path, path.endsWith("/") ? "index.html" : "");
     if (!file.startsWith(resolve(root) + sep) || !file.endsWith(".html") || !existsSync(file)) return next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -82,6 +101,7 @@ export default defineConfig({
   base: "./",
   plugins: [
     react(),
+    contentSecurity(),
     privateClassFile(),
     studyPages(),
     siteUrlTags(),
@@ -107,9 +127,10 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,json}"],
         cleanupOutdatedCaches: true,
         // Study pages and discovery files are real pages, not the app: never answer them with the app shell.
-        navigateFallbackDenylist: [/\/learn(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
-        // class files are not pre-downloaded by every visitor (see lockedUnits)
-        globIgnores: ["class-private.js", "class-locked.js"],
+        navigateFallbackDenylist: [/\/(learn|about)(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
+        // The Anthropic SDK (~480 KB) loads only for learners who use their own Claude key: not pre-downloaded by everyone.
+        // Class files are not pre-downloaded by every visitor (see lockedUnits); neither is the Anthropic SDK.
+        globIgnores: ["**/sdk-*.js", "class-private.js", "class-locked.js"],
         // Audio packs: downloaded the first time a lesson is opened, then kept offline.
         runtimeCaching: [
           // Encrypted class materials: fetched once a classmate unlocks them, then kept offline.

@@ -41,9 +41,8 @@ export interface Speech {
  * `profile`: "reading" (default — the German is on screen) or "recall" (answer from memory: more patience).
  */
 export function useSpeech(target: string, onResult?: (r: Result) => void, opts: { replayOnMiss?: boolean; profile?: ListenProfile } = {}): Speech {
-  const recordSpeech = useApp((s) => s.recordSpeech);
   const scoringOn = useApp((s) => s.settings.pronScoring === true);
-  const assessAvailable = useAssess((s) => s.available);
+  const assessAvailable = useAssess((s) => s.available && !s.demo); // demo scores only in the labelled pronunciation loop
   const [phase, setPhase] = useState<Phase>("idle");
   const [partial, setPartial] = useState("");
   const [result, setResult] = useState<Result | null>(null);
@@ -71,8 +70,8 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
   }, [target]);
 
   const finish = (r: Result) => {
+    useApp.getState().logActivity({ spoken: 1 }); // progress: sentences spoken
     setResult(r); setPhase("done");
-    if (r.verdict !== "incomplete") recordSpeech(r.verdict === "great");
     if (opts.replayOnMiss && !replayed.current && (r.verdict === "close" || r.verdict === "retry")) {
       replayed.current = true;
       replayTimer.current = audio.later(600, () => void audio.play(target, { slow: true }));
@@ -106,7 +105,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
         const { blob } = await r.result;
         if (recording.current === rec) recording.current = null;
         if (!current()) return;
-        const a = await assessPronunciation(blob, target);
+        const a = await assessPronunciation(blob, target, undefined, browser);
         if (!current()) return; // left the screen / new sentence while scoring: never answer twice
         finish(a ? assessmentToResult(target, a, browser) : browser);
       },
@@ -183,7 +182,7 @@ function SpeechResultBody({ speech, hint }: { speech: Speech; hint?: boolean }) 
 /** One-time, non-blocking offer to turn on detailed scoring (it sends the recording to Microsoft Azure). */
 function ScoringOffer() {
   const t = useT();
-  const available = useAssess((s) => s.available);
+  const available = useAssess((s) => s.available && !s.demo); // no Azure consent question for the demo
   const choice = useApp((s) => s.settings.pronScoring);
   const setSettings = useApp((s) => s.setSettings);
   if (!available || choice !== null || !recordingSupported()) return null;

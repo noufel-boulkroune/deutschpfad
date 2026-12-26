@@ -76,7 +76,7 @@ describe("study pages", () => {
     const box = doc.querySelector("#practise-with-ai")!;
     expect(box.querySelectorAll('a[href^="https://chatgpt.com/?q="]').length).toBe(2);
     expect(box.querySelectorAll('a[href^="https://claude.ai/new?q="]').length).toBe(2);
-    expect(box.querySelectorAll("button[onclick*=gemini]").length).toBe(2);
+    expect(box.querySelectorAll("button[data-ai-url*=gemini]").length).toBe(2);
     expect(decodeURIComponent(box.querySelector('a[href^="https://chatgpt.com"]')!.getAttribute("href")!)).toContain(l.lesson.title);
     expect((doc.querySelector("#prompt-ar") as HTMLTextAreaElement).value).toContain("بالعربية");
   });
@@ -98,7 +98,8 @@ describe("discovery files", () => {
   });
   it("sitemap lists every lesson; without SITE_URL there is no sitemap and links are relative", () => {
     const sm = readFileSync(join(out, "sitemap.xml"), "utf8");
-    expect(sm.match(/<loc>/g)?.length).toBe(lessonCount + course.length + 2);
+    expect(sm.match(/<loc>/g)?.length).toBe(lessonCount + course.length + 3);
+    expect(sm).toContain(`${SITE}/about/`);
     expect(existsSync(join(rel, "sitemap.xml"))).toBe(false);
     expect(readFileSync(join(rel, "llms.txt"), "utf8")).toContain("](learn/a1-1/");
     expect(readFileSync(join(rel, "learn/a1-1/das-alphabet/index.html"), "utf8")).not.toContain("BreadcrumbList");
@@ -130,5 +131,30 @@ it("descriptions are short enough for search results and lead with English & Ara
 it("robots.txt paths follow a sub-folder SITE_URL", () => {
   const sub = mkdtempSync(join(tmpdir(), "dp-seo-sub-"));
   buildAll({ outDir: sub, siteUrl: "https://you.github.io/deutschpfad" });
+  expect(readFileSync(join(sub, "robots.txt"), "utf8")).toContain("Allow: /deutschpfad/");
   expect(readFileSync(join(sub, "robots.txt"), "utf8")).toContain("Disallow: /deutschpfad/class-locked.js");
+});
+
+it("study pages and the About page are safe under a strict CSP: no inline scripts or handlers", () => {
+  const files = [...walk(join(out, "learn")), join(out, "about/index.html")].filter((f) => f.endsWith(".html") && readFileSync(f, "utf8").includes("<main>"));
+  for (const f of files) {
+    const doc = new JSDOM(readFileSync(f, "utf8")).window.document;
+    const csp = doc.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute("content") ?? "";
+    expect(csp, f).toMatch(/script-src 'self'(;|$)/);
+    expect(csp, f).toContain("object-src 'none'");
+    for (const s of doc.querySelectorAll("script")) {
+      if (s.getAttribute("type") === "application/ld+json") continue;
+      expect(s.getAttribute("src"), `${f}: inline script`).toBeTruthy();
+    }
+    expect(doc.querySelectorAll("[onclick], [onload], [onerror]").length, f).toBe(0);
+  }
+  expect(readFileSync(join(out, "learn/study.js"), "utf8")).toContain("data-ai");
+});
+
+it("the About page says who it's for", () => {
+  const doc = new JSDOM(readFileSync(join(out, "about/index.html"), "utf8")).window.document;
+  expect(doc.querySelector("h1")?.textContent).toMatch(/Arabic and English speakers/);
+  expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${SITE}/about/`);
+  const ld = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!);
+  expect(ld["@type"]).toBe("AboutPage");
 });

@@ -1,0 +1,466 @@
+{
+  "id": "a11-28",
+  "title": "und, aber, oder, denn",
+  "subtitle": {
+    "en": "Joining two sentences",
+    "ar": "ربط جملتين"
+  },
+  "goal": {
+    "en": "I can join two sentences with und, aber, oder and denn.",
+    "ar": "أستطيع ربط جملتين بـ und و aber و oder و denn."
+  },
+  "words": [
+    {
+      "de": "und",
+      "en": "and",
+      "ar": "و"
+    },
+    {
+      "de": "aber",
+      "en": "but",
+      "ar": "لكن"
+    },
+    {
+      "de": "oder",
+      "en": "or",
+      "ar": "أو"
+    },
+    {
+      "de": "denn",
+      "en": "because",
+      "ar": "لأنّ"
+    },
+    {
+      "de": "heute",
+      "en": "today",
+      "ar": "اليوم"
+    },
+    {
+      "de": "morgen",
+      "en": "tomorrow",
+      "ar": "غدًا"
+    },
+    {
+      "de": "jetzt",
+      "en": "now",
+      "ar": "الآن"
+    },
+    {
+      "de": "leider",
+      "en": "unfortunately",
+      "ar": "للأسف"
+    },
+    {
+      "de": "müde",
+      "en": "tired",
+      "ar": "متعب"
+    },
+    {
+      "de": "krank",
+      "en": "ill",
+      "ar": "مريض"
+    },
+    {
+      "de": "teuer",
+      "en": "expensive",
+      "ar": "غالٍ"
+    },
+    {
+      "de": "lernen",
+      "en": "to learn",
+      "ar": "يتعلّم"
+    },
+    {
+      "de": "arbeiten",
+      "en": "to work",
+      "ar": "يعمل"
+    },
+    {
+      "de": "der Tee",
+      "en": "tea",
+      "ar": "الشاي",
+      "visual": {
+        "kind": "emoji",
+        "value": "🍵"
+      }
+    },
+    {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "ar": "القهوة",
+      "visual": {
+        "kind": "emoji",
+        "value": "☕"
+      }
+    },
+    {
+      "de": "die Zeit",
+      "en": "time",
+      "ar": "الوقت"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich lerne Deutsch, denn ich will in Deutschland arbeiten.",
+      "en": "I'm learning German because I want to work in Germany.",
+      "ar": "أتعلّم الألمانية لأنّني أريد أن أعمل في ألمانيا."
+    },
+    {
+      "de": "Kommst du heute oder morgen?",
+      "en": "Are you coming today or tomorrow?",
+      "ar": "هل تأتي اليوم أم غدًا؟"
+    },
+    {
+      "de": "Ich mag Tee, aber ich trinke keinen Kaffee.",
+      "en": "I like tea, but I don't drink coffee.",
+      "ar": "أحبّ الشاي، لكنّني لا أشرب القهوة."
+    },
+    {
+      "de": "Ich bin müde, denn ich arbeite viel.",
+      "en": "I'm tired because I work a lot.",
+      "ar": "أنا متعب لأنّني أعمل كثيرًا."
+    },
+    {
+      "de": "Ich lese und mein Bruder schläft.",
+      "en": "I'm reading and my brother is sleeping.",
+      "ar": "أنا أقرأ وأخي نائم."
+    },
+    {
+      "de": "Das Handy ist schön, aber teuer.",
+      "en": "The phone is nice but expensive.",
+      "ar": "الهاتف جميل لكنّه غالٍ."
+    },
+    {
+      "de": "Trinkst du Tee oder Kaffee?",
+      "en": "Do you drink tea or coffee?",
+      "ar": "هل تشرب الشاي أم القهوة؟"
+    },
+    {
+      "de": "Ich komme nicht, denn ich bin krank.",
+      "en": "I'm not coming because I'm ill.",
+      "ar": "لن آتي لأنّني مريض."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Four words that join sentences — word order stays the same",
+        "ar": "أربع كلمات تربط الجمل — ترتيب الكلمات لا يتغيّر"
+      },
+      "body": {
+        "en": "und = and, aber = but, oder = or, denn = because. They stand at position 0. After them comes a normal sentence with the verb in position 2.",
+        "ar": "‏und = و، ‏aber = لكن، ‏oder = أو، ‏denn = لأنّ. تقف هذه الكلمات في المكان 0. بعدها تأتي جملة عادية والفعل في المكان الثاني."
+      },
+      "table": {
+        "rows": [
+          [
+            "Satz 1",
+            "0",
+            "1",
+            "2 (Verb)",
+            "…"
+          ],
+          [
+            "Ich lerne Deutsch,",
+            "denn",
+            "ich",
+            "will",
+            "in Deutschland arbeiten."
+          ],
+          [
+            "Ich mag Tee,",
+            "aber",
+            "ich",
+            "trinke",
+            "keinen Kaffee."
+          ],
+          [
+            "Ich koche heute",
+            "und",
+            "du",
+            "kochst",
+            "morgen."
+          ],
+          [
+            "Wir gehen ins Kino",
+            "oder",
+            "wir",
+            "bleiben",
+            "zu Hause."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Comma before aber and denn",
+        "ar": "فاصلة قبل aber و denn"
+      },
+      "body": {
+        "en": "Always put a comma before aber and denn: Ich bin müde, denn ich arbeite viel. Before und and oder you usually don't need one: Ich lese und mein Bruder schläft.",
+        "ar": "ضع دائمًا فاصلة قبل aber و denn: ‏Ich bin müde, denn ich arbeite viel. وقبل und و oder لا تحتاج عادةً إلى فاصلة: ‏Ich lese und mein Bruder schläft."
+      }
+    },
+    {
+      "heading": {
+        "en": "denn = because (it gives the reason)",
+        "ar": "‏denn = لأنّ (تعطي السبب)"
+      },
+      "body": {
+        "en": "Answer a Warum? question with denn + a normal sentence. Note: weil also means because, but it changes the word order. You will learn it later.",
+        "ar": "أجب عن سؤال Warum? بـ denn + جملة عادية. ملاحظة: ‏weil تعني أيضًا «لأنّ»، لكنها تغيّر ترتيب الكلمات. ستتعلّمها لاحقًا."
+      },
+      "table": {
+        "rows": [
+          [
+            "Warum?",
+            "denn …"
+          ],
+          [
+            "Warum kommst du nicht?",
+            "Ich komme nicht, denn ich bin krank."
+          ],
+          [
+            "Warum bist du müde?",
+            "Ich bin müde, denn ich arbeite viel."
+          ],
+          [
+            "Warum lernst du Deutsch?",
+            "Ich lerne Deutsch, denn ich will in Deutschland arbeiten."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Kommst du heute oder morgen?",
+      "options": [
+        {
+          "en": "Are you coming today and tomorrow?",
+          "ar": "هل تأتي اليوم وغدًا؟"
+        },
+        {
+          "en": "Are you coming today or tomorrow?",
+          "ar": "هل تأتي اليوم أم غدًا؟"
+        },
+        {
+          "en": "Are you coming today, but not tomorrow?",
+          "ar": "هل تأتي اليوم، لكن ليس غدًا؟"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "oder = or: you choose one.",
+        "ar": "‏oder = أو: تختار واحدًا."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Ich bin müde, denn ich arbeite viel.",
+      "options": [
+        {
+          "en": "I'm tired, but I work a lot.",
+          "ar": "أنا متعب، لكنّني أعمل كثيرًا."
+        },
+        {
+          "en": "I'm tired and I work a lot.",
+          "ar": "أنا متعب وأعمل كثيرًا."
+        },
+        {
+          "en": "I'm tired because I work a lot.",
+          "ar": "أنا متعب لأنّني أعمل كثيرًا."
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "denn = because: it gives the reason.",
+        "ar": "‏denn = لأنّ: تعطي السبب."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "und",
+          "en": "and",
+          "ar": "و"
+        },
+        {
+          "de": "aber",
+          "en": "but",
+          "ar": "لكن"
+        },
+        {
+          "de": "oder",
+          "en": "or",
+          "ar": "أو"
+        },
+        {
+          "de": "denn",
+          "en": "because",
+          "ar": "لأنّ"
+        }
+      ],
+      "explain": {
+        "en": "All four keep the normal word order.",
+        "ar": "الكلمات الأربع تحافظ على ترتيب الكلمات العادي."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Trinkst du Tee ___ Kaffee?",
+      "options": [
+        "oder",
+        "denn",
+        "aber"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "A choice between two things → oder.",
+        "ar": "اختيار بين شيئين ← oder."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Das Handy ist schön, ___ teuer.",
+      "options": [
+        "oder",
+        "aber",
+        "denn"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Good thing, then a problem → aber.",
+        "ar": "شيء جيد ثم مشكلة ← aber."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich komme nicht, ___ ich bin krank.",
+      "options": [
+        "und",
+        "oder",
+        "denn"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "ich bin krank is the reason → denn.",
+        "ar": "‏ich bin krank هي السبب ← denn."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which sentence is correct?",
+        "ar": "أيّ جملة صحيحة؟"
+      },
+      "options": [
+        "Ich bleibe zu Hause, denn bin ich krank.",
+        "Ich bleibe zu Hause, denn ich bin krank.",
+        "Ich bleibe zu Hause, denn ich krank bin."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After denn: normal order — ich (1), bin (2).",
+        "ar": "بعد denn: ترتيب عادي — ‏ich (1)، ‏bin (2)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich mag Tee, ___ ich trinke keinen Kaffee. (but)",
+        "ar": "‏Ich mag Tee, ___ ich trinke keinen Kaffee. (لكن)"
+      },
+      "accept": [
+        "aber"
+      ],
+      "explain": {
+        "en": "Two different ideas → aber (with a comma).",
+        "ar": "فكرتان مختلفتان ← aber (مع فاصلة)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Ich lese ___ mein Bruder schläft. (and)",
+        "ar": "‏Ich lese ___ mein Bruder schläft. (و)"
+      },
+      "accept": [
+        "und"
+      ],
+      "explain": {
+        "en": "und = and (no comma needed).",
+        "ar": "‏und = و (لا حاجة إلى فاصلة)."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "bin",
+        "müde",
+        ",",
+        "denn",
+        "ich",
+        "arbeite",
+        "viel",
+        "."
+      ],
+      "translation": {
+        "en": "I'm tired because I work a lot.",
+        "ar": "أنا متعب لأنّني أعمل كثيرًا."
+      },
+      "explain": {
+        "en": "Comma before denn; after it, ich then the verb.",
+        "ar": "فاصلة قبل denn؛ وبعدها ich ثم الفعل."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "komme",
+        "nicht",
+        ",",
+        "denn",
+        "ich",
+        "bin",
+        "krank",
+        "."
+      ],
+      "translation": {
+        "en": "I'm not coming because I'm ill.",
+        "ar": "لن آتي لأنّني مريض."
+      },
+      "explain": {
+        "en": "Comma before denn; after it a normal sentence: ich (1), bin (2).",
+        "ar": "فاصلة قبل denn؛ بعدها جملة عادية: ‏ich (1)، bin (2)."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich lerne Deutsch, denn ich will in Deutschland arbeiten.",
+      "explain": {
+        "en": "denn + normal sentence: ich will … arbeiten.",
+        "ar": "‏denn + جملة عادية: ‏ich will … arbeiten."
+      },
+      "translation": {
+        "en": "I'm learning German because I want to work in Germany.",
+        "ar": "أتعلّم الألمانية لأنّني أريد أن أعمل في ألمانيا."
+      }
+    }
+  ]
+}

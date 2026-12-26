@@ -95,13 +95,47 @@ export interface SpeakExercise extends ExerciseBase {
   text: string;
 }
 
+/* New exercise types (U3.2). Generated from lesson content at runtime, or from `extra/*.json`. */
+
+/** Hear a sentence, type it (umlaut keys, gentle grading: domain/dictation.ts). */
+export interface DictationExercise extends ExerciseBase { type: "dictation"; text: string }
+/** Two words that differ by one sound: hear one, pick which (domain/minimalPairs). */
+export interface PairsExercise extends ExerciseBase { type: "pairs"; options: string[]; answer: number }
+/** Sort nouns into der / die / das (gender colours). Each noun is given with its article. */
+export interface SortExercise extends ExerciseBase { type: "sort"; nouns: string[] }
+/** Find the one wrong word: `words` is the wrong sentence in tokens, `wrong` its index, `fix` the right word. */
+export interface MistakeExercise extends ExerciseBase { type: "mistake"; words: string[]; wrong: number; fix: string; correct: string }
+/** Fill in a verb's conjugation table (rows with `given` are shown). */
+export interface ConjugateExercise extends ExerciseBase { type: "conjugate"; verb: string; rows: { person: string; form: string; given?: boolean }[] }
+/** A picture (visual cue) → pick the German word. */
+export interface PictureExercise extends ExerciseBase { type: "picture"; visual: Visual; options: string[]; answer: number }
+/** A short dialogue to listen to, then comprehension questions (all must be right). */
+export interface DialogueExercise extends ExerciseBase {
+  type: "dialogue";
+  lines: { speaker: "A" | "B"; de: string; en: string; ar: string }[];
+  questions: { prompt: Localized; options: Localized[]; answer: number }[];
+}
+/** Write a few sentences; AI correction in the private copy / own key, else self-check against the model answer. */
+export interface WriteExercise extends ExerciseBase { type: "write"; task: Localized; model: string; checklist: Localized[] }
+
 export type Exercise =
   | ChoiceExercise
   | ListenExercise
   | FillExercise
   | OrderExercise
   | MatchExercise
-  | SpeakExercise;
+  | SpeakExercise
+  | DictationExercise
+  | PairsExercise
+  | SortExercise
+  | MistakeExercise
+  | ConjugateExercise
+  | PictureExercise
+  | DialogueExercise
+  | WriteExercise;
+
+/** Extra practice per lesson (`extra/*.json`): dialogues and writing tasks, attached as `Lesson.extra` at load. */
+export interface ExtraFile { items: { lessonId: string; exercise: Exercise }[] }
 
 export type ExerciseType = Exercise["type"];
 
@@ -116,6 +150,17 @@ export interface Lesson {
   phrases: Entry[];
   grammar: GrammarSection[];
   exercises: Exercise[];
+  /** Extra practice (dialogue, writing) from `extra/*.json`, attached at load; never part of `exercises` (path parts stay the same). */
+  extra?: Exercise[];
+}
+
+/**
+ * An extra practice pack (W vs V, ihr/er/du, introduce yourself). Same shape as a lesson, plus
+ * the lesson it follows on the guided path. Packs are not part of the word bank.
+ */
+export interface Pack extends Lesson {
+  /** Offered on the guided path once this lesson is done (still open any time from Practice). */
+  after: string;
 }
 
 /** A Stunde (class session) in the teacher's order. */
@@ -149,3 +194,27 @@ export interface VocabTopic {
 export interface Vocabulary {
   topics: VocabTopic[];
 }
+
+/** Listening & reading per Stunde (U5): `levels/<level>/listening/*.json`. */
+export interface Question { prompt: Localized; options: Localized[]; answer: number }
+export interface ListeningUnit {
+  unitId: string;
+  dialogue: {
+    title: Localized;
+    /** A = a woman (female German voice), B = a man (male German voice). */
+    names: { A: string; B: string };
+    lines: { speaker: "A" | "B"; de: string; en: string; ar: string }[];
+    /** Line indices to write down (dictation). */
+    dictation: number[];
+    questions: Question[];
+  };
+  story: {
+    title: string;
+    titleTr: Localized;
+    sentences: { de: string; en: string; ar: string }[];
+    /** Every word form of the story (lower-case) → meaning in context. */
+    glossary: Record<string, Localized>;
+    questions: Question[];
+  };
+}
+export interface ListeningFile { units: ListeningUnit[] }

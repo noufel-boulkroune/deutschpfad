@@ -40,7 +40,7 @@ const found = JSON.parse(text(await client.callTool({ name: "search_german", arg
 check(found.some((r: { german: string }) => r.german === "Wasser"), "search_german");
 const pr = JSON.parse(text(await client.callTool({ name: "pronounce", arguments: { text: "Wasser" } })));
 check(pr.links.some((l: { url: string }) => l.url.startsWith("https://tts.example/tts?text=Wasser")), "pronounce → native audio link");
-check(pr.links.some((l: { url: string }) => /^https:\/\/dp\.example\/#\/lesson\/a11-\d+$/.test(l.url)), "pronounce → lesson in the app");
+check(pr.links.some((l: { url: string }) => /^https:\/\/dp\.example\/#\/lesson\/a11-[a-z]?\d+$/.test(l.url)), "pronounce → lesson in the app");
 const bad = await client.callTool({ name: "get_lesson", arguments: { lesson: "Klingonisch" } });
 check(bad.isError === true && /course_overview/.test(text(bad)), "unknown lesson → helpful error");
 

@@ -14,14 +14,14 @@ async function freshLearner(page: Page, lang: Lang, extra: Record<string, unknow
   await page.addInitScript(([l, x]) => {
     if (sessionStorage.getItem("seeded")) return;
     sessionStorage.setItem("seeded", "1");
-    localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: l, welcomed: true, newPerDayChosen: true, sfx: false, newPerDay: 5 }, ...x }, version: 3 }));
+    localStorage.setItem("deutschpfad.store", JSON.stringify({ state: { settings: { lang: l, welcomed: true, sfx: false, newWords: 5 }, ...x }, version: 4 }));
   }, [lang, extra] as const);
 }
 
-type Kind = "meet" | "listen" | "read" | "chooseDe" | "build" | "match" | "done" | "between";
+type Kind = "meet" | "listen" | "read" | "chooseDe" | "build" | "match" | "done";
 async function kindOf(page: Page): Promise<Kind> {
-  await expect(page.locator(".flashcard, .card.empty").first()).toBeVisible();
-  if (await page.locator(".card.empty").isVisible()) return (await page.locator(".card.empty .confetti + h2").textContent())?.match(/Great|رائع/) ? "between" : "done";
+  await expect(page.locator(".flashcard, .blockdone").first()).toBeVisible();
+  if (await page.locator(".blockdone").isVisible()) return "done";
   const cls = (await page.locator(".flashcard").getAttribute("class")) ?? "";
   for (const k of ["meet", "listen", "read", "chooseDe", "build"] as const) if (cls.split(" ").includes(k)) return k;
   if (cls.includes("matchgame")) return "match";
@@ -82,7 +82,7 @@ async function step(page: Page, lang: Lang, opts: { wrong?: boolean; logBefore?:
 test("new learner: colours batch, heard first, recognised, never recalled on day 1; a mistake brings MEET back", async ({ app: page, lang }) => {
   test.setTimeout(120_000);
   await freshLearner(page, lang);
-  await page.goto("/#/practice");
+  await page.goto("/#/practice/topic/colors");
 
   // 1) MEET: each colour is seen with its swatch and heard normal, then slow
   const met: string[] = [];
@@ -102,7 +102,7 @@ test("new learner: colours batch, heard first, recognised, never recalled on day
   let mistake: string | undefined;
   for (let n = 0; n < 60; n++) {
     const kind = await kindOf(page);
-    if (kind === "done" || kind === "between") break;
+    if (kind === "done") break;
     if (["listen", "read", "chooseDe", "match"].includes(kind) && !seen.some((x) => x.kind === kind)) await page.screenshot({ path: `test-results/shots/${test.info().project.name}-${kind}.png` });
     const wrong = kind === "read" && !mistake;
     const r = await step(page, lang, { wrong });
@@ -125,15 +125,15 @@ test("new learner: colours batch, heard first, recognised, never recalled on day
   const k = seen.findIndex((s) => s.de === mistake && s.kind === "meet");
   expect(seen.slice(k + 1).some((s) => s.de === mistake && s.kind !== "meet")).toBe(true);
 
-  // 3) done for today: nothing "to repeat", and Home agrees
-  await expect(page.locator(".card.empty h2")).toBeVisible();
-  await expect(page.locator(".pill b").nth(1)).toHaveText("0");
+  // 3) block done: Continue or Finish, no counters, no badge
+  await expect(page.locator(".blockdone h2")).toBeVisible();
+  await expect(page.locator(".actionbar .btn.big")).toHaveCount(2);
   await expect(page.locator(".tab .dot")).toHaveCount(0);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state.cards);
   for (const de of met) expect(saved["w:" + de].stage, de).toBe(4);
 });
 
-test("progress from before the ladder: stages migrated, reviews start at the card's stage, Home and Daily words agree", async ({ app: page, lang }) => {
+test("progress from before the ladder: stages migrated to the current store version, reviews start at the card's stage", async ({ app: page, lang }) => {
   const day = 864e5, now = Date.now();
   const card = (reps: number, lapses: number, due: number) => ({ stability: 3, stabilityFast: 3, difficulty: 5, state: 2, scheduleStatus: "review", due, lastReview: now - 4 * day, reps, lapses, scheduledDays: 3, learningStep: 0 });
   await page.addInitScript(([l, c]) => {
@@ -144,14 +144,15 @@ test("progress from before the ladder: stages migrated, reviews start at the car
   await page.goto("/#/");
   await expect(page.locator(".hero-card")).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!));
-  expect(saved.version).toBe(3);
+  expect(saved.version).toBe(8);
+  expect(saved.state.meta.deviceId).toBeTruthy();
+  expect(saved.state.streak).toBeUndefined();
   expect(saved.state.cards["w:rot"]).toMatchObject({ stage: 3, due: now - day });
   expect(saved.state.cards["w:blau"].stage).toBe(1);
   expect(saved.state.cards["w:grün"]).toMatchObject({ stage: 3, due: now + 5 * day });
-  // Home's badge and Daily words count the same two words
-  await expect(page.locator(".tab .dot")).toHaveText("2");
-  await page.goto("/#/practice");
-  await expect(page.locator(".pill b").nth(1)).toHaveText("2");
+  // no pile: no badge, no counter — Practice → Repeat words starts with the two due words
+  await expect(page.locator(".tab .dot")).toHaveCount(0);
+  await page.goto("/#/practice/review");
   // reviews use the current stage: blau (stage 1) is a LISTEN card, rot (stage 3) a CHOOSE-GERMAN card — never recall
   const kinds = [await kindOf(page)];
   await step(page, lang);

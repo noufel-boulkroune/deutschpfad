@@ -15,3 +15,5 @@ export interface AudioManifest {
 
 export const manifest = raw as unknown as AudioManifest;
 export const findClip = (text: string): Clip | undefined => manifest.clips[text.trim()];
+/** Clips recorded with the male German voice (dialogue speaker B) are stored as "m:<text>". */
+export const MALE_PREFIX = "m:";

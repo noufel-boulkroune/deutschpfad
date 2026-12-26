@@ -22,6 +22,8 @@ export function MorePage() {
     ["/words", "book", t.words, t.wordsMenuSub],
     ["/journey", "chart", t.journeyTitle, t.journeyMenuSub],
     ["/settings", "gear", t.settings, t.settingsMenuSub],
+    ["/settings/ai", "chat", t.aiSetupTitle, t.aiSetupMenuSub],
+    ["/about", "info", t.aboutTitle, t.aboutMenuSub],
     // Owner tools: dev server and the private build only.
     ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1" ? [["/dev/audio-check", "play", t.qa.title, t.qa.hint] as [string, IconName, string, string]] : []),
   ];
@@ -58,7 +60,6 @@ export function MorePage() {
           <button className="btn small">{t.add}</button>
         </form>
       </section>
-      <p className="muted small about">{t.about}</p>
     </>
   );
 }

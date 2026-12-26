@@ -28,9 +28,11 @@ export const test = base.extend<{ lang: Lang; app: Page }>({
     page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.addInitScript((l) => {
-      const state = { settings: { lang: l, welcomed: true, newPerDayChosen: true, sfx: false } };
+      const state = { settings: { lang: l, welcomed: true, sfx: false } };
       // Seed only once per test (each test has a fresh browser context), so reloads keep real progress.
-      if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state, version: 2 }));
+      if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state, version: 4 }));
+      // The start screen (sign in / continue without) is tested in e2e/authGate.spec.ts; other tests start past it.
+      if (!sessionStorage.getItem("dp.e2e.gate")) { localStorage.setItem("dp.authGate", "skipped"); sessionStorage.setItem("dp.e2e.gate", "1"); }
       (window as unknown as { __dpAudioLog: unknown[] }).__dpAudioLog = [];
       (window as unknown as { __dpAudioUsed: unknown[] }).__dpAudioUsed = [];
       // Deterministic audio: playback "ends" quickly. http(s) sources must really load (like a real

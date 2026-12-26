@@ -1,0 +1,48 @@
+{
+  "id": "pack-wv",
+  "after": "a11-01",
+  "title": "W oder V?",
+  "subtitle": { "en": "Hear and say W and V", "ar": "اسمع وانطق W و V" },
+  "goal": { "en": "Hear the difference: German **W** sounds like English V, German **V** usually sounds like F.", "ar": "اسمع الفرق: ‏W الألمانية تُنطق مثل V الإنجليزية، و V الألمانية تُنطق غالبًا مثل F." },
+  "words": [
+    { "de": "wir", "en": "we", "ar": "نحن" },
+    { "de": "vier", "en": "four", "ar": "أربعة" },
+    { "de": "Wein", "en": "wine", "ar": "نبيذ" },
+    { "de": "fein", "en": "fine, delicate", "ar": "ناعم، رقيق" },
+    { "de": "Wetter", "en": "weather", "ar": "الطقس" },
+    { "de": "Vetter", "en": "cousin (male)", "ar": "ابن العم / ابن الخال" },
+    { "de": "Wort", "en": "word", "ar": "كلمة" },
+    { "de": "fort", "en": "away", "ar": "بعيدًا" },
+    { "de": "Wasser", "en": "water", "ar": "ماء" },
+    { "de": "Vater", "en": "father", "ar": "أب" }
+  ],
+  "phrases": [
+    { "de": "Wir wohnen in Wien.", "en": "We live in Vienna.", "ar": "نحن نسكن في فيينا." },
+    { "de": "Mein Vater trinkt Wasser.", "en": "My father drinks water.", "ar": "أبي يشرب الماء." },
+    { "de": "Wo wohnt dein Vetter?", "en": "Where does your cousin live?", "ar": "أين يسكن ابن عمك؟" }
+  ],
+  "grammar": [
+    {
+      "heading": { "en": "W = English V, V = F", "ar": "W = ‏V الإنجليزية، و V = ‏F" },
+      "body": { "en": "Read **W** like the English V: **W**asser = \"vasser\", **w**ir = \"veer\". Read **V** like F: **V**ater = \"fater\", **v**ier = \"feer\". Words from other languages keep their V: **V**ideo, Kla**v**ier.", "ar": "اقرأ **W** مثل V الإنجليزية: ‏**W**asser = «ڤاسر»، ‏**w**ir = «ڤير». واقرأ **V** مثل F: ‏**V**ater = «فاتر»، ‏**v**ier = «فير». الكلمات القادمة من لغات أخرى تحتفظ بـ V: ‏**V**ideo، ‏Kla**v**ier." },
+      "table": {
+        "rows": [["W (= English V)", "V (= F)"], ["wir", "vier"], ["Wein", "fein"], ["Wetter", "Vetter"], ["Wort", "fort"]],
+        "germanColumns": [0, 1]
+      }
+    }
+  ],
+  "exercises": [
+    { "type": "choice", "prompt": { "en": "How does the W in „Wasser“ sound?", "ar": "كيف تُنطق W في «Wasser»؟" }, "options": [{ "en": "like English V (vasser)", "ar": "مثل V الإنجليزية (ڤاسر)" }, { "en": "like English W (wasser)", "ar": "مثل W الإنجليزية (واسر)" }, { "en": "like F (fasser)", "ar": "مثل F (فاسر)" }], "answer": 0, "explain": { "en": "German W always sounds like English V.", "ar": "‏W الألمانية تُنطق دائمًا مثل V الإنجليزية." } },
+    { "type": "choice", "prompt": { "en": "How does the V in „Vater“ sound?", "ar": "كيف تُنطق V في «Vater»؟" }, "options": [{ "en": "like F (fater)", "ar": "مثل F (فاتر)" }, { "en": "like English V (vater)", "ar": "مثل V الإنجليزية (ڤاتر)" }, { "en": "like English W (water)", "ar": "مثل W الإنجليزية (واتر)" }], "answer": 0, "explain": { "en": "In German words, V usually sounds like F.", "ar": "في الكلمات الألمانية تُنطق V غالبًا مثل F." } },
+    { "type": "listen", "audio": "wir", "options": ["wir", "vier"], "answer": 0, "explain": { "en": "wir (we) starts with a V sound. vier (four) starts with an F sound.", "ar": "‏wir (نحن) تبدأ بصوت V، و vier (أربعة) تبدأ بصوت F." } },
+    { "type": "listen", "audio": "vier", "options": ["wir", "vier"], "answer": 1, "explain": { "en": "vier (four) starts with an F sound.", "ar": "‏vier (أربعة) تبدأ بصوت F." } },
+    { "type": "listen", "audio": "fein", "options": ["Wein", "fein"], "answer": 1, "explain": { "en": "fein starts with F. Wein starts with a V sound.", "ar": "‏fein تبدأ بـ F، و Wein تبدأ بصوت V." } },
+    { "type": "listen", "audio": "Wein", "options": ["Wein", "fein"], "answer": 0, "explain": { "en": "Wein starts with a V sound (W).", "ar": "‏Wein تبدأ بصوت V (حرف W)." } },
+    { "type": "listen", "audio": "Vetter", "options": ["Wetter", "Vetter"], "answer": 1, "explain": { "en": "Vetter (cousin) starts with an F sound. Wetter (weather) starts with a V sound.", "ar": "‏Vetter (ابن العم) تبدأ بصوت F، و Wetter (الطقس) تبدأ بصوت V." } },
+    { "type": "listen", "audio": "Wort", "options": ["Wort", "fort"], "answer": 0, "explain": { "en": "Wort (word) starts with a V sound.", "ar": "‏Wort (كلمة) تبدأ بصوت V." } },
+    { "type": "choice", "prompt": { "en": "In which word does the V sound like English V?", "ar": "في أي كلمة تُنطق V مثل V الإنجليزية؟" }, "options": ["Vater", "vier", "Video"], "answer": 2, "explain": { "en": "Video comes from another language and keeps its V. In Vater and vier, V sounds like F.", "ar": "‏Video من لغة أخرى فتحتفظ بـ V. في Vater و vier تُنطق V مثل F." } },
+    { "type": "order", "words": ["Wo", "wohnt", "dein", "Vater", "?"], "translation": { "en": "Where does your father live?", "ar": "أين يسكن أبوك؟" }, "explain": { "en": "Wo and wohnt start with a V sound, Vater with an F sound.", "ar": "‏Wo و wohnt تبدآن بصوت V، و Vater بصوت F." } },
+    { "type": "speak", "text": "Wir wohnen in Wien.", "translation": { "en": "We live in Vienna.", "ar": "نحن نسكن في فيينا." }, "explain": { "en": "Every W here sounds like English V: \"veer vohnen in veen\".", "ar": "كل W هنا تُنطق مثل V الإنجليزية." } },
+    { "type": "speak", "text": "Mein Vater trinkt Wasser.", "translation": { "en": "My father drinks water.", "ar": "أبي يشرب الماء." }, "explain": { "en": "Vater with F, Wasser with V.", "ar": "‏Vater بصوت F، و Wasser بصوت V." } }
+  ]
+}

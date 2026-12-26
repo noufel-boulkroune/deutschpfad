@@ -41,7 +41,8 @@ export function ClassPage() {
         <UnlockClass />
       ) : (
         <>
-          {video && <ClassVideo url={video} title={`${unitLabel(u, L)} · ${L(u.name)}`} open />}
+          {video && <ClassVideo unitId={u.id} title={`${unitLabel(u, L)} · ${L(u.name)}`} compact />}
+          <Link className="btn big" to={`/session/${u.id}`}><Icon name="mic" /> {t.watchPractise}</Link>
           {notes.map((n, i) => (
             <details key={i} className="card notes" open={i === 0}>
               <summary><Icon name="doc" /> <b>{n.title}</b></summary>

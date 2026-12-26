@@ -1,0 +1,507 @@
+{
+  "id": "a11-26",
+  "title": "Komm bitte!",
+  "subtitle": {
+    "en": "The Imperativ: asking someone to do something",
+    "ar": "صيغة الأمر (Imperativ): أن تطلب من شخص أن يفعل شيئًا"
+  },
+  "goal": {
+    "en": "I can understand and give simple instructions, politely.",
+    "ar": "أستطيع أن أفهم تعليمات بسيطة وأعطيها بأدب."
+  },
+  "words": [
+    {
+      "de": "kommen",
+      "en": "to come",
+      "ar": "يأتي"
+    },
+    {
+      "de": "zuhören",
+      "en": "to listen (carefully)",
+      "ar": "يُصغي"
+    },
+    {
+      "de": "lesen",
+      "en": "to read",
+      "ar": "يقرأ"
+    },
+    {
+      "de": "schreiben",
+      "en": "to write",
+      "ar": "يكتب"
+    },
+    {
+      "de": "sprechen",
+      "en": "to speak",
+      "ar": "يتكلّم"
+    },
+    {
+      "de": "nehmen",
+      "en": "to take",
+      "ar": "يأخذ"
+    },
+    {
+      "de": "warten",
+      "en": "to wait",
+      "ar": "ينتظر"
+    },
+    {
+      "de": "aufstehen",
+      "en": "to get up",
+      "ar": "ينهض"
+    },
+    {
+      "de": "aufmachen",
+      "en": "to open",
+      "ar": "يفتح"
+    },
+    {
+      "de": "zumachen",
+      "en": "to close",
+      "ar": "يُغلق"
+    },
+    {
+      "de": "sich setzen",
+      "en": "to sit down",
+      "ar": "يجلس"
+    },
+    {
+      "de": "ruhig",
+      "en": "calm / quiet",
+      "ar": "هادئ"
+    },
+    {
+      "de": "langsam",
+      "en": "slow / slowly",
+      "ar": "بطيء / ببطء"
+    },
+    {
+      "de": "das Fenster",
+      "en": "window",
+      "ar": "النافذة",
+      "visual": {
+        "kind": "emoji",
+        "value": "🪟"
+      }
+    },
+    {
+      "de": "die Tür",
+      "en": "door",
+      "ar": "الباب",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚪"
+      }
+    },
+    {
+      "de": "der Text",
+      "en": "text",
+      "ar": "النصّ",
+      "visual": {
+        "kind": "emoji",
+        "value": "📄"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Komm bitte!",
+      "en": "Come, please!",
+      "ar": "تعال من فضلك!"
+    },
+    {
+      "de": "Hör bitte zu!",
+      "en": "Listen, please!",
+      "ar": "أصغِ من فضلك!"
+    },
+    {
+      "de": "Lies den Text!",
+      "en": "Read the text!",
+      "ar": "اقرأ النصّ!"
+    },
+    {
+      "de": "Sprich bitte langsam!",
+      "en": "Please speak slowly!",
+      "ar": "تكلّم ببطء من فضلك!"
+    },
+    {
+      "de": "Mach bitte das Fenster auf!",
+      "en": "Please open the window!",
+      "ar": "افتح النافذة من فضلك!"
+    },
+    {
+      "de": "Steht bitte auf!",
+      "en": "Stand up, please! (to two or more people)",
+      "ar": "قوموا من فضلكم!"
+    },
+    {
+      "de": "Setzen Sie sich bitte.",
+      "en": "Please sit down. (formal)",
+      "ar": "تفضّل بالجلوس. (رسمي)"
+    },
+    {
+      "de": "Sei bitte ruhig!",
+      "en": "Please be quiet!",
+      "ar": "كن هادئًا من فضلك!"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "du: take the du-form, drop -st and du",
+        "ar": "‏du: خذ صيغة du واحذف -st وكلمة du"
+      },
+      "body": {
+        "en": "du kommst → Komm! (If the stem ends in s, drop only the -t: du liest → Lies!) The verb comes first. Verbs with e → i keep the i: du nimmst → Nimm! du sprichst → Sprich! But verbs with a → ä lose the umlaut: du fährst → Fahr!",
+        "ar": "‏du kommst ← Komm! الفعل يأتي أولًا. الأفعال التي يتغيّر فيها e إلى i تحتفظ بـ i: ‏du nimmst ← Nimm! ‏du sprichst ← Sprich! لكن الأفعال التي يتغيّر فيها a إلى ä تفقد النقطتين: ‏du fährst ← Fahr! (إذا انتهى الجذع بـ s نحذف ‎-t‎ فقط: ‏du liest ← Lies!)"
+      },
+      "table": {
+        "rows": [
+          [
+            "du …",
+            "Imperativ"
+          ],
+          [
+            "du kommst",
+            "Komm!"
+          ],
+          [
+            "du schreibst",
+            "Schreib!"
+          ],
+          [
+            "du nimmst",
+            "Nimm!"
+          ],
+          [
+            "du sprichst",
+            "Sprich!"
+          ],
+          [
+            "du liest",
+            "Lies!"
+          ],
+          [
+            "du fährst",
+            "Fahr!"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "ihr and Sie",
+        "ar": "‏ihr و Sie"
+      },
+      "body": {
+        "en": "ihr: the ihr-form without ihr: ihr kommt → Kommt! Sie: the verb first, then Sie: Kommen Sie bitte! sein is special: Sei! Seid! Seien Sie!",
+        "ar": "‏ihr: صيغة ihr بدون ihr: ‏ihr kommt ← Kommt! ‏Sie: الفعل أولًا ثم Sie: ‏Kommen Sie bitte! الفعل sein خاص: ‏Sei! ‏Seid! ‏Seien Sie!"
+      },
+      "table": {
+        "rows": [
+          [
+            "du",
+            "ihr",
+            "Sie"
+          ],
+          [
+            "Komm!",
+            "Kommt!",
+            "Kommen Sie!"
+          ],
+          [
+            "Nimm!",
+            "Nehmt!",
+            "Nehmen Sie!"
+          ],
+          [
+            "Hör zu!",
+            "Hört zu!",
+            "Hören Sie zu!"
+          ],
+          [
+            "Steh auf!",
+            "Steht auf!",
+            "Stehen Sie auf!"
+          ],
+          [
+            "Sei ruhig!",
+            "Seid ruhig!",
+            "Seien Sie ruhig!"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Separable verbs: the small part goes to the end",
+        "ar": "الأفعال المنفصلة: الجزء الصغير يذهب إلى آخر الجملة"
+      },
+      "body": {
+        "en": "aufstehen → Steh auf! zuhören → Hör zu! aufmachen → Mach das Fenster auf!",
+        "ar": "‏aufstehen ← Steh auf! ‏zuhören ← Hör zu! ‏aufmachen ← Mach das Fenster auf!"
+      },
+      "table": {
+        "rows": [
+          [
+            "Verb",
+            "Imperativ (du)"
+          ],
+          [
+            "aufstehen",
+            "Steh auf!"
+          ],
+          [
+            "zuhören",
+            "Hör zu!"
+          ],
+          [
+            "aufmachen",
+            "Mach das Fenster auf!"
+          ],
+          [
+            "zumachen",
+            "Mach die Tür zu!"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Be polite: add bitte",
+        "ar": "كن مهذّبًا: أضف bitte"
+      },
+      "body": {
+        "en": "An Imperativ alone can sound hard. Add bitte after the verb: Komm bitte! Hör bitte zu! With strangers, use the Sie-form: Warten Sie bitte!",
+        "ar": "صيغة الأمر وحدها قد تبدو قاسية. أضف bitte بعد الفعل: ‏Komm bitte! ‏Hör bitte zu! ومع الغرباء استعمل صيغة Sie: ‏Warten Sie bitte!"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Hör bitte zu!",
+      "options": [
+        {
+          "en": "Come, please!",
+          "ar": "تعال من فضلك!"
+        },
+        {
+          "en": "Read, please!",
+          "ar": "اقرأ من فضلك!"
+        },
+        {
+          "en": "Listen, please!",
+          "ar": "أصغِ من فضلك!"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "zuhören = to listen → Hör zu!",
+        "ar": "‏zuhören = يُصغي ← Hör zu!"
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Steht bitte auf!",
+      "options": [
+        {
+          "en": "Stand up, please! (to two or more people)",
+          "ar": "قوموا من فضلكم!"
+        },
+        {
+          "en": "Wait, please!",
+          "ar": "انتظر من فضلك!"
+        },
+        {
+          "en": "Please sit down. (formal)",
+          "ar": "تفضّل بالجلوس. (رسمي)"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Steht … auf! = ihr-form of aufstehen.",
+        "ar": "‏Steht … auf! = صيغة ihr من aufstehen."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "lesen",
+          "en": "to read",
+          "ar": "يقرأ"
+        },
+        {
+          "de": "schreiben",
+          "en": "to write",
+          "ar": "يكتب"
+        },
+        {
+          "de": "warten",
+          "en": "to wait",
+          "ar": "ينتظر"
+        },
+        {
+          "de": "aufmachen",
+          "en": "to open",
+          "ar": "يفتح"
+        },
+        {
+          "de": "zumachen",
+          "en": "to close",
+          "ar": "يُغلق"
+        }
+      ],
+      "explain": {
+        "en": "auf = open, zu = closed: aufmachen ↔ zumachen.",
+        "ar": "‏auf = مفتوح، ‏zu = مغلق: ‏aufmachen ↔ zumachen."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ bitte langsam!",
+      "options": [
+        "Sprichst",
+        "Sprich",
+        "Sprech"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "du sprichst → Sprich! (drop -st and du, keep the i).",
+        "ar": "‏du sprichst ← Sprich! (احذف -st و du واحتفظ بـ i)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Du fährst zu schnell. ___ bitte langsam!",
+      "options": [
+        "Fähr",
+        "Fährst",
+        "Fahr"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "a → ä verbs lose the umlaut: Fahr!",
+        "ar": "الأفعال التي يتغيّر فيها a إلى ä تفقد النقطتين: ‏Fahr!"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Herr Weber, ___ Sie bitte!",
+      "options": [
+        "Komm",
+        "Kommt",
+        "Kommen"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Sie-form: verb (like the infinitive) + Sie: Kommen Sie!",
+        "ar": "صيغة Sie: الفعل (مثل المصدر) + Sie: ‏Kommen Sie!"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Kinder, ___ bitte ruhig!",
+      "options": [
+        "sei",
+        "seid",
+        "seien"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Kinder = ihr → Seid ruhig!",
+        "ar": "‏Kinder = ihr ← Seid ruhig!"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "___ den Text! (lesen, du)",
+        "ar": "‏___ den Text! (lesen، أنت)"
+      },
+      "accept": [
+        "Lies"
+      ],
+      "explain": {
+        "en": "du liest → Lies!",
+        "ar": "‏du liest ← Lies!"
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Steh bitte ___! (aufstehen)",
+        "ar": "‏Steh bitte ___! (aufstehen)"
+      },
+      "accept": [
+        "auf"
+      ],
+      "explain": {
+        "en": "Separable verb: auf goes to the end.",
+        "ar": "فعل منفصل: ‏auf يذهب إلى آخر الجملة."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Mach",
+        "das",
+        "Fenster",
+        "auf",
+        "!"
+      ],
+      "translation": {
+        "en": "Open the window!",
+        "ar": "افتح النافذة!"
+      },
+      "explain": {
+        "en": "Verb first, auf at the end.",
+        "ar": "الفعل أولًا، و auf في الآخر."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Setzen",
+        "Sie",
+        "sich",
+        "bitte",
+        "."
+      ],
+      "translation": {
+        "en": "Please sit down. (formal)",
+        "ar": "تفضّل بالجلوس. (رسمي)"
+      },
+      "explain": {
+        "en": "Sie-form: verb first, then Sie.",
+        "ar": "صيغة Sie: الفعل أولًا ثم Sie."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Sprich bitte langsam!",
+      "explain": {
+        "en": "Sprich = du-form of sprechen; bitte makes it polite.",
+        "ar": "‏Sprich = صيغة du من sprechen؛ و bitte تجعلها مهذّبة."
+      },
+      "translation": {
+        "en": "Please speak slowly!",
+        "ar": "تكلّم ببطء من فضلك!"
+      }
+    }
+  ]
+}

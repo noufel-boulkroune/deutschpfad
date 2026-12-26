@@ -1,0 +1,556 @@
+{
+  "id": "a11-23",
+  "title": "Mein Tag",
+  "subtitle": {
+    "en": "My daily routine",
+    "ar": "يومي"
+  },
+  "goal": {
+    "en": "I can talk about my day: when I get up, work and go to bed.",
+    "ar": "أستطيع أن أتحدّث عن يومي: متى أنهض وأعمل وأنام."
+  },
+  "words": [
+    {
+      "de": "aufstehen",
+      "en": "to get up",
+      "ar": "ينهض"
+    },
+    {
+      "de": "frühstücken",
+      "en": "to have breakfast",
+      "ar": "يتناول الفطور"
+    },
+    {
+      "de": "arbeiten",
+      "en": "to work",
+      "ar": "يعمل"
+    },
+    {
+      "de": "einkaufen",
+      "en": "to go shopping",
+      "ar": "يتسوّق",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛒"
+      }
+    },
+    {
+      "de": "anrufen",
+      "en": "to call (someone)",
+      "ar": "يتّصل بـ",
+      "visual": {
+        "kind": "emoji",
+        "value": "📞"
+      }
+    },
+    {
+      "de": "aufräumen",
+      "en": "to tidy up",
+      "ar": "يرتّب"
+    },
+    {
+      "de": "anfangen",
+      "en": "to start",
+      "ar": "يبدأ"
+    },
+    {
+      "de": "kochen",
+      "en": "to cook",
+      "ar": "يطبخ"
+    },
+    {
+      "de": "essen",
+      "en": "to eat",
+      "ar": "يأكل"
+    },
+    {
+      "de": "fernsehen",
+      "en": "to watch TV",
+      "ar": "يشاهد التلفاز",
+      "visual": {
+        "kind": "emoji",
+        "value": "📺"
+      }
+    },
+    {
+      "de": "duschen",
+      "en": "to shower",
+      "ar": "يستحمّ",
+      "visual": {
+        "kind": "emoji",
+        "value": "🚿"
+      }
+    },
+    {
+      "de": "schlafen gehen",
+      "en": "to go to bed",
+      "ar": "يذهب إلى النوم",
+      "visual": {
+        "kind": "emoji",
+        "value": "🛏️"
+      }
+    },
+    {
+      "de": "das Frühstück",
+      "en": "breakfast",
+      "ar": "الفطور",
+      "visual": {
+        "kind": "emoji",
+        "value": "🥐"
+      }
+    },
+    {
+      "de": "das Mittagessen",
+      "en": "lunch",
+      "ar": "الغداء"
+    },
+    {
+      "de": "das Abendessen",
+      "en": "dinner",
+      "ar": "العشاء"
+    },
+    {
+      "de": "zuerst",
+      "en": "first",
+      "ar": "أوّلًا"
+    },
+    {
+      "de": "dann",
+      "en": "then",
+      "ar": "ثمّ"
+    },
+    {
+      "de": "danach",
+      "en": "after that",
+      "ar": "بعد ذلك"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich stehe um sieben Uhr auf.",
+      "en": "I get up at 7 o'clock.",
+      "ar": "أنهض في الساعة السابعة."
+    },
+    {
+      "de": "Ich frühstücke um halb acht.",
+      "en": "I have breakfast at 7:30.",
+      "ar": "أتناول الفطور في السابعة والنصف."
+    },
+    {
+      "de": "Am Nachmittag kaufe ich ein.",
+      "en": "In the afternoon I go shopping.",
+      "ar": "بعد الظهر أتسوّق."
+    },
+    {
+      "de": "Ich rufe meine Mutter an.",
+      "en": "I call my mother.",
+      "ar": "أتّصل بأمّي."
+    },
+    {
+      "de": "Der Kurs fängt um achtzehn Uhr an.",
+      "en": "The course starts at 18:00 (6 p.m.).",
+      "ar": "تبدأ الدورة في الساعة السادسة مساءً."
+    },
+    {
+      "de": "Am Abend sehe ich fern.",
+      "en": "In the evening I watch TV.",
+      "ar": "في المساء أشاهد التلفاز."
+    },
+    {
+      "de": "Am Samstag räume ich die Wohnung auf.",
+      "en": "On Saturday I tidy up the flat.",
+      "ar": "يوم السبت أرتّب الشقة."
+    },
+    {
+      "de": "Ich gehe um elf Uhr schlafen.",
+      "en": "I go to bed at 11 o'clock.",
+      "ar": "أذهب إلى النوم في الساعة الحادية عشرة."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Separable verbs: the front part goes to the END",
+        "ar": "الأفعال المنفصلة: الجزء الأمامي يذهب إلى آخر الجملة"
+      },
+      "body": {
+        "en": "Some verbs split in two: auf|stehen, ein|kaufen, an|rufen, fern|sehen, auf|räumen, an|fangen. The verb part (stehe) is in position 2, the small front part (auf) goes to the very end. Like a bracket: Ich stehe … auf.",
+        "ar": "بعض الأفعال تنقسم إلى جزأين: ‏auf|stehen، ein|kaufen، an|rufen، fern|sehen، auf|räumen، an|fangen. الفعل (stehe) في المرتبة الثانية، والجزء الصغير (auf) يذهب إلى آخر الجملة. مثل القوسين: ‏Ich stehe … auf."
+      },
+      "table": {
+        "rows": [
+          [
+            "1.",
+            "2. Verb",
+            "…",
+            "Ende"
+          ],
+          [
+            "Ich",
+            "stehe",
+            "um sieben Uhr",
+            "auf."
+          ],
+          [
+            "Ich",
+            "kaufe",
+            "heute",
+            "ein."
+          ],
+          [
+            "Sara",
+            "ruft",
+            "ihre Mutter",
+            "an."
+          ],
+          [
+            "Wir",
+            "sehen",
+            "am Abend",
+            "fern."
+          ],
+          [
+            "Der Kurs",
+            "fängt",
+            "um achtzehn Uhr",
+            "an."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Time first → the verb is still in position 2",
+        "ar": "الوقت أولًا ← الفعل يبقى في المرتبة الثانية"
+      },
+      "body": {
+        "en": "You can start with the time. Then the verb stays in position 2 and ich comes right after it. The front part still goes to the end: Am Abend sehe ich fern.",
+        "ar": "يمكنك أن تبدأ الجملة بالوقت. عندها يبقى الفعل في المرتبة الثانية ويأتي ich بعده مباشرة. والجزء الأمامي يبقى في الآخر: ‏Am Abend sehe ich fern."
+      },
+      "table": {
+        "rows": [
+          [
+            "1.",
+            "2. Verb",
+            "…",
+            "Ende"
+          ],
+          [
+            "Am Abend",
+            "sehe",
+            "ich",
+            "fern."
+          ],
+          [
+            "Um sieben Uhr",
+            "stehe",
+            "ich",
+            "auf."
+          ],
+          [
+            "Am Nachmittag",
+            "kaufe",
+            "ich",
+            "ein."
+          ],
+          [
+            "Am Samstag",
+            "räume",
+            "ich die Wohnung",
+            "auf."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Conjugation: only the verb part changes",
+        "ar": "التصريف: يتغيّر جزء الفعل فقط"
+      },
+      "body": {
+        "en": "The front part never changes. Watch du and er: fangen → du fängst, er fängt; sehen → du siehst, er sieht. Not every verb splits: frühstücken stays in one piece (Ich frühstücke um halb acht). With schlafen gehen, gehen is in position 2 and schlafen goes to the end: Ich gehe um elf Uhr schlafen.",
+        "ar": "الجزء الأمامي لا يتغيّر أبدًا. انتبه إلى du و er: ‏fangen ← du fängst، er fängt؛ ‏sehen ← du siehst، er sieht. ليست كل الأفعال منفصلة: ‏frühstücken يبقى قطعة واحدة (Ich frühstücke um halb acht). ومع schlafen gehen يكون gehen في المرتبة الثانية و schlafen في الآخر: ‏Ich gehe um elf Uhr schlafen."
+      },
+      "table": {
+        "rows": [
+          [
+            "Person",
+            "aufstehen",
+            "anfangen",
+            "fernsehen"
+          ],
+          [
+            "ich",
+            "stehe auf",
+            "fange an",
+            "sehe fern"
+          ],
+          [
+            "du",
+            "stehst auf",
+            "fängst an",
+            "siehst fern"
+          ],
+          [
+            "er / sie / es",
+            "steht auf",
+            "fängt an",
+            "sieht fern"
+          ],
+          [
+            "wir",
+            "stehen auf",
+            "fangen an",
+            "sehen fern"
+          ],
+          [
+            "ihr",
+            "steht auf",
+            "fangt an",
+            "seht fern"
+          ],
+          [
+            "sie / Sie",
+            "stehen auf",
+            "fangen an",
+            "sehen fern"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich stehe um sieben Uhr auf.",
+      "options": [
+        {
+          "en": "I get up at 7.",
+          "ar": "أنهض في الساعة السابعة."
+        },
+        {
+          "en": "I have breakfast at 7.",
+          "ar": "أتناول الفطور في الساعة السابعة."
+        },
+        {
+          "en": "I go to bed at 7.",
+          "ar": "أذهب إلى النوم في الساعة السابعة."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "stehe … auf = aufstehen (to get up).",
+        "ar": "‏stehe … auf = aufstehen (ينهض)."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Am Abend sehe ich fern.",
+      "options": [
+        {
+          "en": "In the evening I watch TV.",
+          "ar": "في المساء أشاهد التلفاز."
+        },
+        {
+          "en": "In the evening I go shopping.",
+          "ar": "في المساء أتسوّق."
+        },
+        {
+          "en": "In the evening I call my mother.",
+          "ar": "في المساء أتّصل بأمّي."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "sehe … fern = fernsehen (to watch TV).",
+        "ar": "‏sehe … fern = fernsehen (يشاهد التلفاز)."
+      }
+    },
+    {
+      "type": "match",
+      "pairs": [
+        {
+          "de": "aufstehen",
+          "en": "to get up",
+          "ar": "ينهض"
+        },
+        {
+          "de": "einkaufen",
+          "en": "to go shopping",
+          "ar": "يتسوّق"
+        },
+        {
+          "de": "anrufen",
+          "en": "to call (someone)",
+          "ar": "يتّصل بـ"
+        },
+        {
+          "de": "fernsehen",
+          "en": "to watch TV",
+          "ar": "يشاهد التلفاز"
+        },
+        {
+          "de": "aufräumen",
+          "en": "to tidy up",
+          "ar": "يرتّب"
+        }
+      ],
+      "explain": {
+        "en": "Five separable verbs for your day.",
+        "ar": "خمسة أفعال منفصلة ليومك."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich ___ um sieben Uhr auf.",
+      "options": [
+        "stehe",
+        "aufstehe",
+        "steht"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ich → stehe; auf is already at the end.",
+        "ar": "‏ich ← stehe؛ و auf موجودة في الآخر."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Am Abend ___ ich fern.",
+      "options": [
+        "sehe",
+        "sieht",
+        "fernsehe"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "ich → sehe; fern goes to the end.",
+        "ar": "‏ich ← sehe؛ و fern تذهب إلى الآخر."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ich kaufe am Samstag ___.",
+      "options": [
+        "ein",
+        "an",
+        "auf"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "einkaufen → Ich kaufe … ein.",
+        "ar": "einkaufen ← Ich kaufe … ein."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Der Kurs ___ um neun Uhr an.",
+      "options": [
+        "fängt",
+        "fange",
+        "anfängt"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "der Kurs = er → fängt (a becomes ä).",
+        "ar": "‏der Kurs = er ← fängt (يتحوّل a إلى ä)."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Ich rufe meine Mutter ___.",
+      "accept": [
+        "an"
+      ],
+      "explain": {
+        "en": "anrufen → Ich rufe … an.",
+        "ar": "anrufen ← Ich rufe … an."
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": {
+        "en": "Am Nachmittag ___ ich ein. (einkaufen)",
+        "ar": "Am Nachmittag ___ ich ein. (einkaufen)"
+      },
+      "accept": [
+        "kaufe"
+      ],
+      "explain": {
+        "en": "Time first → verb in position 2 (kaufe), then ich, ein at the end.",
+        "ar": "الوقت أولًا ← الفعل في المرتبة الثانية (kaufe)، ثم ich، و ein في الآخر."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Ich",
+        "stehe",
+        "um",
+        "sieben",
+        "Uhr",
+        "auf",
+        "."
+      ],
+      "translation": {
+        "en": "I get up at 7 o'clock.",
+        "ar": "أنهض في الساعة السابعة."
+      },
+      "explain": {
+        "en": "stehe in position 2, auf at the very end.",
+        "ar": "‏stehe في المرتبة الثانية، و auf في آخر الجملة."
+      }
+    },
+    {
+      "type": "order",
+      "words": [
+        "Am",
+        "Samstag",
+        "räume",
+        "ich",
+        "die",
+        "Wohnung",
+        "auf",
+        "."
+      ],
+      "translation": {
+        "en": "On Saturday I tidy up the flat.",
+        "ar": "يوم السبت أرتّب الشقة."
+      },
+      "explain": {
+        "en": "Time first → räume in position 2, then ich; auf at the end.",
+        "ar": "الوقت أولًا ← räume في المرتبة الثانية ثم ich؛ و auf في الآخر."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Am Abend sehe ich fern.",
+      "explain": {
+        "en": "Am Abend (1) – sehe (2) – ich – fern (end).",
+        "ar": "‏Am Abend (1) – sehe (2) – ich – fern (الآخر)."
+      },
+      "translation": {
+        "en": "In the evening I watch TV.",
+        "ar": "في المساء أشاهد التلفاز."
+      }
+    }
+  ]
+}
