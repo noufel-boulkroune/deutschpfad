@@ -69,6 +69,13 @@ test("nothing is cut off at 360 px (Today, Learn, topic intro)", async ({ app: p
   }
 });
 
+test("Learn: 'Practise your Stunde' opens the Stunde's exercises directly", async ({ app: page }) => {
+  await page.goto("/#/course");
+  await page.locator(".unit.current .unit-actions a.btn").first().click();
+  await expect(page).toHaveURL(/step=practise/);
+  await expect(page.locator(".exercise, .flashcard, .actionbar").first()).toBeVisible();
+});
+
 const SCREENS: [string, string][] = [["today", "/#/"], ["learn", "/#/course"], ["practice", "/#/practice"], ["me", "/#/me"], ["topic-intro", "/#/continue"], ["lesson", "/#/lesson/a11-02"], ["settings", "/#/me/settings"]];
 for (const scheme of ["light", "dark"] as const) {
   test(`screenshots of every main screen (${scheme})`, async ({ app: page }, info) => {

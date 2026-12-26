@@ -59,7 +59,7 @@ export const ar: Messages = {
   practiceTab: "التدريب", videos: "الفيديوهات", topic: "موضوع",
   homeHint: "اضغط الزر الكبير: الموقع يختار خطوتك التالية. أنجز جزءًا واحدًا أو عشرين، وتوقّف متى شئت.",
   nextStep: "خطوتك التالية", continueLesson: "تابِع الدرس", startLesson: "ابدأ الدرس",
-  courseHint: "كل الدروس بترتيب قسمك. افتح أي درس لتدرسه بحرية، أو اضغط «تابِع» في الرئيسية.",
+ 
   stepHint: {
     words: "اضغط على كل بطاقة لتسمع الكلمة. ثم اضغط «التالي» في الأسفل.",
     phrases: "اضغط «استمع»، ثم «قلها» وكرّر بصوت عالٍ. ثم اضغط «التالي».",
@@ -312,7 +312,7 @@ export const ar: Messages = {
   appearance: "المظهر", themeSystem: "حسب الجهاز", themeLight: "فاتح", themeDark: "داكن",
   actionContinue: (what) => `تابِع: ${what}`, actionStart: (what) => `ابدأ: ${what}`, stepOf: (x, y) => `الخطوة ${x} من ${y}`,
   goalLine: (d, n) => `الهدف الأول: قدّم نفسك · ${d}/${n}`, alsoToday: "أيضًا اليوم", alsoTodayDone: "أنهيت كل شيء لليوم. يمكنك المتابعة متى شئت.",
-  todo: "للقيام به", doneLabel: "تمّ", classVideoLink: "فيديو الحصة",
-  statsLine: (l, n, w, m) => `${l}/${n} دروس · ${w} كلمة · ${m} دقيقة`,
-  quickCheck: "اختبار سريع", skipUnitClear: "أعرف هذا — تخطَّ", unitProgress: (d, n) => `${d} من ${n} دروس مكتملة`,
+  todo: "لم يُنجَز بعد", doneLabel: "تمّ", classVideoLink: "فيديو الحصة",
+  statsLine: (l, n, w, m) => `${l}/${n} دروس · ${w} ${w >= 3 && w <= 10 ? "كلمات" : "كلمة"} · ${m} ${m >= 3 && m <= 10 ? "دقائق" : "دقيقة"}`,
+  quickCheck: "اختبار سريع", skipUnitClear: "أعرف هذا — تخطَّ", unitProgress: (d, n) => `مكتمل: ${d} من ${n}`,
 };

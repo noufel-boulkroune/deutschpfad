@@ -3,7 +3,7 @@
  * then progress, words, class, settings, AI tutor, resources and about. Replaces the old "More" grab-bag
  * and the header gear (Phase UX, 2026-12-27).
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useDevice } from "../../services/device";
 import { signOut, syncConfigured, useSync } from "../../services/sync";
@@ -60,6 +60,7 @@ export function AccountCard() {
   const t = useT();
   const { email, status } = useSync();
   const { doExport, doImport } = useBackup();
+  const fileRef = useRef<HTMLInputElement>(null);
   if (!syncConfigured) {
     return (
       <section className="card accountcard" data-account="local">
@@ -67,7 +68,8 @@ export function AccountCard() {
         <p className="muted small">{t.localSavedSub}</p>
         <div className="row gap wrap">
           <button type="button" className="btn ghost small" onClick={doExport}>{t.exportBtn}</button>
-          <label className="btn ghost small">{t.importBtn}<input type="file" accept="application/json" hidden onChange={(e) => void doImport(e.target.files?.[0])} /></label>
+          <button type="button" className="btn ghost small" onClick={() => fileRef.current?.click()}>{t.importBtn}</button>
+          <input ref={fileRef} type="file" accept="application/json" hidden tabIndex={-1} onChange={(e) => void doImport(e.target.files?.[0])} />
         </div>
       </section>
     );
