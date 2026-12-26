@@ -50,19 +50,29 @@ export function talkSystem(mode: TalkMode, c: TalkContext): string {
   ].join("\n");
 }
 
-export interface TalkTurn { corrected?: string; reason?: string; question?: string; raw: string }
+export interface TalkTurn { corrected?: string; reason?: string; question?: string; raw: string; /** false = the reply ignored the format */ structured: boolean }
 
-/** Parse a teacher reply (robust to missing lines: the whole text then counts as the question). */
+/** Parse a teacher reply. A 💬 reason is cut off wherever it appears (it is never German to read out). */
 export function parseTurn(text: string): TalkTurn {
-  const turn: TalkTurn = { raw: text.trim() };
-  for (const line of text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
-    if (/^[✔✓☑]/.test(line)) turn.corrected = line.replace(/^[✔✓☑]\uFE0F?\s*/, "");
-    else if (/^💬/.test(line)) turn.reason = line.replace(/^💬\s*/, "");
-    else if (/^[❓?]/.test(line)) turn.question = line.replace(/^[❓?]\s*/, "");
+  const turn: TalkTurn = { raw: text.trim(), structured: false };
+  const loose: string[] = [];
+  for (const full of text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const cut = full.indexOf("💬");
+    const line = (cut >= 0 ? full.slice(0, cut) : full).trim();
+    if (cut >= 0) turn.reason = [turn.reason, full.slice(cut + 2).trim()].filter(Boolean).join(" ");
+    if (!line) continue;
+    if (/^[✔✓☑]/.test(line)) { turn.corrected = line.replace(/^[✔✓☑]\uFE0F?\s*/, ""); turn.structured = true; }
+    else if (/^❓/.test(line)) { turn.question = line.replace(/^❓\s*/, ""); turn.structured = true; }
+    else loose.push(line);
   }
-  if (!turn.corrected && !turn.question) turn.question = turn.raw;
+  if (!turn.structured) turn.question = loose.join(" ") || turn.raw;
   return turn;
 }
+
+/** Common English words: a line containing them is not read by the German voice (German-only rule). */
+const ENGLISH = /\b(the|you|your|is|are|and|use|after|with|this|that|it|of|to|please|correct|wrong|answer)\b/i;
+/** Latin text that isn't obviously English (isGermanText alone would let English through). */
+export const looksGerman = (s: string) => isGermanText(s) && !ENGLISH.test(s);
 
 /** "Richtig!" / "Hallo!" / "Genau!" carry no correction to read out separately. */
 const NO_CORRECTION = /^(richtig|hallo|genau|super|sehr gut|gut)[.!]?$/i;
@@ -70,8 +80,8 @@ const NO_CORRECTION = /^(richtig|hallo|genau|super|sehr gut|gut)[.!]?$/i;
 /** What our German voice reads: the correction (if any) and the next question — only German, never the 💬 line. */
 export function speakable(turn: TalkTurn): string[] {
   const out: string[] = [];
-  if (turn.corrected && !NO_CORRECTION.test(turn.corrected) && isGermanText(turn.corrected)) out.push(turn.corrected);
-  if (turn.question && isGermanText(turn.question)) out.push(turn.question);
+  if (turn.corrected && !NO_CORRECTION.test(turn.corrected) && looksGerman(turn.corrected)) out.push(turn.corrected);
+  if (turn.question && looksGerman(turn.question)) out.push(turn.question);
   return out.map((s) => s.slice(0, 280));
 }
 

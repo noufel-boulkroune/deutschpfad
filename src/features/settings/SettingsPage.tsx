@@ -17,7 +17,7 @@ import { toast } from "../../shared/ui/toast";
 export function SettingsPage() {
   const t = useT();
   const settings = useApp((s) => s.settings);
-  const assessAvailable = useAssess((s) => s.available);
+  const assessAvailable = useAssess((s) => s.available && !s.demo);
   const setSettings = useApp((s) => s.setSettings);
   const exportData = useApp((s) => s.exportData);
   const importData = useApp((s) => s.importData);

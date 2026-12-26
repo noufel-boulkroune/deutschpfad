@@ -260,7 +260,7 @@ export const en = {
   weeklyTest: "Weekly test", weeklyTestSub: "Everything you've finished, with more of what you got wrong. About 20 questions.", weeklyTestHint: "Answer each question once. Mistakes are saved, so they come back in your practice.",
   weeklyTestLast: (date: string, score: number) => `Last test: ${date} · ${score} %`, weeklyTestNone: "Finish a lesson first, then test yourself here.", weeklyTestDone: "Test finished",
   // Pronunciation loop + drills (U4.1)
-  pronTitle: "Pronunciation", pronHint: "Hear it (normal, then slow), say it, then hear your voice next to the native one. It counts when the key sounds are right.",
+  pronTitle: "Pronunciation", pronHint: "Hear it (normal, then slow), say it, then hear your voice next to the native one. It counts when every word is right, especially the key sounds.",
   pronMenuSub: "Short drills for the sounds you find hard.", pronToday: "Today: your hardest sound", pronPick: "Choose a sound to practise",
   drill: { w_v: "W and V", ei_ie: "ei and ie", ue: "ü", oe: "ö", ae: "ä", ch: "ch", r: "r (from the throat)", sp_st: "sp and st" },
   loopListen: "Listen…", loopYourTurn: "Your turn: tap the microphone and say it.", loopBoth: "Your voice, then the native one",
@@ -269,12 +269,12 @@ export const en = {
   coachMe: "Coach me", loopNoMic: "Your browser can't check speech here. Record yourself, compare, then judge:", loopSame: "Sounded the same", loopNotSame: "Not yet",
   drillDone: "Drill finished", drillAgain: "Another sound", keySound: "Key sound",
   // Voice conversation (U4.2)
-  talkTitle: "Talk with your teacher", talkMenuSub: "Speak German by voice; your teacher corrects you and asks the next question.",
-  talkHint: "Hands-free: you speak, your teacher answers (corrected German first, a short reason, then the next question), our German voice reads it, then it listens again.",
+  talkTitle: "Talk with your AI tutor", talkMenuSub: "Speak German by voice; the tutor corrects you and asks the next question.",
+  talkHint: "Hands-free: you speak, the AI tutor answers (corrected German first, a short reason, then the next question), our German voice reads it, then it listens again.",
   talkModes: { guided: "Role-play (guided)", half: "Half-guided", free: "Free chat" }, talkTopic: (topic: string) => `Topic: ${topic}`,
-  talkStart: "Start talking", talkEnd: "End and save", talkListening: "Listening… speak now", talkThinking: "Your teacher is thinking…", talkSpeaking: "Listen…",
+  talkStart: "Start talking", talkEnd: "End and save", talkListening: "Listening… speak now", talkThinking: "The tutor is thinking…", talkSpeaking: "Listen…",
   talkPaused: "Tap the microphone when you're ready.", talkSaved: "Conversation saved on this device.", talkHistory: "Earlier conversations (this device)",
-  talkYou: "You", talkTeacher: "Teacher", talkPrivateOnly: "Voice conversation works in the private Claude copy of DeutschPfad. Here you can practise with your own AI instead:",
+  talkYou: "You", talkTeacher: "Tutor", talkPrivateOnly: "Voice conversation works in the private Claude copy of DeutschPfad. Here you can practise with your own AI instead:",
   // Send recordings to my teacher (U4.3)
   recTitle: "Send recordings to my teacher", recMenuSub: "Pick 3 of your recordings and share or download them.",
   recHint: "Your recordings from the pronunciation drills stay on this device. Pick up to 3, then share them (e.g. WhatsApp, e-mail) or download them. Nothing is uploaded by DeutschPfad.",

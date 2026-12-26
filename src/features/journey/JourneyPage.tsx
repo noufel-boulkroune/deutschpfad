@@ -21,7 +21,7 @@ export function JourneyPage() {
   const weak = weakCardIds(s, 15);
   // Missed exercises, grouped by lesson.
   const byLesson = new Map<string, number>();
-  for (const [key, v] of Object.entries(s.mistakes)) if (v.count > 0) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
+  for (const [key, v] of Object.entries(s.mistakes)) if (v.count > 0 && getLesson(key.split("#")[0])) byLesson.set(key.split("#")[0], (byLesson.get(key.split("#")[0]) ?? 0) + v.count);
   const sounds = weakSounds(skills);
   const missed = [...byLesson].sort((a, b) => b[1] - a[1]).slice(0, 8);
 

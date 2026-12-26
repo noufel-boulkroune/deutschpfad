@@ -42,7 +42,7 @@ export function PracticeHub() {
         </li>
         <li>
           <Link to="/recordings">
-            <Icon name="link" />
+            <Icon name="play" />
             <span><b>{t.recTitle}</b><small>{t.recMenuSub}</small></span>
             <Icon name="arrow" className="flip go" />
           </Link>

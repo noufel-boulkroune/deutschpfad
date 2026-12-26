@@ -21,7 +21,13 @@ test("drill: say it right → good → next item; wrong → slow replay, try aga
   // then right
   await say(page, first.toLowerCase());
   await expect(page.locator(".pron-status")).toHaveText(/Good|أحسنت/);
+  await expect(page.locator(".pron-score b")).toHaveText(/^\d{1,3}$/);
+  // "your voice, then the native one" stops when the learner moves on
+  await page.evaluate(() => { (window as unknown as { __mediaMs: number }).__mediaMs = 5000; });
+  await page.locator(".actionbar .roundbtn").click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __sounding: string | null }).__sounding ?? "")).toMatch(/^blob:/);
   await page.locator(".actionbar .btn.grow").click(); // Next
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __sounding: string | null }).__sounding ?? "")).not.toMatch(/^blob:/);
   await expect(page.locator(".pron-target b")).not.toHaveText(new RegExp(`^${first}`));
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
   expect(Object.keys(saved.mistakes).some((k) => k.startsWith("drill:w_v#"))).toBe(true);
@@ -34,7 +40,7 @@ test("demo scoring is clearly labelled", async ({ app: page }) => {
   await expect(page.locator(".pron-status")).toHaveText(/Your turn|دورك/, { timeout: 15_000 });
   await say(page, (await target(page)).toLowerCase());
   await expect(page.locator(".badge.demo")).toBeVisible();
-  await expect(page.locator(".pron-score b")).toHaveText(/9\d/);
+  await expect(page.locator(".pron-score b")).toHaveText(/^9\d$/); // a percentage, not a 0–1 fraction
 });
 
 test("recordings from a drill can be picked and downloaded for the teacher", async ({ app: page }) => {

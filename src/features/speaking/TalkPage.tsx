@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { getLesson, getLessons, getUnit } from "../../content";
-import { parseTurn, speakable, talkSystem, TALK_MODES, wasCorrected, type TalkContext, type TalkMode, type Transcript } from "../../domain/conversation";
+import { looksGerman, parseTurn, speakable, talkSystem, TALK_MODES, wasCorrected, type TalkContext, type TalkMode, type Transcript } from "../../domain/conversation";
 import { correctAnswer } from "../../domain/explain";
 import { weakSkills, weakSounds } from "../../domain/skills";
 import { audio } from "../../services/audio";
@@ -55,6 +55,8 @@ function useTalkContext(): TalkContext & { shown: string } {
 }
 
 type Phase = "idle" | "thinking" | "speaking" | "listening" | "paused";
+/** Earlier messages sent along each turn (keeps long chats cheap). */
+const HISTORY = 30;
 type Turn = Transcript["turns"][number];
 
 export function TalkPage() {
@@ -87,13 +89,24 @@ function Talk() {
   const alive = useRef(0); // bumped on stop/unmount: late callbacks of an old conversation do nothing
   const misses = useRef(0);
   const started = useRef<number>(0);
-  useEffect(() => () => { alive.current++; listen.current?.abort(); stopAudio.current(); }, []);
+  // Leaving mid-conversation (Back, another tab) saves it too.
+  const latest = useRef({ turns, mode, topic: ctx.topic });
+  latest.current = { turns, mode, topic: ctx.topic };
+  useEffect(() => () => {
+    alive.current++; listen.current?.abort(); stopAudio.current();
+    const l = latest.current;
+    if (l.turns.length > 1) useTalks.getState().save({ id: String(started.current), at: started.current, mode: l.mode, topic: l.topic, turns: l.turns });
+  }, []);
 
   const teacher = async (learnerText: string, my: number) => {
     setPhase("thinking");
     history.current.push({ role: "user", content: learnerText });
     let raw: string;
-    try { raw = await aiComplete(talkSystem(mode, ctx), history.current); } catch { if (alive.current === my) { setPhase("paused"); toast(t.explainError); } return; }
+    try { raw = await aiComplete(talkSystem(mode, ctx), history.current.slice(-HISTORY)); } catch {
+      history.current.pop(); // never send two learner messages in a row next time
+      if (alive.current === my) { setPhase("paused"); toast(t.explainError); }
+      return;
+    }
     if (alive.current !== my) return;
     history.current.push({ role: "assistant", content: raw });
     const turn = parseTurn(raw);
@@ -129,6 +142,7 @@ function Talk() {
   const end = () => {
     alive.current++; listen.current?.abort(); stopAudio.current(); audio.stop();
     if (turns.length > 1) { save({ id: String(started.current), at: started.current, mode, topic: ctx.topic, turns }); toast(t.talkSaved); }
+    latest.current = { ...latest.current, turns: [] }; // already saved
     setPhase("idle"); setTurns([]);
   };
 
@@ -148,7 +162,7 @@ function Talk() {
             <small className="muted">{x.role === "learner" ? t.talkYou : t.talkTeacher}</small>
             {x.corrected && <b className="tcorr" lang="de" dir="ltr">✔ {x.corrected}</b>}
             {x.reason && <span className="treason" dir="auto">💬 {x.reason}</span>}
-            <span lang="de" dir="ltr">{x.text}</span>
+            {looksGerman(x.text) ? <span lang="de" dir="ltr">{x.text}</span> : <span dir="auto">{x.text}</span>}
           </li>
         ))}
       </ol>
@@ -168,7 +182,8 @@ function Talk() {
         {phase === "idle"
           ? <button type="button" className="btn big" onClick={start}><Icon name="mic" /> {t.talkStart}</button>
           : <BarRow>
-              {phase === "paused" && <button type="button" className="roundbtn" aria-label={t.speakIt} onClick={() => hear(alive.current)}><Icon name="mic" /></button>}
+              {/* paused before the teacher's first question (it failed): ask again instead of listening */}
+              {phase === "paused" && <button type="button" className="roundbtn" aria-label={t.speakIt} onClick={() => (history.current.length ? hear(alive.current) : void teacher("Start the conversation now.", alive.current))}><Icon name="mic" /></button>}
               <button type="button" className="btn big grow ghost" onClick={end}>{t.talkEnd}</button>
             </BarRow>}
       </ActionBar>
