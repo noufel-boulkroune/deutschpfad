@@ -28,7 +28,7 @@ export function SpeakPage() {
           {today && (
             <button type="button" className="card goalcard drillstart" onClick={() => setDrill(today)}>
               <Icon name="mic" />
-              <span><b>{t.pronToday}</b><small lang="de">{t.drill[today]}</small></span>
+              <span><b>{t.pronToday}</b><small>{t.drill[today]}</small></span>
               <Icon name="arrow" className="flip go" />
             </button>
           )}

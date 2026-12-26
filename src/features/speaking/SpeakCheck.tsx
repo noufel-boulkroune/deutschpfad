@@ -42,7 +42,7 @@ export interface Speech {
  */
 export function useSpeech(target: string, onResult?: (r: Result) => void, opts: { replayOnMiss?: boolean; profile?: ListenProfile } = {}): Speech {
   const scoringOn = useApp((s) => s.settings.pronScoring === true);
-  const assessAvailable = useAssess((s) => s.available);
+  const assessAvailable = useAssess((s) => s.available && !s.demo); // demo scores only in the labelled pronunciation loop
   const [phase, setPhase] = useState<Phase>("idle");
   const [partial, setPartial] = useState("");
   const [result, setResult] = useState<Result | null>(null);
@@ -181,7 +181,7 @@ function SpeechResultBody({ speech, hint }: { speech: Speech; hint?: boolean }) 
 /** One-time, non-blocking offer to turn on detailed scoring (it sends the recording to Microsoft Azure). */
 function ScoringOffer() {
   const t = useT();
-  const available = useAssess((s) => s.available);
+  const available = useAssess((s) => s.available && !s.demo); // no Azure consent question for the demo
   const choice = useApp((s) => s.settings.pronScoring);
   const setSettings = useApp((s) => s.setSettings);
   if (!available || choice !== null || !recordingSupported()) return null;

@@ -31,16 +31,20 @@ export function RecordingsPage() {
   const chosen = (items ?? []).filter((r) => picked.includes(r.id));
   const files = () => chosen.map((r) => new File([r.blob], recordingFileName(r.text, r.at, r.blob.type), { type: r.blob.type || "audio/webm" }));
   const note = () => teacherMessage(chosen.map((r) => r.text), lang);
-  const canShareFiles = () => { try { return !!navigator.canShare?.({ files: files() }); } catch { return false; } };
-  const share = async () => {
-    try { await navigator.share({ files: files(), text: note() }); } catch { /* cancelled */ }
-  };
+  // Can this device share audio files at all? (Checked once, not per selection, so the button doesn't change.)
+  const [canShareFiles] = useState(() => { try { return !!navigator.canShare?.({ files: [new File(["x"], "a.webm", { type: "audio/webm" })] }); } catch { return false; } });
   const download = () => {
-    for (const f of files()) {
+    files().forEach((f, i) => setTimeout(() => {
+      // In the DOM and one by one: Safari / iOS keep only the first of several instant downloads.
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+      a.href = URL.createObjectURL(f); a.download = f.name; a.style.display = "none";
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }
+    }, i * 600));
+  };
+  const share = async () => {
+    try { await navigator.share({ files: files(), text: note() }); }
+    catch (e) { if ((e as Error)?.name !== "AbortError") download(); } // sharing failed (not cancelled): download instead
   };
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < MAX_SHARE ? [...p, id] : p));
   const remove = async (id: string) => { await deleteRecording(id); setPicked((p) => p.filter((x) => x !== id)); setItems((xs) => (xs ?? []).filter((r) => r.id !== id)); };
@@ -67,7 +71,7 @@ export function RecordingsPage() {
           <p className="barhint small" aria-live="polite">{t.recPicked(picked.length, MAX_SHARE)}</p>
           <BarRow>
             <button type="button" className="btn big ghost" disabled={!picked.length} onClick={() => void copy(note()).then((ok) => ok && toast(t.recNoteCopied))}>{t.recCopyNote}</button>
-            {canShareFiles()
+            {canShareFiles
               ? <button type="button" className="btn big grow" disabled={!picked.length} onClick={() => void share()}>{t.recShare}</button>
               : <button type="button" className="btn big grow" disabled={!picked.length} onClick={download}>{t.recDownload}</button>}
           </BarRow>
