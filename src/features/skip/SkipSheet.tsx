@@ -80,7 +80,7 @@ export function SkipUnitButton({ unitId }: { unitId: string }) {
   if (!left) return null;
   return (
     <>
-      <button type="button" className="btn small ghost skipbtn" onClick={() => setOpen(true)}>{t.skipUnit}</button>
+      <button type="button" className="btn small ghost skipbtn" onClick={() => setOpen(true)}>{t.skipUnitClear}</button>
       {open && <SkipSheet kind="unit" id={unitId} onClose={() => setOpen(false)} />}
     </>
   );

@@ -324,6 +324,6 @@ export const en = {
   goalLine: (d: number, n: number) => `First goal: introduce yourself · ${d}/${n}`, alsoToday: "Also today", alsoTodayDone: "All done for today. You can keep going any time.",
   todo: "to do", doneLabel: "done", classVideoLink: "Class video",
   statsLine: (l: number, n: number, w: number, m: number) => `${l}/${n} lessons · ${w} words · ${m} min`,
-  quickCheck: "Quick check", skipUnitClear: "I know this — skip", speakingPractice: "Speaking practice", unitProgress: (d: number, n: number) => `${d} of ${n} lessons done`,
+  quickCheck: "Quick check", skipUnitClear: "I know this — skip", unitProgress: (d: number, n: number) => `${d} of ${n} lessons done`,
 };
 export type Messages = typeof en;

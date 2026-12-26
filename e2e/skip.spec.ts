@@ -146,6 +146,7 @@ test("skip, then undo: the Skipped badge offers 'Study this lesson'; Settings re
   await expect(page.locator(".offer")).toBeVisible(); // "You skipped this lesson"
   await page.goto("/#/course");
   // Skip a whole Stunde from its header
+  await page.locator(".unit").nth(1).locator("summary").click(); // open Stunde 0
   await page.locator(".unit").nth(1).locator(".skipbtn").click();
   await page.locator(".dialog .btn.big").click();
   await expect(page.locator("button.badge.skipped")).toHaveCount(2);

@@ -314,5 +314,5 @@ export const ar: Messages = {
   goalLine: (d, n) => `الهدف الأول: قدّم نفسك · ${d}/${n}`, alsoToday: "أيضًا اليوم", alsoTodayDone: "أنهيت كل شيء لليوم. يمكنك المتابعة متى شئت.",
   todo: "للقيام به", doneLabel: "تمّ", classVideoLink: "فيديو الحصة",
   statsLine: (l, n, w, m) => `${l}/${n} دروس · ${w} كلمة · ${m} دقيقة`,
-  quickCheck: "اختبار سريع", skipUnitClear: "أعرف هذا — تخطَّ", speakingPractice: "تدريب على النطق", unitProgress: (d, n) => `${d} من ${n} دروس مكتملة`,
+  quickCheck: "اختبار سريع", skipUnitClear: "أعرف هذا — تخطَّ", unitProgress: (d, n) => `${d} من ${n} دروس مكتملة`,
 };

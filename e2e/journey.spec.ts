@@ -155,6 +155,8 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   // Progress is saved: the lesson is done in the course list after a reload
   await page.goto("/#/course");
   await page.reload();
+  await expect(page.locator(".unit.current summary")).toContainText(/Grundlagen/); // the open Stunde = where Continue goes next
+  await page.locator(".unit", { has: page.locator('a[href="#/lesson/a11-00"]') }).locator("summary").click();
   await expect(page.locator(".lesson.done").first()).toBeVisible();
   // and Continue starts with the first Grundlagen idea (they come before Stunde 0 and weren't done)
   await page.goto("/#/continue");
