@@ -44,3 +44,23 @@ test("private copy: Claude explains, grounded in the lesson, and answers a follo
   await expect(dlg.locator(".explain-msg.user")).toHaveText("Warum einen?");
   await expect(dlg.locator(".explain-msg.assistant").last()).toHaveText("Follow-up: einen ist Akkusativ.");
 });
+
+test("wrong answer → Explain: shows why; Enter inside the dialog doesn't skip the exercise", async ({ app: page, lang }) => {
+  await page.goto("/#/lesson/a11-25/practice");
+  await expect(page.locator(".exercise")).toBeVisible();
+  // The first exercise is a listening one: pick an option that is NOT the answer (read from the dev hook).
+  const wrong = await page.evaluate((l) => {
+    const store = (window as unknown as { __dpPractice: { getState(): { sessions: Record<string, { queue: { ex: { options: { en: string; ar: string }[]; answer: number } }[]; pos: number }> } } }).__dpPractice;
+    const s = Object.values(store.getState().sessions)[0];
+    const ex = s.queue[s.pos].ex;
+    return ex.options.map((o) => o[l as "en" | "ar"]).find((_, i) => i !== ex.answer)!;
+  }, lang);
+  await page.locator(".exercise .opt", { hasText: wrong }).first().click();
+  await page.locator(".actionbar .explainbtn").click();
+  const dlg = page.locator(".dialog");
+  await expect(dlg.locator(".explain-static")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(dlg).toBeVisible(); // still open, the exercise didn't move on
+  await dlg.locator(".link").click();
+  await expect(page.locator(".actionbar.sheet")).toBeVisible(); // feedback still there
+});

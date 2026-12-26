@@ -138,8 +138,8 @@
         "ar": "الأفعال والصفات تبدأ بحرف صغير"
       },
       "body": {
-        "en": "Verbs (action words like trinken = to drink) and adjectives (describing words like schön = beautiful) start with a small letter. Only the first word of a sentence always gets a capital letter.",
-        "ar": "الأفعال (كلمات الحركة مثل trinken = يشرب) والصفات (كلمات الوصف مثل schön = جميل) تبدأ بحرف صغير. فقط الكلمة الأولى في الجملة تبدأ دائمًا بحرف كبير."
+        "en": "Verbs (action words like trinken = to drink) and adjectives (describing words like schön = beautiful) start with a small letter. The first word of a sentence also always starts with a capital letter.",
+        "ar": "الأفعال (كلمات الحركة مثل trinken = يشرب) والصفات (كلمات الوصف مثل schön = جميل) تبدأ بحرف صغير. والكلمة الأولى في الجملة تبدأ دائمًا بحرف كبير أيضًا."
       },
       "table": {
         "rows": [

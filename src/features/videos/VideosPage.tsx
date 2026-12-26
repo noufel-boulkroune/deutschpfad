@@ -21,7 +21,8 @@ export function VideosPage() {
   const cls = useClass();
   const own = useDevice((s) => s.videos);
   const lessons = useApp((s) => s.lessons);
-  const units = getLevel()!.units;
+  // Only real class sessions (Stunden + Revision): Grundlagen and Vorschau are the site's own units, with no class video.
+  const units = getLevel()!.units.filter((u) => u.number != null || u.id === "rev");
   const needsCode = !cls.data && cls.lockedUnits.length > 0;
   return (
     <>

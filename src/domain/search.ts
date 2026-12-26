@@ -54,8 +54,8 @@ export function queryTerms(q: string): string[] {
 /** How well one folded field matches one term (0 = no match). */
 function fieldScore(field: string, term: string): number {
   if (!field) return 0;
-  if (field === term) return 100;
-  if (field.startsWith(term)) return 70;
+  if (field === term || field === "ال" + term) return 100;
+  if (field.startsWith(term) || field.startsWith("ال" + term)) return 70;
   if (field.includes(" " + term) || field.includes(" ال" + term)) return 50;
   if (field.includes(term)) return term.length >= 3 ? 25 : 0;
   return 0;
@@ -88,7 +88,7 @@ export function search(index: SearchIndex, q: string, limit = 30): SearchHit[] {
   const seen = new Set<string>();
   return hits
     .sort((a, b) => b.score - a.score)
-    .filter((h) => { const k = h.doc.kind + "|" + h.doc.de; if (seen.has(k)) return false; seen.add(k); return true; })
+    .filter((h) => { if (h.doc.kind === "grammar") return true; const k = h.doc.kind + "|" + h.doc.de; if (seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, limit);
 }
 

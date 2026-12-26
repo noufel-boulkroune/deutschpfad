@@ -38,6 +38,14 @@ describe("search: the course", () => {
     const des = search(idx, "rot", 50).filter((h) => h.doc.kind === "word").map((h) => h.doc.de);
     expect(new Set(des).size).toBe(des.length);
   });
+  it("grammar sections are never merged as duplicates", () => {
+    const all = searchDocs().filter((d) => d.kind === "grammar" && /\bnicht\b/i.test(`${d.en} ${d.more}`)).length;
+    expect(search(idx, "nicht", 200).filter((h) => h.doc.kind === "grammar").length).toBe(all);
+  });
+  it("an Arabic query with ال ranks the plain word first", () => {
+    expect(first("القهوة")?.de).toBe("der Kaffee");
+    expect(first("الكتاب")?.de).toBe("das Buch");
+  });
   it("topic words link to the word list", () => {
     const d: SearchDoc = { id: "x", kind: "word", de: "beige", en: "beige", ar: "بيج", topicId: "colors", where: "Colours" };
     expect(hitHref(d)).toBe("/words");

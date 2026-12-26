@@ -71,7 +71,7 @@ function StaticExplanation({ target }: { target: ExplainTarget }) {
   const ex = target.exercise;
   return (
     <div className="explain-static">
-      <p>{t.answer} <b lang="de" dir="auto">{correctAnswer(ex, lang)}</b></p>
+      <p>{t.answer} <b lang={ex.type === "choice" || ex.type === "listen" ? undefined : "de"} dir="auto">{correctAnswer(ex, lang)}</b></p>
       {ex.explain && <p><span className="muted">{t.explainWhy}:</span> <Rich text={L(ex.explain)} /></p>}
     </div>
   );
@@ -100,8 +100,8 @@ export function ExplainPanel({ target, lesson, onClose }: { target: ExplainTarge
       const reply = await aiComplete(req.system, history, { signal: c.signal, onText: (x) => { if (!c.signal.aborted) setLast({ role: "assistant", content: x }); } });
       if (!c.signal.aborted) setLast({ role: "assistant", content: reply });
     } catch (e) {
-      if (c.signal.aborted || (e as Error)?.name === "AbortError") setMsgs((s) => { const last = s[s.length - 1]; return [...s.slice(0, -1), { ...last, content: last?.content ? last.content + " …" : "…" }]; });
-      else setLast({ role: "assistant", content: "", error: true });
+      if (c.signal.aborted || (e as Error)?.name === "AbortError") return; // stop() or a newer request already updated the panel
+      setLast({ role: "assistant", content: "", error: true });
     } finally {
       if (ctrl.current === c) { ctrl.current = null; setBusy(false); }
     }
@@ -114,12 +114,22 @@ export function ExplainPanel({ target, lesson, onClose }: { target: ExplainTarge
     return () => ctrl.current?.abort();
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Stop right away (Claude's built-in sample can't be cancelled: its late reply is ignored).
+  const stop = () => {
+    ctrl.current?.abort();
+    ctrl.current = null;
+    setBusy(false);
+    setMsgs((s) => { const last = s[s.length - 1]; return last?.role === "assistant" ? [...s.slice(0, -1), { ...last, content: last.content ? last.content + " …" : "…" }] : s; });
+  };
+
   const followUp = (e: React.FormEvent) => {
     e.preventDefault();
     const q = draft.trim();
     if (!q || busy) return;
     setDraft("");
-    void ask([...msgs.filter((m) => !m.error), { role: "user", content: q }]);
+    // Drop a failed turn (its question and the error) so two user messages never follow each other.
+    const kept = msgs.filter((m, i) => !m.error && !(m.role === "user" && msgs[i + 1]?.error));
+    void ask(kept.length ? [...kept, { role: "user", content: q }] : [{ role: "user", content: `${req.question}\n\n${q}` }]);
   };
   const close = () => { ctrl.current?.abort(); audio.stop(); onClose(); };
 
@@ -137,7 +147,7 @@ export function ExplainPanel({ target, lesson, onClose }: { target: ExplainTarge
           <form className="explain-ask" onSubmit={followUp}>
             <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t.explainAsk} aria-label={t.explainAsk} dir="auto" disabled={busy} />
             {busy
-              ? <button type="button" className="btn small ghost" onClick={() => ctrl.current?.abort()}>{t.explainStop}</button>
+              ? <button type="button" className="btn small ghost" onClick={stop}>{t.explainStop}</button>
               : <button type="submit" className="btn small" disabled={!draft.trim()}>{t.explainSend}</button>}
           </form>
         </section>
