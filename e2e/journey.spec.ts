@@ -70,10 +70,12 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   test.setTimeout(120_000);
   await freshLearner(page);
   await page.goto("/");
-  // Onboarding: language → optional plan (skip) → how it works → start
+  // Onboarding: language → where to start (from the beginning) → optional plan (skip) → how it works → start
   await expect(page.locator(".dialog")).toBeVisible();
   await page.locator(".langpick .amount").nth(lang === "ar" ? 1 : 0).click();
   await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  await page.locator(".dialog .btn.big").click();
+  await expect(page.locator(".startlist .amount").first()).toHaveAttribute("aria-checked", "true");
   await page.locator(".dialog .btn.big").click();
   await page.locator(".dialog .planedit .link").click(); // skip the plan
   await page.locator(".dialog .btn.big").click(); // Start
