@@ -19,6 +19,8 @@ import { Rich } from "../../shared/ui/Rich";
 import { Visual } from "../../shared/ui/Visual";
 import { ActionBar, BarRow } from "./ActionBar";
 import { AudioTools } from "./AudioTools";
+import { PlayerBar } from "../audio/PlayerBar";
+import { usePlaylist } from "../audio/usePlaylist";
 import type { ExerciseProps } from "./types";
 
 /** Text input with umlaut keys (inserted at the cursor). */
@@ -227,16 +229,14 @@ export function Dialogue({ ex, locked, onAnswer }: ExerciseProps<DialogueExercis
   const t = useT();
   const L = useL();
   const lang = useLang();
-  const [line, setLine] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
-  const stopRef = useRef<() => void>(() => {});
-  const playAll = () => {
-    stopRef.current();
-    stopRef.current = audio.playSequence(ex.lines.map((l) => ({ text: l.de, gapAfterMs: 500 })), { onItem: (i) => setLine(i), onDone: () => setLine(null), onCancel: () => setLine(null) });
-  };
-  useEffect(() => audio.later(300, playAll), [ex]); // eslint-disable-line react-hooks/exhaustive-deps
+  const items = useMemo(() => ex.lines.map((l) => ({ text: l.de, gapAfterMs: 500 })), [ex]);
+  const pl = usePlaylist(items);
+  useEffect(() => audio.later(300, () => pl.play(0)), [ex]); // eslint-disable-line react-hooks/exhaustive-deps
+  const line = pl.pos.status === "playing" ? pl.pos.index : null;
   const check = () => {
+    pl.stop(); // found the answers: the dialogue stops at once
     setChecked(true);
     const ok = ex.questions.every((q, i) => answers[i] === q.answer);
     onAnswer({ ok, solution: ex.questions.map((q) => L(q.options[q.answer])).join(" · ") });
@@ -247,7 +247,7 @@ export function Dialogue({ ex, locked, onAnswer }: ExerciseProps<DialogueExercis
       <ol className="dialogue">
         {ex.lines.map((l, i) => (
           <li key={i} className={`dl ${l.speaker} ${line === i ? "on" : ""}`}>
-            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${l.de}`} onClick={() => { stopRef.current(); void audio.play(l.de); }}><Icon name="play" /></button>
+            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${l.de}`} onClick={() => pl.playLine(i)}><Icon name="play" /></button>
             <span className="who" aria-hidden="true">{l.speaker}</span>
             <span><b lang="de" dir="ltr">{l.de}</b>{checked && <small dir="auto">{lang === "ar" ? l.ar : l.en}</small>}</span>
           </li>
@@ -267,8 +267,8 @@ export function Dialogue({ ex, locked, onAnswer }: ExerciseProps<DialogueExercis
       ))}
       {!locked && (
         <ActionBar>
+          <PlayerBar pl={pl} label={t.playDialogue} />
           <BarRow>
-            <button type="button" className="roundbtn" aria-label={t.playDialogue} title={t.playDialogue} onClick={playAll}><Icon name="play" /></button>
             <button type="button" className="btn big grow" disabled={!ready} onClick={check}>{t.dialogueCheck}</button>
           </BarRow>
         </ActionBar>

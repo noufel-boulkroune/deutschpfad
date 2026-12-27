@@ -4,11 +4,10 @@ import { audioUsed, expect, test } from "./fixtures";
 test("dialogue: two voices, line by line, dictation; story: karaoke + tap a word to hear and translate", async ({ app: page }, info) => {
   await page.goto("/#/listen/s3");
   await expect(page.locator(".listen h2").first()).toBeVisible();
-  // play all → both speakers' lines are played; the text appears after listening
-  await page.locator(".actionbar .btn.grow").click();
+  // Listen + read → both speakers' lines are played, with the text
+  await page.locator("[data-listen=read]").click();
   await expect(page.locator(".dialogue .dl b[lang=de]").first()).toBeVisible({ timeout: 20_000 });
-  const used = await audioUsed(page);
-  expect(used.filter((u) => u.provider === "pack").length).toBeGreaterThanOrEqual(4);
+  await expect.poll(async () => (await audioUsed(page)).filter((u) => u.provider === "pack").length, { timeout: 20_000 }).toBeGreaterThanOrEqual(4);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-listen-dialogue.png` });
   // dictation: type the line exactly → no solution shown
   const first = page.locator(".dictline").first();
@@ -22,7 +21,7 @@ test("dialogue: two voices, line by line, dictation; story: karaoke + tap a word
   await page.locator('[role=tab]').nth(1).click(); // Story
   await page.locator(".storytext .sw").nth(2).click();
   await expect(page.locator(".glossline")).toContainText("=");
-  await page.locator(".actionbar .btn.grow").click(); // karaoke
+  await page.locator("[data-player=toggle]").click(); // karaoke
   await expect(page.locator(".storytext .ss.on")).toBeVisible();
   await page.screenshot({ path: `test-results/shots/${info.project.name}-listen-story.png` });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
@@ -33,7 +32,7 @@ test("dialogue: two voices, line by line, dictation; story: karaoke + tap a word
 test("speaker B uses the male recording", async ({ app: page }) => {
   await page.goto("/#/listen/s1");
   const b = page.locator(".dialogue .dl.B").first();
-  await b.locator("button").click();
+  await b.locator("button.iconbtn").click();
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __sounding: string | null }).__sounding)) ?? "").toMatch(/^blob:/);
 });
 
@@ -48,13 +47,11 @@ test("Home shows today's plan; the progress page shows the same numbers + gentle
   await expect(page.locator(".progressstats")).toContainText(lessons.split("/")[1]); // same total as Home
 });
 
-test("line by line: one line at a time, the rest stays hidden", async ({ app: page }) => {
+test("Listen mode: lines hidden; tapping one reveals and plays only that line", async ({ app: page }) => {
   await page.goto("/#/listen/s2");
-  await page.locator(".actionbar .btn.ghost").click(); // Line by line
-  await expect(page.locator(".dialogue .dl").first().locator("b[lang=de]")).toBeVisible();
-  await page.waitForTimeout(1200); // the line + gap have played
-  await expect(page.locator(".dialogue .dl").nth(1).locator(".hidden-line")).toBeVisible();
-  await page.locator(".actionbar .btn.ghost").click(); // Next line
+  await expect(page.locator(".dialogue .dl .hidden-line")).not.toHaveCount(0);
+  await page.locator(".dialogue .dl").nth(1).locator(".hidden-line").click();
   await expect(page.locator(".dialogue .dl").nth(1).locator("b[lang=de]")).toBeVisible();
+  await expect(page.locator(".dialogue .dl").nth(0).locator(".hidden-line")).toBeVisible();
   await expect(page.locator(".dialogue .dl").nth(2).locator(".hidden-line")).toBeVisible();
 });

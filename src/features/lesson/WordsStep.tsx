@@ -1,32 +1,30 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import type { Lesson } from "../../content";
 import { audio, useAudioState } from "../../services/audio";
 import { useMeaning, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ExplainButton } from "../explain/Explain";
 import { GoalBox, NextBar } from "./LessonPage";
+import { PlayerBar } from "../audio/PlayerBar";
+import { usePlaylist } from "../audio/usePlaylist";
 
 export function WordsStep({ lesson, nextHref }: { lesson: Lesson; nextHref: string }) {
   const t = useT();
   const meaning = useMeaning();
   const playing = useAudioState((s) => s.playing);
-  const [stopAll, setStopAll] = useState<null | (() => void)>(null);
-  useEffect(() => () => stopAll?.(), [stopAll]);
-
-  const toggleAll = () => {
-    if (stopAll) { stopAll(); setStopAll(null); return; }
-    const stop = audio.playAll(lesson.words.map((w) => w.de), () => setStopAll(null));
-    setStopAll(() => stop);
-  };
+  const items = useMemo(() => lesson.words.map((w) => ({ text: w.de, gapAfterMs: 350 })), [lesson]);
+  const pl = usePlaylist(items);
+  const active = pl.pos.status !== "idle";
 
   return (
     <>
       <GoalBox lesson={lesson} />
       <div className="row end">
-        <button type="button" className="btn ghost small" onClick={toggleAll}>
-          <Icon name={stopAll ? "stop" : "play"} /> {stopAll ? t.stop : t.playAll}
+        <button type="button" className="btn ghost small" onClick={() => (active ? pl.stop() : pl.play(0))}>
+          <Icon name={active ? "stop" : "play"} /> {active ? t.stop : t.playAll}
         </button>
       </div>
+      {active && <div className="card pb-inline"><PlayerBar pl={pl} label={t.playAll} /></div>}
       <div className="wordgrid">
         {lesson.words.map((w) => (
           <div className="wordcell" key={w.de}>

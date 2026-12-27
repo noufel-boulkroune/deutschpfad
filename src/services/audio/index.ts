@@ -17,6 +17,8 @@ interface PlayOptions {
   slow?: boolean;
   /** Dialogue speaker B: the male German recording when there is one (U5.1). */
   male?: boolean;
+  /** Speed factor on top of the learner's setting (player bar 0.75×). Ignored for slow clips. */
+  rate?: number;
   onEnd?: () => void;
 }
 
@@ -44,6 +46,7 @@ export interface SequenceItem {
   text: string;
   slow?: boolean;
   male?: boolean;
+  rate?: number;
   /** Silence after this item, in ms (e.g. time for the learner to repeat). */
   gapAfterMs: number;
 }
@@ -95,7 +98,7 @@ async function playOne(text: string, opts: PlayOptions = {}, only?: ProviderId):
   // Dev-only test hook (removed from production builds): e2e tests read what was played.
   if (import.meta.env.DEV) (globalThis as unknown as { __dpAudioLog?: { text: string; slow: boolean }[] }).__dpAudioLog?.push({ text: clean, slow: !!opts.slow });
   useAudioState.setState({ playing: clean });
-  const job: PlayJob = { text: clean, slow: !!opts.slow, male: !!opts.male, rate: settings.rate, voice: settings.voice, isCurrent: () => t === token, qa, signal: controller.signal };
+  const job: PlayJob = { text: clean, slow: !!opts.slow, male: !!opts.male, rate: settings.rate * (opts.rate ?? 1), voice: settings.voice, isCurrent: () => t === token, qa, signal: controller.signal };
   const used = await runChain(job, only);
   if (import.meta.env.DEV) (globalThis as unknown as { __dpAudioUsed?: { text: string; provider: ProviderId | null }[] }).__dpAudioUsed?.push({ text: clean, provider: used });
   if (!used && t === token && !qa) onFailure("unavailable"); // the QA page shows "n/a" itself
@@ -138,6 +141,7 @@ export const audio = {
       void playOne(items[i].text, {
         slow: items[i].slow,
         male: items[i].male,
+        rate: items[i].rate,
         onEnd: () => {
           if (cancelled) return;
           cb.onItem?.(i, "gap");
@@ -150,10 +154,10 @@ export const audio = {
   },
 
   /** Seconds a recorded clip lasts at the current speed (undefined without a recording). */
-  clipSeconds(text: string, slow = false, male = false): number | undefined {
+  clipSeconds(text: string, slow = false, male = false, rate = 1): number | undefined {
     const c = (male && findClip(MALE_PREFIX + text.trim())) || findClip(text.trim());
     if (!c) return undefined;
-    return slow ? c[4] : c[2] / (settings.rate || 1);
+    return slow ? c[4] : c[2] / ((settings.rate || 1) * rate);
   },
 
   /** Play several texts one after another (350 ms apart). onDone also fires if cancelled. Returns a stop function. */
@@ -207,6 +211,15 @@ export const audio = {
     if (manifest.packs[packId]) loadPack(packId).catch(() => {});
   },
 };
+
+/**
+ * Nothing keeps sounding in a hidden tab (phone locked, app switched, tab changed) or a page being left.
+ * Registered once, here, so every screen gets it.
+ */
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") audio.stop(); });
+  window.addEventListener("pagehide", () => audio.stop());
+}
 
 export { tts };
 export type { ProviderId } from "./providers";

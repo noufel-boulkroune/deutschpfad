@@ -274,8 +274,13 @@ export const ar: Messages = {
   // استمع واقرأ (U5.1/5.2)
   listenTitle: "استمع واقرأ", listenMenuSub: "حوار وقصة قصيرة بكلمات من حصتك.",
   listenHint: "استمع أولًا، ثم اقرأ مع الصوت، ثم أجب. اضغط على أي كلمة في القصة لتسمعها وترى معناها.",
-  dialogueTab: "الحوار", storyTab: "القصة", listenPlay: "تشغيل", listenSlow: "ببطء", lineByLine: "سطرًا سطرًا", nextLine: "السطر التالي",
-  showText: "اعرض النص", dictTitle: "اكتب ما تسمعه", questionsTitle: "أسئلة", allRight: "كلها صحيحة!", someWrong: (n, total) => `${n} من ${total} صحيحة`,
+  dialogueTab: "الحوار", storyTab: "القصة", listenPlay: "تشغيل",
+  listenOnly: "استمع", listenRead: "استمع واقرأ", listenOnlySub: "الصوت فقط", listenReadSub: "مع النص",
+  showTextChip: "النص", tapToReveal: "اضغط على سطر لتسمعه وتراه", dictTitle: "اكتب ما تسمعه", questionsTitle: "أسئلة", allRight: "كلها صحيحة!", someWrong: (n, total) => `${n} من ${total} صحيحة`,
+  player: {
+    label: "مشغّل الصوت", play: "تشغيل", pause: "إيقاف مؤقت", stop: "إيقاف", prev: "السطر السابق", next: "السطر التالي", replay: "أعد هذا السطر",
+    speedHint: "السرعة (1× أو أبطأ 0.75×)", line: (n, of) => `السطر ${n} من ${of}`, ready: (n) => (n === 1 ? "سطر واحد" : n === 2 ? "سطران" : n <= 10 ? `${n} أسطر` : `${n} سطرًا`),
+  },
   listenNone: "لا يوجد حوار لهذه الحصة بعد.", tapWord: "اضغط على كلمة", translationLabel: "الترجمة", listenOther: "حصص أخرى",
   // التقدّم (U5.3)
   statWords: "كلمات وعبارات تعرفها", statMinutes: "دقائق الدراسة", statListened: "دقائق الاستماع", statSpoken: "جمل نطقتها",
