@@ -1,10 +1,12 @@
 /**
  * #/listen/:unit — Listen & read for one Stunde (U5.1/5.2).
- * Dialogue: two German voices (A = female, B = male recordings), normal / slow, line by line,
- * dictation lines, 3 questions. Story: karaoke (sentence + word follow the audio), tap any word to hear
+ * Dialogue: two German voices (A = female, B = male recordings). "Listen" (audio only, lines show the
+ * speaker + …; tap one to reveal and hear it) or "Listen + read" (full text, line highlighted and scrolled
+ * into view); the choice is kept on the device. One player bar (Play/Pause, Stop, ⏮ ↻ ⏭, 1×/0.75×).
+ * Dictation lines, 3 questions. Story: karaoke (sentence + word follow the audio), tap any word to hear
  * it and see its meaning, tap a sentence to hear it alone, 3 questions. Listening time is logged.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { allListening, getListening, getUnit, type ListeningUnit } from "../../content";
 import { storyWords } from "../../content/audioTexts";
@@ -12,6 +14,9 @@ import type { Question } from "../../content/types";
 import { gradeDictation } from "../../domain/dictation";
 import { wordTimings } from "../../domain/progress";
 import { audio } from "../../services/audio";
+import { useDevice, type ListenMode } from "../../services/device";
+import { PlayerBar } from "../audio/PlayerBar";
+import { usePlaylist } from "../audio/usePlaylist";
 import { useApp } from "../../store";
 import { useL, useLang, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -33,7 +38,7 @@ export function ListenPage() {
 /** Log listened seconds for a played clip (recorded clip length, else a rough estimate). */
 const useLogListen = () => {
   const logActivity = useApp((s) => s.logActivity);
-  return (text: string, slow = false, male = false) => logActivity({ listened: audio.clipSeconds(text, slow, male) ?? Math.max(1, text.split(/\s+/).length * 0.5) });
+  return (text: string, slow = false, male = false, speed = 1) => logActivity({ listened: audio.clipSeconds(text, slow, male, speed) ?? Math.max(1, text.split(/\s+/).length * 0.5) });
 };
 
 function Listen({ data }: { data: ListeningUnit }) {
@@ -61,55 +66,73 @@ function Listen({ data }: { data: ListeningUnit }) {
   );
 }
 
+/** Keep the line being played in view (smooth unless the learner asked for less motion). */
+const scrollToLine = (el: Element | null | undefined) => {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  el?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+};
+
 function DialogueView({ data }: { data: ListeningUnit }) {
   const t = useT();
   const L = useL();
   const lang = useLang();
   const logListen = useLogListen();
   const d = data.dialogue;
-  const [line, setLine] = useState<number | null>(null);
-  const [step, setStep] = useState<number | null>(null); // line-by-line mode: the line shown so far
-  const [showText, setShowText] = useState(false);
-  const stop = useRef<() => void>(() => {});
-  useEffect(() => () => stop.current(), []);
-
-  const playFrom = (from: number, slow: boolean, only = false) => {
-    stop.current();
-    const lines = only ? [d.lines[from]] : d.lines.slice(from);
-    stop.current = audio.playSequence(lines.map((l) => ({ text: l.de, slow, male: l.speaker === "B", gapAfterMs: 450 })), {
-      onItem: (i, phase) => { if (phase === "play") setLine(from + i); else logListen(lines[i].de, slow, lines[i].speaker === "B"); }, // counted once heard to the end
-      onDone: () => { setLine(null); if (!only) setShowText(true); }, // one line (line by line / ▶) never reveals the rest
-      onCancel: () => setLine(null),
-    });
-  };
-  const nextLine = () => { const n = step == null ? 0 : step + 1; if (n >= d.lines.length) { setStep(null); setShowText(true); return; } setStep(n); playFrom(n, false, true); };
-  const visible = (i: number) => showText || (step != null && i <= step);
+  const mode = useDevice((s) => s.listenMode);
+  const setMode = useDevice((s) => s.setListenMode);
+  /** Lines the learner tapped open in "Listen" mode (listen first, read only what you ask for). */
+  const [revealed, setRevealed] = useState<ReadonlySet<number>>(new Set());
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
+  const items = useMemo(() => d.lines.map((l) => ({ text: l.de, male: l.speaker === "B" })), [d]);
+  const pl = usePlaylist(items, {
+    onLine: (i) => scrollToLine(rows.current[i]),
+    onHeard: (i, sp) => logListen(d.lines[i].de, false, d.lines[i].speaker === "B", sp), // counted once heard to the end
+  });
+  const read = mode === "read";
+  const visible = (i: number) => read || revealed.has(i);
+  const start = (m: ListenMode) => { setMode(m); pl.play(0); };
+  const tapLine = (i: number) => { setRevealed((r) => new Set(r).add(i)); pl.playLine(i); };
+  const line = pl.pos.index;
+  const active = pl.pos.status !== "idle";
 
   return (
     <section className="listen">
       <h2 dir="auto">{L(d.title)}</h2>
+      {!read && <p className="muted small" dir="auto">{t.tapToReveal}</p>}
       <ol className="dialogue">
         {d.lines.map((l, i) => (
-          <li key={i} className={`dl ${l.speaker} ${line === i ? "on" : ""}`}>
-            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${d.names[l.speaker]}`} onClick={() => playFrom(i, false, true)}><Icon name="play" /></button>
+          <li key={i} ref={(el) => { rows.current[i] = el; }} className={`dl ${l.speaker} ${line === i && active ? "on" : ""}`} aria-current={line === i && active ? "true" : undefined}>
+            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${d.names[l.speaker]}`} onClick={() => tapLine(i)}><Icon name="play" /></button>
             <span className="who">{d.names[l.speaker]}</span>
-            <span>
-              {visible(i) ? <b lang="de" dir="ltr">{l.de}</b> : <b className="hidden-line" aria-hidden="true">· · ·</b>}
-              {showText && <small dir="auto">{lang === "ar" ? l.ar : l.en}</small>}
-            </span>
+            {visible(i) ? (
+              <span>
+                <b lang="de" dir="ltr">{l.de}</b>
+                {read && <small dir="auto">{lang === "ar" ? l.ar : l.en}</small>}
+              </span>
+            ) : (
+              <button type="button" className="hidden-line" onClick={() => tapLine(i)} aria-label={`${t.tapToReveal}: ${d.names[l.speaker]}`}>…</button>
+            )}
           </li>
         ))}
       </ol>
-      {!showText && <button type="button" className="link" onClick={() => setShowText(true)}>{t.showText}</button>}
       <h3>{t.dictTitle}</h3>
       {d.dictation.map((i) => <DictationLine key={i} text={d.lines[i].de} male={d.lines[i].speaker === "B"} />)}
       <Questions qs={d.questions} />
       <ActionBar>
-        <BarRow>
-          <button type="button" className="roundbtn" aria-label={t.listenSlow} title={t.listenSlow} onClick={() => playFrom(0, true)}><Icon name="slow" /></button>
-          <button type="button" className="btn big ghost" onClick={nextLine}>{step == null ? t.lineByLine : t.nextLine}</button>
-          <button type="button" className="btn big grow" onClick={() => { setStep(null); playFrom(0, false); }}><Icon name="play" /> {t.listenPlay}</button>
-        </BarRow>
+        {active ? (
+          <PlayerBar pl={pl} extra={
+            <button type="button" data-listen="text" className={`chip pb-speed ${read ? "on" : ""}`} aria-pressed={read} onClick={() => setMode(read ? "listen" : "read")}>{t.showTextChip}</button>
+          } />
+        ) : (
+          <BarRow>
+            <button type="button" data-listen="listen" className={`btn big ${read ? "ghost" : "grow"}`} onClick={() => start("listen")}>
+              <Icon name="play" /> <span>{t.listenOnly}<small className="btnsub">{t.listenOnlySub}</small></span>
+            </button>
+            <button type="button" data-listen="read" className={`btn big ${read ? "grow" : "ghost"}`} onClick={() => start("read")}>
+              <Icon name="play" /> <span>{t.listenRead}<small className="btnsub">{t.listenReadSub}</small></span>
+            </button>
+          </BarRow>
+        )}
       </ActionBar>
     </section>
   );
@@ -163,31 +186,28 @@ function StoryView({ data }: { data: ListeningUnit }) {
   const s = data.story;
   const [cur, setCur] = useState<{ s: number; w: number } | null>(null);
   const [gloss, setGloss] = useState<{ word: string; meaning: string } | null>(null);
-  const stop = useRef<() => void>(() => {});
+  const rows = useRef<(HTMLParagraphElement | null)[]>([]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
-  useEffect(() => () => { stop.current(); clearTimers(); }, []);
+  useEffect(() => () => clearTimers(), []);
 
   // Karaoke: highlight the sentence, and each word at its estimated time inside the clip.
-  const follow = (si: number, slow: boolean) => {
+  const follow = (si: number, speed: number) => {
     clearTimers();
     const words = storyWords(s.sentences[si].de);
-    const dur = audio.clipSeconds(s.sentences[si].de, slow) ?? words.length * 0.45;
+    const dur = audio.clipSeconds(s.sentences[si].de, false, false, speed) ?? (words.length * 0.45) / speed;
     wordTimings(words, dur).forEach((tm, wi) => timers.current.push(setTimeout(() => setCur({ s: si, w: wi }), tm.start * 1000)));
     setCur({ s: si, w: 0 });
+    scrollToLine(rows.current[si]);
   };
-  const play = (from: number, slow: boolean, only = false) => {
-    stop.current(); clearTimers();
-    const list = only ? [s.sentences[from]] : s.sentences.slice(from);
-    stop.current = audio.playSequence(list.map((x) => ({ text: x.de, slow, gapAfterMs: 500 })), {
-      onItem: (i, phase) => { if (phase === "play") follow(from + i, slow); else logListen(list[i].de, slow); },
-      onDone: () => { clearTimers(); setCur(null); },
-      onCancel: () => { clearTimers(); setCur(null); },
-    });
-  };
+  const items = useMemo(() => s.sentences.map((x) => ({ text: x.de, gapAfterMs: 500 })), [s]);
+  const pl = usePlaylist(items, {
+    onLine: follow,
+    onHeard: (i, sp) => logListen(s.sentences[i].de, false, false, sp),
+    onHalt: () => { clearTimers(); setCur(null); },
+  });
   const tapWord = (w: string) => {
-    stop.current(); clearTimers(); setCur(null);
-    void audio.play(w);
+    void audio.play(w); // ends the story playback (one sound at a time)
     const k = w.toLowerCase();
     const m = s.glossary[k] ?? s.glossary[k.replace(/['’]s$/, "")]; // geht's → geht
     setGloss({ word: w, meaning: m ? L(m) : "" });
@@ -199,8 +219,8 @@ function StoryView({ data }: { data: ListeningUnit }) {
       <p className="muted small" dir="auto">{L(s.titleTr)} · {t.tapWord}</p>
       <div className="storytext" lang="de" dir="ltr">
         {s.sentences.map((x, si) => (
-          <p key={si} className={`ss ${cur?.s === si ? "on" : ""}`}>
-            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${x.de}`} onClick={() => play(si, false, true)}><Icon name="play" /></button>
+          <p key={si} ref={(el) => { rows.current[si] = el; }} className={`ss ${cur?.s === si ? "on" : ""}`}>
+            <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${x.de}`} onClick={() => pl.playLine(si)}><Icon name="play" /></button>
             {/* words are buttons; spaces and punctuation between them stay plain text */}
             {x.de.split(WORD_SPLIT).map((part, k) => {
               if (k % 2 === 0) return part ? <span key={k}>{part}</span> : null;
@@ -214,10 +234,7 @@ function StoryView({ data }: { data: ListeningUnit }) {
       <details className="small"><summary>{t.translationLabel}</summary>{s.sentences.map((x, i) => <p key={i} dir="auto">{lang === "ar" ? x.ar : x.en}</p>)}</details>
       <Questions qs={s.questions} />
       <ActionBar>
-        <BarRow>
-          <button type="button" className="roundbtn" aria-label={t.listenSlow} title={t.listenSlow} onClick={() => play(0, true)}><Icon name="slow" /></button>
-          <button type="button" className="btn big grow" onClick={() => play(0, false)}><Icon name="play" /> {t.listenPlay}</button>
-        </BarRow>
+        <PlayerBar pl={pl} />
       </ActionBar>
     </section>
   );

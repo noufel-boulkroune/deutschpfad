@@ -283,8 +283,13 @@ export const en = {
   // Listen & read (U5.1/5.2)
   listenTitle: "Listen & read", listenMenuSub: "A dialogue and a mini story with words from your Stunde.",
   listenHint: "Listen first, then read along, then answer. Tap any word in the story to hear it and see what it means.",
-  dialogueTab: "Dialogue", storyTab: "Story", listenPlay: "Play", listenSlow: "Slow", lineByLine: "Line by line", nextLine: "Next line",
-  showText: "Show the text", dictTitle: "Write what you hear", questionsTitle: "Questions", allRight: "All right!", someWrong: (n: number, total: number) => `${n} of ${total} right`,
+  dialogueTab: "Dialogue", storyTab: "Story", listenPlay: "Play",
+  listenOnly: "Listen", listenRead: "Listen + read", listenOnlySub: "audio only", listenReadSub: "with the text",
+  showTextChip: "Text", tapToReveal: "Tap a line to hear it and see it", dictTitle: "Write what you hear", questionsTitle: "Questions", allRight: "All right!", someWrong: (n: number, total: number) => `${n} of ${total} right`,
+  player: {
+    label: "Audio player", play: "Play", pause: "Pause", stop: "Stop", prev: "Previous line", next: "Next line", replay: "Replay this line",
+    speedHint: "Speed (1× or slower 0.75×)", line: (n: number, of: number) => `Line ${n} of ${of}`, ready: (n: number) => `${n} lines`,
+  },
   listenNone: "No dialogue for this Stunde yet.", tapWord: "tap a word", translationLabel: "Translation", listenOther: "Other Stunden",
   // Progress (U5.3)
   statWords: "words & phrases known", statMinutes: "minutes studied", statListened: "minutes listened", statSpoken: "sentences spoken",

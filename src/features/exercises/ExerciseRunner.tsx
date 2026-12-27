@@ -47,6 +47,7 @@ export function ExerciseRunner({ sessionKey, build, onFinish, retry = true, mist
   const next = () => { audio.stop(); setResult(null); nextQ(sessionKey); window.scrollTo({ top: 0 }); };
 
   const onAnswer = (r: AnswerResult) => {
+    audio.stop(); // answered: this exercise's audio (a dialogue, a clip) ends now
     if (r.skipped) { answerQ(sessionKey, true, true); next(); return; }
     setResult(r);
     if (!(item.key in session.first)) recordExercise(item.key, r.ok, { mistake: mistakes, tags: exerciseTags(ex, lessonIdFromKey(item.key)) });

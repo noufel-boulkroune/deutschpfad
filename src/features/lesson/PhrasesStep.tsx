@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { Entry, Lesson } from "../../content";
 import { shadowPause } from "../../domain/shadowing";
@@ -11,6 +11,8 @@ import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { SpeakCheck } from "../speaking/SpeakCheck";
 import { ExplainButton } from "../explain/Explain";
 import { GoalBox } from "./LessonPage";
+import { PlayerBar } from "../audio/PlayerBar";
+import { usePlaylist } from "../audio/usePlaylist";
 
 type Shadow = { i: number; phase: "play" | "gap" } | null;
 
@@ -23,19 +25,18 @@ export function PhrasesStep({ lesson, nextHref, phrases = lesson.phrases, onNext
   const t = useT();
   const meaning = useMeaning();
   const [shadow, setShadow] = useState<Shadow>(null);
-  const stopRef = useRef<(() => void) | null>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
-
-  const stop = () => { stopRef.current?.(); stopRef.current = null; setShadow(null); };
-  const start = () => {
-    const items = phrases.map((p) => ({ text: p.de, gapAfterMs: shadowPause(audio.clipSeconds(p.de), targetWords(p.de).length) }));
-    stopRef.current = audio.playSequence(items, {
-      onItem: (i, phase) => setShadow({ i, phase }),
-      onDone: () => { stopRef.current = null; setShadow(null); },
-      onCancel: () => { stopRef.current = null; setShadow(null); },
-    });
-  };
-  useEffect(() => () => stopRef.current?.(), []);
+  // Listen → repeat on the one player: each phrase, then a pause long enough to say it back.
+  const items = useMemo(() => phrases.map((p) => ({ text: p.de, gapAfterMs: shadowPause(audio.clipSeconds(p.de), targetWords(p.de).length) })), [phrases]);
+  const pl = usePlaylist(items, {
+    onLine: (i) => setShadow({ i, phase: "play" }),
+    onHeard: (i) => setShadow({ i, phase: "gap" }),
+    onHalt: () => setShadow(null),
+    endOnInterrupt: true, // the mic (Say it) or a ▶ ends the whole "Listen → repeat"
+  });
+  const active = pl.pos.status !== "idle";
+  const stop = () => pl.stop();
+  const start = () => pl.play(0);
 
   // Keep the phrase being practised in view.
   const current = shadow?.i;
@@ -66,9 +67,10 @@ export function PhrasesStep({ lesson, nextHref, phrases = lesson.phrases, onNext
       </div>
       <ActionBar>
         <p className="sr-only" aria-live="polite">{shadow ? `${shadow.i + 1}/${phrases.length} · ${shadow.phase === "play" ? t.listenNow : t.yourTurn}` : ""}</p>
+        {active && <PlayerBar pl={pl} label={t.shadowStart} />}
         <BarRow>
-          <button type="button" className={`btn big ghost shadowbtn ${shadow ? "on" : ""}`} aria-pressed={!!shadow} onClick={shadow ? stop : start}>
-            <Icon name={shadow ? "stop" : "play"} /> {shadow ? t.shadowStop : t.shadowStart}
+          <button type="button" className={`btn big ghost shadowbtn ${active ? "on" : ""}`} aria-pressed={active} onClick={active ? stop : start}>
+            <Icon name={active ? "stop" : "play"} /> {active ? t.shadowStop : t.shadowStart}
           </button>
           {onNext
             ? <button type="button" className="btn big grow" onClick={() => { stop(); onNext(); }}>{t.next} <Icon name="arrow" className="flip" /></button>

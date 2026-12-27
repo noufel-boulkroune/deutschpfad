@@ -32,7 +32,11 @@ export interface DeviceState {
   ai: { provider: AiProvider | null; models: Partial<Record<AiProvider, string>> };
   /** Look of the site on this device (not synced: a phone can be dark and a laptop light). */
   theme: ThemeChoice;
+  /** Listen page: "listen" = audio only (lines hidden), "read" = listen + read along. Last choice kept. */
+  listenMode: ListenMode;
 }
+
+export type ListenMode = "listen" | "read";
 
 export type ThemeChoice = "system" | "light" | "dark";
 
@@ -44,6 +48,7 @@ interface DeviceActions {
   setIntro(p: IntroProfile | null): void;
   setAi(patch: Partial<DeviceState["ai"]>): void;
   setTheme(theme: ThemeChoice): void;
+  setListenMode(mode: ListenMode): void;
 }
 
 export const DEVICE_KEY = "deutschpfad.device";
@@ -56,6 +61,7 @@ export const useDevice = create<DeviceState & DeviceActions>()(
       intro: null,
       ai: { provider: null, models: {} },
       theme: "system",
+      listenMode: "listen",
       attachLink: (unitId, url) => {
         const had = get().videos[unitId];
         if (had?.kind === "file") void deleteVideoFile(unitId).catch(() => undefined);
@@ -78,6 +84,7 @@ export const useDevice = create<DeviceState & DeviceActions>()(
       setPosition: (unitId, seconds) => set((s) => ({ positions: { ...s.positions, [unitId]: Math.max(0, Math.floor(seconds)) } })),
       setIntro: (intro) => set({ intro }),
       setTheme: (theme) => set({ theme }),
+      setListenMode: (listenMode) => set({ listenMode }),
       setAi: (patch) => set((s) => ({ ai: { ...s.ai, ...patch, models: { ...s.ai.models, ...(patch.models ?? {}) } } })),
     }),
     { name: DEVICE_KEY, version: 1 },

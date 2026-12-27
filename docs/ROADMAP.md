@@ -2,6 +2,13 @@
 
 How to use: work top to bottom, one commit per step (`feat(x): …` / `fix(x): …`), tick the box, add anything learned to **Decisions & notes**. Definition of done for every step: `npm run check` passes · new domain logic has unit tests · UI checked with Playwright at 390×844 and 1280×800 in EN and AR · no console errors · this file ticked · committed. After each phase: a fresh reviewer agent reviews the diff, findings are fixed, a 5-line report goes to the owner. 🔑 = needs an account/key from the owner.
 
+## Fix round 2026-12-27 — after the owner's first full day (on `dev`; A → D, STOP after each)
+Decided: no XP (completion cards show new words · score · mistakes · minutes); the gentle streak may also appear on the "Today done ✓" card.
+- [x] A. Audio player: one `usePlaylist` + `PlayerBar` (Play/Pause, Stop, ⏮ ↻ ⏭, 1×/0.75×, "Line x of y") for dialogues, stories, the dialogue exercise, Play all and Listen → repeat; Listen page: "▶ Listen" (lines hidden, tap one to reveal + hear it) / "▶ Listen + read" (text + translation, line highlighted and scrolled), choice kept on the device (`useDevice.listenMode`); audio stops on a hidden tab / pagehide (audio service), on answering (ExerciseRunner) and on Check in the dialogue exercise. Tests: `domain/playlist.test.ts`, `audio.test.ts`, `e2e/player.spec.ts`
+- [ ] B. Guided flow: next-step engine (`domain/nextStep.ts`), auto next set, completion card with one primary action, Stunde done card, Today done card, "Where am I?" map, primary-button walk-through e2e
+- [ ] C. Class materials on every device: diagnose, unlock on the GitHub Pages build (test fixture under /deutschpfad/), remembered per device, "Open video" fallback, unlock in Me → Class and each Stunde
+- [ ] D. Polish + full suite + docs + phone checklist
+
 ## Phase UX — UI/UX pass (2026-12-27, on `dev`; done — next: U7)
 Owner's brief: fix what was seen on the live site (no "you" place, 7 blocks on Home, wording mismatches, lesson intro gaps, unclear Course actions, Videos as a top tab, dark-only look). Small commits; `npm run check` + Playwright at 375 and 1280 px, EN + AR, after each step; one reviewer at the end.
 - [x] UX.1 Nav = 4 labelled tabs Today · Learn · Practice · Me; no gear, no Videos/More/Tutor tab; old routes redirect (#/more → #/me, #/videos → #/me/class, #/journey → #/me/progress, #/settings → #/me/settings, #/settings/ai → #/me/ai)

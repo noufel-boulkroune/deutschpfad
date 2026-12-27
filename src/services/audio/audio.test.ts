@@ -31,6 +31,11 @@ vi.mock("./providers", () => {
 vi.mock("./player", () => ({ player: { stop: () => {}, isSounding: () => false, available: true }, PlaybackCancelled: class extends Error {} }));
 vi.mock("./tts", () => ({ tts: { stop: () => {}, speaking: () => false } }));
 
+// A minimal page, so the service registers its "tab hidden → stop" listeners.
+const fakeDoc = Object.assign(new EventTarget(), { visibilityState: "visible" as DocumentVisibilityState });
+const fakeWin = new EventTarget();
+vi.stubGlobal("document", fakeDoc);
+vi.stubGlobal("window", fakeWin);
 const { audio, onAudioFailure } = await import("./index");
 const failures: string[] = [];
 onAudioFailure((r) => failures.push(r));
@@ -123,5 +128,32 @@ describe("audio.stop() is the one central stop", () => {
     await vi.advanceTimersByTimeAsync(50);
     void audio.playWith("pack", "zwei");
     expect(await first).toBe("cancelled");
+  });
+});
+
+describe("hidden tab / leaving the page", () => {
+  it("hiding the tab stops a playing sequence", async () => {
+    audio.playSequence([{ text: "eins", gapAfterMs: 0 }, { text: "zwei", gapAfterMs: 0 }]);
+    await vi.advanceTimersByTimeAsync(LOAD + 100);
+    expect(audio.state().playing).toBe("eins");
+    fakeDoc.visibilityState = "hidden";
+    fakeDoc.dispatchEvent(new Event("visibilitychange"));
+    fakeDoc.visibilityState = "visible";
+    expect(audio.state()).toMatchObject({ playing: null, sequence: false });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(played).toEqual(["eins"]);
+  });
+
+  it("pagehide stops audio too", async () => {
+    void audio.play("Hallo");
+    await vi.advanceTimersByTimeAsync(LOAD + 100);
+    fakeWin.dispatchEvent(new Event("pagehide"));
+    expect(audio.state().playing).toBeNull();
+  });
+
+  it("a rate factor is passed to the provider (player bar 0.75×)", async () => {
+    void audio.play("Hallo", { rate: 0.75 });
+    await vi.advanceTimersByTimeAsync(10);
+    expect((started[0] as unknown as { rate: number }).rate).toBeCloseTo(0.9 * 0.75);
   });
 });
