@@ -29,6 +29,7 @@
 **Depends on / used by:** depends on `domain`, `content` (selectors), `zustand`. Used by `features`, `app`, `shared/i18n`, `services` (sync).
 
 **Rules & gotchas:**
+- Phase 2 (2026-12-29): `welcome(patch?, finished = true)` — first-visit choices (language, done) WITHOUT bumping `settings.updatedAt`, so a synced account's settings still win on a new device; merge keeps `welcomed` if either copy has it. Path / counts / `nextLesson` / `skippableBefore` / `unitCompletedBy` leave out optional units (`unit.optional`, the "Big ideas").
 - Views never mutate state or touch localStorage; storage goes through `ProgressRepository`.
 - Stamp `updatedAt` on the record and on `meta` in every change, or sync loses it.
 - Shape change = bump `STORE_VERSION`, add a migration, and carry the field through `migrations.ts` (it rebuilds settings, days, units, meta field by field), `dataOf` and `merge.ts`.

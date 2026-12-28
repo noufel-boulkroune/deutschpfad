@@ -1,7 +1,7 @@
-export function ProgressBar({ value, slim }: { value: number; slim?: boolean }) {
+export function ProgressBar({ value, slim, label }: { value: number; slim?: boolean; label?: string }) {
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
-    <div className={`progress ${slim ? "slim" : ""}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+    <div className={`progress ${slim ? "slim" : ""}`} role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
       <i style={{ width: pct + "%" }} />
     </div>
   );

@@ -5,7 +5,7 @@
  * the first Stunde that isn't passed is where the learner starts. "Stop here" ends it any time.
  * Not counted as mistakes, no retries. Everything stays undoable in Learn.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { getLesson, getLevel } from "../../content";
 import { buildQuickCheck, checkPassed } from "../../domain/check";
@@ -36,6 +36,9 @@ export function PlacementPage() {
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<null | { passed: number }>(null);
   const key = (i: number) => `placement:${units[i]?.unit.id}`;
+  // Next Stunde or the result: focus its heading, so screen readers announce what changed.
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (index > 0 || done) heading.current?.focus(); }, [index, done]);
 
   if (done) {
     const start = units[done.passed];
@@ -43,8 +46,8 @@ export function PlacementPage() {
       <>
         <section className="card checkres" data-testid="placement-result">
           <div className="confetti" aria-hidden="true">{start ? "🧭" : "🎉"}</div>
-          <h2>{start ? t.pl.resultTitle(unitLabel(start.unit, L)) : t.pl.allTitle}</h2>
-          {start && <p dir="auto"><b>{L(start.unit.name)}</b></p>}
+          <h1 ref={heading} tabIndex={-1}>{start ? t.pl.resultTitle(unitLabel(start.unit, L)) : t.pl.allTitle}</h1>
+          {start && start.unit.number != null && <p dir="auto"><b>{L(start.unit.name)}</b></p>}
           <p className="muted">{start ? t.pl.resultText(done.passed) : t.pl.allText}</p>
         </section>
         <ActionBar>
@@ -60,7 +63,7 @@ export function PlacementPage() {
     <>
       <PageIntro title={t.pl.title} hint={t.pl.hint} />
       <div className="placement-head">
-        <span className="muted small">{t.pl.unitOf(index + 1, units.length)} · <span dir="auto">{unitLabel(cur.unit, L)}</span></span>
+        <h2 className="small" ref={heading} tabIndex={-1}>{t.pl.unitOf(index + 1, units.length)} · <span dir="auto">{unitLabel(cur.unit, L)}</span></h2>
       </div>
       <ExerciseRunner
         key={cur.unit.id}

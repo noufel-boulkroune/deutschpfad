@@ -156,6 +156,8 @@ export function mergeProgress(localIn: PersistedData, remoteIn: PersistedData): 
   // settings: the copy whose settings were changed last; a copy that never changed any (no updatedAt) loses
   const sl = local.settings.updatedAt ?? 0, sr = remote.settings?.updatedAt ?? 0;
   const settings = sr > sl ? { ...local.settings, ...remote.settings } : { ...remote.settings, ...local.settings };
+  // the first visit is done on this person's devices as soon as it was done on one of them
+  if (local.settings.welcomed || remote.settings?.welcomed) settings.welcomed = true;
   // plan: the newer plan, unless it was removed after it was made
   const plans = [local.plan, remote.plan].filter((x): x is NonNullable<PersistedData["plan"]> => !!x).sort((x, y) => t(y) - t(x));
   const plan = plans[0] && t(plans[0]) > (meta.planClearedAt ?? 0) ? plans[0] : null;

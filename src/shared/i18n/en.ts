@@ -146,10 +146,10 @@ export const en = {
   },
   // Placement test ("A few words")
   pl: {
-    title: "Find your start", hint: "A few questions per class session. Don't guess: “I don't know” is fine. Stop any time.",
+    title: "Find your start", hint: "A few questions per class session, in class order. Not sure any more? Tap “Stop here and start”.",
     unitOf: (x: number, y: number) => `Part ${x} of ${y}`, stop: "Stop here and start",
-    resultTitle: (unit: string) => `Start at ${unit}`, resultText: (n: number) => n ? `You already know ${n} ${n === 1 ? "class session" : "class sessions"}: they're marked as skipped (you can undo this in Learn).` : "Let's start from the beginning, step by step.",
-    allTitle: "You know all of A1.1!", allText: "Every class session is marked as skipped. Review your words or try the extra topics.",
+    resultTitle: (unit: string) => `Start at ${unit}`, resultText: (n: number) => n ? `You already know ${n} ${n === 1 ? "class session" : "class sessions"}: they're marked as done. You can still open them any time in Learn.` : "Let's start from the beginning, step by step.",
+    allTitle: "You know all of A1.1!", allText: "Every class session is marked as done. Review your words or try the extra topics.",
     start: "Start learning",
   },
   // Account offer after the first finished lesson block (never blocks studying)

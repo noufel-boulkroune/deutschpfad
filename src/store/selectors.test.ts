@@ -70,7 +70,7 @@ describe("spacing", () => {
 
 describe("skipped lessons", () => {
   it("count as finished everywhere: next lesson, Continue, counts, first goal", () => {
-    const ids = getLessons().map((l) => l.lesson.id);
+    const ids = getLessons().filter((l) => !l.unit.optional).map((l) => l.lesson.id); // the path: optional "Big ideas" left out
     const lessons = Object.fromEntries(ids.slice(0, 2).map((id) => [id, { step: 0, done: false, best: 0, skipped: now }]));
     const s = state({ lessons });
     expect(nextLesson(s)?.lesson.id).toBe(ids[2]);
@@ -80,5 +80,20 @@ describe("skipped lessons", () => {
     expect(skippableBefore(s, ids[4])).toEqual([ids[2], ids[3]]);
     const goal = state({ lessons: { "a11-02": { step: 0, done: false, best: 0, skipped: now } } });
     expect(introGoal(goal).done).toBe(1);
+  });
+});
+
+describe("optional units (Big ideas, owner decision 2026-12-28)", () => {
+  it("are not on the path, not counted, never 'next', and opening one offers no skips", () => {
+    const s = state({});
+    const optional = getLessons().filter((l) => l.unit.optional).map((l) => l.lesson.id);
+    expect(optional.length).toBeGreaterThan(0);
+    expect(nextLesson(s)?.lesson.id).toBe("a11-00"); // beginners start at Stunde 0
+    expect(nextBlockFor(s)).toEqual({ kind: "check", lessonId: "a11-00" });
+    expect(lessonProgress(s).total).toBe(getLessons().length - optional.length);
+    expect(skippableBefore(s, optional[0])).toEqual([]);
+    // an Extra lesson (after the optional unit) never offers the Big ideas as "earlier lessons"
+    const extra = getLessons().find((l) => l.unit.id === "x1")!.lesson.id;
+    expect(skippableBefore(s, extra).some((id) => optional.includes(id))).toBe(false);
   });
 });

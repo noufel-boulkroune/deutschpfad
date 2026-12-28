@@ -2,7 +2,7 @@
 **Purpose:** sign up / in to sync progress between devices; the site stays fully usable without an account.
 **User flow / routes:**
 - `#/account`: sign in / create account, magic link, password reset, new password (recovery link), signed-in status, sign out.
-- No start screen any more (owner decision 2026-12-28, Phase 2): the first visit is `app/FirstRun`. The account is offered once on the finish screen after the first block (`SaveProgressCard` inside `next/CompletionCard`), and from FirstRun's "I already have an account" link.
+- No start screen any more (owner decision 2026-12-28, Phase 2): the first visit is `app/FirstRun`. The account is offered on finish screens from the first block on, until the learner taps "Not now" or signs in (`SaveProgressCard` inside `next/CompletionCard`), and from FirstRun's "I already have an account" link.
 **Entry points:**
 - `AccountPage()` — route component.
 - `SignInForm({ onContinueWithout? })` — the form. The prop only hides the "Continue without" link; it is never called here.

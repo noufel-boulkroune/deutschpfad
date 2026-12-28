@@ -27,6 +27,8 @@ export type LessonItems = readonly string[];
 
 interface Actions {
   setSettings(patch: Partial<Settings>): void;
+  /** First visit done (+ its language choice) WITHOUT counting as a settings change, so a synced account's settings still win on a new device. */
+  welcome(patch?: Partial<Pick<Settings, "lang">>, finished?: boolean): void;
   toggleLang(): void;
   setPlan(plan: Omit<StudyPlan, "updatedAt"> | null): void;
   /** Free browsing: the learner opened a lesson step. */
@@ -134,6 +136,7 @@ export const useApp = create<AppState>()(
       ...defaultData(),
 
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch, updatedAt: now() }, ...touched(s) })),
+      welcome: (patch = {}, finished = true) => set((s) => ({ settings: { ...s.settings, ...patch, ...(finished ? { welcomed: true } : {}) }, ...touched(s) })),
       toggleLang: () => set((s) => ({ settings: { ...s.settings, lang: (s.settings.lang === "ar" ? "en" : "ar") as Lang, updatedAt: now() }, ...touched(s) })),
       setPlan: (plan) => set((s) => (plan ? { plan: { ...plan, updatedAt: now() }, ...touched(s) } : { plan: null, meta: { ...s.meta, updatedAt: now(), planClearedAt: now() } })),
 

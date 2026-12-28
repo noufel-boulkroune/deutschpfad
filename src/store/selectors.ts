@@ -1,5 +1,5 @@
 /** Derived data. Keep components thin: compute here, test here. */
-import { findEntry, getLessons, getLevel, getListening, getPacks, getTopics, getUnit, lessonCardIds, type PlacedLesson } from "../content";
+import { findEntry, getLesson, getLessons, getLevel, getListening, getPacks, getTopics, getUnit, lessonCardIds, type PlacedLesson } from "../content";
 import { cardText } from "../domain/cards";
 import { dayKey } from "../domain/journey";
 import { isFinished, lessonCounts, lessonStatus, untouchedBefore } from "../domain/lessonStatus";
@@ -16,10 +16,12 @@ type S = Pick<PersistedData, "lessons" | "cards" | "days" | "settings" | "mistak
 
 /** Done or skipped ("I already know this"): every count, the path and "next lesson" treat both as finished. */
 export const isLessonFinished = (s: Pick<S, "lessons">, id: string) => isFinished(s.lessons[id]);
-const lessonOrder = () => getLessons().map((l) => l.lesson.id);
-/** Finished (done + skipped), skipped and total lessons: the ONE count shown on Home and Course. */
+/** The lessons on the path, in class order. Optional units ("Big ideas") are left out of counts, "next lesson" and skip offers. */
+const pathPlaced = () => getLessons().filter((l) => !l.unit.optional);
+const lessonOrder = () => pathPlaced().map((l) => l.lesson.id);
+/** Finished (done + skipped), skipped and total lessons: the ONE count shown on Home and Course (path lessons only). */
 export const lessonProgress = (s: Pick<S, "lessons">) => lessonCounts(lessonOrder(), s.lessons);
-export const nextLesson = (s: S): PlacedLesson | null => getLessons().find((l) => !isLessonFinished(s, l.lesson.id)) ?? null;
+export const nextLesson = (s: S): PlacedLesson | null => pathPlaced().find((l) => !isLessonFinished(s, l.lesson.id)) ?? null;
 /**
  * The Stunde whose dialogue + story fit now (U5): the current Stunde if it has them, else the closest
  * earlier one (Grundlagen / Stunde 0 → Stunde 1; after the course → the last Stunde).
@@ -38,7 +40,7 @@ export function currentListenUnit(s: Pick<S, "lessons">): string {
 export const todayPlanFor = (s: S) => todayPlan({ today: todayLog(s), listenUnit: currentListenUnit(s) || null, reviewDue: dueCardIds(s).length > 0 });
 
 /** Untouched lessons before this one (offered once as "known" when the learner opens a later lesson). */
-export const skippableBefore = (s: Pick<S, "lessons">, id: string) => untouchedBefore(lessonOrder(), s.lessons, id);
+export const skippableBefore = (s: Pick<S, "lessons">, id: string) => (getLesson(id)?.unit.optional ? [] : untouchedBefore(lessonOrder(), s.lessons, id));
 
 /** A saved card whose word still exists in the content (content edits or old imports can orphan cards). */
 export const isLiveCard = (id: string) => !!findEntry(cardText(id));
@@ -189,7 +191,7 @@ export function unitCompletedBy(s: Pick<S, "lessons">, lessonId: string): { unit
   const status = (id: string) => lessonStatus(s.lessons[id]);
   if (!allLessonsFinished({ lessons: unit.lessons.map((l) => ({ id: l.id, status: status(l.id) })) })) return null;
   // the next Stunde still to do (finished / skipped ones are passed over, like the path does)
-  const next = units.slice(i + 1).find((u) => u.lessons.some((l) => status(l.id) !== "done" && status(l.id) !== "skipped"));
+  const next = units.slice(i + 1).find((u) => !u.optional && u.lessons.some((l) => status(l.id) !== "done" && status(l.id) !== "skipped"));
   return { unitId: unit.id, nextUnitId: next?.id ?? null };
 }
 

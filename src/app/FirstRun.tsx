@@ -7,7 +7,7 @@
  * The account is offered later, after the first finished block (features/account/SaveProgressCard).
  * Goal / plan are optional and live in Me; nothing here blocks studying.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { getLevel } from "../content";
 import { lessonsBefore } from "../domain/lessonStatus";
@@ -36,20 +36,27 @@ export function FirstRun() {
   const t = useT();
   const L = useL();
   const navigate = useNavigate();
-  const setSettings = useApp((s) => s.setSettings);
+  const welcome = useApp((s) => s.welcome);
   const skipLessons = useApp((s) => s.skipLessons);
   const [screen, setScreen] = useState<Screen>("welcome");
   const units = getLevel()!.units;
+  // A shared link (#/lesson/…, #/class/…) opened on a first visit: go there once the learner has chosen.
+  const [deepLink] = useState(() => { const h = window.location.hash.replace(/^#/, ""); return h && h !== "/" && !h.startsWith("/continue") ? h : null; });
+  const heading = useRef<HTMLHeadingElement>(null);
+  // A new screen: move focus to its heading (the tapped button is gone), so screen readers announce it.
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } heading.current?.focus(); }, [screen]);
   const classUnits = units.filter((u) => !u.optional && (u.number != null || u.id === "rev"));
 
-  const finish = (to: string) => { setSettings({ welcomed: true }); navigate(to); };
-  const pickLang = (lang: "en" | "ar") => { setSettings({ lang }); setScreen("level"); };
+  // welcome(): the first-visit choices don't count as a settings change (a synced account's settings still win).
+  const finish = (to: string) => { welcome(); navigate(to); };
+  const pickLang = (lang: "en" | "ar") => { welcome({ lang }, false); setScreen("level"); };
   const startAt = (unitId: string) => {
     const ids = lessonsBefore(units, unitId);
     if (ids.length) skipLessons(ids);
-    finish("/continue");
+    finish(deepLink ?? "/continue");
   };
-  const step = screen === "welcome" ? 0 : screen === "level" ? 1 : 2;
+  const share = screen === "level" ? 0.5 : 0.75;
 
   return (
     <div className="firstrun" role="main">
@@ -57,13 +64,13 @@ export function FirstRun() {
         {screen !== "welcome"
           ? <button type="button" className="backbtn" onClick={() => setScreen(screen === "class" ? "level" : "welcome")}><Icon name="back" className="flip" /> {t.fr.back}</button>
           : <span />}
-        {screen !== "welcome" && <div className="fr-progress" aria-label={t.fr.step(step + 1, 3)}><ProgressBar value={(step + 1) / 3} slim /></div>}
+        {screen !== "welcome" && <div className="fr-progress"><ProgressBar value={share} slim label={t.fr.step(screen === "level" ? 1 : 2, 2)} /></div>}
       </div>
 
       {screen === "welcome" && (
         <section className="fr-screen fr-welcome">
           <div className="fr-logo" aria-hidden="true"><span className="logo">D</span></div>
-          <h1>{t.fr.headline}</h1>
+          <h1 ref={heading} tabIndex={-1}>{t.fr.headline}</h1>
           <p className="muted">{t.fr.sub}</p>
           <p className="fr-sample" lang="de" dir="ltr" aria-hidden="true">Hallo! · Guten Morgen! · Danke!</p>
           <div className="fr-actions">
@@ -76,10 +83,10 @@ export function FirstRun() {
 
       {screen === "level" && (
         <section className="fr-screen">
-          <h1>{t.fr.levelTitle}</h1>
+          <h1 ref={heading} tabIndex={-1}>{t.fr.levelTitle}</h1>
           <p className="muted">{t.fr.levelHint}</p>
           <ul className="choices">
-            <Choice icon="play" title={t.fr.nothing} sub={t.fr.nothingSub} onClick={() => finish("/continue")} />
+            <Choice icon="play" title={t.fr.nothing} sub={t.fr.nothingSub} onClick={() => finish(deepLink ?? "/continue")} />
             <Choice icon="target" title={t.fr.some} sub={t.fr.someSub} onClick={() => finish("/placement")} />
             <Choice icon="video" title={t.fr.inClass} sub={t.fr.inClassSub} onClick={() => setScreen("class")} />
           </ul>
@@ -88,7 +95,7 @@ export function FirstRun() {
 
       {screen === "class" && (
         <section className="fr-screen">
-          <h1>{t.fr.pickTitle}</h1>
+          <h1 ref={heading} tabIndex={-1}>{t.fr.pickTitle}</h1>
           <p className="muted">{t.fr.pickHint}</p>
           <ul className="choices compact">
             {classUnits.map((u) => (
