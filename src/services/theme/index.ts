@@ -14,7 +14,7 @@ function apply() {
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.style.colorScheme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b1020" : "#14213d");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#1e2128" : "#ffffff");
 }
 
 /** Call once at start-up (before the first render, so there is no flash). */

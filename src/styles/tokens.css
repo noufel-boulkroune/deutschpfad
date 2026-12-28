@@ -1,0 +1,93 @@
+/* DeutschPfad design tokens — the ONLY place colours, type and spacing are defined.
+   Every component in global.css uses these variables; never write a hex colour in a component.
+   Contrast (WCAG AA) is checked by src/styles/tokens.test.ts for light AND dark.
+   Docs: src/styles/CLAUDE.md · live preview: #/dev/design */
+
+:root {
+  /* ── colour: light (default) — warm paper, near-black ink, one green, yellow as a small highlight ── */
+  --bg: #faf8f4;          /* paper: page background */
+  --surface: #ffffff;     /* cards, sheets, header, tab bar */
+  --surface-2: #f2efe8;   /* quiet fill: inactive chips, number circles, hover */
+  --surface-3: #e9e5dc;   /* stronger quiet fill: "seen", pressed */
+  --ink: #1f2328;         /* main text */
+  --ink-2: #3d434d;       /* secondary text that must stay strong */
+  --muted: #5b6270;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
+  --faint: #9aa0aa;       /* decorative only (never text) */
+  --line: #e5e1d8;        /* dividers, card borders */
+  --line-strong: #c9c3b7; /* input / option borders */
+
+  --brand: #2e7d5b;        /* green: primary buttons, progress, current item */
+  --brand-strong: #25664a; /* green text on tints, pressed buttons */
+  --on-brand: #ffffff;
+  --brand-tint: #e6f2ec;
+
+  --accent: #f2b705;       /* logo yellow: fills and small highlights only, never text on light */
+  --accent-ink: #855f00;   /* yellow-family text */
+  --accent-tint: #fff3cc;
+  --on-accent: #1f2328;
+
+  --good: #1f7a45;  --good-bg: #e6f4eb;
+  --bad: #b93434;   --bad-bg: #fbeaea;
+  --info: #35648f;  --info-bg: #e8f0f8;
+  --mid: #9a5b00;   --on-mid: #ffffff;   /* "hard" / almost */
+  --der: #2f5fb3;   --die: #b93434;      --das: #1f7a45; /* article colours */
+  --disabled-bg: #ddd8ce; --disabled-ink: #505663;
+
+  --shadow: 0 1px 2px rgba(31, 35, 40, .05), 0 4px 14px rgba(31, 35, 40, .06);
+  --shadow-lg: 0 10px 30px rgba(31, 35, 40, .14);
+  --overlay: rgba(31, 35, 40, .45);
+  --focus: #2e7d5b;
+
+  /* ── type ── Atkinson Hyperlegible Next (Latin, German) + IBM Plex Sans Arabic (Arabic, via unicode-range) */
+  --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --fs-xs: .75rem;   /* 12.75px — badges only */
+  --fs-sm: .82rem;   /* ~14px — captions, labels (≥ 13px) */
+  --fs-md: 1rem;     /* 17px body */
+  --fs-lg: 1.18rem;  /* ~20px */
+  --fs-xl: 1.41rem;  /* ~24px */
+  --fs-2xl: 1.88rem; /* ~32px */
+  --fs-de: 1.08em;   /* German examples a little larger than the translation */
+
+  /* ── space & shape ── 4/8 grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --tap: 44px;        /* minimum touch target */
+  --read: 680px;      /* reading width on desktop */
+  --navh: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: .18s;
+
+  color-scheme: light;
+}
+
+/* ── colour: dark — warm charcoal, tonal surfaces (lighter = higher), never navy ── */
+:root:where([data-theme="dark"]) {
+  --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
+  --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #474d58;
+  --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
+  --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+  --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
+  --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
+  --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+  color-scheme: dark;
+}
+/* before services/theme runs (no data-theme yet): follow the system — same values as above */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
+    --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #474d58;
+    --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
+    --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+    --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
+    --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
+    --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+    color-scheme: dark;
+  }
+}
+
+/* legacy names still used in older rules: keep them pointing at the new tokens */
+:root { --card: var(--surface); }
