@@ -2,6 +2,7 @@
  * Learn tab (#/course): every Stunde in the teacher's order. Each Stunde is collapsible with a progress
  * ring in its header; the current one is open. Inside: clear actions ("I know this — skip",
  * "Practise this Stunde", the class video only when unlocked/attached) and its lessons. (Phase UX.)
+ * On top: "Where am I?" for the current Stunde (lessons → Listen → Practise, each one tap away).
  */
 import { useState } from "react";
 import { Link } from "react-router";
@@ -15,6 +16,7 @@ import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
 import { unitLabel } from "./unitLabel";
+import { StundeMap } from "../next/StundeMap";
 
 export function CoursePage() {
   const t = useT();
@@ -39,6 +41,7 @@ export function CoursePage() {
         ))}
       </div>
       <p className="muted">{L(level.name)} · <b>{counts.finished}/{counts.total}</b> {t.lessonsDone}{counts.skipped > 0 && <> · {t.skippedCount(counts.skipped)}</>}</p>
+      {current && <StundeMap unitId={current} />}
       {level.units.map((u) => {
         const done = u.lessons.filter((l) => isFinished(lessons[l.id])).length;
         const isOpen = manual[u.id] ?? u.id === current;

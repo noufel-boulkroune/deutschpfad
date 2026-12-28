@@ -6,7 +6,7 @@
  */
 import { addDays } from "./journey";
 
-export interface DayLike { blocks?: number; answers?: number; seconds?: number; listened?: number; spoken?: number; learned?: number }
+export interface DayLike { blocks?: number; answers?: number; seconds?: number; listened?: number; spoken?: number; learned?: number; planDone?: readonly string[] }
 
 /** A day counts when the learner did anything (a block, an answer, listening or speaking). */
 export const activeDay = (d: DayLike | undefined) => !!d && ((d.blocks ?? 0) > 0 || (d.answers ?? 0) > 0 || (d.listened ?? 0) >= 30 || (d.spoken ?? 0) > 0);
@@ -38,8 +38,11 @@ export const totalSpoken = (days: Record<string, DayLike>) => Object.values(days
 export type PlanStepId = "learn" | "listen" | "speak" | "review";
 export interface PlanStep { id: PlanStepId; minutes: number; done: boolean; href: string }
 
-/** Thresholds for a plan step to count as done today. A Stunde's dialogue + story last ~40–55 s: hearing them once counts. */
-export const PLAN_DONE = { learnBlocks: 1, listenSeconds: 40, spoken: 3 } as const;
+/**
+ * Thresholds for a plan step to count as done today. A Stunde's dialogue or story lasts ~20–30 s:
+ * hearing one of them once counts (fix round 2026-12-27; was 40 s = both, so "Listen now" came back).
+ */
+export const PLAN_DONE = { learnBlocks: 1, listenSeconds: 20, spoken: 3 } as const;
 
 /**
  * Learn → Listen → Speak → Review, about 15–20 minutes, from where the learner is and what they miss.
@@ -52,11 +55,13 @@ export function todayPlan(o: { today: DayLike | undefined; listenUnit: string | 
     // learn = a block on the path (not a review block, which also counts as a block)
     { id: "learn", minutes: 6, done: (d.learned ?? 0) >= PLAN_DONE.learnBlocks, href: "/continue" },
     ...(o.listenUnit ? [{ id: "listen" as const, minutes: 4, done: (d.listened ?? 0) >= PLAN_DONE.listenSeconds, href: `/listen/${o.listenUnit}` }] : []),
-    { id: "speak", minutes: 4, done: (d.spoken ?? 0) >= PLAN_DONE.spoken, href: "/speak" },
-    // review = no words waiting (answers from a learning block don't count as reviewing)
-    { id: "review", minutes: 4, done: !o.reviewDue, href: "/practice/review" },
+    { id: "speak", minutes: 4, done: (d.spoken ?? 0) >= PLAN_DONE.spoken, href: "/speak?start=today" }, // straight into today's drill
+    // review = no words waiting, or a review block done today (missed words come back later, never a loop)
+    // (answers from a learning block don't count as reviewing; blocks − learned = review blocks)
+    { id: "review", minutes: 4, done: !o.reviewDue || (d.blocks ?? 0) - (d.learned ?? 0) >= 1, href: "/practice/review" },
   ];
-  return steps;
+  // a step finished on its own page today counts (e.g. the Listen page's questions, a drill without a microphone)
+  return steps.map((s) => (d.planDone?.includes(s.id) ? { ...s, done: true } : s));
 }
 
 /** The plan's next step (the one obvious thing on Home), or null when today's plan is done. */

@@ -107,11 +107,13 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page.locator(".flashcard.meet")).toBeVisible();
   for (let i = 0; i < 60 && !(await page.locator(".blockdone").isVisible()); i++) await playWordCard(page);
   await expect(page.locator(".blockdone h2")).toBeVisible();
-  await expect(page.locator(".blockdone .upnext")).toBeVisible();
+  // one main next step (today's plan: Listen now) with its reason, "Back to Today", and "Keep learning instead"
+  await expect(page.locator(".blockdone .nextwhy")).toBeVisible();
+  await expect(page.locator("[data-primary]")).toHaveCount(1);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-blockdone.png` });
 
-  // Continue → another block; Finish → Home with the big Continue button
-  await page.locator(".actionbar .btn.grow").click();
+  // Keep learning → another block; Back → Home with the big button
+  await page.locator(".actionbar .barlink").click();
   await expect(page.locator(".flashcard").first()).toBeVisible();
   await page.locator(".lesson-top .backbtn").click();
   await expect(page.locator(".hero-card .btn.big")).toBeVisible();

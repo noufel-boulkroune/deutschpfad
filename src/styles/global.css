@@ -931,3 +931,33 @@ body.in-lesson:has(.actionbar.sticky) { padding-bottom: 24px; }
 .dialogue .dl.on { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
 .storytext .ss { scroll-margin: 120px; }
 .dialogue .dl { scroll-margin: 120px; }
+
+/* ── Never stuck (fix round 2026-12-27): completion card, auto next, "Where am I?" ── */
+.nextwhy { margin: 12px 0 2px; font-weight: 600; }
+.blockdone .leftovers { text-align: start; margin: 12px auto 0; max-width: 420px; }
+.blockdone .leftovers ul, .stundemap ol { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.blockdone .leftovers a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 12px; background: var(--bg); color: inherit; text-decoration: none; }
+.blockdone .leftovers a .go { margin-inline-start: auto; width: 18px; height: 18px; }
+.blockdone .todaydone { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.autonext { text-align: center; }
+.autobar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 14px auto 0; max-width: 260px; }
+.autobar span { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: autofill linear forwards; }
+[dir="rtl"] .autobar span { transform-origin: right; }
+@keyframes autofill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.nextinline { text-align: center; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nextinline h3 { margin: 0; }
+.nextinline .btn.big { width: 100%; max-width: 360px; }
+.stundemap { margin: 12px 0 16px; padding: 12px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.stundemap h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.stundemap h3 .ic { width: 18px; height: 18px; }
+.stundemap a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 12px; color: inherit; text-decoration: none; }
+.stundemap a:hover { background: rgba(127,127,127,.08); }
+.sm-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line); }
+.sm-dot .ic { width: 14px; height: 14px; }
+.sm-done .sm-dot { background: var(--good); color: #fff; box-shadow: none; }
+.sm-skipped .sm-dot { box-shadow: inset 0 0 0 2px var(--muted); border: 1px dashed var(--muted); color: var(--muted); }
+.sm-current .sm-dot { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+.sm-current a { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 700; }
+.sm-label { flex: 1; min-width: 0; }
+.sm-status { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sm-done .sm-label, .sm-skipped .sm-label { color: var(--muted); }

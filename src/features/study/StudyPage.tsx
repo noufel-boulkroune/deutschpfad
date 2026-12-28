@@ -6,14 +6,16 @@
  * Routes: #/continue (the path), #/practice/review, #/practice/pack/:id, #/practice/topic/:id
  * (start with that block, then carry on with the path).
  */
-import { useRef, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useParams } from "react-router";
 import { findEntry, getLesson, getPack, getTopics } from "../../content";
 import type { Block, BlockKind } from "../../domain/path";
 import { REVIEW_MAX } from "../../domain/path";
 import { audio } from "../../services/audio";
 import { useApp } from "../../store";
-import { dueCardIds, knownCardIds, nextBlockFor, newWordsInfo, reviewReadyIds } from "../../store/selectors";
+import { dueCardIds, knownCardIds, nextBlockFor, nextStepFor, newWordsInfo, reviewReadyIds } from "../../store/selectors";
+import type { NextStep } from "../../domain/nextStep";
+import { CompletionCard } from "../next/CompletionCard";
 import { useL, useT } from "../../shared/i18n";
 import { blockLabel } from "./blockLabel";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -53,45 +55,92 @@ export function StartBlockPage() {
 
 function Study({ start }: { start: Block | null }) {
   const t = useT();
-  const navigate = useNavigate();
+  const L = useL();
   const logBlock = useApp((s) => s.logBlock);
   const [last, setLast] = useState<BlockKind | null>(null);
   const [block, setBlock] = useState<Block>(() => start ?? nextBlockFor(useApp.getState(), null));
-  const [summary, setSummary] = useState<BlockSummary | null>(null);
+  const [done$, setDone] = useState<{ summary: BlockSummary; seconds: number; step: NextStep; block: Block } | null>(null);
+  /** "Next: …" (2 s) before the next set of the same lesson; "Stay here" shows the completion card. */
+  const [auto, setAuto] = useState<Block | null>(null);
   const [n, setN] = useState(0);
   const startedAt = useRef(Date.now());
 
   const done = (s: BlockSummary) => {
     audio.stop();
     if (s.straightOn) { next(block.kind); return; }
-    logBlock((Date.now() - startedAt.current) / 1000, block.kind);
+    const seconds = (Date.now() - startedAt.current) / 1000;
+    logBlock(seconds, block.kind);
     setLast(block.kind);
-    setSummary(s);
+    // (a review block counts as today's Review: domain/progress.ts — missed words come back later, not in a loop now)
+    const step = nextStepFor(useApp.getState(), { finished: block, lessonDone: s.lessonDone });
+    setDone({ summary: s, seconds, step, block });
+    setAuto(step.kind === "auto" ? step.block : null);
     window.scrollTo({ top: 0 });
   };
   const next = (after: BlockKind | null = last) => {
     audio.stop();
     setBlock(nextBlockFor(useApp.getState(), after));
-    setSummary(null);
+    setDone(null);
+    setAuto(null);
     setN((k) => k + 1);
     startedAt.current = Date.now();
     window.scrollTo({ top: 0 });
   };
-  const finish = () => { audio.stop(); navigate("/"); };
+
+  /** "Go to review" from here: start a review block in place (the link would point at this same page). */
+  const reviewAgain = () => {
+    const s = useApp.getState();
+    const ready = reviewReadyIds(s);
+    const due = ready.length ? ready : dueCardIds(s);
+    if (!due.length) { next(); return; }
+    audio.stop();
+    setBlock({ kind: "review", ids: due.slice(0, REVIEW_MAX) });
+    setDone(null); setAuto(null); setN((k) => k + 1);
+    startedAt.current = Date.now();
+    window.scrollTo({ top: 0 });
+  };
 
   if (block.kind === "free" && !block.ids.length) return <NothingYet />;
 
   return (
     <>
       <div className="lesson-top"><BackLink to="/" label={t.back} /></div>
-      {summary ? (
-        <BlockDone summary={summary} upNext={nextBlockFor(useApp.getState(), last)} onContinue={() => next()} onFinish={finish} />
+      {done$ && auto ? (
+        <AutoNext label={blockLabel(auto, t, L)} onGo={() => next()} onStay={() => setAuto(null)} />
+      ) : done$ ? (
+        <BlockDone {...done$} onLearn={() => next()} onReview={reviewAgain} />
       ) : (
         <>
           {block.kind !== "check" && <BlockHeader block={block} />}
           <BlockView key={n} block={block} onDone={done} />
         </>
       )}
+    </>
+  );
+}
+
+const AUTO_MS = 2000;
+
+/** Short transition to the next set of the same lesson: goes on by itself after 2 s (not with reduced motion). */
+function AutoNext({ label, onGo, onStay }: { label: { where: string; what: string }; onGo: () => void; onStay: () => void }) {
+  const t = useT();
+  const [reduce] = useState(() => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const go = useRef(onGo);
+  useEffect(() => { go.current = onGo; });
+  useEffect(() => { if (reduce) return; const id = setTimeout(() => go.current(), AUTO_MS); return () => clearTimeout(id); }, [reduce]);
+  return (
+    <>
+      <section className="card autonext" aria-live="polite">
+        <div className="confetti" aria-hidden="true">✅</div>
+        <p className="upnext"><small>{t.nx.upNextAuto}</small> <b dir="auto">{label.what}</b>{label.where && <span className="muted" dir="auto"> · {label.where}</span>}</p>
+        {!reduce && <div className="autobar" aria-hidden="true"><span style={{ animationDuration: `${AUTO_MS}ms` }} /></div>}
+      </section>
+      <ActionBar>
+        <BarRow>
+          <button type="button" className="btn big ghost" data-stay onClick={onStay}>{t.nx.stayHere}</button>
+          <button type="button" className="btn big grow" data-primary onClick={onGo}>{t.nx.goNow} <Icon name="arrow" className="flip" /></button>
+        </BarRow>
+      </ActionBar>
     </>
   );
 }
@@ -108,34 +157,31 @@ function BlockHeader({ block }: { block: Block }) {
   );
 }
 
-function BlockDone({ summary, upNext, onContinue, onFinish }: { summary: BlockSummary; upNext: Block; onContinue: () => void; onFinish: () => void }) {
+function BlockDone({ summary, seconds, step, block, onLearn, onReview }: { summary: BlockSummary; seconds: number; step: NextStep; block: Block; onLearn: () => void; onReview: () => void }) {
   const t = useT();
-  const L = useL();
   const lesson = summary.lessonDone ? getLesson(summary.lessonDone)?.lesson : undefined;
-  const up = blockLabel(upNext, t, L);
-  const parts = [
+  const lessonId = "lessonId" in block ? block.lessonId : undefined;
+  const unitId = lessonId ? getLesson(lessonId)?.unit.id : undefined;
+  const stats = [
     summary.newWords ? t.sumNew(summary.newWords) : "",
     summary.answers ? t.sumAnswers(summary.correct, summary.answers) : "",
+    summary.answers ? t.nx.sumMistakes(summary.answers - summary.correct) : "",
     summary.score != null ? t.sumScore(summary.score) : "",
+    t.nx.sumMinutes(Math.max(1, Math.round(seconds / 60))),
   ].filter(Boolean);
   return (
-    <>
-      <section className="card blockdone" aria-live="polite">
-        <div className="confetti" aria-hidden="true">🎉</div>
-        <h2>{lesson ? t.lessonDone : t.blockDone}</h2>
-        {lesson && <p lang="de" dir="ltr"><b>{lesson.title}</b></p>}
-        {parts.length > 0 && <p className="muted">{parts.join(" · ")}</p>}
-        <p className="upnext"><small>{t.upNext}</small> <b dir="auto">{up.what}</b>{up.where && <span className="muted" dir="auto"> · {up.where}</span>}</p>
-        <p className="muted small">{t.stopAnytime}</p>
-      </section>
+    <CompletionCard
+      title={lesson ? t.lessonDone : t.blockDone}
+      subtitle={lesson && <p lang="de" dir="ltr"><b>{lesson.title}</b></p>}
+      stats={stats}
+      step={step}
+      mapUnit={unitId}
+      onLearn={onLearn}
+      onReview={onReview}
+    >
+      <p className="muted small">{t.stopAnytime}</p>
       {lesson && <AskAI lesson={lesson} />}
-      <ActionBar>
-        <BarRow>
-          <button type="button" className="btn big ghost" onClick={onFinish}>{t.finish}</button>
-          <button type="button" className="btn big grow" onClick={onContinue} autoFocus>{t.cont} <Icon name="arrow" className="flip" /></button>
-        </BarRow>
-      </ActionBar>
-    </>
+    </CompletionCard>
   );
 }
 

@@ -84,6 +84,8 @@ export function mergeDay(a: DayLog | undefined, b: DayLog | undefined): DayLog {
     const v = max(a[k], b[k]);
     if (v != null) (out as unknown as Record<string, number>)[k] = v;
   }
+  const planDone = [...new Set([...(a.planDone ?? []), ...(b.planDone ?? [])])];
+  if (planDone.length) out.planDone = planDone;
   return out;
 }
 
@@ -94,6 +96,8 @@ const mergeUnit = (a: UnitProgress | undefined, b: UnitProgress | undefined): Un
   if (best != null) out.best = best;
   if (sessions != null) out.sessions = sessions;
   if (practised != null) out.practised = practised;
+  const listened = max(a.listened, b.listened);
+  if (listened != null) out.listened = listened;
   return out;
 };
 
