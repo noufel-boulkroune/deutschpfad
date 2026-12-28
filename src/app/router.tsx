@@ -59,7 +59,11 @@ export const router = createHashRouter([
       { path: "tutor", lazy: lazy(() => import("../features/tutor/TutorPage"), "TutorPage") },
       // German audio QA (roadmap 2.5): dev server and the owner's private build only.
       ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1"
-        ? [{ path: "dev/audio-check", lazy: lazy(() => import("../features/dev/AudioCheckPage"), "AudioCheckPage") }]
+        ? [
+            { path: "dev/audio-check", lazy: lazy(() => import("../features/dev/AudioCheckPage"), "AudioCheckPage") },
+            // Design system preview (Phase 1): tokens + every shared component, light/dark, EN/AR.
+            { path: "dev/design", lazy: lazy(() => import("../features/dev/DesignPage"), "DesignPage") },
+          ]
         : []),
       { path: "home", element: <HomePage /> },
       { path: "*", element: <ErrorPage /> },

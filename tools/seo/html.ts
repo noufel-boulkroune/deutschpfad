@@ -53,7 +53,7 @@ ${o.image ? `<meta property="og:image" content="${esc(o.image)}">` : ""}
 ${o.jsonLd.map(jsonLd).join("\n")}
 </head>
 <body>
-<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted" >Free German A1 · English &amp; العربية</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">Open the app</a></div></header>
+<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted">Free German A1 · English &amp; العربية</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">Open the app</a></div></header>
 <main>
 ${o.body}
 </main>

@@ -133,6 +133,22 @@ export const en = {
     chs: "chs sounds like \"ks\": sechs.",
   },
   stopListening: "Stop listening",
+  // Design system preview (dev / private build)
+  design: {
+    title: "Design system", hint: "Every colour, font and building block of the site. Switch theme or language to check them.",
+    colours: "Colours", type: "Type", buttons: "Buttons", cards: "Cards and lists", chips: "Chips and tags", progress: "Progress",
+    audio: "Audio", feedback: "Answer feedback", states: "Empty and loading", overlays: "Sheet and toast", themes: "Light and dark side by side",
+    light: "Light", dark: "Dark",
+    primary: "Start learning", secondary: "Not now", ghost: "Quick check", destructive: "Delete", disabled: "Not available yet",
+    rowTitle: "Stunde 1", rowSub: "Greetings and your name", rowDone: "done", rowNow: "you are here",
+    chipA: "5 min", chipB: "10 min", chipC: "15 min", tagGood: "Done", tagWarn: "Skipped", tagNew: "New",
+    stepLabel: (x: number, y: number) => `Step ${x} of ${y}`, ring: "right",
+    emptyTitle: "No mistakes yet — nice!", emptyText: "Wrong answers show up here so you can practise them.",
+    openSheet: "Open a sheet", sheetTitle: "Save your progress?", sheetText: "On a phone this slides up from the bottom.", close: "Close",
+    showToast: "Show a toast", toastMsg: "Saved on this device",
+    okTitle: "Richtig!", noTitle: "Not quite", why: "means “to be called”:", cont: "Continue",
+    body: "Body text is 17 px. German examples are a little larger:", caption: "Captions and labels are at least 13 px.",
+  },
   // German audio QA page (dev / private build)
   qa: {
     title: "German audio check", hint: "Tap ▶ in each column and listen: every item must sound like a native German speaker. “n/a” = that source can't play it here.",

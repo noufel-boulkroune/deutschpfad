@@ -16,8 +16,8 @@ function block(selector: string): Record<string, string> {
   return vars;
 }
 
-const light = block(":root {");
-const dark = block(':root:where([data-theme="dark"])');
+const light = block(':where(:root), :where([data-theme="light"]) {');
+const dark = block(':where([data-theme="dark"]) {');
 const systemDark = block(":root:not([data-theme])");
 
 function lum(hex: string): number {
@@ -53,6 +53,7 @@ describe("design tokens", () => {
     });
   }
   it("brand green and accent yellow stay visible as UI marks (≥ 3:1 on the page)", () => {
+    for (const th of [light, dark]) for (const bg of ["bg", "surface"]) expect(contrast(th["line-strong"], th[bg])).toBeGreaterThanOrEqual(3); // input borders
     expect(contrast(light.brand, light.surface)).toBeGreaterThanOrEqual(3);
     expect(contrast(dark.brand, dark.surface)).toBeGreaterThanOrEqual(3);
     expect(contrast(dark.accent, dark.surface)).toBeGreaterThanOrEqual(3);
