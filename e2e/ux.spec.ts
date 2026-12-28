@@ -7,10 +7,10 @@ import { expect, test } from "./fixtures";
 
 test("a new learner reaches the first lesson in one tap", async ({ app: page }) => {
   await page.goto("/#/");
-  await expect(page.locator(".hero-card h2")).toContainText("der, die, das");
+  await expect(page.locator(".hero-card h2")).toContainText("Das Alphabet"); // beginners start at Stunde 0 (owner decision 2026-12-28)
   await page.locator(".hero-card .btn.big").click();
   await expect(page).toHaveURL(/#\/continue$/);
-  await expect(page.locator(".checkask h2")).toHaveText("der, die, das");
+  await expect(page.locator(".checkask h2")).toHaveText("Das Alphabet");
   // both choices fit on one line each (no wrapping) and sit right under the card
   for (const b of await page.locator(".actionbar .btn.big").all()) {
     const box = (await b.boundingBox())!;

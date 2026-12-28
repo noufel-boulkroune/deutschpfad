@@ -39,7 +39,7 @@ React 19 + TypeScript strict + Vite + Zustand + React Router (hash routes) + ts-
 ## Feature index
 | Folder | Purpose | Doc |
 |---|---|---|
-| `src/app` | router, Layout (tabs, audio stop on route change), onboarding | [CLAUDE.md](src/app/CLAUDE.md) |
+| `src/app` | router, Layout (tabs, audio stop on route change), full-screen first visit (FirstRun) | [CLAUDE.md](src/app/CLAUDE.md) |
 | `src/features/home` | Today: main card from the next-step engine, plan checklist, Today done | [CLAUDE.md](src/features/home/CLAUDE.md) |
 | `src/features/course` | Learn tab: Stunden in teacher's order, rings, "Where am I?" | [CLAUDE.md](src/features/course/CLAUDE.md) |
 | `src/features/study` | the Continue path (`#/continue`), blocks, auto next set, completion | [CLAUDE.md](src/features/study/CLAUDE.md) |
@@ -50,12 +50,12 @@ React 19 + TypeScript strict + Vite + Zustand + React Router (hash routes) + ts-
 | `src/features/listen` | dialogue + story per Stunde (Listen / Listen + read) | [CLAUDE.md](src/features/listen/CLAUDE.md) |
 | `src/features/audio` | usePlaylist + PlayerBar for multi-line audio | [CLAUDE.md](src/features/audio/CLAUDE.md) |
 | `src/features/speaking` | Say it, pronunciation drills, voice talk, recordings | [CLAUDE.md](src/features/speaking/CLAUDE.md) |
-| `src/features/skip` | "I already know this", quick check, skipped badge | [CLAUDE.md](src/features/skip/CLAUDE.md) |
+| `src/features/skip` | "I already know this", quick check, placement test (`#/placement`), skipped badge | [CLAUDE.md](src/features/skip/CLAUDE.md) |
 | `src/features/session` | Stunde page: class video, lessons, "Practise this Stunde" | [CLAUDE.md](src/features/session/CLAUDE.md) |
 | `src/features/videos` | Me → Class, ClassVideo, class code unlock | [CLAUDE.md](src/features/videos/CLAUDE.md) |
 | `src/features/class` | teacher's notes page per Stunde | [CLAUDE.md](src/features/class/CLAUDE.md) |
 | `src/features/me` | Me tab: profile, account card, links to everything | [CLAUDE.md](src/features/me/CLAUDE.md) |
-| `src/features/account` | sign up / in / out, magic link, sync status | [CLAUDE.md](src/features/account/CLAUDE.md) |
+| `src/features/account` | sign up / in / out, magic link, sync status, account offer after the first block | [CLAUDE.md](src/features/account/CLAUDE.md) |
 | `src/features/settings` | settings, appearance, data export/import | [CLAUDE.md](src/features/settings/CLAUDE.md) |
 | `src/features/journey` | My progress: numbers, gentle streak, plan | [CLAUDE.md](src/features/journey/CLAUDE.md) |
 | `src/features/plan` | optional study plan + finish date | [CLAUDE.md](src/features/plan/CLAUDE.md) |

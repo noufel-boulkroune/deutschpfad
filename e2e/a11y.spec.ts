@@ -13,12 +13,16 @@ test("skip to content focuses the page without changing the route", async ({ app
   await expect(page).toHaveURL(/#\/course$/);
 });
 
-test("the setup dialog keeps keyboard focus inside", async ({ app: page }) => {
+test("the first visit works with the keyboard alone", async ({ app: page }) => {
   await page.addInitScript(() => { if (!sessionStorage.getItem("a11y")) { sessionStorage.setItem("a11y", "1"); localStorage.removeItem("deutschpfad.store"); } });
   await page.goto("/");
-  await expect(page.locator(".dialog")).toBeVisible();
-  for (let k = 0; k < 12; k++) {
-    await page.keyboard.press(k % 3 === 2 ? "Shift+Tab" : "Tab");
-    expect(await page.evaluate(() => !!document.activeElement?.closest(".dialog"))).toBe(true);
-  }
+  await expect(page.locator(".firstrun h1")).toBeVisible();
+  const start = page.locator(".fr-actions .btn.big").first();
+  for (let k = 0; k < 6 && !(await start.evaluate((el) => el === document.activeElement)); k++) await page.keyboard.press("Tab");
+  await expect(start).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".choices .choice")).toHaveCount(3);
+  await page.locator(".choices .choice").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/continue/);
 });

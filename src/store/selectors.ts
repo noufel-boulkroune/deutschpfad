@@ -109,7 +109,8 @@ export function newWordsInfo(s: S): { suggested: number; accuracy: number | null
 /** The level's lessons as path input (built once; content doesn't change at runtime). */
 let pathLessons: PathLesson[] | null = null;
 function lessonsForPath(): PathLesson[] {
-  return (pathLessons ??= getLessons().map(({ lesson }) => {
+  // Optional units ("Big ideas") are not on the path: beginners start at Stunde 0 (owner decision 2026-12-28).
+  return (pathLessons ??= getLessons().filter(({ unit }) => !unit.optional).map(({ lesson }) => {
     const ids = lessonCardIds(lesson);
     return { id: lesson.id, words: ids.words, phrases: ids.phrases, hasGrammar: lesson.grammar.length > 0, practiceParts: practiceParts(lesson) };
   }));

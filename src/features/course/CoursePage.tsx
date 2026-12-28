@@ -52,7 +52,7 @@ export function CoursePage() {
               <summary className="unit-head">
                 <Ring done={done} total={u.lessons.length} />
                 <span className="uname">
-                  <span className="unum">{unitLabel(u, L)}</span>
+                  <span className="unum">{unitLabel(u, L)}</span>{u.optional && <span className="badge new">{t.optionalTag}</span>}
                   {u.number != null && <b dir="auto">{L(u.name)}</b>}
                   <small className="muted">{t.unitProgress(done, u.lessons.length)}</small>
                 </span>

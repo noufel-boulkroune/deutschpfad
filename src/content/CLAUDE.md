@@ -18,7 +18,7 @@
 
 **State & data:**
 - `levels/levels.json` — levels; only A1.1 is `ready`.
-- `levels/a1.1/level.json` — units (Stunden) and lesson order: g0, Stunde 0–9, Revision, Extra (`x1`).
+- `levels/a1.1/level.json` — units (Stunden) and lesson order: Stunde 0–9, Revision, g0 (Grundlagen = "Big ideas", `"optional": true`: shown in Learn, never on the Continue path), Extra (`x1`). A unit's `optional` flag keeps its lessons off the path (`store/selectors.lessonsForPath`), out of the first-visit Stunde list and the placement test.
 - `lessons/<id>.json` — `a11-g01…g10` (Grundlagen), `a11-00…28`: `words`, `phrases`, `grammar` (tables list `germanColumns`), `exercises`.
 - `vocabulary.json` (extra topics) · `packs/` (3, each with `after`) · `extra/` (dialogues, writing, minimal pairs) · `listening/` (dialogue + story, `s1`–`s9`).
 - Text: German is a plain string; English is `{en, ar}`.
@@ -28,7 +28,7 @@
 
 **Rules & gotchas:**
 - Lesson ids are saved progress keys: **never rename**. Reorder in `level.json` only.
-- Keep the teacher's order; new topics go to Extra, pre-course basics to Grundlagen.
+- Keep the teacher's order; new topics go to Extra, optional background ideas to Grundlagen (optional unit). Beginners start at Stunde 0 (owner decision 2026-12-28).
 - German must be correct A1 and original; no digits in German text; the course book is copyrighted (cite section/page only).
 - Every exercise has `explain {en, ar}`; speak exercises have `translation`.
 - `extra` never joins `exercises` (path parts stay stable).

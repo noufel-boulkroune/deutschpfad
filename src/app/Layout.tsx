@@ -5,9 +5,7 @@ import { useApp } from "../store";
 import { useT } from "../shared/i18n";
 import { Icon, type IconName } from "../shared/ui/Icon";
 import { Toaster } from "../shared/ui/toast";
-import { Onboarding } from "./Onboarding";
-import { AuthGate } from "../features/account/AuthGate";
-import { syncConfigured, useSync } from "../services/sync";
+import { FirstRun } from "./FirstRun";
 import { UpdateBanner } from "./UpdateBanner";
 
 export function Layout() {
@@ -16,12 +14,10 @@ export function Layout() {
   const lang = useApp((s) => s.settings.lang);
   const toggleLang = useApp((s) => s.toggleLang);
   const welcomed = useApp((s) => s.settings.welcomed);
-  const signedIn = useSync((s) => !!s.email);
-  const gateSkipped = useSync((s) => s.gateSkipped);
   const section = pathname.split("/")[1] || "home";
   // Focus screens: no bottom tabs, so the action bar owns the bottom of the screen.
   const sub = pathname.split("/")[2];
-  const inLesson = ["lesson", "continue", "review", "session"].includes(section) || (section === "practice" && !!sub);
+  const inLesson = ["lesson", "continue", "review", "session", "placement"].includes(section) || (section === "practice" && !!sub);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -41,15 +37,15 @@ export function Layout() {
     ["me", "/me", "user", "tabMe"],
   ];
   const SECTION_TAB: Record<string, string> = {
-    continue: "home", lesson: "course", quick: "course", session: "course",
+    continue: "home", placement: "home", lesson: "course", quick: "course", session: "course",
     review: "practice", listen: "practice", speak: "practice", talk: "practice", recordings: "practice", test: "practice", tutor: "practice",
     plan: "me", words: "me", about: "me", account: "me", class: "me", dev: "me",
   };
   const active = SECTION_TAB[section] ?? section;
 
-  // Start screen (accounts configured, not signed in, not skipped on this device). The Account page itself
-  // (e-mail links, password reset) is never blocked.
-  if (syncConfigured && !signedIn && !gateSkipped && section !== "account") return <><AuthGate /><Toaster /></>;
+  // First visit (Phase 2): a full-screen flow instead of the app, until the learner has picked where to start.
+  // No sign-in wall: the account is offered after the first finished block. E-mail links (#/account) are never blocked.
+  if (!welcomed && section !== "account") return <><FirstRun /><Toaster /></>;
 
   return (
     <>
@@ -73,7 +69,6 @@ export function Layout() {
       <main id="app" tabIndex={-1}>
         <Outlet />
       </main>
-      {!welcomed && <Onboarding />}
       <UpdateBanner />
       <Toaster />
     </>
