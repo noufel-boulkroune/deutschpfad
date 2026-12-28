@@ -65,7 +65,7 @@ React 19 + TypeScript strict + Vite + Zustand + React Router (hash routes) + ts-
 | `src/features/ai` | "Practise with your AI" prompt buttons | [CLAUDE.md](src/features/ai/CLAUDE.md) |
 | `src/features/tutor` | AI tutor chat (own key / Claude copy) | [CLAUDE.md](src/features/tutor/CLAUDE.md) |
 | `src/features/about` | About page | [CLAUDE.md](src/features/about/CLAUDE.md) |
-| `src/features/dev` | German audio QA page (dev/private) | [CLAUDE.md](src/features/dev/CLAUDE.md) |
+| `src/features/dev` | owner-only: German audio QA + design system preview `#/dev/design` (dev/private) | [CLAUDE.md](src/features/dev/CLAUDE.md) |
 | `src/domain` | pure rules: path, next step, ladder/SRS, practice, speech, German audio | [CLAUDE.md](src/domain/CLAUDE.md) |
 | `src/store` | Zustand store, migrations, merge, selectors, repository | [CLAUDE.md](src/store/CLAUDE.md) |
 | `src/content` | lesson JSON, levels, vocabulary, packs, listening, audio manifest | [CLAUDE.md](src/content/CLAUDE.md) |
@@ -76,6 +76,7 @@ React 19 + TypeScript strict + Vite + Zustand + React Router (hash routes) + ts-
 | `src/services/device` | device-only data: own videos, recordings, prefs | [CLAUDE.md](src/services/device/CLAUDE.md) |
 | `src/services/ai` · `tutor` · `claude` | own-key AI providers · tutor routing · Claude-hosted runtime | [ai](src/services/ai/CLAUDE.md) · [tutor](src/services/tutor/CLAUDE.md) · [claude](src/services/claude/CLAUDE.md) |
 | `src/services/theme` | light / dark / system theme | [CLAUDE.md](src/services/theme/CLAUDE.md) |
+| `src/styles` | design tokens (only place for colours/fonts/spacing) + global styles, AA contrast test | [CLAUDE.md](src/styles/CLAUDE.md) |
 | `src/shared/ui` · `i18n` · `hooks` | shared components · EN/AR strings · hooks | [ui](src/shared/ui/CLAUDE.md) · [i18n](src/shared/i18n/CLAUDE.md) · [hooks](src/shared/hooks/CLAUDE.md) |
 | `tools` | audio build, SEO/study pages, privacy gate, class lock, docs check | [CLAUDE.md](tools/CLAUDE.md) |
 | `tts-worker` | Cloudflare German TTS Worker | [CLAUDE.md](tts-worker/CLAUDE.md) |

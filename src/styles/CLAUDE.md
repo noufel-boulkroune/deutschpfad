@@ -5,7 +5,7 @@
 **User flow / routes:** none. Live preview of every token and component: `#/dev/design` (dev or `VITE_QA=1` builds).
 
 **Entry points / Files:**
-- `tokens.css` — the ONLY place colours, fonts, type scale, spacing, radii and motion are defined. Light by default; dark = `:root:where([data-theme="dark"])` + an identical system-dark fallback.
+- `tokens.css` — the ONLY place colours, fonts, type scale, spacing, radii and motion are defined. Light by default; dark = `:where([data-theme="dark"])` (zero specificity; light is `:where(:root)`, so dark wins when set; any element with `data-theme` re-themes its subtree) + an identical system-dark fallback `:root:not([data-theme])`.
 - `global.css` — components grouped by feature, using only `var(--…)` tokens.
 - `tokens.test.ts` — WCAG AA 4.5:1 for every text/background pair in light AND dark; fallback = dark; dark is charcoal, not navy; no hex colours in `global.css`.
 

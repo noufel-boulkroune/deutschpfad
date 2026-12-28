@@ -3,7 +3,8 @@
    Contrast (WCAG AA) is checked by src/styles/tokens.test.ts for light AND dark.
    Docs: src/styles/CLAUDE.md · live preview: #/dev/design */
 
-:root {
+/* `[data-theme]` on any element re-themes that subtree (used by #/dev/design to show both themes side by side). */
+:where(:root), :where([data-theme="light"]) { /* :where() = zero specificity, so the dark block below wins when both match */
   /* ── colour: light (default) — warm paper, near-black ink, one green, yellow as a small highlight ── */
   --bg: #faf8f4;          /* paper: page background */
   --surface: #ffffff;     /* cards, sheets, header, tab bar */
@@ -14,7 +15,7 @@
   --muted: #5b6270;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
   --faint: #9aa0aa;       /* decorative only (never text) */
   --line: #e5e1d8;        /* dividers, card borders */
-  --line-strong: #c9c3b7; /* input / option borders */
+  --line-strong: #8c877b; /* input / option borders (≥ 3:1 on paper and white) */
 
   --brand: #2e7d5b;        /* green: primary buttons, progress, current item */
   --brand-strong: #25664a; /* green text on tints, pressed buttons */
@@ -35,6 +36,7 @@
 
   --shadow: 0 1px 2px rgba(31, 35, 40, .05), 0 4px 14px rgba(31, 35, 40, .06);
   --shadow-lg: 0 10px 30px rgba(31, 35, 40, .14);
+  --shadow-up: 0 -8px 30px rgba(31, 35, 40, .14); /* bottom sheets */
   --overlay: rgba(31, 35, 40, .45);
   --focus: #2e7d5b;
 
@@ -63,31 +65,31 @@
 }
 
 /* ── colour: dark — warm charcoal, tonal surfaces (lighter = higher), never navy ── */
-:root:where([data-theme="dark"]) {
+:where([data-theme="dark"]) {
   --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
-  --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #474d58;
+  --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #737985;
   --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
   --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
   --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
   --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
   --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
   color-scheme: dark;
 }
 /* before services/theme runs (no data-theme yet): follow the system — same values as above */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
-    --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #474d58;
+    --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #737985;
     --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
     --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
     --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
     --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
     --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
     color-scheme: dark;
   }
 }
 
 /* legacy names still used in older rules: keep them pointing at the new tokens */
-:root { --card: var(--surface); }
+:root, :where([data-theme]) { --card: var(--surface); }
