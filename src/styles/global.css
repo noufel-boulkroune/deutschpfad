@@ -984,3 +984,11 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 .goalring small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
 .goalring.reached { color: var(--brand-strong); }
 .goalring .ic { width: 24px; height: 24px; }
+
+/* ── Lesson player (Phase 4, 2026-12-29): ✕ close in focus mode, "You can now say" on the finish card ── */
+.closebtn { width: var(--tap); height: var(--tap); padding: 0; justify-content: center; border-radius: 50%; }
+.closebtn .ic { width: 22px; height: 22px; }
+.cansay { margin: var(--s3) auto 0; max-width: 420px; text-align: start; }
+.cansay ul { list-style: none; margin: var(--s1) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.cansay li { display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2); border-radius: var(--radius-sm); background: var(--surface-2); font-weight: 600; font-size: var(--fs-de); }
+.stephint { margin: 0 0 var(--s3); }

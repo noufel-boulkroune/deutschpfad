@@ -11,6 +11,7 @@ import { Link, Navigate, useParams } from "react-router";
 import { findEntry, getLesson, getPack, getTopics } from "../../content";
 import type { Block, BlockKind } from "../../domain/path";
 import { REVIEW_MAX } from "../../domain/path";
+import { cardText } from "../../domain/cards";
 import { audio } from "../../services/audio";
 import { useApp } from "../../store";
 import { dueCardIds, knownCardIds, nextBlockFor, nextStepFor, newWordsInfo, reviewReadyIds } from "../../store/selectors";
@@ -18,8 +19,8 @@ import type { NextStep } from "../../domain/nextStep";
 import { CompletionCard } from "../next/CompletionCard";
 import { useL, useT } from "../../shared/i18n";
 import { blockLabel } from "./blockLabel";
-import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
+import { PlayButton } from "../../shared/ui/Say";
 import { AskAI } from "../ai/AskAI";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { BlockView, type BlockSummary } from "./BlockView";
@@ -104,7 +105,8 @@ function Study({ start }: { start: Block | null }) {
 
   return (
     <>
-      <div className="lesson-top"><BackLink to="/" label={t.back} /></div>
+      {/* Focus mode: ✕ leaves (progress is saved after every answer), no confirm needed. */}
+      <div className="lesson-top"><Link className="backbtn closebtn" to="/" aria-label={t.nx.closeSaved} title={t.nx.closeSaved}><Icon name="x" /></Link></div>
       {done$ && auto ? (
         <AutoNext label={blockLabel(auto, t, L)} onGo={() => next()} onStay={() => setAuto(null)} />
       ) : done$ ? (
@@ -157,6 +159,20 @@ function BlockHeader({ block }: { block: Block }) {
   );
 }
 
+/** End of a learning block: the German the learner can now say (no XP — owner decision), each playable. */
+function CanSay({ block }: { block: Block }) {
+  const t = useT();
+  if (block.kind !== "learn" && block.kind !== "phrases") return null;
+  const items = block.ids.slice(0, 4).map(cardText);
+  if (!items.length) return null;
+  return (
+    <div className="cansay">
+      <p className="small"><b>{t.nx.canSay}</b></p>
+      <ul>{items.map((de) => <li key={de}><PlayButton text={de} /><span lang="de" dir="ltr">{de}</span></li>)}</ul>
+    </div>
+  );
+}
+
 function BlockDone({ summary, seconds, step, block, onLearn, onReview }: { summary: BlockSummary; seconds: number; step: NextStep; block: Block; onLearn: () => void; onReview: () => void }) {
   const t = useT();
   const lesson = summary.lessonDone ? getLesson(summary.lessonDone)?.lesson : undefined;
@@ -179,6 +195,7 @@ function BlockDone({ summary, seconds, step, block, onLearn, onReview }: { summa
       onLearn={onLearn}
       onReview={onReview}
     >
+      <CanSay block={block} />
       <p className="muted small">{t.stopAnytime}</p>
       {lesson && <AskAI lesson={lesson} />}
     </CompletionCard>
