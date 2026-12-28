@@ -36,7 +36,7 @@ header { position: sticky; top: 0; z-index: 20; background: var(--surface); colo
 .iconbtn.on { color: var(--brand); }
 
 .tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 30; }
-.tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 10px; color: var(--muted); text-decoration: none; font-size: .72rem; position: relative; min-height: var(--navh); justify-content: center; }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 10px; color: var(--muted); text-decoration: none; font-size: .78rem; position: relative; min-height: var(--navh); justify-content: center; }
 .tab .ic { width: 22px; height: 22px; }
 .tab.on { color: var(--ink); font-weight: 600; }
 .tab.on::before { content: ""; position: absolute; top: 0; width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--brand); }
@@ -998,3 +998,12 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 .level.on.soon small { color: inherit; }
 .levelsoon h2 { font-size: var(--fs-lg); }
 .level { min-height: var(--tap); }
+
+/* ── Polish (Phase 8, 2026-12-29) ── */
+/* "What to do here" lines are quiet text under the title, not coloured banners on every page (audit). */
+.hint { background: none; padding: 0; margin: 2px 0 12px; color: var(--muted); font-size: var(--fs-sm); border-radius: 0; }
+.hint .ic { color: var(--muted); width: 16px; height: 16px; }
+.dot { font-size: .77rem; }
+/* screen changes and sheets: short, calm motion (reduced-motion users get none, see above) */
+main#app > * { animation: fadein var(--dur) var(--ease); }
+@keyframes fadein { from { opacity: 0; } } /* opacity only: a transform would trap fixed bottom bars during the animation */

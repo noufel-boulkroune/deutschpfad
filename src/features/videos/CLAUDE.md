@@ -23,6 +23,7 @@
 - `ClassVideo` used by `session/`, `study/CheckBlock`, `lesson/LessonPage`, `class/ClassPage`; `useHasVideo` also by `home/HomePage`; `UnlockClass` by `class/ClassPage`.
 
 **Rules & gotchas:**
+- Phase 8 (2026-12-29): Me → Class while locked shows the unlock form + a compact list of class sessions (no wall of identical cards).
 - Never commit or log share links, keys or the class code; `npm run privacy` checks.
 - Never open `private/` for UI work.
 - Code field: no auto-capital / autocorrect.
@@ -37,4 +38,4 @@
 **Status / TODO:**
 - The unlock does not sync with the account.
 - Owner to-do in `docs/ROADMAP.md` (Fix round C): re-lock `public/class-locked.js`.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 8 (polish)
