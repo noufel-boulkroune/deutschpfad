@@ -5,7 +5,7 @@ How to use: work top to bottom, one commit per step (`feat(x): …` / `fix(x): �
 ## UI/UX overhaul 2026-12-28 ("next level") — phases 0A, 0B, 0, 1–9 (on `dev`; STOP after each)
 - [x] 0A. A CLAUDE.md in every feature/module folder, short root CLAUDE.md + feature index + working rule, `docs/architecture.md`, `npm run check:docs`
 - [ ] 0B. Accounts on the live site. Cause: the repo has **no** Actions secrets (`gh secret list` is empty), so the build gets empty values. Done in code: deploy on `main` fails with a clear error if `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are missing; the class code syncs in the learner's own account row (`meta.classCodeAt`, newer choice wins, "Forget" stays forgotten; a synced code unlocks the device); "Continue without an account" on #/account now remembered. 🔑 Owner: add the 2 secrets, Supabase URL settings, re-run the deploy, then verify live.
-- [ ] 0. Audit + research → docs/ux/{audit,research,plan}.md
+- [x] 0. Audit (32 issues, 133 screenshots in docs/screens/phase-0) + research (learning apps, product UI, palette AA check, fonts) → docs/ux/{audit,research,research-learning,research-ui,plan}.md; 6 owner decisions listed in plan.md
 
 ## Fix round 2026-12-27 — after the owner's first full day (on `dev`; done — owner: re-lock the class file, then test on the phone)
 Decided: no XP (completion cards show new words · score · mistakes · minutes); the gentle streak may also appear on the "Today done ✓" card.
