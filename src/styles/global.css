@@ -992,3 +992,9 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 .cansay ul { list-style: none; margin: var(--s1) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
 .cansay li { display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2); border-radius: var(--radius-sm); background: var(--surface-2); font-weight: 600; font-size: var(--fs-de); }
 .stephint { margin: 0 0 var(--s3); }
+/* Learn (Phase 5): upcoming levels say what's coming */
+.level.soon { color: var(--muted); }
+.level.soon small { font-size: var(--fs-xs); font-weight: 500; }
+.level.on.soon small { color: inherit; }
+.levelsoon h2 { font-size: var(--fs-lg); }
+.level { min-height: var(--tap); }
