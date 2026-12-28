@@ -975,3 +975,12 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 .saveoffer p { margin: 0 0 var(--s1); }
 .fr-top .backbtn { border: 0; background: none; color: var(--ink-2); font: inherit; font-weight: 600; min-height: var(--tap); }
 .placement-head { margin: var(--s1) 0 var(--s3); }
+
+/* ── Today (Phase 3, 2026-12-29): greeting row + optional daily goal ring ── */
+.greet { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.goalring { --p: 0; flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: var(--ink);
+  background: radial-gradient(closest-side, var(--bg) 78%, transparent 80% 100%), conic-gradient(var(--brand) calc(var(--p) * 1%), var(--surface-3) 0); }
+.goalring b { font-size: var(--fs-md); line-height: 1; }
+.goalring small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
+.goalring.reached { color: var(--brand-strong); }
+.goalring .ic { width: 24px; height: 24px; }
