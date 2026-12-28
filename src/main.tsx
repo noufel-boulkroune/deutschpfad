@@ -37,7 +37,7 @@ async function start() {
   if (import.meta.env.DEV) void import("./features/lesson/practiceSession").then((m) => { (window as unknown as { __dpPractice?: unknown }).__dpPractice = m.usePractice; });
 
   initSync(); // optional account + progress sync (only with VITE_SUPABASE_URL); also finishes links from e-mails
-  void initClass(useApp.getState().classCode);
+  void initClass(useApp.getState().classCode, () => useApp.getState().setClassCode(null)); // re-locked: the old code is forgotten
   initAssess();
   void initTutor();
 

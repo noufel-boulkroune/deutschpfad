@@ -6,6 +6,7 @@ import { defineConfig } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "e2e-pwa",
+  testIgnore: "classUnlock.spec.ts", // needs the /deutschpfad/ server: playwright.subpath.config.ts
   timeout: 60_000,
   reporter: [["list"]],
   use: { baseURL: "http://localhost:4181", serviceWorkers: "allow" },

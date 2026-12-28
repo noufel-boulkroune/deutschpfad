@@ -21,6 +21,12 @@ function lockedUnits(): string[] {
   return m ? (JSON.parse(m[1]) as string[]) : [];
 }
 
+/** The encrypted file's salt: new on every re-lock, so its URL (class-locked.js?v=…) changes too. Not secret. */
+function lockId(): string {
+  if (!existsSync(LOCKED_FILE)) return "";
+  return readFileSync(LOCKED_FILE, "utf8").match(/"salt":\s*"([^"]+)"/)?.[1].slice(0, 12) ?? "";
+}
+
 /**
  * The teacher's private class file is never in public/.
  * - dev server: served at /class-private.js so the owner sees everything locally
@@ -96,7 +102,7 @@ function studyPages(): Plugin {
 }
 
 export default defineConfig({
-  define: { __CLASS_UNITS__: JSON.stringify(lockedUnits()) },
+  define: { __CLASS_UNITS__: JSON.stringify(lockedUnits()), __CLASS_LOCK_ID__: JSON.stringify(lockId()) },
   // Relative base: works at a domain root, in a GitHub Pages sub-folder, or inside Claude.
   base: "./",
   plugins: [
@@ -133,11 +139,12 @@ export default defineConfig({
         globIgnores: ["**/sdk-*.js", "class-private.js", "class-locked.js"],
         // Audio packs: downloaded the first time a lesson is opened, then kept offline.
         runtimeCaching: [
-          // Encrypted class materials: fetched once a classmate unlocks them, then kept offline.
+          // Encrypted class materials: fetched once a classmate unlocks them, then kept offline. The URL carries
+          // the lock id (?v=…), so after a re-lock the new file is fetched and the old copy expires.
           {
             urlPattern: ({ url }) => url.pathname.endsWith("/class-locked.js"),
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "class-materials", cacheableResponse: { statuses: [200] } },
+            handler: "CacheFirst",
+            options: { cacheName: "class-materials", cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 2 } },
           },
           {
             urlPattern: ({ url }) => url.pathname.includes("/audio/"),

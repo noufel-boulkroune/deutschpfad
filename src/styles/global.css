@@ -961,3 +961,9 @@ body.in-lesson:has(.actionbar.sticky) { padding-bottom: 24px; }
 .sm-label { flex: 1; min-width: 0; }
 .sm-status { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .sm-done .sm-label, .sm-skipped .sm-label { color: var(--muted); }
+
+/* ── Class video fallback (fix round 2026-12-27, Phase C) ── */
+.player.blocked { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 16px; text-align: center; background: var(--bg); border-radius: 14px; }
+.btn.openvideo { margin-top: 8px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.unlock-stale { color: var(--ink); background: color-mix(in srgb, var(--accent) 18%, transparent); padding: 8px 10px; border-radius: 10px; }
+.unlockform button[aria-busy="true"] { opacity: .7; }

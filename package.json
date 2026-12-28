@@ -21,6 +21,7 @@
     "tts:dev": "npm run dev -w tts-worker",
     "tts:dev:mock": "npm run dev:mock -w tts-worker",
     "e2e:pwa": "playwright test -c playwright.pwa.config.ts",
+    "e2e:class": "playwright test -c playwright.subpath.config.ts",
     "seo": "tsx tools/seo/build-pages.ts",
     "predev": "npm run seo",
     "mcp:build": "esbuild mcp/server.ts --bundle --platform=node --format=esm --target=node20 --outfile=mcp/dist/server.mjs --log-level=warning",
