@@ -87,6 +87,9 @@ describe("whole progress", () => {
     // a brand-new device (defaults, never changed a setting) never overwrites the account's settings
     const fresh = data({}, 999, "new-laptop");
     expect(mergeProgress(fresh, phone).settings.lang).toBe("ar");
+    // the first visit done on one device counts on all of them
+    const welcomed = data({}, 5, "phone2"); welcomed.settings = { ...welcomed.settings, welcomed: true };
+    expect(mergeProgress(fresh, welcomed).settings.welcomed).toBe(true);
   });
   it("is idempotent and symmetric (apart from the device id)", () => {
     const ab = mergeProgress(laptop, phone);
