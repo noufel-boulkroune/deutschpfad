@@ -18,3 +18,11 @@ test("the Big ideas section is marked optional and comes after the Revision", as
   const ids = await page.locator(".unit .lesson").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
   expect(ids.indexOf("#/lesson/a11-g01")).toBeGreaterThan(ids.indexOf("#/lesson/a11-18"));
 });
+
+test("Practice hub: grouped, review shows what waits, nothing offered that can't be used yet", async ({ app: page }) => {
+  await page.goto("/#/practice");
+  await expect(page.locator("h2.sectionh").first()).toBeVisible();
+  await expect(page.locator('a[href="#/recordings"]')).toHaveCount(0); // no recordings yet
+  await expect(page.locator('a[href="#/talk"]')).toHaveCount(0); // voice talk needs the private Claude copy
+  await expect(page.locator('a[href="#/test"]')).toBeVisible();
+});
