@@ -28,6 +28,7 @@
 - `study/WordBlock` imports the cards and ladder screens.
 
 **Rules & gotchas:**
+- Phase 6 (2026-12-29): the hub is grouped (Every day · Test yourself · With your AI), each card says how long it takes, Repeat words shows how many words wait. Hidden until usable: "Send recordings" (only once a recording exists on this device), voice Talk (private Claude copy only), AI tutor (own key set up); the whole AI group is hidden without AI.
 - All controls in the bottom `ActionBar` / `FeedbackSheet`.
 - Hear before say; recall only at stage 5, never the day a word was met.
 - Delayed audio only through `audio.later()`.
@@ -40,4 +41,4 @@
 **Status / TODO:**
 - The weekly test result screen is custom (no `CompletionCard`, no `data-primary`).
 - Root CLAUDE.md mentions `LadderSession` and "advanced-style cards"; neither matches the code.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 6 (Practice hub)
