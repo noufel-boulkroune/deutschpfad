@@ -14,7 +14,7 @@ import { audio, configureAudio, onAudioFailure } from "./services/audio";
 import { setSfx } from "./services/audio/sfx";
 import { messages } from "./shared/i18n";
 import { toast } from "./shared/ui/toast";
-import { initClass } from "./services/class";
+import { forgetClass, initClass, unlockClass, useClass } from "./services/class";
 import { initAssess } from "./services/speech/assess";
 import { initTutor } from "./services/tutor";
 import { useApp } from "./store";
@@ -38,6 +38,13 @@ async function start() {
 
   initSync(); // optional account + progress sync (only with VITE_SUPABASE_URL); also finishes links from e-mails
   void initClass(useApp.getState().classCode, () => useApp.getState().setClassCode(null)); // re-locked: the old code is forgotten
+  // The class code syncs with the learner's account: a code arriving by sync unlocks this device, a code
+  // forgotten on another device locks it here too. (Typing it on this device unlocks directly.)
+  useApp.subscribe((st, prev) => {
+    if (st.classCode === prev.classCode) return;
+    if (st.classCode && !useClass.getState().data) void unlockClass(st.classCode);
+    else if (!st.classCode && !window.CLASS && useClass.getState().data) forgetClass(); // (a re-lock already locked it and shows "enter the new code")
+  });
   initAssess();
   void initTutor();
 

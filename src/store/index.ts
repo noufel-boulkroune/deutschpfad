@@ -290,7 +290,7 @@ export const useApp = create<AppState>()(
 
       addLink: (title, url) => set((s) => ({ links: [...s.links, { title, url }], meta: { ...s.meta, updatedAt: now(), linksAt: now() } })),
       removeLink: (i) => set((s) => ({ links: s.links.filter((_, j) => j !== i), meta: { ...s.meta, updatedAt: now(), linksAt: now() } })),
-      setClassCode: (classCode) => set((s) => ({ classCode, ...touched(s) })),
+      setClassCode: (classCode) => set((s) => ({ classCode, meta: { ...s.meta, updatedAt: now(), classCodeAt: now() } })),
 
       resetProgress: () =>
         set((s) => {

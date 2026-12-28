@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import { Link } from "react-router";
-import { sendMagicLink, sendPasswordReset, setNewPassword, signIn, signOut, signUp, syncConfigured, syncNow, useSync } from "../../services/sync";
+import { sendMagicLink, sendPasswordReset, setNewPassword, signIn, signOut, signUp, skipAuthGate, syncConfigured, syncNow, useSync } from "../../services/sync";
 import { SupaError, type SupaErrorCode } from "../../services/sync/supabase";
 import { useLang, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -75,7 +75,7 @@ export function SignInForm({ onContinueWithout }: { onContinueWithout?: () => vo
       <div className="col authlinks">
         {mode === "in" && <button type="button" className="link" onClick={() => setMode("reset")}>{t.forgotPassword}</button>}
         {mode !== "reset" && <button type="button" className="link" disabled={busy || !email} onClick={() => void run(() => sendMagicLink(email).then(() => true)).then((ok) => { if (ok) setNote(t.linkSent); })}>{t.magicLink}</button>}
-        {onContinueWithout ? null : <Link className="link" to="/">{t.continueWithout}</Link>}
+        {onContinueWithout ? null : <Link className="link" to="/" onClick={skipAuthGate}>{t.continueWithout}</Link>}
       </div>
     </section>
   );

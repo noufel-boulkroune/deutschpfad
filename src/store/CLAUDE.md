@@ -24,7 +24,7 @@
 - Slices: `meta`, `settings`, `plan`, `lessons`, `units`, `packs`, `cards`, `days`, `mistakes`, `skills`, `links`, `classCode`.
 - Migrations: v1 → v2 new shape · v3 ladder `stage` on cards · v4 removes streak / XP / daily goal / limit · v5 lesson `skipped`, `skipAsked` · v6 Grundlagen marked skipped for learners with progress · v7 `skills` · v8 `days.listened` / `spoken`. Later optional fields (`days.learned`, `days.planDone`, `units.listened`) had no version bump.
 - Merge: lessons take max step/best and done-anywhere, skip/check from the latest; cards: latest review wins, `meta.removedCards` stay removed; mistakes/skills/days: union, larger value (never added); settings, plan, links: newest change; `meta.resetAt` drops older records.
-- **Device-only:** `classCode` (merge keeps this device's; sync uploads `null`), `meta.deviceId`. Own videos, AI keys and intro details are not in the store (`services/device`).
+- **Class code:** synced in the learner's own account row since 2026-12-28; merge takes the newer choice by `meta.classCodeAt` (set by `setClassCode`, also for "forgotten"); without times this device's code wins. **Device-only:** `meta.deviceId`. Own videos, AI keys and intro details are not in the store (`services/device`).
 
 **Depends on / used by:** depends on `domain`, `content` (selectors), `zustand`. Used by `features`, `app`, `shared/i18n`, `services` (sync).
 
@@ -38,6 +38,6 @@
 
 **Tests:** `npx vitest run src/store`
 
-**Status / TODO:** Account sync is built but off without Supabase settings (ROADMAP U7.1). The class code is not synced.
+**Status / TODO:** Account sync is built but off without Supabase settings (ROADMAP U7.1). The class code syncs with the account (2026-12-28).
 
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-28 · after 8fbc4a2 (class code syncs with the account)

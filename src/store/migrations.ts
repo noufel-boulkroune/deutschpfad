@@ -82,7 +82,7 @@ function metaOf(raw: unknown, now: number): Meta {
     createdAt: num(m.createdAt, now),
     updatedAt: num(m.updatedAt, now),
   };
-  for (const k of ["resetAt", "planClearedAt", "linksAt"] as const) if (typeof m[k] === "number") out[k] = m[k] as number;
+  for (const k of ["resetAt", "planClearedAt", "linksAt", "classCodeAt"] as const) if (typeof m[k] === "number") out[k] = m[k] as number;
   if (isObj(m.removedCards)) out.removedCards = Object.fromEntries(Object.entries(m.removedCards).filter(([, v]) => typeof v === "number")) as Record<string, number>;
   return out;
 }

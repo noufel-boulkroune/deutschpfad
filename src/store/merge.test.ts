@@ -138,7 +138,13 @@ describe("deletions survive a sync (review U6)", () => {
     expect(Object.keys(mergeProgress(local, later).cards)).toContain("w:blau");
   });
   it("the class code never leaves the device", () => {
+    // without times (data from before 2026-12-28): this device's code is kept
     expect(mergeProgress(data({ classCode: null }, 1, "a"), data({ classCode: "SECRET" }, 2, "b")).classCode).toBeNull();
     expect(mergeProgress(data({ classCode: "MINE" }, 1, "a"), data({ classCode: null }, 2, "b")).classCode).toBe("MINE");
+    // with times: the newer choice wins — a new device gets the account's code, "Forget" stays forgotten
+    const at = (code: string | null, t: number) => { const d = data({ classCode: code }, 1, "x"); return { ...d, meta: { ...d.meta, classCodeAt: t } }; };
+    expect(mergeProgress(at(null, 0), at("CODE", 5)).classCode).toBe("CODE");
+    expect(mergeProgress(at(null, 9), at("CODE", 5)).classCode).toBeNull();
+    expect(mergeProgress(at("NEW", 9), at("OLD", 5)).classCode).toBe("NEW");
   });
 });

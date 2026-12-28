@@ -96,7 +96,8 @@ export const supabaseProvider = (s: Session): SyncProvider => ({
   },
   async push(data) {
     if (!client) return;
-    await client.putProgress(s, { ...data, classCode: null }, STORE_VERSION); // the class code stays on the device
+    // the class code goes to the learner's OWN row (RLS: only they can read it), so signing in on a new device unlocks the class
+    await client.putProgress(s, data, STORE_VERSION);
   },
 });
 
@@ -104,8 +105,8 @@ const snapshot = (): PersistedData => {
   const a = useApp.getState();
   return { meta: a.meta, settings: a.settings, plan: a.plan, lessons: a.lessons, units: a.units, packs: a.packs, cards: a.cards, days: a.days, mistakes: a.mistakes, skills: a.skills, links: a.links, classCode: a.classCode };
 };
-/** Compare two copies ignoring what isn't synced (device id, class code). */
-const same = (a: PersistedData, b: PersistedData) => JSON.stringify({ ...a, meta: { ...a.meta, deviceId: "" }, classCode: null }) === JSON.stringify({ ...b, meta: { ...b.meta, deviceId: "" }, classCode: null });
+/** Compare two copies ignoring what isn't synced (device id). */
+const same = (a: PersistedData, b: PersistedData) => JSON.stringify({ ...a, meta: { ...a.meta, deviceId: "" } }) === JSON.stringify({ ...b, meta: { ...b.meta, deviceId: "" } });
 
 let running: Promise<void> | null = null;
 let pending = false;
@@ -168,7 +169,7 @@ async function adopt(s: Session) {
   const owner = ls.get(OWNER_KEY);
   if (owner && owner !== s.user.id) {
     const keep = useApp.getState().settings;
-    useApp.getState().applySync({ ...defaultData(), settings: keep, classCode: useApp.getState().classCode });
+    useApp.getState().applySync({ ...defaultData(), settings: keep, classCode: null }); // another account's class code isn't kept either
     useSync.setState({ switched: true });
   } else useSync.setState({ switched: false });
   ls.set(OWNER_KEY, s.user.id);

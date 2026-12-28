@@ -12,7 +12,7 @@
 
 **State & data:**
 - `localStorage`: `dp.auth` (session, this device), `dp.sync.owner` (which account the local data belongs to), `dp.authGate`
-- Synced: `PersistedData` (settings, plan, lessons, units, packs, cards, days, mistakes, skills, links). NOT synced: `classCode`, device id differences, anything in `services/device` or AI keys.
+- Synced: `PersistedData` (settings, plan, lessons, units, packs, cards, days, mistakes, skills, links). Since 2026-12-28 `classCode` syncs too (only into the learner's own RLS row; `meta.classCodeAt` decides, so "Forget" stays forgotten; a code arriving by sync unlocks the class via `main.tsx`). NOT synced: device id differences, anything in `services/device` or AI keys.
 - Env: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Table + RLS: see `supabase/`.
 
 **Depends on / used by:** `src/store` (`useApp`, `merge`, `migrations`, `types`) — the one service that imports the store. Used by `main.tsx`, `app/Layout`, `features/{account,me}`.
@@ -26,4 +26,4 @@
 
 **Tests:** `npx vitest run src/services/sync` · `npm run e2e -- e2e/account.spec.ts e2e/authGate.spec.ts`
 **Status / TODO:** ROADMAP U7.1 (real project, two-browser test) is unticked.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-28 · after 8fbc4a2 (class code syncs with the account)
