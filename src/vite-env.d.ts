@@ -12,3 +12,5 @@ interface ImportMetaEnv {
 
 /** Stunden (unit ids) that have encrypted class materials; set at build time from public/class-locked.js. */
 declare const __CLASS_UNITS__: string[];
+/** Changes on every re-lock of public/class-locked.js (its salt; not secret). */
+declare const __CLASS_LOCK_ID__: string;

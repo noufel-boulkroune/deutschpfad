@@ -45,7 +45,7 @@ export function ClassVideo({ unitId, title, compact = false }: { unitId: string;
     if (locked && !editing) {
       return (
         <>
-          <UnlockClass />
+          <UnlockClass title={t.classVideoUnlock} />
           <details className="card ownvideo">
             <summary><Icon name="video" /> {t.videoAttach}</summary>
             <AttachVideo unitId={unitId} onDone={() => setEditing(false)} canCancel={false} />
@@ -160,15 +160,47 @@ function LinkPlayer({ unitId, url, title, startOpen = false }: { unitId: string;
   return (
     <>
       {link.kind === "embed" && open ? (
-        <div className="player"><iframe src={embedAt(link, position)} title={title} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>
+        <EmbedFrame src={embedAt(link, position)} title={title} href={link.url} />
       ) : link.kind === "embed" ? (
         <button type="button" className="videothumb" onClick={() => setOpen(true)}>
           <span className="playcircle"><Icon name="play" /></span>
           <span><b>{title}</b><small>{position ? t.videoResumeAt(formatTime(position)) : t.tapToWatch}</small></span>
         </button>
       ) : null}
-      <a className="link small" href={link.url} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {t.openNewTab}</a>
+      <a className="btn small ghost openvideo" data-open-video href={link.url} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {t.openVideo}</a>
       <StoppedAt unitId={unitId} />
+    </>
+  );
+}
+
+/** A frame that hasn't loaded after this long gets an "Open video" offer under it (slow network, or a player that refuses to be framed). */
+const FRAME_TIMEOUT_MS = 8000;
+
+/**
+ * The embedded player. It stays mounted (a slow connection may still load it); if it hasn't loaded after
+ * 8 s, an "Open video" card appears under it, and goes away once it loads. (Browsers often fire `load`
+ * even for a refused frame, so the always-visible "Open video" link below is the real safety net.)
+ */
+function EmbedFrame({ src, title, href }: { src: string; title: string; href: string }) {
+  const t = useT();
+  const [state, setState] = useState<{ src: string; s: "loading" | "ok" | "slow" }>({ src, s: "loading" });
+  const cur = state.src === src ? state.s : "loading"; // a new video starts over
+  useEffect(() => {
+    if (cur !== "loading") return;
+    const id = setTimeout(() => setState({ src, s: "slow" }), FRAME_TIMEOUT_MS);
+    return () => clearTimeout(id);
+  }, [cur, src]);
+  return (
+    <>
+      <div className="player">
+        <iframe src={src} title={title} onLoad={() => setState({ src, s: "ok" })} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      </div>
+      {cur === "slow" && (
+        <div className="player blocked" data-frame="slow">
+          <p className="small">{t.videoNoFrame}</p>
+          <a className="btn" href={href} target="_blank" rel="noopener noreferrer"><Icon name="video" /> {t.openVideo}</a>
+        </div>
+      )}
     </>
   );
 }

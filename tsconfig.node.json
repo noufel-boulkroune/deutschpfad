@@ -25,6 +25,7 @@
     "mcp/**/*.ts",
     "playwright.config.ts",
     "playwright.pwa.config.ts",
+    "playwright.subpath.config.ts",
     "tools/**/*.ts",
     "vite.config.ts"
   ]

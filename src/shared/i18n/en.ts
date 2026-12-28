@@ -303,6 +303,9 @@ export const en = {
     title: "Where am I?", listen: "Listen: dialogue + story", practise: "Practise this Stunde",
     status: { done: "done", skipped: "skipped", current: "you are here", left: "to do" },
   },
+  unlocking: "Unlocking…", classFileMissing: "The class file couldn't be loaded. Check your internet connection and try again.", classNoCrypto: "This browser can't open the class file. Please update it, or use Chrome, Safari or Firefox.",
+  classStale: "The class file was updated. Please enter the new class code.", classUnlocked: "Class materials unlocked on this device.", classForget: "Forget class code",
+  classVideoUnlock: "Class video — unlock with your class code", openVideo: "Open video", videoNoFrame: "The video isn't showing? Open it in a new tab:",
   player: {
     label: "Audio player", play: "Play", pause: "Pause", stop: "Stop", prev: "Previous line", next: "Next line", replay: "Replay this line",
     speedHint: "Speed (1× or slower 0.75×)", line: (n: number, of: number) => `Line ${n} of ${of}`, ready: (n: number) => `${n} lines`,
