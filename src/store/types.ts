@@ -114,6 +114,8 @@ export interface Meta {
   planClearedAt?: number;
   /** When the links list last changed (the newer list wins as a whole). */
   linksAt?: number;
+  /** When the class code was entered or forgotten (2026-12-28: it syncs in the learner's own account row; the newer choice wins, "forgotten" too). */
+  classCodeAt?: number;
   /** Cards removed on purpose (undo skip) → when; a card not changed since then stays removed. */
   removedCards?: Record<string, number>;
 }

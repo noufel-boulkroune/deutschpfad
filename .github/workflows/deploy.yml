@@ -26,6 +26,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # The live site needs accounts: never deploy "Accounts aren't set up" by accident (values are never printed).
+      - name: Accounts configured for the live site
+        if: github.ref == 'refs/heads/main'
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          missing=""
+          [ -n "$VITE_SUPABASE_URL" ] || missing="$missing VITE_SUPABASE_URL"
+          [ -n "$VITE_SUPABASE_ANON_KEY" ] || missing="$missing VITE_SUPABASE_ANON_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error title=Accounts not configured::Missing repository secret(s):$missing. Add them in GitHub → Settings → Secrets and variables → Actions (values from Supabase → Project Settings → API). Without them the live site says 'Accounts aren't set up'."
+            exit 1
+          fi
+          case "$VITE_SUPABASE_URL" in https://*) ;; *) echo "::error title=Bad VITE_SUPABASE_URL::It must start with https:// (the Supabase Project URL)."; exit 1;; esac
       - run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}

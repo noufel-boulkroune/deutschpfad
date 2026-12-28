@@ -135,7 +135,8 @@ function mergeMeta(a: Meta, b: Meta): Omit<Meta, "deviceId"> {
   const removed = { ...(b.removedCards ?? {}) };
   for (const [k, v] of Object.entries(a.removedCards ?? {})) removed[k] = Math.max(v, removed[k] ?? 0);
   const out: Omit<Meta, "deviceId"> = { createdAt: Math.min(a.createdAt, b.createdAt ?? a.createdAt), updatedAt: Math.max(a.updatedAt, b.updatedAt ?? 0) };
-  const r = max(a.resetAt, b.resetAt), p = max(a.planClearedAt, b.planClearedAt), l = max(a.linksAt, b.linksAt);
+  const r = max(a.resetAt, b.resetAt), p = max(a.planClearedAt, b.planClearedAt), l = max(a.linksAt, b.linksAt), c = max(a.classCodeAt, b.classCodeAt);
+  if (c != null) out.classCodeAt = c;
   if (r != null) out.resetAt = r;
   if (p != null) out.planClearedAt = p;
   if (l != null) out.linksAt = l;
@@ -144,8 +145,8 @@ function mergeMeta(a: Meta, b: Meta): Omit<Meta, "deviceId"> {
 }
 
 /**
- * Merge `remote` (the account) into `local` (this device). The result keeps this device's id and class code;
- * everything else follows the rules above.
+ * Merge `remote` (the account) into `local` (this device). The result keeps this device's id; the class code
+ * is the one entered or forgotten last (so a new device is unlocked by signing in, and "Forget" stays forgotten).
  */
 export function mergeProgress(localIn: PersistedData, remoteIn: PersistedData): PersistedData {
   const resetAt = Math.max(localIn.meta.resetAt ?? 0, remoteIn.meta?.resetAt ?? 0);
@@ -175,6 +176,7 @@ export function mergeProgress(localIn: PersistedData, remoteIn: PersistedData): 
     mistakes: byKey(local.mistakes, remote.mistakes, mergeMistake),
     skills: byKey(local.skills ?? {}, remote.skills ?? {}, mergeSkill),
     links,
-    classCode: localIn.classCode, // device-only
+    // class code: the newer choice (entered / forgotten); without times (older data) this device's code
+    classCode: (remoteIn.meta?.classCodeAt ?? 0) > (localIn.meta.classCodeAt ?? 0) ? (remoteIn.classCode ?? null) : localIn.classCode,
   };
 }
