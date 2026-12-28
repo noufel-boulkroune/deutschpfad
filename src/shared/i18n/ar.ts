@@ -155,6 +155,7 @@ export const ar: Messages = {
   // Account offer after the first finished lesson block (never blocks studying)
   saveOffer: { title: "هل تحفظ تقدّمك؟", text: "بحساب مجاني يكون تقدّمك نفسه على هاتفك وحاسوبك.", yes: "أنشئ حسابًا أو سجّل الدخول", no: "ليس الآن" },
   optionalTag: "اختياري",
+  levelSoon: { title: (lv: string) => `${lv} قادم قريبًا`, text: "المستويات الجديدة تتبع الدورة. حتى ذلك الحين: راجع كلماتك، أو جرّب المواضيع الإضافية في آخر A1.1.", back: (lv: string) => `العودة إلى ${lv}`, extra: "المواضيع الإضافية" },
   design: {
     title: "نظام التصميم", hint: "كل الألوان والخطوط وعناصر البناء في الموقع. غيّر المظهر أو اللغة لتتحقق منها.",
     colours: "الألوان", type: "الخط", buttons: "الأزرار", cards: "البطاقات والقوائم", chips: "الاختيارات والوسوم", progress: "التقدّم",

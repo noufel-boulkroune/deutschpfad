@@ -161,6 +161,7 @@ export const en = {
   // Account offer after the first finished lesson block (never blocks studying)
   saveOffer: { title: "Save your progress?", text: "With a free account your progress is the same on your phone and laptop.", yes: "Create account or sign in", no: "Not now" },
   optionalTag: "Optional",
+  levelSoon: { title: (lv: string) => `${lv} is coming`, text: "New levels follow the class. Until then: repeat your words, or try the Extra topics at the end of A1.1.", back: (lv: string) => `Back to ${lv}`, extra: "Extra topics" },
   // Design system preview (dev / private build)
   design: {
     title: "Design system", hint: "Every colour, font and building block of the site. Switch theme or language to check them.",
