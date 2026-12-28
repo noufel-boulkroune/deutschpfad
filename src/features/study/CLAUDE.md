@@ -29,6 +29,7 @@
 - `blockLabel` is also used by `home/HomePage` and `next/CompletionCard`.
 
 **Rules & gotchas:**
+- Phase 4 (2026-12-29): focus mode top bar = a ✕ close button (`.backbtn.closebtn`, aria "Close (your progress is saved)", no confirm — progress is saved after every answer). The finish card of a learn / phrases block shows "You can now say" (`CanSay`: up to 4 German items, playable) — no XP.
 - Call `audio.stop()` on every move to the next card or block.
 - Controls in the bottom `ActionBar`; one `data-primary` on finish screens.
 - ≤ `REVIEW_MAX` words per review block; `free` blocks schedule nothing.
@@ -40,4 +41,4 @@
 - `E2E_PORT=4183 npx playwright test e2e/journey.spec.ts e2e/ladder.spec.ts e2e/guided.spec.ts e2e/audioStop.spec.ts`
 
 **Status / TODO:** no known gaps in code.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 4 (lesson player)

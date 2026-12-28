@@ -14,6 +14,7 @@
 **Depends on / used by:** exercises, audio, explain, ai, speaking/SpeakCheck, skip/SkipSheet, videos/ClassVideo, next/CompletionCard; `domain/journey.stepsOf`, `exercisePool`, `shadowing`, `skills`.
 Reused: PhrasesStep / GrammarStep in `study/`; `usePractice` by exercises, study, skip, session, practice.
 **Rules & gotchas:**
+- Phase 4 (2026-12-29): "Mark the earlier lessons as known?" (`EarlierOffer`) only on the Words step; the step hint is a quiet line (`.stephint`), not a banner.
 - Next / Check live in the bottom ActionBar.
 - `audio.stop()` on Next; route change stops audio (Layout).
 - Never rename lesson ids. Every lesson stays open.
@@ -22,4 +23,4 @@ Reused: PhrasesStep / GrammarStep in `study/`; `usePractice` by exercises, study
 **Tests:** `npx vitest run src/domain/journey.test.ts src/domain/shadowing.test.ts src/domain/exercisePool.test.ts src/store/skip.test.ts`
 `E2E_PORT=4183 npx playwright test e2e/journey.spec.ts e2e/listening.spec.ts e2e/skip.spec.ts e2e/vorschau.spec.ts`
 **Status / TODO:** nothing visible.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 4 (lesson player)
