@@ -54,7 +54,7 @@ test("'A few words' → placement test; 'Stop here' → start at Stunde 0 → Co
   if (info.project.name.startsWith("mobile")) await expect(page.locator(".tabs")).toBeHidden(); // focus screen (desktop keeps the top tabs)
   await page.screenshot({ path: `test-results/shots/${info.project.name}-placement.png` });
   await page.locator("button.link", { hasText: /Stop here|توقّف هنا/ }).click();
-  await expect(page.locator("[data-testid=placement-result] h2")).toContainText(/Stunde 0|الحصة 0/);
+  await expect(page.locator("[data-testid=placement-result] h1")).toContainText(/Stunde 0|الحصة 0/);
   await page.locator("[data-primary]").click();
   await expect(page).toHaveURL(/#\/continue$/);
   await expect(page.locator(".checkask h2")).toHaveText("Das Alphabet");
