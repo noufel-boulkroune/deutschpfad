@@ -76,32 +76,29 @@ test("new learner: onboarding 'start at Stunde 3' → Continue opens the first S
     if (!sessionStorage.getItem("fresh")) { sessionStorage.setItem("fresh", "1"); localStorage.removeItem("deutschpfad.store"); }
   });
   await page.goto("/");
-  await page.locator(".langpick .amount").nth(lang === "ar" ? 1 : 0).click();
-  await page.locator(".dialog .btn.big").click();
-  // Where do you want to start? → Stunde 3
-  await expect(page.locator(".startlist .amount")).toHaveCount(13);
-  await page.locator(".startlist .amount").nth(4).click(); // Grundlagen, Stunde 0, 1, 2, 3
-  await expect(page.locator(".startlist .amount").nth(4)).toHaveAttribute("aria-checked", "true");
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
+  await page.locator(".choices .choice").nth(2).click(); // I'm in an A1 class
+  // Which class session? Stunde 0 … 9 + Revision (no optional sections)
+  await expect(page.locator(".choices.compact .choice")).toHaveCount(11);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-start.png` });
-  await page.locator(".dialog .btn.big").click();
-  await page.locator(".dialog .planedit .link").click(); // skip the plan
-  await page.locator(".dialog .btn.big").click(); // Start
+  await page.locator(".choices.compact .choice").nth(3).click(); // Stunde 0, 1, 2, 3
   await expect(page).toHaveURL(/#\/continue/);
   await expect(page.locator(".checkask h2")).toHaveText("Woher kommst du?");
 
   const s = await saved(page);
-  for (const id of ["a11-g01", "a11-g10", "a11-00", "a11-01", "a11-02", "a11-03", "a11-04"]) expect(s.lessons[id]?.skipped, id).toBeGreaterThan(0);
+  for (const id of ["a11-00", "a11-01", "a11-02", "a11-03", "a11-04"]) expect(s.lessons[id]?.skipped, id).toBeGreaterThan(0);
+  expect(s.lessons["a11-g01"]?.skipped).toBeUndefined(); // the optional Big ideas are left alone
   expect(s.lessons["a11-05"]?.skipped).toBeUndefined();
   expect(Object.keys(s.cards)).toHaveLength(0); // no words added (default off)
 
   // Home and Course show the same count; skipped lessons have their own badge
   await page.goto("/#/");
-  await expect(page.locator(".statsline")).toContainText(/^15\//);
+  await expect(page.locator(".statsline")).toContainText(/^5\//);
   await page.goto("/#/course");
-  await expect(page.locator("button.badge.skipped")).toHaveCount(15);
+  await expect(page.locator("button.badge.skipped")).toHaveCount(5);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-course-skipped.png`, fullPage: true });
   await expect(page.locator(".lesson.next")).toContainText("Woher kommst du?");
-  await expect(page.locator("main, body").first()).toContainText(lang === "ar" ? "15 متخطّى" : "15 skipped");
+  await expect(page.locator("main, body").first()).toContainText(lang === "ar" ? "5 متخطّى" : "5 skipped");
 });
 
 test("skip one lesson with the quick check: pass → done with that score (+ words as known cards)", async ({ app: page, lang }) => {

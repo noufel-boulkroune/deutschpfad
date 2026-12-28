@@ -170,6 +170,8 @@ export interface Unit {
   number: number | null;
   name: Localized;
   lessons: { id: string; label: string }[];
+  /** Optional section (e.g. "Big ideas"): shown in Learn, never on the Continue path. Owner decision 2026-12-28. */
+  optional?: boolean;
 }
 
 export interface LevelInfo {

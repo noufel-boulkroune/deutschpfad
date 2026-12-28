@@ -17,6 +17,7 @@ import { Icon } from "../../shared/ui/Icon";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { unitLabel } from "../course/unitLabel";
 import { StundeMap, useStepLabel } from "./StundeMap";
+import { SaveProgressCard } from "../account/SaveProgressCard";
 
 /** The unit id inside a plan step's href (#/listen/:unit). */
 const unitOfHref = (href: string) => href.match(/^\/listen\/([^/?]+)/)?.[1] ?? "";
@@ -102,6 +103,7 @@ export function CompletionCard({ emoji = "🎉", title, subtitle, stats, step, m
         )}
         {primary.reason && <p className="nextwhy" dir="auto">{primary.reason}</p>}
         {children}
+        <SaveProgressCard />
       </section>
       {(mapUnit || unit) && <StundeMap unitId={(unit?.id ?? mapUnit)!} />}
       <ActionBar>
