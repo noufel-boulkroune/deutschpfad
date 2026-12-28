@@ -277,6 +277,22 @@ export const ar: Messages = {
   dialogueTab: "الحوار", storyTab: "القصة", listenPlay: "تشغيل",
   listenOnly: "استمع", listenRead: "استمع واقرأ", listenOnlySub: "الصوت فقط", listenReadSub: "مع النص",
   showTextChip: "النص", tapToReveal: "اضغط على سطر لتسمعه وتراه", dictTitle: "اكتب ما تسمعه", questionsTitle: "أسئلة", allRight: "كلها صحيحة!", someWrong: (n, total) => `${n} من ${total} صحيحة`,
+  nx: {
+    reason: { learnNext: "خطوتك التالية في المسار جاهزة.", listenWaiting: (unit) => `حوار ${unit} في انتظارك.`, speakWaiting: "لم تتدرّب على النطق اليوم.", reviewWaiting: "لم تقم بالمراجعة بعد." },
+    action: { learn: "تابِع التعلّم", listen: "استمع الآن", speak: "ابدأ التحدّث", review: "اذهب إلى المراجعة" },
+    backToday: "العودة إلى اليوم", keepLearning: "تابِع التعلّم بدلًا من ذلك", upNextAuto: "التالي:", stayHere: "ابقَ هنا", goNow: "انتقل الآن",
+    sumMistakes: (n) => (n === 0 ? "بلا أخطاء" : n === 1 ? "خطأ واحد" : n === 2 ? "خطآن" : n <= 10 ? `${n} أخطاء` : `${n} خطأً`), sumMinutes: (n) => (n <= 1 ? "دقيقة واحدة" : n === 2 ? "دقيقتان" : n <= 10 ? `${n} دقائق` : `${n} دقيقة`),
+    listenDone: "انتهى الاستماع!", sessionDone: "انتهى تدريب الحصة!",
+  },
+  unitDone: {
+    title: (unit) => `أنهيت ${unit}!`, left: "ما زال مفتوحًا في هذه الحصة (اختياري):", nothingLeft: "أنهيت كل شيء في هذه الحصة.",
+    start: (unit) => `ابدأ ${unit}`, courseDone: "كانت هذه آخر حصة. أحسنت!",
+  },
+  todayDone: { title: "أنهيت خطة اليوم ✓", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "أنجز جزءًا آخر" },
+  map: {
+    title: "أين أنا؟", listen: "استماع: حوار وقصة", practise: "تدرّب على هذه الحصة",
+    status: { done: "تمّ", skipped: "تم تخطيه", current: "أنت هنا", left: "لم يُنجز بعد" },
+  },
   player: {
     label: "مشغّل الصوت", play: "تشغيل", pause: "إيقاف مؤقت", stop: "إيقاف", prev: "السطر السابق", next: "السطر التالي", replay: "أعد هذا السطر",
     speedHint: "السرعة (1× أو أبطأ 0.75×)", line: (n, of) => `السطر ${n} من ${of}`, ready: (n) => (n === 1 ? "سطر واحد" : n === 2 ? "سطران" : n <= 10 ? `${n} أسطر` : `${n} سطرًا`),

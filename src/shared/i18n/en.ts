@@ -286,6 +286,23 @@ export const en = {
   dialogueTab: "Dialogue", storyTab: "Story", listenPlay: "Play",
   listenOnly: "Listen", listenRead: "Listen + read", listenOnlySub: "audio only", listenReadSub: "with the text",
   showTextChip: "Text", tapToReveal: "Tap a line to hear it and see it", dictTitle: "Write what you hear", questionsTitle: "Questions", allRight: "All right!", someWrong: (n: number, total: number) => `${n} of ${total} right`,
+  // Next-step engine (fix round 2026-12-27): every finish screen and Today
+  nx: {
+    reason: { learnNext: "Your next block on the path is ready.", listenWaiting: (unit: string) => `The dialogue of ${unit} is waiting.`, speakWaiting: "You haven't practised speaking today.", reviewWaiting: "You haven't done Review yet." },
+    action: { learn: "Continue learning", listen: "Listen now", speak: "Start speaking", review: "Go to review" },
+    backToday: "Back to Today", keepLearning: "Keep learning instead", upNextAuto: "Next:", stayHere: "Stay here", goNow: "Go now",
+    sumMistakes: (n: number) => (n === 0 ? "no mistakes" : n === 1 ? "1 mistake" : `${n} mistakes`), sumMinutes: (n: number) => (n <= 1 ? "1 minute" : `${n} minutes`),
+    listenDone: "Listening done!", sessionDone: "Stunde practice done!",
+  },
+  unitDone: {
+    title: (unit: string) => `${unit} finished!`, left: "Still open in this Stunde (optional):", nothingLeft: "Everything in this Stunde is done.",
+    start: (unit: string) => `Start ${unit}`, courseDone: "That was the last Stunde. Well done!",
+  },
+  todayDone: { title: "Today done ✓", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Do one more block" },
+  map: {
+    title: "Where am I?", listen: "Listen: dialogue + story", practise: "Practise this Stunde",
+    status: { done: "done", skipped: "skipped", current: "you are here", left: "to do" },
+  },
   player: {
     label: "Audio player", play: "Play", pause: "Pause", stop: "Stop", prev: "Previous line", next: "Next line", replay: "Replay this line",
     speedHint: "Speed (1× or slower 0.75×)", line: (n: number, of: number) => `Line ${n} of ${of}`, ready: (n: number) => `${n} lines`,

@@ -13,12 +13,13 @@ import { audio } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { lessonStatus } from "../../domain/lessonStatus";
 import { useApp } from "../../store";
+import { nextStepFor } from "../../store/selectors";
+import { CompletionCard } from "../next/CompletionCard";
 import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
 import { useL, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
-import { ScoreRing } from "../../shared/ui/Progress";
 import { ActionBar } from "../exercises/ActionBar";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { usePractice } from "../lesson/practiceSession";
@@ -70,16 +71,12 @@ function ClassSession({ unitId }: { unitId: string }) {
   }
   if (step === "done") {
     return (
-      <div className="donebox">
-        <div className="confetti" aria-hidden="true">🎉</div>
-        <h2>{t.sessionDone}</h2>
-        <ScoreRing value={score} label={t.score} />
-        <div className="col">
-          <Link className="btn big" to="/continue">{t.cont} <Icon name="arrow" className="flip" /></Link>
-          <button type="button" className="btn ghost" onClick={() => setStep("practise")}>{t.restart}</button>
-          <Link className="link" to="/course">{t.backToCourse}</Link>
-        </div>
-      </div>
+      <>
+        <div className="lesson-top"><BackLink to="/course" label={t.tabLearn} /></div>
+        <CompletionCard title={t.nx.sessionDone} stats={[t.sumScore(score)]} step={nextStepFor(useApp.getState())} mapUnit={unitId}>
+          <p><button type="button" className="btn ghost small" onClick={() => setStep("practise")}>{t.restart}</button></p>
+        </CompletionCard>
+      </>
     );
   }
   return (

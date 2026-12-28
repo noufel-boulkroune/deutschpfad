@@ -16,6 +16,7 @@ import { wordTimings } from "../../domain/progress";
 import { audio } from "../../services/audio";
 import { useDevice, type ListenMode } from "../../services/device";
 import { PlayerBar } from "../audio/PlayerBar";
+import { NextInline } from "../next/NextInline";
 import { usePlaylist } from "../audio/usePlaylist";
 import { useApp } from "../../store";
 import { useL, useLang, useT } from "../../shared/i18n";
@@ -36,9 +37,14 @@ export function ListenPage() {
 }
 
 /** Log listened seconds for a played clip (recorded clip length, else a rough estimate). */
-const useLogListen = () => {
+const useLogListen = (unitId: string) => {
   const logActivity = useApp((s) => s.logActivity);
-  return (text: string, slow = false, male = false, speed = 1) => logActivity({ listened: audio.clipSeconds(text, slow, male, speed) ?? Math.max(1, text.split(/\s+/).length * 0.5) });
+  const logUnitListen = useApp((s) => s.logUnitListen);
+  return (text: string, slow = false, male = false, speed = 1) => {
+    const listened = audio.clipSeconds(text, slow, male, speed) ?? Math.max(1, text.split(/\s+/).length * 0.5);
+    logActivity({ listened });
+    logUnitListen(unitId, listened); // "Where am I?": this Stunde's Listen step
+  };
 };
 
 function Listen({ data }: { data: ListeningUnit }) {
@@ -46,6 +52,10 @@ function Listen({ data }: { data: ListeningUnit }) {
   const L = useL();
   const unit = getUnit(data.unitId);
   const [tab, setTab] = useState<"dialogue" | "story">("dialogue");
+  /** Heard to the end or all questions answered: show what's next (never a dead end). */
+  const [finished, setFinished] = useState(false);
+  const markPlanDone = useApp((s) => s.markPlanDone);
+  const fin = () => { markPlanDone("listen"); setFinished(true); };
   useEffect(() => () => audio.stop(), []);
   return (
     <>
@@ -55,7 +65,8 @@ function Listen({ data }: { data: ListeningUnit }) {
         <button type="button" role="tab" aria-selected={tab === "dialogue"} className={`chip ${tab === "dialogue" ? "on" : ""}`} onClick={() => { audio.stop(); setTab("dialogue"); }}>{t.dialogueTab}</button>
         <button type="button" role="tab" aria-selected={tab === "story"} className={`chip ${tab === "story" ? "on" : ""}`} onClick={() => { audio.stop(); setTab("story"); }}>{t.storyTab}</button>
       </div>
-      {tab === "dialogue" ? <DialogueView data={data} /> : <StoryView data={data} />}
+      {tab === "dialogue" ? <DialogueView data={data} onFinished={fin} /> : <StoryView data={data} onFinished={fin} />}
+      {finished && <NextInline title={t.nx.listenDone} />}
       <details className="small otherunits">
         <summary>{t.listenOther}</summary>
         <div className="row gap wrap">
@@ -72,11 +83,11 @@ const scrollToLine = (el: Element | null | undefined) => {
   el?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
 };
 
-function DialogueView({ data }: { data: ListeningUnit }) {
+function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: () => void }) {
   const t = useT();
   const L = useL();
   const lang = useLang();
-  const logListen = useLogListen();
+  const logListen = useLogListen(data.unitId);
   const d = data.dialogue;
   const mode = useDevice((s) => s.listenMode);
   const setMode = useDevice((s) => s.setListenMode);
@@ -87,6 +98,7 @@ function DialogueView({ data }: { data: ListeningUnit }) {
   const pl = usePlaylist(items, {
     onLine: (i) => scrollToLine(rows.current[i]),
     onHeard: (i, sp) => logListen(d.lines[i].de, false, d.lines[i].speaker === "B", sp), // counted once heard to the end
+    onEnd: onFinished,
   });
   const read = mode === "read";
   const visible = (i: number) => read || revealed.has(i);
@@ -117,7 +129,7 @@ function DialogueView({ data }: { data: ListeningUnit }) {
       </ol>
       <h3>{t.dictTitle}</h3>
       {d.dictation.map((i) => <DictationLine key={i} text={d.lines[i].de} male={d.lines[i].speaker === "B"} />)}
-      <Questions qs={d.questions} />
+      <Questions qs={d.questions} onAll={onFinished} />
       <ActionBar>
         {active ? (
           <PlayerBar pl={pl} extra={
@@ -152,7 +164,7 @@ function DictationLine({ text, male }: { text: string; male: boolean }) {
   );
 }
 
-function Questions({ qs }: { qs: Question[] }) {
+function Questions({ qs, onAll }: { qs: Question[]; onAll?: () => void }) {
   const t = useT();
   const L = useL();
   const [picked, setPicked] = useState<Record<number, number>>({});
@@ -168,7 +180,7 @@ function Questions({ qs }: { qs: Question[] }) {
             {q.options.map((o, oi) => (
               <button key={oi} type="button" dir="auto" disabled={picked[qi] != null}
                 className={`opt ${picked[qi] == null ? "" : oi === q.answer ? "right" : picked[qi] === oi ? "bad" : "dim"}`}
-                onClick={() => setPicked((p) => ({ ...p, [qi]: oi }))}>{L(o)}</button>
+                onClick={() => { const p = { ...picked, [qi]: oi }; setPicked(p); if (Object.keys(p).length === qs.length) onAll?.(); }}>{L(o)}</button>
             ))}
           </div>
         </fieldset>
@@ -178,11 +190,11 @@ function Questions({ qs }: { qs: Question[] }) {
   );
 }
 
-function StoryView({ data }: { data: ListeningUnit }) {
+function StoryView({ data, onFinished }: { data: ListeningUnit; onFinished: () => void }) {
   const t = useT();
   const L = useL();
   const lang = useLang();
-  const logListen = useLogListen();
+  const logListen = useLogListen(data.unitId);
   const s = data.story;
   const [cur, setCur] = useState<{ s: number; w: number } | null>(null);
   const [gloss, setGloss] = useState<{ word: string; meaning: string } | null>(null);
@@ -205,6 +217,7 @@ function StoryView({ data }: { data: ListeningUnit }) {
     onLine: follow,
     onHeard: (i, sp) => logListen(s.sentences[i].de, false, false, sp),
     onHalt: () => { clearTimers(); setCur(null); },
+    onEnd: onFinished,
   });
   const tapWord = (w: string) => {
     void audio.play(w); // ends the story playback (one sound at a time)
@@ -232,7 +245,7 @@ function StoryView({ data }: { data: ListeningUnit }) {
       </div>
       {gloss && <p className="glossline" aria-live="polite"><b lang="de" dir="ltr">{gloss.word}</b> <span dir="auto">= {gloss.meaning}</span></p>}
       <details className="small"><summary>{t.translationLabel}</summary>{s.sentences.map((x, i) => <p key={i} dir="auto">{lang === "ar" ? x.ar : x.en}</p>)}</details>
-      <Questions qs={s.questions} />
+      <Questions qs={s.questions} onAll={onFinished} />
       <ActionBar>
         <PlayerBar pl={pl} />
       </ActionBar>

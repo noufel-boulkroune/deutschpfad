@@ -57,6 +57,10 @@ interface Actions {
   dismissSkipOffer(lessonId: string): void;
   /** U5: seconds of German listened to and sentences said out loud (for the progress page and today's plan). */
   logActivity(add: { listened?: number; spoken?: number }): void;
+  /** Seconds heard of a Stunde's dialogue/story (also counted in today's log by logActivity). */
+  logUnitListen(unitId: string, seconds: number): void;
+  /** A plan step finished on its own page today (Listen page, Speak drill): Today and every card agree. */
+  markPlanDone(step: "learn" | "listen" | "speak" | "review"): void;
   /** Any learning block finished (for the plan and the accuracy-based suggestion). */
   logBlock(seconds: number, kind?: string): void;
   /** Finished a whole-Stunde practice session. */
@@ -80,10 +84,10 @@ const now = () => Date.now();
 const touched = (s: PersistedData) => ({ meta: { ...s.meta, updatedAt: now() } });
 
 /** Adds to today's activity log. */
-function logDay(s: PersistedData, add: Partial<Omit<DayLog, "updatedAt">>): Pick<PersistedData, "days"> {
+function logDay(s: PersistedData, add: Partial<Omit<DayLog, "updatedAt" | "planDone">>): Pick<PersistedData, "days"> {
   const today = dayKey();
   const d: DayLog = { ...emptyDay(), ...(s.days[today] ?? {}) };
-  for (const [k, v] of Object.entries(add) as [keyof DayLog, number][]) d[k] = (d[k] ?? 0) + v;
+  for (const [k, v] of Object.entries(add) as [Exclude<keyof DayLog, "planDone">, number][]) d[k] = (d[k] ?? 0) + v;
   d.updatedAt = now();
   return { days: { ...s.days, [today]: d } };
 }
@@ -256,6 +260,19 @@ export const useApp = create<AppState>()(
 
       logActivity: (add) => set((s) => ({ ...logDay(s, { ...(add.listened ? { listened: Math.round(add.listened) } : {}), ...(add.spoken ? { spoken: add.spoken } : {}) }), ...touched(s) })),
       logBlock: (seconds, kind) => set((s) => ({ ...logDay(s, { blocks: 1, seconds: Math.max(0, Math.round(seconds)), ...(kind && kind !== "review" && kind !== "free" ? { learned: 1 } : {}) }), ...touched(s) })),
+
+      markPlanDone: (step) =>
+        set((s) => {
+          const today = dayKey();
+          const d: DayLog = { ...emptyDay(), ...(s.days[today] ?? {}) };
+          if (d.planDone?.includes(step)) return {};
+          return { days: { ...s.days, [today]: { ...d, planDone: [...(d.planDone ?? []), step], updatedAt: now() } }, ...touched(s) };
+        }),
+      logUnitListen: (unitId, seconds) =>
+        set((s) => {
+          const u = s.units[unitId] ?? {};
+          return { units: { ...s.units, [unitId]: { ...u, listened: (u.listened ?? 0) + Math.max(0, Math.round(seconds)), updatedAt: now() } }, ...touched(s) };
+        }),
 
       completeUnit: (unitId, score) =>
         set((s) => {

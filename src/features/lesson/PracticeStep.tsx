@@ -5,6 +5,7 @@ import { practiceSet } from "../../domain/exercisePool";
 import { itemWeight } from "../../domain/skills";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
+import { unitCompletedBy } from "../../store/selectors";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { usePractice } from "./practiceSession";
 
@@ -17,9 +18,12 @@ export function PracticeStep({ lesson }: { lesson: Lesson }) {
       sessionKey={lesson.id}
       build={() => practiceSet(lesson, { speaking: recognitionSupported(), weight: (k) => itemWeight(useApp.getState().mistakes[k]) })}
       onFinish={(sc) => {
+        // the Stunde celebrates once: only when this lesson is the one that finishes it
+        const before = unitCompletedBy(useApp.getState(), lesson.id);
         const added = completeLesson(lesson.id, sc, stepsOf(lesson).length - 1, lessonCardIds(lesson).all);
+        const after = unitCompletedBy(useApp.getState(), lesson.id);
         reset(lesson.id);
-        navigate(`/lesson/${lesson.id}/done`, { replace: true, state: { score: sc, added } });
+        navigate(`/lesson/${lesson.id}/done`, { replace: true, state: { score: sc, added, unitDone: !before && after ? after : null } });
       }}
     />
   );

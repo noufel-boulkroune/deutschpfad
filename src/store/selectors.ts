@@ -1,12 +1,13 @@
 /** Derived data. Keep components thin: compute here, test here. */
-import { findEntry, getLessons, getLevel, getListening, getPacks, getTopics, lessonCardIds, type PlacedLesson } from "../content";
+import { findEntry, getLessons, getLevel, getListening, getPacks, getTopics, getUnit, lessonCardIds, type PlacedLesson } from "../content";
 import { cardText } from "../domain/cards";
 import { dayKey } from "../domain/journey";
-import { isFinished, lessonCounts, untouchedBefore } from "../domain/lessonStatus";
+import { isFinished, lessonCounts, lessonStatus, untouchedBefore } from "../domain/lessonStatus";
+import { allLessonsFinished, nextStep, unitSteps, type NextStep, type UnitStep } from "../domain/nextStep";
 import { isDueWord, type WordCard } from "../domain/ladder";
 import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState } from "../domain/path";
 import { daysAway, finishDate, minutesFor, newWordsPerBlock, suggestNewWords } from "../domain/plan";
-import { todayPlan } from "../domain/progress";
+import { daysThisWeek, longestRun, todayPlan } from "../domain/progress";
 import { practiceParts } from "../domain/practice";
 import { strength } from "../domain/srs";
 import { emptyDay, type DayLog, type PersistedData } from "./types";
@@ -161,3 +162,41 @@ export const studiedMinutes = (s: S) => Math.round(Object.values(s.days).reduce(
 
 /** Days since the learner was last here (null = new). */
 export const awayDays = (s: S) => daysAway(s.days);
+
+/* ── "Never stuck" (fix round 2026-12-27): the next-step engine (domain/nextStep.ts) on the store ── */
+
+/** "Where am I?" for one Stunde: its lessons → Listen → Practise this Stunde. */
+export function unitStepsFor(s: Pick<S, "lessons" | "units">, unitId: string): UnitStep[] {
+  const unit = getUnit(unitId);
+  if (!unit) return [];
+  const u = s.units?.[unitId];
+  return unitSteps({
+    unitId,
+    lessons: unit.lessons.map((l) => ({ id: l.id, status: lessonStatus(s.lessons[l.id]) })),
+    hasListening: !!getListening(unitId),
+    listened: (u?.listened ?? 0) > 0,
+    practised: !!u?.practised,
+  });
+}
+
+/** The Stunde this lesson belongs to, if finishing the lesson finished all of the Stunde's lessons. */
+export function unitCompletedBy(s: Pick<S, "lessons">, lessonId: string): { unitId: string; nextUnitId: string | null } | null {
+  const units = getLevel()?.units ?? [];
+  const i = units.findIndex((u) => u.lessons.some((l) => l.id === lessonId));
+  if (i < 0) return null;
+  const unit = units[i];
+  const status = (id: string) => lessonStatus(s.lessons[id]);
+  if (!allLessonsFinished({ lessons: unit.lessons.map((l) => ({ id: l.id, status: status(l.id) })) })) return null;
+  // the next Stunde still to do (finished / skipped ones are passed over, like the path does)
+  const next = units.slice(i + 1).find((u) => u.lessons.some((l) => status(l.id) !== "done" && status(l.id) !== "skipped"));
+  return { unitId: unit.id, nextUnitId: next?.id ?? null };
+}
+
+/** What to do next and why: every finish screen and Today use this one answer. */
+export function nextStepFor(s: S, o: { finished?: Block | null; lessonDone?: string } = {}): NextStep {
+  const upNext = o.finished ? nextBlockFor(s, o.finished.kind) : null;
+  return nextStep({ plan: todayPlanFor(s), finished: o.finished, upNext, unitCompleted: o.lessonDone ? unitCompletedBy(s, o.lessonDone) : null });
+}
+
+/** Gentle streak (owner 2026-12-26/27): days studied this week + longest run. Never a "broken" message. */
+export const gentleStreak = (s: Pick<S, "days">) => ({ week: daysThisWeek(s.days, dayKey()), longest: longestRun(s.days) });

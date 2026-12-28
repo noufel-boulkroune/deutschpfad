@@ -71,7 +71,7 @@ function settingsOf(raw: unknown): Settings {
 /** v1–v3 day logs (xp, reviews, lessons, spoken, newCards, bonusNew) → v4. Old answers weren't split into right/wrong, so they don't feed the accuracy. */
 function dayOf(raw: unknown): DayLog {
   const d = isObj(raw) ? raw : {};
-  if ("answers" in d) return { ...emptyDay(), blocks: num(d.blocks), answers: num(d.answers), correct: num(d.correct), newCards: num(d.newCards), seconds: num(d.seconds), ...(d.listened ? { listened: num(d.listened) } : {}), ...(d.spoken ? { spoken: num(d.spoken) } : {}), ...(d.learned ? { learned: num(d.learned) } : {}), ...(d.updatedAt ? { updatedAt: num(d.updatedAt) } : {}) };
+  if ("answers" in d) return { ...emptyDay(), blocks: num(d.blocks), answers: num(d.answers), correct: num(d.correct), newCards: num(d.newCards), seconds: num(d.seconds), ...(d.listened ? { listened: num(d.listened) } : {}), ...(d.spoken ? { spoken: num(d.spoken) } : {}), ...(d.learned ? { learned: num(d.learned) } : {}), ...(Array.isArray(d.planDone) ? { planDone: d.planDone.filter((x): x is NonNullable<DayLog["planDone"]>[number] => ["learn", "listen", "speak", "review"].includes(x as string)) } : {}), ...(d.updatedAt ? { updatedAt: num(d.updatedAt) } : {}) };
   return { ...emptyDay(), newCards: num(d.newCards) };
 }
 
@@ -124,7 +124,7 @@ function migrateData(persisted: unknown, version: number, now: number): Persiste
   const units: PersistedData["units"] = {};
   for (const [k, v] of Object.entries(isObj(p.units) ? p.units : {})) {
     const u = isObj(v) ? v : {};
-    units[k] = { ...(u.practised ? { practised: num(u.practised) } : {}), ...(u.best != null ? { best: num(u.best) } : {}), ...(u.sessions != null ? { sessions: num(u.sessions) } : {}), updatedAt: num(u.updatedAt, num(u.practised, now)) };
+    units[k] = { ...(u.practised ? { practised: num(u.practised) } : {}), ...(u.best != null ? { best: num(u.best) } : {}), ...(u.sessions != null ? { sessions: num(u.sessions) } : {}), ...(u.listened ? { listened: num(u.listened) } : {}), updatedAt: num(u.updatedAt, num(u.practised, now)) };
   }
   return {
     meta: metaOf(p.meta, now),

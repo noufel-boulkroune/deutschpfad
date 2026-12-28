@@ -63,6 +63,8 @@ export interface DayLog {
   learned?: number;
   /** Sentences the learner said out loud (pronunciation loop, "Say it", voice conversation) (U5, v8). */
   spoken?: number;
+  /** Today's plan steps finished on their own page (Listen page heard / answered, Speak drill finished) — fix round 2026-12-27. */
+  planDone?: ("learn" | "listen" | "speak" | "review")[];
   updatedAt?: number;
 }
 
@@ -81,6 +83,8 @@ export interface UnitProgress {
   best?: number;
   /** How many times practised. */
   sessions?: number;
+  /** Seconds of this Stunde's dialogue + story heard (Listen page; "Where am I?" shows Listen done). */
+  listened?: number;
   updatedAt?: number;
 }
 

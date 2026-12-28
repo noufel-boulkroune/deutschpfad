@@ -3,11 +3,13 @@
  * picks; 6 short items, each through the pronunciation loop. Results feed the skill log (sound tags).
  */
 import { useState } from "react";
-import { Link } from "react-router";
+import { useSearchParams } from "react-router";
 import { allEntries } from "../../content";
 import { dailyDrill, DRILLS, drillItems, type DrillId } from "../../domain/pronunciation";
 import { exerciseTags } from "../../domain/skills";
 import { useApp } from "../../store";
+import { nextStepFor } from "../../store/selectors";
+import { CompletionCard } from "../next/CompletionCard";
 import { useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
@@ -18,7 +20,9 @@ import { PronLoop } from "./PronLoop";
 export function SpeakPage() {
   const t = useT();
   const today = useApp((s) => dailyDrill(s.skills));
-  const [drill, setDrill] = useState<DrillId | null>(null);
+  // #/speak?start=today (Today's plan, finish screens): straight into today's drill, no extra tap
+  const [params] = useSearchParams();
+  const [drill, setDrill] = useState<DrillId | null>(() => (params.get("start") === "today" ? today ?? DRILLS[0].id : null));
   return (
     <>
       <BackLink to="/practice" label={t.practiceTitle} />
@@ -45,18 +49,15 @@ export function SpeakPage() {
 function Drill({ drill, onExit }: { drill: DrillId; onExit: () => void }) {
   const t = useT();
   const recordExercise = useApp((s) => s.recordExercise);
+  const markPlanDone = useApp((s) => s.markPlanDone);
   const [items] = useState(() => drillItems(drill, allEntries()));
   const [i, setI] = useState(0);
+  const [right, setRight] = useState(0);
   if (i >= items.length) {
     return (
-      <div className="donebox">
-        <div className="confetti" aria-hidden="true">🗣️</div>
-        <h2>{t.drillDone}</h2>
-        <div className="col">
-          <button type="button" className="btn big" onClick={onExit}>{t.drillAgain}</button>
-          <Link className="link" to="/practice">{t.practiceTitle}</Link>
-        </div>
-      </div>
+      <CompletionCard emoji="🗣️" title={t.drillDone} stats={[t.sumAnswers(right, items.length)]} step={nextStepFor(useApp.getState())}>
+        <p><button type="button" className="btn ghost small" onClick={onExit}>{t.drillAgain}</button></p>
+      </CompletionCard>
     );
   }
   const item = items[i];
@@ -66,6 +67,8 @@ function Drill({ drill, onExit }: { drill: DrillId; onExit: () => void }) {
       <ProgressBar value={i / items.length} />
       <PronLoop key={item.de} item={item} drill={drill} onDone={(ok) => {
         recordExercise(`drill:${drill}#${item.de}`, ok, { tags: exerciseTags({ type: "speak", text: item.de }) });
+        if (ok) setRight((r) => r + 1);
+        if (i + 1 >= items.length) markPlanDone("speak"); // also without a microphone (self-check)
         setI(i + 1);
       }} />
     </>

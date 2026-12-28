@@ -29,7 +29,13 @@ describe("today's plan (U5.4)", () => {
     // a review block isn't "learn"; answers in a learning block aren't "review"
     const reviewOnly = todayPlan({ today: { blocks: 1, answers: 12 }, listenUnit: "s3", reviewDue: true });
     expect(reviewOnly.find((s) => s.id === "learn")!.done).toBe(false);
-    expect(reviewOnly.find((s) => s.id === "review")!.done).toBe(false);
+    // one review block done today counts, even if missed words are due again (no endless "Go to review")
+    expect(reviewOnly.find((s) => s.id === "review")!.done).toBe(true);
+    const learnOnly = todayPlan({ today: { blocks: 1, learned: 1, answers: 12 }, listenUnit: "s3", reviewDue: true });
+    expect(learnOnly.find((s) => s.id === "review")!.done).toBe(false);
+    // a step finished on its own page (Listen questions, a drill without a microphone) counts for the whole day
+    const page = todayPlan({ today: { planDone: ["listen", "speak"] }, listenUnit: "s3", reviewDue: true });
+    expect(page.filter((s) => s.done).map((s) => s.id)).toEqual(["listen", "speak"]);
   });
   it("no listening content → no listen step; nothing to review → review counts as done", () => {
     const plan = todayPlan({ today: { blocks: 1, learned: 1, spoken: 4 }, listenUnit: null, reviewDue: false });
