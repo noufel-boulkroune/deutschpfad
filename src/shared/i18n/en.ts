@@ -133,6 +133,12 @@ export const en = {
     chs: "chs sounds like \"ks\": sechs.",
   },
   stopListening: "Stop listening",
+  // Phase 3 (2026-12-29): optional daily goal + welcome back
+  dgoal: {
+    title: "Daily goal (optional)", hint: "A calm ring on Today. No reminders, no streak pressure.", off: "Off", min: (n: number) => `${n} min`,
+    ring: (done: number, goal: number) => `Today: ${done} of ${goal} min`, reached: "Today's goal reached ✓",
+  },
+  wb: { title: "Welcome back!", sub: "A quick 3-minute review of your weakest words first. Nothing piled up.", action: "Start the review", skip: "Skip — continue where I stopped" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
   fr: {
     headline: "Learn German step by step", sub: "Free. Short lessons with audio, explained in English or Arabic.",

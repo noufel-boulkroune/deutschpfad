@@ -3,6 +3,7 @@
 **User flow / routes:** `#/me/settings` (`#/settings` redirects).
 
 **Entry points:**
+- `DailyGoalSetting()` — optional daily goal Off / 5 / 10 / 15 / 20 min (`settings.dailyGoal`, synced with the other settings).
 - `SettingsPage()` — the page.
 - `NewWordsSetting()` — auto or fixed new words per block (used only inside this file).
 - `useBackup()` → `{ doExport, doImport(file) }`.
@@ -32,4 +33,4 @@
 - `E2E_PORT=4183 npx playwright test e2e/ux.spec.ts e2e/skip.spec.ts`
 
 **Status / TODO:** no known gaps in code.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 3 (daily goal)
