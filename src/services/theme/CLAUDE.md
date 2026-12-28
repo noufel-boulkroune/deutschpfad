@@ -13,7 +13,7 @@
 
 **Rules & gotchas:**
 - CSS reads only the attribute: dark rules are `:where([data-theme="dark"]) …`.
-- The theme-color values are hard-coded here; change them together with the CSS and the PWA manifest (`vite.config.ts`).
+- The theme-color values are hard-coded here (light #ffffff, dark #1e2128 = the header surface); change them together with `src/styles/tokens.css`, `index.html` and the PWA manifest (`vite.config.ts`).
 
 **Tests:** `npx vitest run src/services/theme`
 **Status / TODO:** Working.
