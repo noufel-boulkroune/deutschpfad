@@ -29,7 +29,7 @@ export function HomePage() {
   const counts = lessonProgress(s);
   // The main card is the "learn" step. Review only once there are words to repeat (else a new learner sees a ✓ for nothing).
   const hasCards = Object.keys(s.cards).length > 0;
-  const checklist = todayPlanFor(s).filter((st) => st.id !== "learn" && (st.id !== "review" || hasCards));
+  const plan = todayPlanFor(s).filter((st) => st.id !== "learn" && (st.id !== "review" || hasCards));
   const goal = introGoal(s);
   const placed = "lessonId" in next && next.lessonId ? getLesson(next.lessonId) : undefined;
   const pl = placed ? pathLesson(placed.lesson.id) : undefined;
@@ -41,6 +41,8 @@ export function HomePage() {
   const engine = nextStepFor(s);
   const planText = usePlanText();
   const streak = gentleStreak(s);
+  // the checklist leaves out the step that is already the main card
+  const checklist = plan.filter((st) => !(engine.kind === "plan" && engine.step === st.id));
 
   return (
     <>
@@ -87,9 +89,9 @@ export function HomePage() {
       {checklist.length > 0 && (
         <section className="card checklist" aria-labelledby="today-h">
           <h3 id="today-h">{t.alsoToday}</h3>
-          {checklist.every((st) => st.done) && engine.kind !== "todayDone" && <p className="small good">{t.alsoTodayDone}</p>}
+          {plan.every((st) => st.done) && engine.kind !== "todayDone" && <p className="small good">{t.alsoTodayDone}</p>}
           <ul>
-            {checklist.filter((st) => !(engine.kind === "plan" && engine.step === st.id)).map((st) => (
+            {checklist.map((st) => (
               <li key={st.id} className={st.done ? "done" : ""}>
                 <Link to={st.href}>
                   <Icon name={st.done ? "done" : "circle"} />

@@ -94,10 +94,16 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
   /** Lines the learner tapped open in "Listen" mode (listen first, read only what you ask for). */
   const [revealed, setRevealed] = useState<ReadonlySet<number>>(new Set());
   const rows = useRef<(HTMLLIElement | null)[]>([]);
+  /** Lines heard to the end (any order, also one by one): all of them = the dialogue was heard. */
+  const heard = useRef(new Set<number>());
   const items = useMemo(() => d.lines.map((l) => ({ text: l.de, male: l.speaker === "B" })), [d]);
   const pl = usePlaylist(items, {
     onLine: (i) => scrollToLine(rows.current[i]),
-    onHeard: (i, sp) => logListen(d.lines[i].de, false, d.lines[i].speaker === "B", sp), // counted once heard to the end
+    onHeard: (i, sp) => {
+      logListen(d.lines[i].de, false, d.lines[i].speaker === "B", sp); // counted once heard to the end
+      heard.current.add(i);
+      if (heard.current.size === d.lines.length) onFinished();
+    },
     onEnd: onFinished,
   });
   const read = mode === "read";
