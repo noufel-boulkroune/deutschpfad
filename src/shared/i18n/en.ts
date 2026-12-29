@@ -133,6 +133,28 @@ export const en = {
     chs: "chs sounds like \"ks\": sechs.",
   },
   stopListening: "Stop listening",
+  // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
+  fr: {
+    headline: "Learn German step by step", sub: "Free. Short lessons with audio, explained in English or Arabic.",
+    startEn: "Start in English", startAr: "ابدأ بالعربية", haveAccount: "I already have an account",
+    levelTitle: "How much German do you know?", levelHint: "You can change this later. Nothing is locked.",
+    nothing: "Nothing yet", nothingSub: "Start with letters and sounds",
+    some: "A few words", someSub: "Take a short test: skip what you know",
+    inClass: "I'm in an A1 class", inClassSub: "Start at the class session (Stunde) you're at",
+    pickTitle: "Which class session are you at?", pickHint: "Everything before it is marked as skipped. You can undo this any time.",
+    back: "Back", step: (x: number, y: number) => `Step ${x} of ${y}`,
+  },
+  // Placement test ("A few words")
+  pl: {
+    title: "Find your start", hint: "A few questions per class session, in class order. Not sure any more? Tap “Stop here and start”.",
+    unitOf: (x: number, y: number) => `Part ${x} of ${y}`, stop: "Stop here and start",
+    resultTitle: (unit: string) => `Start at ${unit}`, resultText: (n: number) => n ? `You already know ${n} ${n === 1 ? "class session" : "class sessions"}: they're marked as done. You can still open them any time in Learn.` : "Let's start from the beginning, step by step.",
+    allTitle: "You know all of A1.1!", allText: "Every class session is marked as done. Review your words or try the extra topics.",
+    start: "Start learning",
+  },
+  // Account offer after the first finished lesson block (never blocks studying)
+  saveOffer: { title: "Save your progress?", text: "With a free account your progress is the same on your phone and laptop.", yes: "Create account or sign in", no: "Not now" },
+  optionalTag: "Optional",
   // Design system preview (dev / private build)
   design: {
     title: "Design system", hint: "Every colour, font and building block of the site. Switch theme or language to check them.",

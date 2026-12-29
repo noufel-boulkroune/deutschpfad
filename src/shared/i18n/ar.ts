@@ -127,6 +127,28 @@ export const ar: Messages = {
     chs: "chs تُنطق «كس»: sechs «زِكس».",
   },
   stopListening: "أوقف الاستماع",
+  // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
+  fr: {
+    headline: "تعلّم الألمانية خطوة بخطوة", sub: "مجاني. دروس قصيرة بالصوت، مشروحة بالعربية أو الإنجليزية.",
+    startEn: "Start in English", startAr: "ابدأ بالعربية", haveAccount: "لديّ حساب بالفعل",
+    levelTitle: "كم تعرف من الألمانية؟", levelHint: "يمكنك تغيير هذا لاحقًا. لا شيء مقفل.",
+    nothing: "لا شيء بعد", nothingSub: "ابدأ بالحروف والأصوات",
+    some: "بعض الكلمات", someSub: "اختبار قصير: تخطَّ ما تعرفه",
+    inClass: "أنا في دورة A1", inClassSub: "ابدأ من الحصة (Stunde) التي وصلت إليها",
+    pickTitle: "في أي حصة أنت؟", pickHint: "كل ما قبلها يُعلَّم كمتخطّى. يمكنك التراجع في أي وقت.",
+    back: "رجوع", step: (x: number, y: number) => `الخطوة ${x} من ${y}`,
+  },
+  // Placement test ("A few words")
+  pl: {
+    title: "اعثر على نقطة البداية", hint: "بضعة أسئلة لكل حصة، بترتيب الدورة. لم تعد متأكدًا؟ اضغط «توقّف هنا وابدأ».",
+    unitOf: (x: number, y: number) => `الجزء ${x} من ${y}`, stop: "توقّف هنا وابدأ",
+    resultTitle: (unit: string) => `ابدأ من ${unit}`, resultText: (n: number) => n ? `أنت تعرف ${n === 1 ? "حصة واحدة" : n === 2 ? "حصتين" : n <= 10 ? `${n} حصص` : `${n} حصة`} بالفعل: عُلِّمت كمنجزة. يمكنك فتحها في أي وقت من «تعلّم».` : "لنبدأ من البداية، خطوة بخطوة.",
+    allTitle: "أنت تعرف مستوى A1.1 كله!", allText: "كل الحصص عُلِّمت كمنجزة. راجع كلماتك أو جرّب المواضيع الإضافية.",
+    start: "ابدأ التعلّم",
+  },
+  // Account offer after the first finished lesson block (never blocks studying)
+  saveOffer: { title: "هل تحفظ تقدّمك؟", text: "بحساب مجاني يكون تقدّمك نفسه على هاتفك وحاسوبك.", yes: "أنشئ حسابًا أو سجّل الدخول", no: "ليس الآن" },
+  optionalTag: "اختياري",
   design: {
     title: "نظام التصميم", hint: "كل الألوان والخطوط وعناصر البناء في الموقع. غيّر المظهر أو اللغة لتتحقق منها.",
     colours: "الألوان", type: "الخط", buttons: "الأزرار", cards: "البطاقات والقوائم", chips: "الاختيارات والوسوم", progress: "التقدّم",

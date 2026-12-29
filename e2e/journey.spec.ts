@@ -8,7 +8,7 @@ import { expect, test } from "./fixtures";
 async function freshLearner(page: Page) {
   // The fixture seeds saved settings; a new learner starts with nothing (only on the first load).
   await page.addInitScript(() => {
-    if (!sessionStorage.getItem("journey-started")) { sessionStorage.setItem("journey-started", "1"); localStorage.removeItem("deutschpfad.store"); }
+    if (!sessionStorage.getItem("journey-started")) { sessionStorage.setItem("journey-started", "1"); localStorage.removeItem("deutschpfad.store"); localStorage.removeItem("dp.authGate"); }
     (window as unknown as { __opened: string[] }).__opened = [];
     window.open = ((url: string) => { (window as unknown as { __opened: string[] }).__opened.push(url); return null; }) as typeof window.open;
   });
@@ -87,19 +87,19 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   test.setTimeout(120_000);
   await freshLearner(page);
   await page.goto("/");
-  // Onboarding: language → where to start (from the beginning) → optional plan (skip) → how it works → start
-  await expect(page.locator(".dialog")).toBeVisible();
-  await page.locator(".langpick .amount").nth(lang === "ar" ? 1 : 0).click();
+  // First visit (Phase 2): full screen, no sign-in wall, no pop-ups. Picking the language starts; "Nothing yet" → first lesson.
+  await expect(page.locator(".firstrun h1")).toBeVisible();
+  await expect(page.locator(".dialog, .authgate")).toHaveCount(0);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-firstrun-welcome.png` });
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
   await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-  await page.locator(".dialog .btn.big").click();
-  await expect(page.locator(".startlist .amount").first()).toHaveAttribute("aria-checked", "true");
-  await page.locator(".dialog .btn.big").click();
-  await page.locator(".dialog .planedit .link").click(); // skip the plan
-  await page.locator(".dialog .btn.big").click(); // Start
+  await expect(page.locator(".choices .choice")).toHaveCount(3);
+  await page.screenshot({ path: `test-results/shots/${info.project.name}-firstrun-level.png` });
+  await page.locator(".choices .choice").first().click(); // Nothing yet
   await expect(page).toHaveURL(/#\/continue/);
 
   // The first topic starts with "Can I do this?" — the obvious step is "Start learning"
-  await expect(page.locator(".checkask h2")).toContainText("der, die, das"); // Grundlagen come first
+  await expect(page.locator(".checkask h2")).toContainText("Das Alphabet"); // beginners start at Stunde 0
   await page.screenshot({ path: `test-results/shots/${info.project.name}-check.png` });
   await page.locator(".actionbar .btn.grow").click();
 
@@ -110,7 +110,11 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   // one main next step (today's plan: Listen now) with its reason, "Back to Today", and "Keep learning instead"
   await expect(page.locator(".blockdone .nextwhy")).toBeVisible();
   await expect(page.locator("[data-primary]")).toHaveCount(1);
+  // the account is offered here (after the first block), never as a wall; "Not now" is remembered
+  await expect(page.locator("[data-testid=save-offer]")).toBeVisible();
   await page.screenshot({ path: `test-results/shots/${info.project.name}-blockdone.png` });
+  await page.locator("[data-testid=save-offer] .btn.ghost").click();
+  await expect(page.locator("[data-testid=save-offer]")).toHaveCount(0);
 
   // Keep learning → another block; Back → Home with the big button
   await page.locator(".actionbar .barlink").click();
@@ -119,7 +123,7 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page.locator(".hero-card .btn.big")).toBeVisible();
   // saved: the alphabet's first letters were met, the check was answered
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
-  expect(saved.lessons["a11-g01"].check.skipped).toBe(true);
+  expect(saved.lessons["a11-00"].check.skipped).toBe(true);
   expect(Object.values(saved.cards as Record<string, { stage: number }>).filter((c) => c.stage >= 1).length).toBeGreaterThanOrEqual(4);
   expect(saved.days[Object.keys(saved.days)[0]].blocks).toBeGreaterThanOrEqual(1);
 });
@@ -157,10 +161,10 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   // Progress is saved: the lesson is done in the course list after a reload
   await page.goto("/#/course");
   await page.reload();
-  await expect(page.locator(".unit.current summary")).toContainText(/Grundlagen/); // the open Stunde = where Continue goes next
-  await page.locator(".unit", { has: page.locator('a[href="#/lesson/a11-00"]') }).locator("summary").click();
-  await expect(page.locator(".lesson.done").first()).toBeVisible();
-  // and Continue starts with the first Grundlagen idea (they come before Stunde 0 and weren't done)
+  await expect(page.locator(".unit.current summary")).toContainText(/Stunde 0|الحصة 0/); // the open Stunde = where Continue goes next
+  await expect(page.locator(".unit.current .lesson.done").first()).toBeVisible();
+  // and Continue goes on with the next lesson of Stunde 0 (Grundlagen is an optional section, never on the path)
   await page.goto("/#/continue");
-  await expect(page.locator(".checkask h2")).toContainText("der, die, das");
+  await expect(page.locator(".flashcard, .checkask, .exercise").first()).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("der, die, das");
 });
