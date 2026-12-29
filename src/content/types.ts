@@ -163,6 +163,8 @@ export interface Lesson {
 export interface Pack extends Lesson {
   /** Offered on the guided path once this lesson is done (still open any time from Practice). */
   after: string;
+  /** New German without recorded audio yet (`npm run audio`, then remove the flag). */
+  audioPending?: boolean;
 }
 
 /** A Stunde (class session) in the teacher's order. */

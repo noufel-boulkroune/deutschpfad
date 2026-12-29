@@ -1,0 +1,180 @@
+{
+  "id": "pack-classroom",
+  "after": "a11-02",
+  "audioPending": true,
+  "title": "Im Deutschkurs",
+  "subtitle": {
+    "en": "More · when you don't understand",
+    "ar": "المزيد · عندما لا تفهم"
+  },
+  "goal": {
+    "en": "Ask your teacher to repeat, slow down or explain.",
+    "ar": "اطلب من الأستاذ أن يعيد أو يتمهّل أو يشرح."
+  },
+  "words": [
+    {
+      "de": "die Frage",
+      "en": "question",
+      "ar": "السؤال"
+    },
+    {
+      "de": "langsam",
+      "en": "slow / slowly",
+      "ar": "ببطء"
+    },
+    {
+      "de": "noch einmal",
+      "en": "once again",
+      "ar": "مرة أخرى"
+    },
+    {
+      "de": "verstehen",
+      "en": "to understand",
+      "ar": "يفهم"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich verstehe nicht.",
+      "en": "I don't understand.",
+      "ar": "لا أفهم."
+    },
+    {
+      "de": "Noch einmal, bitte.",
+      "en": "Once again, please.",
+      "ar": "مرة أخرى من فضلك."
+    },
+    {
+      "de": "Langsam, bitte.",
+      "en": "Slowly, please.",
+      "ar": "ببطء من فضلك."
+    },
+    {
+      "de": "Ich habe eine Frage.",
+      "en": "I have a question.",
+      "ar": "عندي سؤال."
+    },
+    {
+      "de": "Was heißt das?",
+      "en": "What does that mean?",
+      "ar": "ما معنى هذا؟"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "nicht = not",
+        "ar": "nicht = النفي"
+      },
+      "body": {
+        "en": "Put **nicht** after the verb to say no to it: Ich verstehe **nicht**.",
+        "ar": "ضع **nicht** بعد الفعل لنفيه: Ich verstehe **nicht**."
+      },
+      "table": {
+        "rows": [
+          [
+            "German",
+            "German"
+          ],
+          [
+            "Ich verstehe.",
+            "Ich verstehe nicht."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Ich verstehe nicht.",
+      "options": [
+        {
+          "en": "I don't understand.",
+          "ar": "لا أفهم."
+        },
+        {
+          "en": "I have a question.",
+          "ar": "عندي سؤال."
+        },
+        {
+          "en": "Slowly, please.",
+          "ar": "ببطء من فضلك."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Ich verstehe nicht. = I don't understand.",
+        "ar": "‏Ich verstehe nicht. = لا أفهم."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Ich habe eine Frage.",
+      "options": [
+        {
+          "en": "Once again, please.",
+          "ar": "مرة أخرى من فضلك."
+        },
+        {
+          "en": "I have a question.",
+          "ar": "عندي سؤال."
+        },
+        {
+          "en": "What does that mean?",
+          "ar": "ما معنى هذا؟"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Ich habe eine Frage. = I have a question.",
+        "ar": "‏Ich habe eine Frage. = عندي سؤال."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "The teacher speaks too fast. What do you say?",
+        "ar": "الأستاذ يتكلّم بسرعة. ماذا تقول؟"
+      },
+      "options": [
+        "Langsam, bitte.",
+        "Ich habe eine Frage.",
+        "Was heißt das?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "langsam = slowly",
+        "ar": "langsam = ببطء"
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Noch einmal, bitte.",
+      "translation": {
+        "en": "Once again, please.",
+        "ar": "مرة أخرى من فضلك."
+      },
+      "explain": {
+        "en": "Noch einmal, bitte. = Once again, please.",
+        "ar": "‏Noch einmal, bitte. = مرة أخرى من فضلك."
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Ich verstehe nicht.",
+      "translation": {
+        "en": "I don't understand.",
+        "ar": "لا أفهم."
+      },
+      "explain": {
+        "en": "Ich verstehe nicht. = I don't understand.",
+        "ar": "‏Ich verstehe nicht. = لا أفهم."
+      }
+    }
+  ]
+}
