@@ -46,7 +46,7 @@ export function VideosPage() {
       {needsCode ? (
         <ListGroup>
           {units.map((u) => (
-            <ListRow key={u.id} icon={u.lessons.every((l) => isFinished(lessons[l.id])) ? "done" : "lock"} title={<span dir="auto">{unitLabel(u, L)}{u.number != null && <> · {L(u.name)}</>}</span>} to={`/session/${u.id}`} />
+            <ListRow key={u.id} icon={u.lessons.every((l) => isFinished(lessons[l.id])) ? "done" : own[u.id] ? "video" : "mic"} title={<><bdi>{unitLabel(u, L)}</bdi>{u.number != null && <> · <bdi>{L(u.name)}</bdi></>}</>} sub={cls.lockedUnits.includes(u.id) && !own[u.id] ? t.classVideoNeedsCode : undefined} to={`/session/${u.id}`} />
           ))}
         </ListGroup>
       ) : units.map((u) => {

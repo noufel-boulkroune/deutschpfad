@@ -40,7 +40,9 @@ test("Home shows today's plan; the progress page shows the same numbers + gentle
   await page.goto("/#/");
   await expect(page.locator(".checklist li")).toHaveCount(2); // Listen, Speak (Review only once there are words; Learn = the main card)
   await expect(page.locator(".checklist li.done")).toHaveCount(0);
-  const lessons = (await page.locator(".statsline").innerText()).match(/\d+\/\d+/)![0];
+  await expect(page.locator(".statsline")).toHaveCount(0); // a brand-new learner sees no row of zeros on Today
+  await page.goto("/#/course");
+  const lessons = (await page.locator("main > p.muted").first().innerText()).match(/\d+\/\d+/)![0];
   await page.goto("/#/journey");
   await expect(page.locator(".progressstats")).toBeVisible();
   await expect(page.locator(".progressstats")).not.toContainText(/days studied|آخر ٧ أيام/); // a new learner sees no "0 days" streak line

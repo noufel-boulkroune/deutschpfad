@@ -132,4 +132,9 @@ describe("v7: skill log", () => {
     expect(d.mistakes["a11-02#1"]).toEqual({ count: 2, last: 5 });
     expect(migrate({ skills: { "sound:w": { wrong: 1, right: 2, last: 3 } } }, 7, 9).skills["sound:w"]).toEqual({ wrong: 1, right: 2, last: 3 });
   });
+  it("keeps a minutes daily goal (5/10/15/20) but never turns the old XP goal into minutes", () => {
+    const mk = (dailyGoal: number) => migrate({ ...defaultData(1), settings: { lang: "en", dailyGoal } }, STORE_VERSION);
+    expect((mk(10) as { settings: { dailyGoal?: number } }).settings.dailyGoal).toBe(10);
+    expect((mk(50) as { settings: { dailyGoal?: number } }).settings.dailyGoal).toBeUndefined();
+  });
 });
