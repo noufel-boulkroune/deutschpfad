@@ -33,7 +33,7 @@ export function FeedbackSheet({ ok, title, solution, children, onContinue, label
         </p>
       )}
       {children}
-      <button className={`btn big ${ok ? "go" : "warn"}`} autoFocus={autoFocus} onClick={onContinue}>{label ?? t.cont} <Icon name="arrow" className="flip" /></button>
+      <button className="btn big" autoFocus={autoFocus} onClick={onContinue}>{label ?? t.cont} <Icon name="arrow" className="flip" /></button>
     </ActionBar>
   );
 }

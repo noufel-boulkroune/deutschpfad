@@ -191,7 +191,6 @@ td:hover { background: var(--accent-tint); }
 .listenbox { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; }
 .bigplay { width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 6px 16px rgba(242,183,5,.4); }
 .bigplay .ic { width: 30px; height: 30px; }
-[dir="rtl"] .bigplay .ic { transform: scaleX(-1); }
 .feedback { margin-top: 14px; border-radius: 16px; padding: 14px 16px; }
 .feedback.ok { background: var(--good-bg); }
 .feedback.no { background: var(--bad-bg); }
@@ -429,7 +428,6 @@ body.modal-open { overflow: hidden; }
 .videothumb small { color: var(--muted); }
 .playcircle { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
 .playcircle .ic { width: 22px; height: 22px; }
-[dir="rtl"] .playcircle .ic { transform: scaleX(-1); }
 .videobox .link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
 .videobox .link .ic { width: 16px; height: 16px; }
 .unitvideo .row.gap { margin-top: 6px; }
@@ -476,7 +474,6 @@ body.in-lesson { padding-bottom: calc(var(--bar-h, 96px) + 28px + env(safe-area-
 .roundbtn { width: 52px; height: 52px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(242,183,5,.35); }
 .roundbtn + .roundbtn { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); width: 46px; height: 46px; }
 .roundbtn .ic { width: 22px; height: 22px; }
-[dir="rtl"] .roundbtn:first-child .ic { transform: scaleX(-1); }
 .micbtn2 { height: 52px; min-width: 52px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; font-weight: 700; flex: none; }
 .micbtn2.wide { flex: 1; }
 .micbtn2 .ic { width: 22px; height: 22px; }
@@ -1003,7 +1000,20 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 /* "What to do here" lines are quiet text under the title, not coloured banners on every page (audit). */
 .hint { background: none; padding: 0; margin: 2px 0 12px; color: var(--muted); font-size: var(--fs-sm); border-radius: 0; }
 .hint .ic { color: var(--muted); width: 16px; height: 16px; }
-.dot { font-size: .77rem; }
+.dot { font-size: .8rem; }
 /* screen changes and sheets: short, calm motion (reduced-motion users get none, see above) */
 main#app > * { animation: fadein var(--dur) var(--ease); }
 @keyframes fadein { from { opacity: 0; } } /* opacity only: a transform would trap fixed bottom bars during the animation */
+
+/* ── Phase 9 review fixes (2026-12-29) ── */
+/* A play triangle means "play" in every language: never mirrored in Arabic (audit #27). */
+/* German blocks inside Arabic pages sit on the reading side (right), German stays LTR inside. */
+[dir="rtl"] :where(b, h1, h2, h3, p, div, span.lt)[lang="de"][dir="ltr"] { text-align: right; }
+[dir="rtl"] .lt-title b[lang="de"] { align-self: stretch; }
+/* Headings that receive focus after a screen change: no ring on load (keyboard focus rings stay on buttons/links). */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+/* Stunde badges: tinted, not heavy black slabs (selected states keep the ink fill). */
+.unum { background: var(--surface-2); color: var(--ink); }
+/* The earlier-lessons offer: one compact row, not a big box (lesson header was too tall). */
+.card.offer { padding: var(--s3) var(--s4); margin: var(--s2) 0; box-shadow: none; background: var(--surface-2); }
+.card.offer p { margin: 2px 0 var(--s2); }

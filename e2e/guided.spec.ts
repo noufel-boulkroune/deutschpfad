@@ -112,12 +112,11 @@ test("first visit: Today's plan end to end with only the main button; never a sc
   expect(Object.values(saved.units as Record<string, { listened?: number }>).some((u) => (u.listened ?? 0) > 0)).toBe(true);
 });
 
-test("Learn shows 'Where am I?' for the current Stunde; a step opens its page", async ({ app: page }) => {
+test("Learn opens the current Stunde (no second list on top); its next lesson is one tap away", async ({ app: page }) => {
   await page.goto("/#/course");
-  const map = page.locator(".stundemap");
-  await expect(map).toBeVisible();
-  await expect(map.locator("li.sm-current")).toHaveCount(1);
-  await map.locator("li.sm-current a").click();
+  await expect(page.locator(".stundemap")).toHaveCount(0); // the finish cards keep "Where am I?"; Learn doesn't repeat it
+  await expect(page.locator(".unit.current details[open]")).toHaveCount(1);
+  await page.locator(".unit.current .lesson.next").click();
   await expect(page).toHaveURL(/#\/lesson\//);
 });
 

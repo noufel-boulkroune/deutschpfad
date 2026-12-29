@@ -166,7 +166,7 @@ export const studiedMinutes = (s: S) => Math.round(Object.values(s.days).reduce(
 /** Days since the learner was last here (null = new). */
 export const awayDays = (s: S) => daysAway(s.days);
 /** Minutes of German today: learning blocks + listening (for the optional daily goal ring). */
-export const todayMinutes = (s: S) => { const d = todayLog(s); return Math.floor(((d.seconds ?? 0) + (d.listened ?? 0)) / 60); };
+export const todayMinutes = (s: S) => { const d = todayLog(s); return Math.round(((d.seconds ?? 0) + (d.listened ?? 0)) / 60); };
 /** The optional daily goal: off (null) or minutes done / goal. */
 export const dailyGoal = (s: S) => { const g = s.settings.dailyGoal ?? 0; return g > 0 ? { goal: g, done: Math.min(todayMinutes(s), g), reached: todayMinutes(s) >= g } : null; };
 
