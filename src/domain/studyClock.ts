@@ -4,7 +4,7 @@
  * Pure, unit tested.
  */
 // not "listen": the audio heard there is already logged as `listened`, and the daily goal adds both
-const TIMED = ["lesson", "session", "speak", "talk", "test", "quick"];
+const TIMED = ["lesson", "session", "speak", "talk", "test", "quick", "handsfree"];
 /** One stretch counts at most this much (a tab left open isn't studying). */
 export const MAX_STRETCH_S = 600;
 export const MIN_STRETCH_S = 5;

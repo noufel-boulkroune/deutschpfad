@@ -61,6 +61,13 @@ export function PracticeHub() {
             <Icon name="arrow" className="flip go" />
           </Link>
         </li>
+        <li>
+          <Link to="/handsfree">
+            <Icon name="chat" />
+            <span><b>{t.hfTitle}</b><small>{t.hfSub}</small></span>
+            <Icon name="arrow" className="flip go" />
+          </Link>
+        </li>
         {hasRecordings && <li>
           <Link to="/recordings">
             <Icon name="play" />
