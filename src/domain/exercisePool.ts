@@ -1,7 +1,7 @@
 /**
  * More practice per lesson (U3.1): a larger pool of exercises generated from the lesson's own words
  * and phrases (so no new German is written), from which each practice session draws and rotates.
- * The lesson's hand-written exercises always come first. Pure, unit tested.
+ * A practice session (domain/session.ts) draws from it. Pure, unit tested.
  *
  * Generated kinds (existing exercise types): hear a word → meaning, meaning → German word,
  * match, hear a sentence → meaning, gap-fill a lesson word inside a lesson sentence (with its
@@ -10,8 +10,9 @@
  */
 import type { Entry, Exercise, Lesson, Localized } from "../content/types";
 import { conjugate, PERSONS } from "./conjugation";
+import { byKind } from "./drill";
 import { headWord, isRealSentence } from "./examples";
-import { buildQueue, type QueueItem } from "./practice";
+import type { QueueItem } from "./practice";
 
 /** Small seeded random generator (rotation must be reproducible in tests). */
 export function seededRandom(seed: number): () => number {
@@ -49,7 +50,7 @@ const sameWords = (a: string, b: string) => a.toLowerCase().replace(/[.,!?;:]/g,
 /** Up to 3 distractor entries that clash neither with the answer nor with each other. */
 function distractors(answer: Entry, pool: readonly Entry[], rnd: () => number, also: (a: Entry, b: Entry) => boolean = () => false): Entry[] {
   const out: Entry[] = [];
-  for (const e of shuffle(pool, rnd)) {
+  for (const e of byKind(answer.de, shuffle(pool, rnd), (x) => x.de)) {
     if (out.length >= 3) break;
     if (e === answer || clash(e, answer) || also(e, answer) || out.some((o) => clash(o, e) || also(o, e))) continue;
     out.push(e);
@@ -190,35 +191,9 @@ const NO_CONJUGATION = new Set(["a11-g01", "a11-g02", "a11-g03", "a11-g04", "a11
 const PLURAL_LIKE = /(s|children|people)$/i;
 const PLURAL_DE = new Set(["Haare", "Leute", "Kinder", "Eltern", "Geschwister", "Großeltern"]);
 
-/** Practice session size for a lesson's Practice step (hand-written + pool). */
-export const PRACTICE_SET_SIZE = 24;
-
 /** Order in which generated kinds appear: recognise first, produce last. */
 const ORDER: Exercise["type"][] = ["listen", "picture", "pairs", "match", "choice", "sort", "dialogue", "fill", "mistake", "conjugate", "dictation", "order", "write", "speak"];
 const rank = (ex: Exercise) => { const i = ORDER.indexOf(ex.type); return i < 0 ? ORDER.length - 1 : i; };
-
-/**
- * One practice session: the lesson's own exercises first (and its speaking drills last, see
- * buildQueue), then pool items up to PRACTICE_SET_SIZE, drawn with `weight` (U3.4: mistakes come
- * back more often, mastered items less) and a seed so each session rotates.
- */
-export function practiceSet(lesson: Lesson, opts: { speaking: boolean; seed?: number; size?: number; weight?: (key: string) => number; extra?: readonly Exercise[] }): QueueItem[] {
-  const rnd = seededRandom(opts.seed ?? Math.floor(Math.random() * 1e9));
-  const own = buildQueue(lesson, { speaking: opts.speaking, pick: (n) => Math.floor(rnd() * n) });
-  const speak = own.filter((q) => q.key.includes("#say:"));
-  const base = own.filter((q) => !q.key.includes("#say:"));
-  const room = Math.max(0, (opts.size ?? PRACTICE_SET_SIZE) - own.length);
-  const pool = generatePool(lesson, rnd, opts.extra).filter((q) => opts.speaking || q.ex.type !== "speak");
-  // Weighted draw without replacement (Efraimidis–Spirakis): key = rnd^(1/weight).
-  const w = opts.weight ?? (() => 1);
-  const picked = pool
-    .map((q) => ({ q, k: Math.pow(rnd(), 1 / Math.max(0.05, w(q.key))) }))
-    .sort((a, b) => b.k - a.k)
-    .slice(0, room)
-    .map((x) => x.q)
-    .sort((a, b) => rank(a.ex) - rank(b.ex));
-  return [...base, ...picked, ...speak];
-}
 
 /**
  * Mixed review across several lessons (U3.3): a Stunde's lessons, or everything finished (weekly test).
@@ -235,7 +210,7 @@ export function mixedReview(lessons: readonly Lesson[], opts: { size: number; sp
   const cands = lessons.flatMap((l) => [
     ...l.exercises.map((ex, i) => ({ key: `${l.id}#${i}`, ex })),
     ...generatePool(l, rnd),
-  ].filter((q) => q.ex.type !== "write" && (opts.speaking || q.ex.type !== "speak")).map((q) => ({ q, lesson: l.id, k: Math.pow(rnd(), 1 / Math.max(0.05, w(q.key) * lw(l.id))) })));
+  ].filter((q) => !["write", "dictation", "conjugate"].includes(q.ex.type) && (opts.speaking || q.ex.type !== "speak")).map((q) => ({ q, lesson: l.id, k: Math.pow(rnd(), 1 / Math.max(0.05, w(q.key) * lw(l.id))) })));
   cands.sort((a, b) => b.k - a.k);
   const per = new Map<string, number>();
   const out: QueueItem[] = [];
