@@ -50,7 +50,7 @@ export function exerciseQuestion(ex: Exercise, lang: PromptLang = "en"): string 
     case "sort": return `der / die / das: ${ex.nouns.map((n) => n.replace(/^(der|die|das)\s+/, "")).join(", ")}`;
     case "mistake": return ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1");
     case "conjugate": return ex.verb;
-    case "picture": return `${ex.visual.value} (${ex.options.join(" / ")})`;
+    case "picture": return `${ex.visual.kind === "image" ? (lang === "ar" ? "صورة" : "a picture") : ex.visual.value} (${ex.options.join(" / ")})`;
     case "dialogue": return ex.lines.map((l) => `${l.speaker}: ${l.de}`).join(" ");
     case "write": return loc(ex.task, lang);
   }

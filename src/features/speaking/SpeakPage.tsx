@@ -22,14 +22,14 @@ export function SpeakPage() {
   const today = useApp((s) => dailyDrill(s.skills));
   // #/speak?start=today (Today's plan, finish screens): straight into today's drill, no extra tap
   const [params] = useSearchParams();
-  const [drill, setDrill] = useState<DrillId | null>(() => (params.get("start") === "today" ? today ?? DRILLS[0].id : null));
+  const [drill, setDrill] = useState<DrillId | null>(() => (params.get("start") === "today" ? [today, ...DRILLS.map((d) => d.id)].find((d) => d && ready(d)) ?? null : null));
   return (
     <>
       <BackLink to="/practice" label={t.practiceTitle} />
       <PageIntro title={t.pronTitle} hint={t.pronHint} />
       {drill ? <Drill key={drill} drill={drill} onExit={() => setDrill(null)} /> : (
         <>
-          {today && (
+          {today && ready(today) && (
             <button type="button" className="card goalcard drillstart" onClick={() => setDrill(today)}>
               <Icon name="mic" />
               <span><b>{t.pronToday}</b><small>{t.drill[today]}</small></span>
@@ -37,14 +37,18 @@ export function SpeakPage() {
             </button>
           )}
           <h2 className="sectionh">{t.pronPick}</h2>
+          {DRILLS.some((d) => !ready(d.id)) && <p className="small muted">{t.drillLater}</p>}
           <div className="drillgrid">
-            {DRILLS.map((d) => <button key={d.id} type="button" className="chip drillchip" onClick={() => setDrill(d.id)}>{t.drill[d.id]}</button>)}
+            {DRILLS.map((d) => <button key={d.id} type="button" className="chip drillchip" disabled={!ready(d.id)} onClick={() => setDrill(d.id)}>{t.drill[d.id]}</button>)}
           </div>
         </>
       )}
     </>
   );
 }
+
+/** Enough words already shown to practise this sound. */
+const ready = (d: DrillId) => drillItems(d, taughtEntries()).length >= 2;
 
 function Drill({ drill, onExit }: { drill: DrillId; onExit: () => void }) {
   const t = useT();

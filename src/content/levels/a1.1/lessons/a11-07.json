@@ -402,7 +402,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Er ___ einen Tee. (trinken)", "translation": {"en": "He is drinking a tea.", "ar": "هو يشرب شايًا."},
+      "prompt": "Er ___ einen Tee. (trinken)", "translation": {"en": "He is drinking tea.", "ar": "هو يشرب شايًا."},
       "accept": [
         "trinkt"
       ],

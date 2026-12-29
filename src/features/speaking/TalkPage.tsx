@@ -38,7 +38,7 @@ function useTalkContext(): TalkContext & { shown: string } {
   const label = (n: string) => (unit.number == null ? n : `${unitLabel(unit, L)} · ${n}`);
   const lessons = unit.lessons.map((l) => getLesson(l.id)?.lesson).filter((x) => !!x);
   const items: string[] = [];
-  for (const [key] of Object.entries(s.mistakes).filter(([, m]) => m.count > 0).sort((a, b) => b[1].count - a[1].count).slice(0, 10)) {
+  for (const [key] of Object.entries(s.mistakes).filter(([k, m]) => m.count > 0 && !k.startsWith("handsfree:")).sort((a, b) => b[1].count - a[1].count).slice(0, 10)) {
     const gen = key.split("#gen:")[1];
     if (gen) { items.push(gen.split(":").slice(1).join(":")); continue; }
     const [lid, n] = key.split("#");

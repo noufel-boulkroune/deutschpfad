@@ -2,7 +2,8 @@
 import data from "./pictures.json";
 import type { Entry, Lesson } from "./types";
 
-export interface PictureInfo { drawing?: string; wiki: string; photo?: string; credit?: { author: string; license: string; url: string } }
+export interface PictureInfo { drawing?: string; wiki: string; /** false = rejected by the owner: keep the drawing. */
+  photo?: string | false; credit?: { author: string; license: string; url: string } }
 export const pictures = data.words as Record<string, PictureInfo>;
 
 /** File under public/pictures/ for a German entry ("der Tisch – die Tische" uses "der Tisch"), or null. */
