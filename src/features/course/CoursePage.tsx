@@ -3,6 +3,7 @@
  * ring in its header; the current one is open. Inside: clear actions ("I know this — skip",
  * "Practise this Stunde", the class video only when unlocked/attached) and its lessons. (Phase UX.)
  * On top: "Where am I?" for the current Stunde (lessons → Listen → Practise, each one tap away).
+ * Phase 5 (2026-12-29): upcoming levels (A1.2 …) are selectable and say what's coming instead of a dead padlock.
  */
 import { useState } from "react";
 import { Link } from "react-router";
@@ -30,16 +31,28 @@ export function CoursePage() {
   const current = nl?.unit.id ?? level.units.find((u) => u.lessons.some((l) => !isFinished(lessons[l.id])))?.id;
   const [open, setOpen] = useState<{ at?: string; m: Record<string, boolean> }>({ m: {} });
   const manual = open.at === current ? open.m : {}; // the learner's own open/close choices last until Continue moves on
+  const [soon, setSoon] = useState<string | null>(null);
   return (
     <>
       <div className="pageintro"><h1>{t.tabLearn}</h1></div>
       <div className="levels">
         {LEVELS.map((lv) => (
-          <button key={lv.id} type="button" className={`level ${lv.id === level.id ? "on" : ""}`} disabled={!lv.ready} title={lv.ready ? "" : t.comingSoon}>
-            {lv.id}{!lv.ready && <Icon name="lock" />}
+          <button key={lv.id} type="button" className={`level ${(soon ?? level.id) === lv.id ? "on" : ""} ${lv.ready ? "" : "soon"}`} aria-pressed={(soon ?? level.id) === lv.id} onClick={() => setSoon(lv.ready ? null : lv.id)}>
+            {lv.id}{!lv.ready && <small>{t.comingSoon}</small>}
           </button>
         ))}
       </div>
+      {soon && (
+        <section className="card levelsoon" aria-live="polite">
+          <h2>{t.levelSoon.title(soon)}</h2>
+          <p className="muted">{t.levelSoon.text}</p>
+          <div className="row gap wrap">
+            <button type="button" className="btn" onClick={() => setSoon(null)}>{t.levelSoon.back(level.id)}</button>
+            <Link className="btn secondary" to="/session/x1" onClick={() => setSoon(null)}>{t.levelSoon.extra}</Link>
+          </div>
+        </section>
+      )}
+      {!soon && <>
       <p className="muted">{L(level.name)} · <b>{counts.finished}/{counts.total}</b> {t.lessonsDone}{counts.skipped > 0 && <> · {t.skippedCount(counts.skipped)}</>}</p>
       {current && <StundeMap unitId={current} />}
       {level.units.map((u) => {
@@ -92,6 +105,7 @@ export function CoursePage() {
           </section>
         );
       })}
+      </>}
     </>
   );
 }
