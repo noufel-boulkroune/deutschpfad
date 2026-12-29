@@ -60,3 +60,9 @@ __pycache__/
 *.bundle
 public/about/
 undefined/
+
+# private notes for Claude and planning docs: local only, never in the public repo
+CLAUDE.md
+**/CLAUDE.md
+docs/*
+!docs/hosting.md

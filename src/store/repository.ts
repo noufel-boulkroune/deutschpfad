@@ -1,7 +1,7 @@
 /**
  * The ONE storage interface for learning progress. Everything the store saves goes through a
  * ProgressRepository: today the local one (this browser's localStorage), later an account on a
- * server (see docs/backend-plan.md) — the store and the screens don't change.
+ * server — the store and the screens don't change.
  *
  * A repository may be synchronous (local) or asynchronous (a server): load/save can return a
  * Promise. Snapshots are versioned; `migrate` turns any older version into the current one.

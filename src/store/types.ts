@@ -103,7 +103,7 @@ export interface Link {
   url: string;
 }
 
-/** Who and when: lets local progress move to an account later (see docs/backend-plan.md). */
+/** Who and when: lets local progress move to an account later. */
 export interface Meta {
   /** Random id of this device's copy of the data (not a person). */
   deviceId: string;

@@ -1,5 +1,5 @@
 /**
- * The learning ladder (owner's decision 2026-12-18, CLAUDE.md "Learning method"):
+ * The learning ladder:
  * beginners SEE + HEAR a word first, recognise it several times, and recall it last.
  *
  *   0 MEET          no test: see, hear (normal + slow), meaning, visual, tip

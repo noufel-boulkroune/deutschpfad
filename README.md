@@ -72,7 +72,7 @@ Data flows one way: **content → domain rules → store actions → React views
 Lesson ids (`a11-00` …) are progress keys in learners' saved data. **Never rename them.**
 
 ## How progress works
-* Progress is saved in the browser under `deutschpfad.store` (versioned, v4) through one storage interface (`src/store/repository.ts`), so it can move to an account later (`docs/backend-plan.md`). Every older version, including the old site's data, is migrated automatically; no progress is lost.
+* Progress is saved in the browser under `deutschpfad.store` (versioned, v4) through one storage interface (`src/store/repository.ts`), so it can move to an account later. Every older version, including the old site's data, is migrated automatically; no progress is lost.
 * **Settings → Export / Import** moves progress to another device. It accepts files from the old site too. Class videos and AI keys stay on the device and are never exported.
 
 ## Learning features

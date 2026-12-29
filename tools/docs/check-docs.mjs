@@ -2,6 +2,7 @@
  * `npm run check:docs` — every feature/module folder has a CLAUDE.md (Claude reads it before the code).
  * Folders: each src/features/*, src/services/*, src/shared/*, plus src/domain, src/store, src/content,
  * tools, tts-worker, mcp, supabase. A CLAUDE.md must name its purpose and its "Last updated" line.
+ * The CLAUDE.md files are private (gitignored), so CI skips this check.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -13,6 +14,8 @@ const folders = [
   ...subdirs("src/features"), ...subdirs("src/services"), ...subdirs("src/shared"),
   "src/domain", "src/store", "src/content", "tools", "tts-worker", "mcp", "supabase",
 ].filter((d) => existsSync(join(root, d)));
+
+if (process.env.CI) { console.log("check:docs: skipped in CI (CLAUDE.md files are local only)"); process.exit(0); }
 
 const problems = [];
 for (const d of folders) {
