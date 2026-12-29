@@ -21,6 +21,7 @@
 - Menu targets: `/me/progress`, `/words`, `/me/class`, `/me/settings`, `/me/ai`, `/about`; `/dev/audio-check` (dev or `VITE_QA=1`).
 
 **Rules & gotchas:**
+- Phase 7 (2026-12-29): no hint banner on Me (the page explains itself); owner tools (dev / private build) list the audio check and the design system preview `#/dev/design`.
 - The account card is always visible; accounts stay optional.
 - A link href is used only if it starts with `http(s)://`, else `#`.
 - Every UI string in `en.ts` + `ar.ts`; e-mail and URLs are `dir="ltr"`.
@@ -31,4 +32,4 @@
 - Accounts-off card: `npm run e2e:pwa` (`e2e-pwa/offline.spec.ts`).
 
 **Status / TODO:** no known gaps in code.
-**Last updated:** 2026-12-28 · commit 4cb728f
+**Last updated:** 2026-12-29 · Phase 7 (Me)

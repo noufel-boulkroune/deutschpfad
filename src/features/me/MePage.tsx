@@ -32,7 +32,7 @@ export function MePage() {
     ["/me/ai", "chat", t.aiSetupTitle, t.aiSetupMenuSub],
     ["/about", "info", t.aboutTitle, t.aboutMenuSub],
     // Owner tools: dev server and the private build only.
-    ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1" ? [["/dev/audio-check", "play", t.qa.title, t.qa.hint] as [string, IconName, string, string]] : []),
+    ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1" ? [["/dev/audio-check", "play", t.qa.title, t.qa.hint] as [string, IconName, string, string], ["/dev/design", "star", t.design.title, t.design.hint] as [string, IconName, string, string]] : []),
   ];
   return (
     <>
@@ -43,7 +43,6 @@ export function MePage() {
           {email && <p className="muted small"><bdi dir="ltr">{email}</bdi></p>}
         </div>
       </div>
-      <p className="hint"><Icon name="info" /> {t.meHint}</p>
       <AccountCard />
       <ul className="menu">
         {menu.map(([to, icon, label, sub]) => (
