@@ -130,6 +130,9 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   await expect(card.locator(".pron.ok")).toBeVisible({ timeout: 10_000 });
   await page.locator(".actionbar a.btn.grow").click();
   await expect(page).toHaveURL(/grammar/);
+  // one rule at a time: hear an example, Next, … then the Practice link
+  await expect(page.locator(".grammar")).toBeVisible();
+  for (let i = 0; i < 8 && !(await page.locator(".actionbar a.btn").isVisible()); i++) await page.locator(".actionbar button.btn").click();
   await page.locator(".actionbar a.btn").click();
   await expect(page).toHaveURL(/practice/);
   await playPractice(page);
@@ -147,8 +150,8 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   await page.reload();
   await expect(page.locator(".unit.current summary")).toContainText(/Stunde 0|الحصة 0/); // the open Stunde = where Continue goes next
   await expect(page.locator(".unit.current .lesson.done").first()).toBeVisible();
-  // and Continue goes on with the next lesson of Stunde 0 (Grundlagen is an optional section, never on the path)
+  // and Continue stays in Stunde 0 (the words of this lesson not met yet come first, then der, die, das)
   await page.goto("/#/continue");
   await expect(page.locator(".flashcard, .checkask, .exercise").first()).toBeVisible();
-  await expect(page.locator("main")).not.toContainText("der, die, das");
+  await expect(page.locator("main")).toContainText(/Stunde 0|الحصة 0/);
 });

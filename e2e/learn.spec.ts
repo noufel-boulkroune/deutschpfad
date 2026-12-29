@@ -13,10 +13,11 @@ test("an upcoming level says what's coming (no dead padlock) and leads back", as
 
 test("the Big ideas section is marked optional and comes after the Revision", async ({ app: page }) => {
   await page.goto("/#/course");
-  const big = page.locator(".unit", { has: page.locator('a[href="#/lesson/a11-g01"]') });
+  const big = page.locator(".unit", { has: page.locator('a[href="#/lesson/a11-g02"]') });
   await expect(big.locator(".badge.new")).toBeVisible();
   const ids = await page.locator(".unit .lesson").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-  expect(ids.indexOf("#/lesson/a11-g01")).toBeGreaterThan(ids.indexOf("#/lesson/a11-18"));
+  expect(ids.indexOf("#/lesson/a11-g02")).toBeGreaterThan(ids.indexOf("#/lesson/a11-18"));
+  expect(ids.indexOf("#/lesson/a11-g01")).toBeLessThan(ids.indexOf("#/lesson/a11-02")); // der/die/das comes before the first nouns
 });
 
 test("Practice hub: grouped, review shows what waits, nothing offered that can't be used yet", async ({ app: page }) => {

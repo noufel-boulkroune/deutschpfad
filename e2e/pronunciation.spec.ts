@@ -9,6 +9,14 @@ async function say(page: Page, text: string) {
 const target = async (page: Page) => (await page.locator(".pron-target b").innerText()).trim().replace(/[.,!?]/g, "");
 
 test("drill: say it right → good → next item; wrong → slow replay, try again", async ({ app: page }, info) => {
+  // drills only use words from lessons reached: start this learner well into the course
+  await page.goto("/#/");
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("deutschpfad.store")!);
+    s.state.lessons = { "a11-18": { step: 4, done: true, best: 90, updatedAt: Date.now() } };
+    localStorage.setItem("deutschpfad.store", JSON.stringify(s));
+  });
+  await page.reload();
   await page.goto("/#/speak");
   await page.locator(".drillchip").first().click(); // W and V
   await expect(page.locator(".pron-status")).toHaveText(/Your turn|دورك/, { timeout: 15_000 });

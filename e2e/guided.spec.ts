@@ -127,7 +127,7 @@ test("practice set 1 → 2 of the same lesson: 'Next: …' goes on by itself; 'S
     sessionStorage.setItem("dp.e2e.auto", "1");
     const now = Date.now(), later = now + 7 * 864e5;
     const st = JSON.parse(localStorage.getItem("deutschpfad.store")!);
-    const before = ["a11-00", "a11-01"]; // Grundlagen is optional, not on the path
+    const before = ["a11-00", "a11-g01", "a11-01"];
     st.state.lessons = Object.fromEntries(before.map((id) => [id, { step: 0, done: false, best: 0, skipped: now, updatedAt: now }]));
     const parts = Math.ceil(l.phrases.length / 3);
     st.state.lessons["a11-02"] = { step: 0, done: false, best: 0, updatedAt: now, check: { score: 0, at: now }, blocks: [...Array.from({ length: parts }, (_, k) => `phrases:${k}`), "grammar"] };
@@ -157,11 +157,12 @@ test("'Next: …' goes on by itself after 2 s", async ({ app: page }) => {
     sessionStorage.setItem("dp.e2e.auto2", "1");
     const now = Date.now(), later = now + 7 * 864e5;
     const st = JSON.parse(localStorage.getItem("deutschpfad.store")!);
-    const before = ["a11-00", "a11-01"]; // Grundlagen is optional, not on the path
+    const before = ["a11-00", "a11-g01", "a11-01"];
     st.state.lessons = Object.fromEntries(before.map((id) => [id, { step: 0, done: false, best: 0, skipped: now, updatedAt: now }]));
     st.state.lessons["a11-02"] = { step: 0, done: false, best: 0, updatedAt: now, check: { score: 0, at: now }, blocks: [...Array.from({ length: Math.ceil(l.phrases.length / 3) }, (_, k) => `phrases:${k}`), "grammar"] };
     const card = { stability: 3, stabilityFast: 0, difficulty: 5, state: 2, scheduleStatus: "review", due: later, lastReview: now, reps: 1, lapses: 0, scheduledDays: 7, learningStep: 0, stage: 1, updatedAt: now };
     st.state.cards = Object.fromEntries([...l.words, ...l.phrases].flatMap((de) => [`w:${de}`, `p:${de}`]).map((id) => [id, card])); // a text is a word or a phrase card, whichever lesson had it first
+    st.state.packs = { "pack-classroom": { done: true } }; // the extra pack after Lektion 1 is already done
     localStorage.setItem("deutschpfad.store", JSON.stringify(st));
   }, { words: A1102.words.map((w) => w.de), phrases: A1102.phrases.map((p) => p.de) });
   await page.goto("/#/continue");
