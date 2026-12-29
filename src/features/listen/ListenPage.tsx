@@ -7,6 +7,7 @@
  * it and see its meaning, tap a sentence to hear it alone, 3 questions. Listening time is logged.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { RepeatLines } from "./RepeatLines";
 import { Link, Navigate, useParams } from "react-router";
 import { allListening, getListening, getUnit, type ListeningUnit } from "../../content";
 import { storyWords } from "../../content/audioTexts";
@@ -112,6 +113,17 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
   const tapLine = (i: number) => { setRevealed((r) => new Set(r).add(i)); pl.playLine(i); };
   const line = pl.pos.index;
   const active = pl.pos.status !== "idle";
+  const [repeating, setRepeating] = useState(false);
+  const repeatLines = useMemo(() => d.lines.map((l) => ({ de: l.de, tr: lang === "ar" ? l.ar : l.en, male: l.speaker === "B" })), [d, lang]);
+
+  if (repeating) {
+    return (
+      <section className="listen">
+        <h2 dir="auto">{L(d.title)}</h2>
+        <RepeatLines lines={repeatLines} onHeard={(l) => logListen(l.de, false, l.male)} onDone={onFinished} onClose={() => setRepeating(false)} />
+      </section>
+    );
+  }
 
   return (
     <section className="listen">
@@ -133,9 +145,15 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
           </li>
         ))}
       </ol>
-      <h3>{t.dictTitle}</h3>
-      {d.dictation.map((i) => <DictationLine key={i} text={d.lines[i].de} male={d.lines[i].speaker === "B"} />)}
+      <button type="button" className="btn big repeatbtn" onClick={() => { pl.stop(); setRepeating(true); }}>
+        <Icon name="mic" /> <span>{t.repeatLinesTitle}<small className="btnsub">{t.repeatLinesSub}</small></span>
+      </button>
       <Questions qs={d.questions} onAll={onFinished} />
+      <details className="small dictchallenge">
+        <summary>{t.dictChallenge}</summary>
+        <h3>{t.dictTitle}</h3>
+        {d.dictation.map((i) => <DictationLine key={i} text={d.lines[i].de} male={d.lines[i].speaker === "B"} />)}
+      </details>
       <ActionBar>
         {active ? (
           <PlayerBar pl={pl} extra={

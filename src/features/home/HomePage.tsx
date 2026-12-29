@@ -44,7 +44,9 @@ export function HomePage() {
   const planText = usePlanText();
   const streak = gentleStreak(s);
   // the checklist leaves out the step that is already the main card
-  const checklist = plan.filter((st) => !(engine.kind === "plan" && engine.step === st.id));
+  const speakStep = plan.find((st) => st.id === "speak");
+  const speakCard = speakStep && !(engine.kind === "plan" && engine.step === "speak") ? speakStep : null;
+  const checklist = plan.filter((st) => st.id !== "speak" && !(engine.kind === "plan" && engine.step === st.id));
   const dg = dailyGoal(s);
   // Back after a break (≥ 3 days, nothing done yet today, words waiting): review first — calm, skippable.
   const today = todayLog(s);
@@ -106,6 +108,15 @@ export function HomePage() {
           <Link className="btn big" data-primary to="/continue">{verb} <Icon name="arrow" className="flip" /></Link>
           {placed && unitVideo && <Link className="herolink" to={`/session/${placed.unit.id}`}><Icon name="video" /> {t.classVideoLink}</Link>}
         </section>
+      )}
+
+      {speakCard && (
+        <Link className={`card speakcard${speakCard.done ? " done" : ""}`} to={speakCard.href}>
+          <span className="speakicon"><Icon name="mic" /></span>
+          <span><b>{t.speakCardTitle}</b><small>{t.planStepSub.speak} · {t.minutesShort(speakCard.minutes)}</small></span>
+          {speakCard.done && <><Icon name="done" /><span className="sr-only">{t.doneLabel}</span></>}
+          <Icon name="arrow" className="flip go" />
+        </Link>
       )}
 
       {checklist.length > 0 && (

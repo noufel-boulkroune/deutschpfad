@@ -222,6 +222,13 @@ export function RecordCompare({ target }: { target: string }) {
   const [rec, setRec] = useState<Recording | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [denied, setDenied] = useState(false);
+  // Leaving the card while recording: stop the mic and throw the take away.
+  const live = useRef<Recording | null>(null);
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => { gone.current = true; live.current?.stop(); live.current = null; };
+  }, []);
   // Free the previous recording when a new one replaces it or the card goes away.
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
   const hint = recognitionSupported() && !canCheckSpeech(target) ? <p className="muted small repeat-hint">{t.repeatAloud}</p> : null;
@@ -232,8 +239,14 @@ export function RecordCompare({ target }: { target: string }) {
       audio.stop();
       setDenied(false);
       const r = await startRecording();
+      if (gone.current) { r.stop(); return; }
+      live.current = r;
       setRec(r);
-      r.result.then(({ url: u }) => { setUrl(u); setRec(null); }, () => setRec(null));
+      r.result.then(({ url: u }) => {
+        live.current = null;
+        if (gone.current) { URL.revokeObjectURL(u); return; }
+        setUrl(u); setRec(null);
+      }, () => setRec(null));
     } catch {
       setRec(null);
       setDenied(true); // mic blocked or missing: say so instead of doing nothing
