@@ -1,6 +1,7 @@
 /** Shared word cards: quiz options, and RECALL (the last ladder stage). */
 import { useMemo, useState } from "react";
 import { allEntries, type IndexedEntry } from "../../content";
+import { kindDistance } from "../../domain/drill";
 import { distractors } from "../../domain/review";
 import { previewDue, waitUnits, type Grade } from "../../domain/srs";
 import { audio } from "../../services/audio";
@@ -26,7 +27,9 @@ export function useMeaningOptions(entry: IndexedEntry) {
     const same = (a: IndexedEntry, b: IndexedEntry) => meaning(a) === meaning(b) || (!!pic(a) && pic(a) === pic(b));
     const all = allEntries().filter((e) => e.kind === entry.kind && !same(e, entry));
     const group = all.filter((e) => e.group === entry.group);
-    const tiers = [group.filter((e) => (met[e.id]?.stage ?? 0) >= 1), group, all];
+    // the same kind of word first (a country among countries), then words of this topic
+    const ofKind = all.filter((e) => kindDistance(entry.de, e.de) === 0);
+    const tiers = [ofKind.filter((e) => e.group === entry.group), ofKind, group.filter((e) => (met[e.id]?.stage ?? 0) >= 1), group, all];
     const picks: IndexedEntry[] = [];
     for (const tier of tiers) {
       if (picks.length >= 3) break;

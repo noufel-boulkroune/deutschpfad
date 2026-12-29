@@ -6,6 +6,8 @@
  * Pure, unit tested.
  */
 import type { Entry, Exercise, Lesson } from "../content/types";
+import { byKind, isDrillable } from "./drill";
+import { clash } from "./exercisePool";
 import type { QueueItem } from "./practice";
 
 export const CHECK_PASS = 80;
@@ -23,10 +25,10 @@ const CHECKABLE: Exercise["type"][] = ["choice", "fill", "order", "listen", "mat
 
 /** "Hear a word → pick its meaning" questions (lessons with at least 4 distinct meanings). */
 function listenWords(lesson: Lesson, n: number, key: (k: string) => string, rnd: () => number): QueueItem[] {
-  const words = lesson.words.filter((w, i, a) => a.findIndex((x) => x.en === w.en) === i);
+  const words = lesson.words.filter((w, i, a) => isDrillable(w.de) && a.findIndex((x) => x.en === w.en) === i);
   if (words.length < 4) return [];
   return sample(words, n, rnd).map((w: Entry) => {
-    const others = sample(words.filter((x) => x.en !== w.en), 3, rnd);
+    const others = byKind(w.de, sample(words.filter((x) => !clash(x, w)), words.length, rnd), (e) => e.de).slice(0, 3);
     const opts = sample([w, ...others], others.length + 1, rnd);
     return { key: key("w:" + w.de), ex: { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar })), answer: opts.indexOf(w) } };
   });

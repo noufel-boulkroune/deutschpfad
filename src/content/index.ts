@@ -6,6 +6,7 @@
  * and set ready: true in levels.json. It is picked up automatically.
  */
 import { cardId, kindOf, type CardKind } from "../domain/cards";
+import { isDrillable } from "../domain/drill";
 import { exampleFor } from "../domain/examples";
 import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
@@ -69,7 +70,7 @@ export const getLessons = (level: string = DEFAULT_LEVEL): PlacedLesson[] => ord
 export const getLesson = (id: string): PlacedLesson | undefined => placed.get(id);
 export const getUnit = (id: string, level: string = DEFAULT_LEVEL) => getLevel(level)?.units.find((u) => u.id === id);
 
-/** Every word and phrase, keyed by its German text (first one wins). */
+/** Every quizzable word and phrase, keyed by its German text (first one wins). */
 export interface IndexedEntry extends Entry {
   kind: CardKind;
   /** Review-card id. */
@@ -87,7 +88,8 @@ const levelIdOfDir = new Map(Object.entries(levelFiles).map(([f, l]) => [dirOf(f
 for (const [levelId, list] of ordered) {
   for (const { lesson } of list) {
     const add = (e: Entry, kind: CardKind) => {
-      if (!entries.has(e.de)) entries.set(e.de, { ...e, kind, id: cardId(kind, e.de), group: lesson.id, source: "lesson", level: levelId });
+      // letters and sound rows stay on their lesson page (a chart to tap), never in word practice
+      if (isDrillable(e.de) && !entries.has(e.de)) entries.set(e.de, { ...e, kind, id: cardId(kind, e.de), group: lesson.id, source: "lesson", level: levelId });
     };
     lesson.words.forEach((w) => add(w, "word"));
     lesson.phrases.forEach((p) => add(p, "phrase"));

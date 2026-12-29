@@ -8,6 +8,8 @@
  */
 import type { Entry, Exercise, Lesson } from "../content/types";
 import type { QueueItem } from "./practice";
+import { byKind, isDrillable } from "./drill";
+import { clash } from "./exercisePool";
 import { speakablePhrases } from "./practice";
 import { canCheckSpeech } from "./speech";
 
@@ -34,7 +36,7 @@ export function sentenceTiles(s: string): string[] {
 export function buildUnitQueue(unitId: string, lessons: Lesson[], o: UnitPracticeOptions): QueueItem[] {
   const rnd = o.rnd ?? Math.random;
   const nWords = o.words ?? 5, nSpeak = o.speak ?? 3, nBuild = o.build ?? 4;
-  const words: Entry[] = lessons.flatMap((l) => l.words);
+  const words: Entry[] = lessons.flatMap((l) => l.words).filter((w) => isDrillable(w.de));
   const phrases: Entry[] = lessons.flatMap((l) => l.phrases);
   const sentencePool = lessons.flatMap((l) => speakablePhrases(l)).filter((de, i, a) => a.indexOf(de) === i);
   const entryOf = (de: string) => phrases.find((p) => p.de === de)!;
@@ -42,7 +44,11 @@ export function buildUnitQueue(unitId: string, lessons: Lesson[], o: UnitPractic
 
   // 1. Words: hear it, pick the meaning (options from the same Stunde).
   const listen: QueueItem[] = sample(words, nWords, rnd).map((w) => {
-    const others = sample(words.filter((x) => x.en !== w.en), 3, rnd);
+    // same kind of word first (countries with countries), never two a learner can't tell apart
+    const others: Entry[] = [];
+    for (const x of byKind(w.de, sample(words, words.length, rnd), (e) => e.de)) {
+      if (others.length < 3 && x !== w && !clash(x, w) && !others.some((o) => clash(o, x))) others.push(x);
+    }
     const opts = sample([w, ...others], others.length + 1, rnd);
     const ex: Exercise = { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar })), answer: opts.indexOf(w) };
     return { key: key("w:" + w.de), ex };

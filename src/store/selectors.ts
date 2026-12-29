@@ -70,7 +70,7 @@ export function reviewReadyIds(s: S, now = Date.now()): string[] {
 }
 
 /** Words and phrases met at least once. */
-export const learnedCount = (s: S) => Object.values(s.cards).filter((c) => c.stage >= 1).length;
+export const learnedCount = (s: S) => Object.values(liveCards(s)).filter((c) => c.stage >= 1).length;
 export const todayLog = (s: S): DayLog => ({ ...emptyDay(), ...(s.days[dayKey()] as Partial<DayLog> | undefined) });
 
 /** Cards the learner struggles with: lapsed, or likely forgotten. */
@@ -93,7 +93,7 @@ export function knownCardIds(s: S, now = Date.now()): string[] {
 /** Cards by how well they are known, for the progress page. */
 export function masteryBuckets(s: S) {
   const out = { new: 0, learning: 0, known: 0, mastered: 0 };
-  for (const c of Object.values(s.cards)) {
+  for (const c of Object.values(liveCards(s))) {
     if (c.stage === 0) out.new++;
     else if (c.stage < 3 || c.stability < 3) out.learning++;
     else if (c.stability < 21) out.known++;
