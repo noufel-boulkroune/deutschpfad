@@ -76,10 +76,10 @@ export function LessonPage() {
           <p className="muted small">{t.skippedText}</p>
           <div className="row"><button type="button" className="btn small" onClick={() => setSheet("unskip")}>{t.studyThis}</button></div>
         </section>
-      ) : <EarlierOffer lessonId={lesson.id} />}
+      ) : current === "words" && <EarlierOffer lessonId={lesson.id} />} {/* asked on the first step only, not on every step */}
       {sheet === "skip" && <SkipSheet kind="lesson" id={lesson.id} onClose={() => setSheet(null)} />}
       {sheet === "unskip" && <UnskipSheet lessonId={lesson.id} onClose={() => setSheet(null)} />}
-      {current !== "done" && <p className="hint"><Icon name="info" /> {t.stepHint[current]}</p>}
+      {current !== "done" && <p className="stephint muted small">{t.stepHint[current]}</p>} {/* a quiet line, not a banner (Phase 4) */}
       {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} compact />}
       <div id="stage">
         {current === "words" && <WordsStep lesson={lesson} nextHref={nextHref} />}

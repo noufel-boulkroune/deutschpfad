@@ -332,6 +332,7 @@ export const en = {
   showTextChip: "Text", tapToReveal: "Tap a line to hear it and see it", dictTitle: "Write what you hear", questionsTitle: "Questions", allRight: "All right!", someWrong: (n: number, total: number) => `${n} of ${total} right`,
   // Next-step engine (fix round 2026-12-27): every finish screen and Today
   nx: {
+    canSay: "You can now say", closeSaved: "Close (your progress is saved)",
     reason: { learnNext: "Your next block on the path is ready.", listenWaiting: (unit: string) => `The dialogue of ${unit} is waiting.`, speakWaiting: "You haven't practised speaking today.", reviewWaiting: "You haven't done Review yet." },
     action: { learn: "Continue learning", listen: "Listen now", speak: "Start speaking", review: "Go to review" },
     backToday: "Back to Today", keepLearning: "Keep learning instead", upNextAuto: "Next:", stayHere: "Stay here", goNow: "Go now",

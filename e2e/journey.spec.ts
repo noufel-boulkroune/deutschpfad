@@ -112,6 +112,8 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page.locator("[data-primary]")).toHaveCount(1);
   // the account is offered here (after the first block), never as a wall; "Not now" is remembered
   await expect(page.locator("[data-testid=save-offer]")).toBeVisible();
+  // no XP: the finish card shows the German you can now say (playable)
+  await expect(page.locator(".cansay li").first()).toBeVisible();
   await page.screenshot({ path: `test-results/shots/${info.project.name}-blockdone.png` });
   await page.locator("[data-testid=save-offer] .btn.ghost").click();
   await expect(page.locator("[data-testid=save-offer]")).toHaveCount(0);

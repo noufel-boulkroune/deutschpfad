@@ -321,6 +321,7 @@ export const ar: Messages = {
   listenOnly: "استمع", listenRead: "استمع واقرأ", listenOnlySub: "الصوت فقط", listenReadSub: "مع النص",
   showTextChip: "النص", tapToReveal: "اضغط على سطر لتسمعه وتراه", dictTitle: "اكتب ما تسمعه", questionsTitle: "أسئلة", allRight: "كلها صحيحة!", someWrong: (n, total) => `${n} من ${total} صحيحة`,
   nx: {
+    canSay: "تستطيع الآن أن تقول", closeSaved: "إغلاق (تقدّمك محفوظ)",
     reason: { learnNext: "خطوتك التالية في المسار جاهزة.", listenWaiting: (unit) => `حوار ${unit} في انتظارك.`, speakWaiting: "لم تتدرّب على النطق اليوم.", reviewWaiting: "لم تقم بالمراجعة بعد." },
     action: { learn: "تابِع التعلّم", listen: "استمع الآن", speak: "ابدأ التحدّث", review: "اذهب إلى المراجعة" },
     backToday: "العودة إلى اليوم", keepLearning: "تابِع التعلّم بدلًا من ذلك", upNextAuto: "التالي:", stayHere: "ابقَ هنا", goNow: "انتقل الآن",
