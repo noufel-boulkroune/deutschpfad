@@ -18,6 +18,10 @@
           "label": "Alphabet"
         },
         {
+          "id": "a11-g01",
+          "label": "der · die · das"
+        },
+        {
           "id": "a11-01",
           "label": "Laute"
         }
@@ -207,10 +211,6 @@
         "ar": "الأفكار الكبيرة (اختياري)"
       },
       "lessons": [
-        {
-          "id": "a11-g01",
-          "label": "Idee 1"
-        },
         {
           "id": "a11-g02",
           "label": "Idee 2"

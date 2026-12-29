@@ -4,11 +4,11 @@
  */
 import { useState } from "react";
 import { useSearchParams } from "react-router";
-import { allEntries } from "../../content";
 import { dailyDrill, DRILLS, drillItems, type DrillId } from "../../domain/pronunciation";
 import { exerciseTags } from "../../domain/skills";
 import { useApp } from "../../store";
 import { nextStepFor } from "../../store/selectors";
+import { taughtEntries } from "../../store/taught";
 import { CompletionCard } from "../next/CompletionCard";
 import { useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -50,7 +50,7 @@ function Drill({ drill, onExit }: { drill: DrillId; onExit: () => void }) {
   const t = useT();
   const recordExercise = useApp((s) => s.recordExercise);
   const markPlanDone = useApp((s) => s.markPlanDone);
-  const [items] = useState(() => drillItems(drill, allEntries()));
+  const [items] = useState(() => drillItems(drill, taughtEntries()));
   const [i, setI] = useState(0);
   const [right, setRight] = useState(0);
   if (i >= items.length) {

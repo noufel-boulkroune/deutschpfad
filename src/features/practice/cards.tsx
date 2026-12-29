@@ -1,11 +1,12 @@
 /** Shared word cards: quiz options, and RECALL (the last ladder stage). */
 import { useMemo, useState } from "react";
-import { allEntries, type IndexedEntry } from "../../content";
+import type { IndexedEntry } from "../../content";
 import { kindDistance } from "../../domain/drill";
 import { distractors } from "../../domain/review";
 import { previewDue, waitUnits, type Grade } from "../../domain/srs";
 import { audio } from "../../services/audio";
 import { useApp } from "../../store";
+import { taughtEntries } from "../../store/taught";
 import { useKeys } from "../../shared/hooks/useKeys";
 import { useMeaning, useT } from "../../shared/i18n";
 import { shuffle } from "../../shared/lib";
@@ -25,7 +26,7 @@ export function useMeaningOptions(entry: IndexedEntry) {
     const pic = (e: IndexedEntry) => (e.visual ? `${e.visual.kind}:${e.visual.value}` : null);
     // same meaning, or the same picture (👦 Bruder / 👦 Junge): never two such options
     const same = (a: IndexedEntry, b: IndexedEntry) => meaning(a) === meaning(b) || (!!pic(a) && pic(a) === pic(b));
-    const all = allEntries().filter((e) => e.kind === entry.kind && !same(e, entry));
+    const all = taughtEntries(entry).filter((e) => e.kind === entry.kind && !same(e, entry));
     const group = all.filter((e) => e.group === entry.group);
     // the same kind of word first (a country among countries), then words of this topic
     const ofKind = all.filter((e) => kindDistance(entry.de, e.de) === 0);

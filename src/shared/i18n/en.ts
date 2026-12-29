@@ -14,6 +14,7 @@ export const en = {
   chooseLang: "Explanations in:", allDone: "You finished A1.1! 🎉",
   step: { words: "Words", phrases: "Phrases", grammar: "Grammar", practice: "Practice", done: "Done" },
   next: "Next", back: "Back", check: "Check", cont: "Continue",
+  cardOf: (i: number, n: number) => `Rule ${i} of ${n}`, hearExample: "Hear an example", tapExample: "Tap a German word in the table to hear it, or use the button.",
   goal: "Goal", inBook: "In your book (Deutsch üben A1):",
   tapToHear: "Tap a card to hear it.", playAll: "Play all", stop: "Stop",
   listen: "Listen", slow: "Slow", record: "Record", recording: "Recording… tap to stop", yourVoice: "Your voice",
@@ -62,7 +63,7 @@ export const en = {
   stepHint: {
     words: "Tap each card to hear the word. Then press Next at the bottom.",
     phrases: "Press Listen, then Say it and repeat out loud. Then press Next.",
-    grammar: "Read the rule. Tap a German word in the table to hear it. Then press Practice.",
+    grammar: "One rule at a time: read it, hear an example, then go on.",
     practice: "Answer each question. Tapped answers are checked at once. Wrong answers come back at the end.",
     done: "",
   },

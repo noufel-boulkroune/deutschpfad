@@ -301,7 +301,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Der ___ bringt die Getränke.",
+      "prompt": "Der ___ bringt die Getränke.", "translation": {"en": "The waiter brings the drinks.", "ar": "النادل يُحضر المشروبات."},
       "accept": [
         "Kellner"
       ],
@@ -312,7 +312,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Anna und Sara ___ im Café. (sein)",
+      "prompt": "Anna und Sara ___ im Café. (sein)", "translation": {"en": "Anna and Sara are in the café.", "ar": "آنا وسارة في المقهى."},
       "accept": [
         "sind"
       ],
