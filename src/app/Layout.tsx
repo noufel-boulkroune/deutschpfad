@@ -7,6 +7,7 @@ import { Icon, type IconName } from "../shared/ui/Icon";
 import { Toaster } from "../shared/ui/toast";
 import { FirstRun } from "./FirstRun";
 import { UpdateBanner } from "./UpdateBanner";
+import { useStudyClock } from "./useStudyClock";
 
 export function Layout() {
   const t = useT();
@@ -15,6 +16,7 @@ export function Layout() {
   const toggleLang = useApp((s) => s.toggleLang);
   const welcomed = useApp((s) => s.settings.welcomed);
   const section = pathname.split("/")[1] || "home";
+  useStudyClock(pathname);
   // Focus screens: no bottom tabs, so the action bar owns the bottom of the screen.
   const sub = pathname.split("/")[2];
   const inLesson = ["lesson", "continue", "review", "session", "placement"].includes(section) || (section === "practice" && !!sub);
