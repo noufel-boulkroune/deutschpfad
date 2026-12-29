@@ -11,6 +11,7 @@ import { useApp } from "../../store";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+import { ListGroup, ListRow } from "../../shared/ui/ListRow";
 import { BackLink } from "../../shared/ui/BackLink";
 import { MyLinks } from "../me/MePage";
 import { unitLabel } from "../course/unitLabel";
@@ -41,7 +42,14 @@ export function VideosPage() {
           <button type="button" className="btn small ghost" data-forget-class onClick={() => { forgetClass(); setClassCode(null); }}>{t.classForget}</button>
         </p>
       )}
-      {units.map((u) => {
+      {/* Locked: no wall of identical cards — the unlock form, then a compact list of the class sessions (Phase 8). */}
+      {needsCode ? (
+        <ListGroup>
+          {units.map((u) => (
+            <ListRow key={u.id} icon={u.lessons.every((l) => isFinished(lessons[l.id])) ? "done" : "lock"} title={<span dir="auto">{unitLabel(u, L)}{u.number != null && <> · {L(u.name)}</>}</span>} to={`/session/${u.id}`} />
+          ))}
+        </ListGroup>
+      ) : units.map((u) => {
         const title = `${unitLabel(u, L)} · ${L(u.name)}`;
         const hasVideo = !!cls.data?.videos[u.id] || !!own[u.id];
         const notes = cls.data?.notes[u.id]?.length ?? 0;

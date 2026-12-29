@@ -16,6 +16,7 @@
 **Depends on / used by:** `services/theme` sets `data-theme`; everything in `features` and `shared/ui` uses these classes.
 
 **Rules & gotchas:**
+- Phase 8 (2026-12-29): `.hint` (PageIntro's "what to do here") is a quiet muted line, not a coloured banner; tab labels 13 px+; pages fade in (opacity only — never animate `transform` on wrappers of fixed bars).
 - Never write a hex colour in `global.css` (the test fails). Add a token instead, add it to both themes and to the `PAIRS` list in `tokens.test.ts` if text sits on it.
 - Filled coloured chips use `color: var(--bg)` (light text in light mode, dark text in dark mode); primary buttons `--brand` + `--on-brand`; neutral filled (selected chip/tab) `--ink` + `--bg`.
 - Focus rings use `--focus` (green), never yellow (too little contrast on white).
@@ -27,4 +28,4 @@
 
 **Status / TODO:** Phase 1 done (tokens, fonts, restyle). Later phases move screens onto the shared components in `shared/ui`.
 
-**Last updated:** 2026-12-28 · Phase 1 (design system)
+**Last updated:** 2026-12-29 · Phase 8 (polish)
