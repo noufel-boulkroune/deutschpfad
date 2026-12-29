@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeutschPfad — before / after the UI/UX overhaul</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#1f2328; --muted:#5b6270; --line:#e5e1d8; --brand:#2e7d5b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181d; --ink:#ecedef; --muted:#a2a8b3; --line:#30353e; --brand:#5fbf8f; } }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { margin:0 0 4px; } p.lead { color:var(--muted); margin:0 0 24px; }
+  .toggle { display:flex; gap:8px; margin:0 0 24px; }
+  .toggle button { font:inherit; border:1.5px solid var(--line); background:transparent; color:inherit; border-radius:999px; padding:8px 16px; cursor:pointer; min-height:44px; }
+  .toggle button[aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  section { border-top:1px solid var(--line); padding:20px 0; }
+  h2 { font-size:1.1rem; margin:0 0 4px; } section p { color:var(--muted); margin:0 0 12px; font-size:.95rem; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  figure { margin:0; } figcaption { font-size:.85rem; font-weight:600; margin-bottom:6px; color:var(--muted); }
+  figcaption.after { color:var(--brand); }
+  img { width:100%; max-width:390px; border:1px solid var(--line); border-radius:12px; display:block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Before / after</h1>
+  <p class="lead">Phase 0 audit screenshots (left) vs. the result of phases 1–8 (right), phone size, English.</p>
+  <div class="toggle" role="group" aria-label="Theme">
+    <button type="button" aria-pressed="true" data-t="light">Light</button>
+    <button type="button" aria-pressed="false" data-t="dark">Dark</button>
+  </div>
+  <div id="pairs"></div>
+</main>
+<script>
+const PAIRS = [
+  ["First open", "No sign-in wall and no stack of dialogs: one welcome screen where choosing the language is the start button.", "01-first-open", "final/1-welcome-en-{t}-375"],
+  ["Where to start", "Plain words instead of a list of Stunde numbers; a placement test for people who know some German.", "03-onboarding-2-start-where", "final/2-level-en-{t}-375"],
+  ["Today", "One main card with one button, a short checklist that never repeats it, warm colours instead of navy.", "06-today", "final/today-en-{t}-375"],
+  ["Learn", "Stunden in class order with rings; Big ideas is optional; upcoming levels explain themselves.", "17-learn-course", "final/learn-en-{t}-375"],
+  ["Lesson", "Readable step tabs, quiet hints instead of banners, the earlier-lessons offer only on the first step.", "18-lesson-default", "final/lesson-en-{t}-375"],
+  ["Practice", "Grouped (every day · test yourself · with your AI), minutes per card, nothing offered that can't be used yet.", "23-practice-tab", "final/practice-en-{t}-375"],
+  ["Me", "Account card always visible, no hint banner.", "27-me", "final/me-en-{t}-375"],
+  ["Settings", "Optional daily goal (off by default), same calm components.", "29-settings", "final/settings-en-{t}-375"],
+];
+function render(t) {
+  document.getElementById("pairs").innerHTML = PAIRS.map(([h, p, before, after]) => `
+    <section><h2>${h}</h2><p>${p}</p><div class="pair">
+      <figure><figcaption>Before</figcaption><img loading="lazy" alt="${h} before" src="phase-0/390-en-${t}-${before}.png"></figure>
+      <figure><figcaption class="after">After</figcaption><img loading="lazy" alt="${h} after" src="${after.replace("{t}", t)}.png"></figure>
+    </div></section>`).join("");
+}
+document.querySelectorAll(".toggle button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".toggle button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  render(b.dataset.t);
+}));
+render("light");
+</script>
+</body>
+</html>
