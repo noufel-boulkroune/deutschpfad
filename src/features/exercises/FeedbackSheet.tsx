@@ -9,13 +9,15 @@ import { ActionBar } from "./ActionBar";
  * Result of an answer, shown in the bottom bar where the learner's thumb
  * already is: right/wrong, the correct answer (playable), why, and Continue.
  */
-export function FeedbackSheet({ ok, title, solution, children, onContinue, label }: {
+export function FeedbackSheet({ ok, title, solution, children, onContinue, label, autoFocus = true }: {
   ok: boolean;
-  title?: string;
+  title?: ReactNode;
   solution?: string;
   children?: ReactNode;
   onContinue: () => void;
   label?: string;
+  /** Focus Continue when shown (default). Off for previews (#/dev/design) so the page doesn't jump. */
+  autoFocus?: boolean;
 }) {
   const t = useT();
   useKeys({ Enter: onContinue });
@@ -31,7 +33,7 @@ export function FeedbackSheet({ ok, title, solution, children, onContinue, label
         </p>
       )}
       {children}
-      <button className={`btn big ${ok ? "go" : "warn"}`} autoFocus onClick={onContinue}>{label ?? t.cont} <Icon name="arrow" className="flip" /></button>
+      <button className={`btn big ${ok ? "go" : "warn"}`} autoFocus={autoFocus} onClick={onContinue}>{label ?? t.cont} <Icon name="arrow" className="flip" /></button>
     </ActionBar>
   );
 }
