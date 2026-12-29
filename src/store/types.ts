@@ -17,6 +17,8 @@ export interface Settings {
   pronScoring: boolean | null;
   /** New words in one learning block. null = automatic (suggested from recent accuracy). */
   newWords: number | null;
+  /** Optional daily goal in minutes (5 / 10 / 15 / 20); 0 or absent = off (owner decision 2026-12-28: calm ring, never a guilt message). */
+  dailyGoal?: number;
   /** When the learner last changed a setting (U6 sync: newest settings win; absent = never changed, defaults). */
   updatedAt?: number;
 }

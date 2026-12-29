@@ -3,14 +3,16 @@
  * a compact checklist for the rest of today (Listen · Speak · Review: ○ to do, ✓ done) and one small
  * stats line. The site picks the next step (domain/path.ts); the learner does one block or twenty.
  * The main card follows the next-step engine (domain/nextStep.ts): Learn → Listen → Speak → Review, then
- * "Today done ✓" with the gentle streak + "Do one more block". No daily goal, no pile of reviews.
+ * "Today done ✓" with the gentle streak + "Do one more block". No pile of reviews.
+ * Phase 3 (2026-12-29): an optional daily goal ring (Settings, off by default, never a guilt message) and
+ * "Welcome back" after ≥ 3 days away: a 3-minute review of the weakest words first, with "Skip".
  */
 import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 import { getLesson } from "../../content";
 import { lessonStep } from "../../domain/path";
 import { useApp } from "../../store";
-import { awayDays, gentleStreak, studiedMinutes, introGoal, learnedCount, lessonProgress, nextBlockFor, nextStepFor, pathLesson, todayPlanFor } from "../../store/selectors";
+import { awayDays, dailyGoal, dueCardIds, gentleStreak, studiedMinutes, introGoal, learnedCount, lessonProgress, nextBlockFor, nextStepFor, pathLesson, todayLog, todayPlanFor } from "../../store/selectors";
 import { usePlanText } from "../next/CompletionCard";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
@@ -43,15 +45,34 @@ export function HomePage() {
   const streak = gentleStreak(s);
   // the checklist leaves out the step that is already the main card
   const checklist = plan.filter((st) => !(engine.kind === "plan" && engine.step === st.id));
+  const dg = dailyGoal(s);
+  // Back after a break (≥ 3 days, nothing done yet today, words waiting): review first — calm, skippable.
+  const welcomeBack = away != null && away >= 3 && todayLog(s).blocks === 0 && dueCardIds(s).length > 0 && engine.kind !== "todayDone";
+  const newcomer = counts.finished === 0 && learnedCount(s) === 0;
 
   return (
     <>
       <section className="greet">
-        <h1 lang="de" dir="ltr">{t.hello} 👋</h1>
-        <p className="muted">{away != null && away >= 3 ? t.welcomeBack : t.homeHint}</p>
+        <div>
+          <h1 lang="de" dir="ltr">{t.hello} 👋</h1>
+          {newcomer && <p className="muted">{t.homeHint}</p>}
+        </div>
+        {dg && (
+          <Link to="/me/settings" className={`goalring${dg.reached ? " reached" : ""}`} style={{ ["--p" as string]: Math.round((dg.done / dg.goal) * 100) }} aria-label={dg.reached ? t.dgoal.reached : t.dgoal.ring(dg.done, dg.goal)} title={dg.reached ? t.dgoal.reached : t.dgoal.ring(dg.done, dg.goal)}>
+            {dg.reached ? <Icon name="check" /> : <b>{dg.done}<small>/{dg.goal}</small></b>}
+          </Link>
+        )}
       </section>
 
-      {engine.kind === "todayDone" ? (
+      {welcomeBack ? (
+        <section className="hero-card" aria-labelledby="next-h" data-step="welcomeback">
+          <div className="eyebrow">{t.nextStep}</div>
+          <h2 id="next-h">{t.wb.title}</h2>
+          <p className="sub">{t.wb.sub}</p>
+          <Link className="btn big" data-primary to="/practice/review">{t.wb.action} <Icon name="arrow" className="flip" /></Link>
+          <Link className="herolink" to="/continue">{t.wb.skip}</Link>
+        </section>
+      ) : engine.kind === "todayDone" ? (
         <section className="hero-card todaydone" aria-labelledby="next-h" data-done="today">
           <div className="eyebrow">{t.nextStep}</div>
           <h2 id="next-h">{t.todayDone.title}</h2>

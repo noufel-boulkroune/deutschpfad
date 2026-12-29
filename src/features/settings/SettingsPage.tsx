@@ -78,6 +78,7 @@ export function SettingsPage() {
         ) : <p className="warnbox">{t.noVoice}</p>}
       </section>
       <NewWordsSetting />
+      <DailyGoalSetting />
       <section className="card">
         <h3>{t.resetSkipped}</h3>
         <p className="muted small">{skipped > 0 ? `${t.resetSkippedHint} (${t.skippedCount(skipped)})` : t.noneSkipped}</p>
@@ -93,6 +94,24 @@ export function SettingsPage() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Optional daily goal (owner decision 2026-12-28): Off / 5 / 10 / 15 / 20 minutes, shown as a calm ring on Today. */
+export function DailyGoalSetting() {
+  const t = useT();
+  const goal = useApp((s) => s.settings.dailyGoal ?? 0);
+  const setSettings = useApp((s) => s.setSettings);
+  return (
+    <section className="card">
+      <h3>{t.dgoal.title}</h3>
+      <p className="muted small">{t.dgoal.hint}</p>
+      <div className="row gap wrap" role="radiogroup" aria-label={t.dgoal.title}>
+        {[0, 5, 10, 15, 20].map((n) => (
+          <button key={n} type="button" role="radio" aria-checked={goal === n} className={`chip ${goal === n ? "on" : ""}`} onClick={() => setSettings({ dailyGoal: n })}>{n ? t.dgoal.min(n) : t.dgoal.off}</button>
+        ))}
+      </div>
+    </section>
   );
 }
 

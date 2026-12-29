@@ -127,6 +127,12 @@ export const ar: Messages = {
     chs: "chs تُنطق «كس»: sechs «زِكس».",
   },
   stopListening: "أوقف الاستماع",
+  // Phase 3 (2026-12-29): optional daily goal + welcome back
+  dgoal: {
+    title: "هدف يومي (اختياري)", hint: "دائرة هادئة في «اليوم». بلا تذكيرات ولا ضغط.", off: "إيقاف", min: (n: number) => `${n} د`,
+    ring: (done: number, goal: number) => `اليوم: ${done} من ${goal} دقيقة`, reached: "تحقّق هدف اليوم ✓",
+  },
+  wb: { title: "أهلًا بعودتك!", sub: "مراجعة سريعة لثلاث دقائق لأضعف كلماتك أولًا. لم يتراكم شيء.", action: "ابدأ المراجعة", skip: "تخطَّ — تابع من حيث توقّفت" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
   fr: {
     headline: "تعلّم الألمانية خطوة بخطوة", sub: "مجاني. دروس قصيرة بالصوت، مشروحة بالعربية أو الإنجليزية.",
