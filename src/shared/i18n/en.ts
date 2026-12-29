@@ -135,7 +135,7 @@ export const en = {
   stopListening: "Stop listening",
   // Phase 3 (2026-12-29): optional daily goal + welcome back
   dgoal: {
-    title: "Daily goal (optional)", hint: "A calm ring on Today. No reminders, no streak pressure.", off: "Off", min: (n: number) => `${n} min`,
+    title: "Daily goal (optional)", hint: "A calm ring on Today. It counts Continue blocks and listening. No reminders, no streak pressure.", off: "Off", min: (n: number) => `${n} min`,
     ring: (done: number, goal: number) => `Today: ${done} of ${goal} min`, reached: "Today's goal reached ✓",
   },
   wb: { title: "Welcome back!", sub: "A quick 3-minute review of your weakest words first. Nothing piled up.", action: "Start the review", skip: "Skip — continue where I stopped" },
@@ -161,6 +161,7 @@ export const en = {
   // Account offer after the first finished lesson block (never blocks studying)
   saveOffer: { title: "Save your progress?", text: "With a free account your progress is the same on your phone and laptop.", yes: "Create account or sign in", no: "Not now" },
   optionalTag: "Optional",
+  classVideoNeedsCode: "Class video: unlock with your class code",
   ph: { daily: "Every day", test: "Test yourself", ai: "With your AI", waiting: (n: number) => `${n} waiting` },
   levelSoon: { title: (lv: string) => `${lv} is coming`, text: "New levels follow the class. Until then: repeat your words, or try the Extra topics at the end of A1.1.", back: (lv: string) => `Back to ${lv}`, extra: "Extra topics" },
   // Design system preview (dev / private build)

@@ -168,7 +168,7 @@ function CanSay({ block }: { block: Block }) {
   return (
     <div className="cansay">
       <p className="small"><b>{t.nx.canSay}</b></p>
-      <ul>{items.map((de) => <li key={de}><PlayButton text={de} /><span lang="de" dir="ltr">{de}</span></li>)}</ul>
+      <ul>{items.map((de) => <li key={de}><PlayButton text={de} label={`${t.listen}: ${de}`} /><span lang="de" dir="ltr">{de}</span></li>)}</ul>
     </div>
   );
 }

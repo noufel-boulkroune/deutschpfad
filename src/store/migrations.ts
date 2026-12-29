@@ -64,6 +64,8 @@ function settingsOf(raw: unknown): Settings {
     pronScoring: typeof s.pronScoring === "boolean" ? s.pronScoring : null,
     // v4: new words per block. The old "new words per day" doesn't carry over: automatic suggestion.
     newWords: typeof s.newWords === "number" ? s.newWords : null,
+    // Phase 3: optional daily goal in minutes. Allow-list: v1–v3 had an XP "dailyGoal" (e.g. 50) that must not become a 50-minute ring.
+    ...([5, 10, 15, 20].includes(s.dailyGoal as number) ? { dailyGoal: s.dailyGoal as number } : {}),
     ...(typeof s.updatedAt === "number" ? { updatedAt: s.updatedAt } : {}),
   };
 }
