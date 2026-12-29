@@ -59,7 +59,7 @@ test("'Can I do this?': taking the check shows a result, then the path goes on",
   await playExercises(page, () => page.locator(".checkres").isVisible());
   await expect(page.locator(".checkres h2")).toBeVisible();
   await page.locator(".actionbar .btn.big").click();
-  await expect(page.locator(".flashcard, .lt-title").first()).toBeVisible(); // straight on to the next step
+  await expect(page.locator(".flashcard, .lt-title, .checkask").first()).toBeVisible(); // straight on to the next step (a passed check skips the topic → the next topic's check)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
   expect(saved.lessons["a11-00"].check).toMatchObject({ score: expect.any(Number) }); // the path starts with Stunde 0 (Grundlagen is optional)
   expect(Object.keys(saved.mistakes)).toEqual([]); // check answers never count as "missed exercises"

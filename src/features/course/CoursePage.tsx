@@ -2,10 +2,10 @@
  * Learn tab (#/course): every Stunde in the teacher's order. Each Stunde is collapsible with a progress
  * ring in its header; the current one is open. Inside: clear actions ("I know this — skip",
  * "Practise this Stunde", the class video only when unlocked/attached) and its lessons. (Phase UX.)
- * On top: "Where am I?" for the current Stunde (lessons → Listen → Practise, each one tap away).
+ * (Phase 9: no separate "Where am I?" list on top any more — it repeated the open Stunde; finish cards still show it.)
  * Phase 5 (2026-12-29): upcoming levels (A1.2 …) are selectable and say what's coming instead of a dead padlock.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { DEFAULT_LEVEL, getLesson, getLevel, LEVELS } from "../../content";
 import { hasClassMaterials, useClass } from "../../services/class";
@@ -17,7 +17,6 @@ import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
 import { unitLabel } from "./unitLabel";
-import { StundeMap } from "../next/StundeMap";
 
 export function CoursePage() {
   const t = useT();
@@ -32,6 +31,8 @@ export function CoursePage() {
   const [open, setOpen] = useState<{ at?: string; m: Record<string, boolean> }>({ m: {} });
   const manual = open.at === current ? open.m : {}; // the learner's own open/close choices last until Continue moves on
   const [soon, setSoon] = useState<string | null>(null);
+  const soonH = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (soon) soonH.current?.focus(); }, [soon]);
   return (
     <>
       <div className="pageintro"><h1>{t.tabLearn}</h1></div>
@@ -44,7 +45,7 @@ export function CoursePage() {
       </div>
       {soon && (
         <section className="card levelsoon" aria-live="polite">
-          <h2>{t.levelSoon.title(soon)}</h2>
+          <h2 ref={soonH} tabIndex={-1}>{t.levelSoon.title(soon)}</h2>
           <p className="muted">{t.levelSoon.text}</p>
           <div className="row gap wrap">
             <button type="button" className="btn" onClick={() => setSoon(null)}>{t.levelSoon.back(level.id)}</button>
@@ -54,7 +55,6 @@ export function CoursePage() {
       )}
       {!soon && <>
       <p className="muted">{L(level.name)} · <b>{counts.finished}/{counts.total}</b> {t.lessonsDone}{counts.skipped > 0 && <> · {t.skippedCount(counts.skipped)}</>}</p>
-      {current && <StundeMap unitId={current} />}
       {level.units.map((u) => {
         const done = u.lessons.filter((l) => isFinished(lessons[l.id])).length;
         const isOpen = manual[u.id] ?? u.id === current;
@@ -72,7 +72,7 @@ export function CoursePage() {
                 <Icon name="back" className="chev" />
               </summary>
               <div className="unit-actions">
-                <Link className="btn small" to={`/session/${u.id}?step=practise`}><Icon name="mic" /> {t.practiseUnit}</Link>
+                <Link className="btn small secondary" to={`/session/${u.id}?step=practise`}><Icon name="mic" /> {t.practiseUnit}</Link>
                 {hasVideo && <Link className="btn small ghost" to={`/session/${u.id}`}><Icon name="video" /> {t.classVideoLink}</Link>}
                 <SkipUnitButton unitId={u.id} />
               </div>

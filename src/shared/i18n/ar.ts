@@ -129,8 +129,8 @@ export const ar: Messages = {
   stopListening: "أوقف الاستماع",
   // Phase 3 (2026-12-29): optional daily goal + welcome back
   dgoal: {
-    title: "هدف يومي (اختياري)", hint: "دائرة هادئة في «اليوم». بلا تذكيرات ولا ضغط.", off: "إيقاف", min: (n: number) => `${n} د`,
-    ring: (done: number, goal: number) => `اليوم: ${done} من ${goal} دقيقة`, reached: "تحقّق هدف اليوم ✓",
+    title: "هدف يومي (اختياري)", hint: "دائرة هادئة في «اليوم». تحسب وحدات «تابع» والاستماع. بلا تذكيرات ولا ضغط.", off: "إيقاف", min: (n: number) => `${n} د`,
+    ring: (done: number, goal: number) => `اليوم: ${done} من ${goal} ${goal <= 10 ? "دقائق" : "دقيقة"}`, reached: "تحقّق هدف اليوم ✓",
   },
   wb: { title: "أهلًا بعودتك!", sub: "مراجعة سريعة لثلاث دقائق لأضعف كلماتك أولًا. لم يتراكم شيء.", action: "ابدأ المراجعة", skip: "تخطَّ — تابع من حيث توقّفت" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
@@ -155,6 +155,7 @@ export const ar: Messages = {
   // Account offer after the first finished lesson block (never blocks studying)
   saveOffer: { title: "هل تحفظ تقدّمك؟", text: "بحساب مجاني يكون تقدّمك نفسه على هاتفك وحاسوبك.", yes: "أنشئ حسابًا أو سجّل الدخول", no: "ليس الآن" },
   optionalTag: "اختياري",
+  classVideoNeedsCode: "فيديو الحصة: افتحه برمز الدورة",
   ph: { daily: "كل يوم", test: "اختبر نفسك", ai: "مع الذكاء الاصطناعي", waiting: (n: number) => (n === 1 ? "كلمة تنتظر" : n === 2 ? "كلمتان تنتظران" : n <= 10 ? `${n} كلمات تنتظر` : `${n} كلمة تنتظر`) },
   levelSoon: { title: (lv: string) => `${lv} قادم قريبًا`, text: "المستويات الجديدة تتبع الدورة. حتى ذلك الحين: راجع كلماتك، أو جرّب المواضيع الإضافية في آخر A1.1.", back: (lv: string) => `العودة إلى ${lv}`, extra: "المواضيع الإضافية" },
   design: {

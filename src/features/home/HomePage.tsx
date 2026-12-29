@@ -47,7 +47,8 @@ export function HomePage() {
   const checklist = plan.filter((st) => !(engine.kind === "plan" && engine.step === st.id));
   const dg = dailyGoal(s);
   // Back after a break (≥ 3 days, nothing done yet today, words waiting): review first — calm, skippable.
-  const welcomeBack = away != null && away >= 3 && todayLog(s).blocks === 0 && dueCardIds(s).length > 0 && engine.kind !== "todayDone";
+  const today = todayLog(s);
+  const welcomeBack = away != null && away >= 3 && today.blocks === 0 && today.answers === 0 && !(today.listened ?? 0) && dueCardIds(s).length > 0 && engine.kind !== "todayDone";
   const newcomer = counts.finished === 0 && learnedCount(s) === 0;
 
   return (
@@ -126,11 +127,11 @@ export function HomePage() {
         </section>
       )}
 
-      <Link className="statsline" to="/me/progress">
+      {!newcomer && <Link className="statsline" to="/me/progress">
         <Icon name="chart" />
         <span>{t.statsLine(counts.finished, counts.total, learnedCount(s), studiedMinutes(s))}{counts.skipped > 0 && <> · {t.skippedCount(counts.skipped)}</>}</span>
         <Icon name="arrow" className="flip go" />
-      </Link>
+      </Link>}
     </>
   );
 }
