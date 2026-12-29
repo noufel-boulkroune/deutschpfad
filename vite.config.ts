@@ -130,7 +130,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,json,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,webp,json,woff2}"],
         cleanupOutdatedCaches: true,
         // Study pages and discovery files are real pages, not the app: never answer them with the app shell.
         navigateFallbackDenylist: [/\/(learn|about)(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],

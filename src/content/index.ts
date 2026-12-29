@@ -11,6 +11,7 @@ import { exampleFor } from "../domain/examples";
 import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
 import { extrasByLesson, withExtras } from "./extras";
+import { withPicture, withPictures } from "./pictures";
 import type { Entry, ExtraFile, Lesson, Level, LevelInfo, ListeningFile, ListeningUnit, Pack, Unit, VocabTopic, Vocabulary } from "./types";
 import levelsJson from "./levels/levels.json";
 import syllableTable from "./syllables.json";
@@ -46,7 +47,7 @@ const placed = new Map<string, PlacedLesson>();
 
 for (const [file, lesson] of Object.entries(lessonFiles)) {
   if (lessonsById.has(lesson.id)) throw new Error(`Duplicate lesson id ${lesson.id} (${file})`);
-  lessonsById.set(lesson.id, withExtras(lesson, extras));
+  lessonsById.set(lesson.id, withPictures(withExtras(lesson, extras)));
 }
 for (const level of Object.values(levelFiles)) {
   byLevel.set(level.id, level);
@@ -102,7 +103,7 @@ for (const [file, vocab] of Object.entries(vocabFiles)) {
   for (const t of vocab.topics) {
     for (const w of t.words) {
       const kind = kindOf(w.de);
-      if (!entries.has(w.de)) entries.set(w.de, { ...w, kind, id: cardId(kind, w.de), group: "topic:" + t.id, source: "vocabulary", level: levelId });
+      if (!entries.has(w.de)) entries.set(w.de, { ...withPicture(w), kind, id: cardId(kind, w.de), group: "topic:" + t.id, source: "vocabulary", level: levelId });
     }
   }
 }

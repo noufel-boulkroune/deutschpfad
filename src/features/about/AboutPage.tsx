@@ -1,9 +1,12 @@
 /** About: who DeutschPfad is for, how it works, privacy. (A static copy is in public/about/ for search.) */
 import { Link } from "react-router";
+import { pictures } from "../../content/pictures";
 import { useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
+
+const credits = Object.entries(pictures).flatMap(([de, p]) => (p.photo && p.credit ? [[de, p.credit] as const] : []));
 
 export function AboutPage() {
   const t = useT();
@@ -23,6 +26,12 @@ export function AboutPage() {
           <p>{p}</p>
         </section>
       ))}
+      {credits.length > 0 && (
+        <details className="card">
+          <summary>{t.pictureCredits}</summary>
+          {credits.map(([de, c]) => <p className="small" key={de} dir="ltr"><b lang="de">{de}</b>: <a href={c.url} rel="noreferrer noopener" target="_blank">{c.author}</a>, {c.license}</p>)}
+        </details>
+      )}
       <div className="col narrow">
         <Link className="btn big" to="/continue">{t.cont} <Icon name="arrow" className="flip" /></Link>
         <a className="link" href={`${import.meta.env.BASE_URL}learn/`}><Icon name="doc" /> {t.aboutStudyPages}</a>

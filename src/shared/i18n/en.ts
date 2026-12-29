@@ -14,6 +14,7 @@ export const en = {
   chooseLang: "Explanations in:", allDone: "You finished A1.1! 🎉",
   step: { words: "Words", phrases: "Phrases", grammar: "Grammar", practice: "Practice", done: "Done" },
   next: "Next", back: "Back", check: "Check", cont: "Continue",
+  pictureCredits: "Picture credits",
   cardOf: (i: number, n: number) => `Rule ${i} of ${n}`, hearExample: "Hear an example", tapExample: "Tap a German word in the table to hear it, or use the button.",
   goal: "Goal", inBook: "In your book (Deutsch üben A1):",
   tapToHear: "Tap a card to hear it.", playAll: "Play all", stop: "Stop",

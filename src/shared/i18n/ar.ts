@@ -16,6 +16,7 @@ export const ar: Messages = {
   chooseLang: "لغة الشرح:", allDone: "أنهيت المستوى A1.1! 🎉",
   step: { words: "الكلمات", phrases: "العبارات", grammar: "القواعد", practice: "التمارين", done: "النهاية" },
   next: "التالي", back: "رجوع", check: "تحقّق", cont: "تابِع",
+  pictureCredits: "مصادر الصور",
   cardOf: (i: number, n: number) => `القاعدة ${i} من ${n}`, hearExample: "استمع إلى مثال", tapExample: "اضغط على كلمة ألمانية في الجدول لسماعها، أو استعمل الزر.",
   goal: "الهدف", inBook: "في كتابك (Deutsch üben A1):",
   tapToHear: "اضغط على البطاقة لتسمعها.", playAll: "تشغيل الكل", stop: "إيقاف",

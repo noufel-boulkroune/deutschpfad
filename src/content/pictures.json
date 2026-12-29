@@ -1,0 +1,25 @@
+{
+  "_comment": "Word → picture. `drawing` is ours (tools/pictures/draw.py); `npm run pictures` adds `photo` + `credit` from Wikimedia Commons (`wiki` = German Wikipedia article whose lead photo is used).",
+  "words": {
+    "der Tisch": { "drawing": "tisch", "wiki": "Tisch" },
+    "der Stuhl": { "drawing": "stuhl", "wiki": "Stuhl" },
+    "die Lampe": { "drawing": "lampe", "wiki": "Lampe" },
+    "das Buch": { "drawing": "buch", "wiki": "Buch" },
+    "das Auto": { "drawing": "auto", "wiki": "Automobil" },
+    "das Handy": { "drawing": "handy", "wiki": "Smartphone" },
+    "der Apfel": { "drawing": "apfel", "wiki": "Kulturapfel" },
+    "die Tür": { "drawing": "tuer", "wiki": "Tür" },
+    "das Haus": { "drawing": "haus", "wiki": "Haus" },
+    "das Fenster": { "drawing": "fenster", "wiki": "Fenster" },
+    "das Bett": { "drawing": "bett", "wiki": "Bett" },
+    "das Glas": { "drawing": "glas", "wiki": "Trinkglas" },
+    "die Flasche": { "drawing": "flasche", "wiki": "Flasche" },
+    "der Kaffee": { "drawing": "kaffee", "wiki": "Kaffee" },
+    "der Tee": { "drawing": "tee", "wiki": "Tee" },
+    "die Milch": { "drawing": "milch", "wiki": "Milch" },
+    "der Kuchen": { "drawing": "kuchen", "wiki": "Kuchen" },
+    "das Kind": { "drawing": "kind", "wiki": "Kind" },
+    "schwimmen": { "drawing": "schwimmen", "wiki": "Schwimmen" },
+    "lesen": { "drawing": "lesen", "wiki": "Lesen" }
+  }
+}

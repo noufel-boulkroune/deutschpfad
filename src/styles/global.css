@@ -556,6 +556,8 @@ table.qa th, table.qa td { padding: 6px 8px; }
 .visual.emoji.lg { font-size: 3.4rem; } .visual.emoji.md { font-size: 2rem; } .visual.emoji.sm { font-size: 1.35rem; }
 .visual.digits { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .visual.digits.lg { font-size: 3rem; } .visual.digits.md { font-size: 1.6rem; } .visual.digits.sm { font-size: 1.05rem; min-width: 1.6em; }
+.visual.picture-img { object-fit: cover; border-radius: 10px; }
+.visual.picture-img.lg { width: 168px; height: 168px; } .visual.picture-img.md { width: 72px; height: 72px; } .visual.picture-img.sm { width: 40px; height: 40px; border-radius: 6px; }
 .flashcard.meet .fc-de { font-size: 2.3rem; }
 .snd { text-decoration: underline 3px var(--accent); text-underline-offset: 7px; text-decoration-skip-ink: none; }
 .syll { font-size: 1.05rem; color: var(--muted); letter-spacing: .04em; margin-top: -6px; }

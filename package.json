@@ -13,6 +13,7 @@
     "typecheck": "tsc -b && npm run typecheck -w tts-worker",
     "lint": "eslint .",
     "audio": "tsx tools/audio/build-audio.ts",
+    "pictures": "node tools/pictures/fetch.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run privacy && npm run check:docs",
     "check:docs": "node tools/docs/check-docs.mjs",
     "privacy": "node tools/privacy/check-staged.cjs",
