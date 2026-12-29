@@ -9,7 +9,8 @@ test("dialogue: two voices, line by line, dictation; story: karaoke + tap a word
   await expect(page.locator(".dialogue .dl b[lang=de]").first()).toBeVisible({ timeout: 20_000 });
   await expect.poll(async () => (await audioUsed(page)).filter((u) => u.provider === "pack").length, { timeout: 20_000 }).toBeGreaterThanOrEqual(4);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-listen-dialogue.png` });
-  // dictation: type the line exactly → no solution shown
+  // dictation is an optional challenge now: open it, type a wrong line → the solution is shown
+  await page.locator(".dictchallenge summary").click();
   const first = page.locator(".dictline").first();
   await first.locator("input").fill("x");
   await first.locator("button[type=submit]").click();
@@ -38,7 +39,8 @@ test("speaker B uses the male recording", async ({ app: page }) => {
 
 test("Home shows today's plan; the progress page shows the same numbers + gentle streak", async ({ app: page }) => {
   await page.goto("/#/");
-  await expect(page.locator(".checklist li")).toHaveCount(2); // Listen, Speak (Review only once there are words; Learn = the main card)
+  await expect(page.locator(".checklist li")).toHaveCount(1); // Listen (Review only once there are words; Learn = the main card)
+  await expect(page.locator(".speakcard")).toBeVisible(); // Speak has its own big card
   await expect(page.locator(".checklist li.done")).toHaveCount(0);
   await expect(page.locator(".statsline")).toHaveCount(0); // a brand-new learner sees no row of zeros on Today
   await page.goto("/#/course");
@@ -56,4 +58,14 @@ test("Listen mode: lines hidden; tapping one reveals and plays only that line", 
   await expect(page.locator(".dialogue .dl").nth(1).locator("b[lang=de]")).toBeVisible();
   await expect(page.locator(".dialogue .dl").nth(0).locator(".hidden-line")).toBeVisible();
   await expect(page.locator(".dialogue .dl").nth(2).locator(".hidden-line")).toBeVisible();
+});
+
+test("repeat line by line: hear a line, say it, next line; nothing to type", async ({ app: page }) => {
+  await page.goto("/#/listen/s1");
+  await page.locator(".repeatbtn").click();
+  await expect(page.locator(".repeatlines .rl-de")).toBeVisible();
+  const first = await page.locator(".repeatlines .rl-de").innerText();
+  await expect(page.locator(".repeatlines input")).toHaveCount(0);
+  await page.locator(".repeatlines .btn.grow").click();
+  await expect(page.locator(".repeatlines .rl-de")).not.toHaveText(first);
 });
