@@ -1004,7 +1004,7 @@ a.listrow:hover, button.listrow:hover { background: var(--surface-2); }
 .hint .ic { color: var(--muted); width: 16px; height: 16px; }
 .dot { font-size: var(--fs-xs); }
 /* screen changes and sheets: short, calm motion (reduced-motion users get none, see above) */
-main#app > * { animation: fadein var(--dur) var(--ease); }
+main#app > :not(:has(.actionbar)) { animation: fadein var(--dur) var(--ease); } /* a fade on a wrapper of the fixed bar would put the tabs above it */
 @keyframes fadein { from { opacity: 0; } } /* opacity only: a transform would trap fixed bottom bars during the animation */
 
 /* ── Phase 9 review fixes (2026-12-29) ── */

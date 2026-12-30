@@ -43,7 +43,10 @@ async function forward(page: Page): Promise<string | null> {
   const sheet = page.locator(".actionbar.sheet .btn.big");
   if (await visible(sheet)) { await sheet.first().click(); return "feedback → continue"; }
   const primary = page.locator("[data-primary]");
-  if (await visible(primary)) { const txt = (await primary.first().innerText()).trim(); await primary.first().click(); return `primary: ${txt}`; }
+  if (await visible(primary)) {
+    // the screen can move on by itself ("Next: …") between looking and pressing: then look again
+    try { const txt = (await primary.first().innerText({ timeout: 2000 })).trim(); await primary.first().click({ timeout: 5000 }); return `primary: ${txt}`; } catch { return null; }
+  }
   // speaking drill: the fake recogniser says the target sentence, then the mic (main button) is tapped
   const target = page.locator(".pron-target b");
   if (await target.isVisible().catch(() => false)) {
