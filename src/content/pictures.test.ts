@@ -14,7 +14,7 @@ describe("pictures", () => {
     }
   });
   it("lesson words carry their picture", () => {
-    const tisch = getLessons().flatMap((l) => l.lesson.words).find((w) => w.de === "der Tisch");
-    expect(tisch?.visual).toEqual({ kind: "image", value: pictureFile("der Tisch") });
+    const chair = getLessons().flatMap((l) => l.lesson.words).find((w) => w.de === "der Stuhl");
+    expect(chair?.visual).toEqual({ kind: "image", value: pictureFile("der Stuhl") });
   });
 });

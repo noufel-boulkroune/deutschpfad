@@ -1,111 +1,530 @@
 {
-  "_comment": "Word → picture. `symbol` = Mulberry Symbols (tools/pictures/symbols.py), `drawing` = ours (draw.py); `npm run pictures` adds `photo` + `credit` for words with `wiki`.",
-  "words": {
-    "der Tisch": {"drawing": "tisch", "wiki": "Tisch", "symbol": "table"},
-    "der Stuhl": {"drawing": "stuhl", "wiki": "Stuhl", "symbol": "chair"},
-    "die Lampe": {"drawing": "lampe", "wiki": "Lampe", "symbol": "lamp"},
-    "das Buch": {"drawing": "buch", "wiki": "Buch", "symbol": "read-book"},
-    "das Auto": {"drawing": "auto", "wiki": "Automobil", "symbol": "car"},
-    "das Handy": {"drawing": "handy", "wiki": "Smartphone", "symbol": "mobile-phone"},
-    "der Apfel": {"drawing": "apfel", "wiki": "Kulturapfel", "symbol": "apple"},
-    "die Tür": {"drawing": "tuer", "wiki": "Tür", "symbol": "door"},
-    "das Haus": {"drawing": "haus", "wiki": "Haus", "symbol": "house"},
-    "das Fenster": {"drawing": "fenster", "wiki": "Fenster", "symbol": "window"},
-    "das Bett": {"drawing": "bett", "wiki": "Bett", "symbol": "single-bed"},
-    "das Glas": {"drawing": "glas", "wiki": "Trinkglas", "symbol": "glass-,-drinking"},
-    "die Flasche": {"drawing": "flasche", "wiki": "Flasche", "symbol": "milk-bottle"},
-    "der Kaffee": {"drawing": "kaffee", "wiki": "Kaffee", "symbol": "coffee"},
-    "der Tee": {"drawing": "tee", "wiki": "Tee", "symbol": "tea"},
-    "die Milch": {"drawing": "milch", "wiki": "Milch", "symbol": "milk-carton"},
-    "der Kuchen": {"drawing": "kuchen", "wiki": "Kuchen", "symbol": "cake"},
-    "das Kind": {"drawing": "kind", "wiki": "Kind"},
-    "schwimmen": {"drawing": "schwimmen", "wiki": "Schwimmen", "symbol": "swim"},
-    "lesen": {"drawing": "lesen", "wiki": "Lesen", "symbol": "read"},
-    "die Tasche": {"symbol": "hand-bag"},
-    "der Schlüssel": {"symbol": "key-1"},
-    "die Zeitung": {"symbol": "newspaper"},
-    "der Stift": {"symbol": "pen"},
-    "der Hund": {"symbol": "dog"},
-    "der Regenschirm": {"symbol": "umbrella"},
-    "das Brot": {"symbol": "bread"},
-    "das Fleisch": {"symbol": "meat"},
-    "das Hähnchen": {"symbol": "chicken-leg"},
-    "der Fisch": {"symbol": "fish"},
-    "die Suppe": {"symbol": "soup"},
-    "der Salat": {"symbol": "salad"},
-    "die Pommes": {"symbol": "chips"},
-    "die Banane": {"symbol": "banana"},
-    "die Tomate": {"symbol": "tomato"},
-    "die Kartoffel": {"symbol": "potato"},
-    "die Zwiebel": {"symbol": "onion"},
-    "der Käse": {"symbol": "cheese"},
-    "das Ei": {"symbol": "egg"},
-    "der Zucker": {"symbol": "sugar-bowl"},
-    "das Wasser": {"symbol": "water"},
-    "der Orangensaft": {"symbol": "orange-juice"},
-    "die Speisekarte": {"symbol": "menu"},
-    "die Nachspeise": {"symbol": "dessert"},
-    "die Toilette": {"symbol": "toilet"},
-    "die Treppe": {"symbol": "stairs"},
-    "der Kühlschrank": {"symbol": "fridge"},
-    "das Bad": {"symbol": "bath"},
-    "die Uhr": {"symbol": "clock"},
-    "das Frühstück": {"symbol": "breakfast-1"},
-    "das Mittagessen": {"symbol": "lunch-1"},
-    "das Abendessen": {"symbol": "dinner"},
-    "der Bruder": {"symbol": "brother"},
-    "die Schwester": {"symbol": "sister"},
-    "der Sohn": {"symbol": "son"},
-    "die Tochter": {"symbol": "daughter"},
-    "der Opa": {"symbol": "grandfather"},
-    "die Oma": {"symbol": "grandmother"},
-    "die Großeltern": {"symbol": "grandparents"},
-    "die Eltern": {"symbol": "parents"},
-    "die Familie": {"symbol": "family"},
-    "der Onkel": {"symbol": "uncle-paternal"},
-    "die Tante": {"symbol": "aunt-paternal"},
-    "der Arzt / die Ärztin": {"symbol": "doctor-1a"},
-    "der Lehrer / die Lehrerin": {"symbol": "teacher-1a"},
-    "der Koch / die Köchin": {"symbol": "cook-chef-1a"},
-    "der Mechaniker / die Mechanikerin": {"symbol": "car-mechanic-1a"},
-    "schreiben": {"symbol": "write"},
-    "aufmachen": {"symbol": "open-door"},
-    "zumachen": {"symbol": "close-door"},
-    "sich setzen": {"symbol": "sit"},
-    "tanzen": {"symbol": "dance"},
-    "zeichnen": {"symbol": "draw"},
-    "kochen": {"symbol": "cook"},
-    "essen": {"symbol": "eat"},
-    "trinken": {"symbol": "drink"},
-    "aufstehen": {"symbol": "get-up"},
-    "duschen": {"symbol": "shower-1"},
-    "schlafen gehen": {"symbol": "sleep-male"},
-    "helfen": {"symbol": "help"},
-    "warten": {"symbol": "wait"},
-    "aufräumen": {"symbol": "tidy-up"},
-    "singen": {"symbol": "sing"},
-    "Auto fahren": {"symbol": "drive"},
-    "Gitarre spielen": {"symbol": "guitar"},
-    "Fußball spielen": {"symbol": "dribble-football"},
-    "Musik hören": {"symbol": "music"},
-    "reisen": {"symbol": "travel"},
-    "fotografieren": {"symbol": "photographs"},
-    "arbeiten": {"symbol": "work"},
-    "der Hunger": {"symbol": "hungry"},
-    "Hunger haben": {"symbol": "hungry"},
-    "Durst haben": {"symbol": "thirsty"},
-    "der Sommer": {"symbol": "summer"},
-    "der Winter": {"symbol": "winter"},
-    "der Frühling": {"symbol": "spring"},
-    "der Herbst": {"symbol": "autumn"},
-    "der Morgen": {"symbol": "morning"},
-    "die Nacht": {"symbol": "night"},
-    "der Geburtstag": {"symbol": "birthday-cake"},
-    "das Datum": {"symbol": "calendar"},
-    "links": {"symbol": "left"},
-    "rechts": {"symbol": "right"},
-    "Hallo!": {"symbol": "hello"},
-    "alt": {"symbol": "old-person-1"},
-    "Algerien": {"symbol": "country-algeria"}
+ "_comment": "Word → picture (Microsoft Fluent Emoji 3D, MIT). Rebuild with tools/pictures/fluent.py.",
+ "words": {
+  "der Stuhl": {
+   "icon": "chair"
+  },
+  "das Buch": {
+   "icon": "green-book"
+  },
+  "das Auto": {
+   "icon": "automobile"
+  },
+  "das Handy": {
+   "icon": "mobile-phone"
+  },
+  "der Apfel": {
+   "icon": "red-apple"
+  },
+  "die Tür": {
+   "icon": "door"
+  },
+  "das Haus": {
+   "icon": "house"
+  },
+  "das Fenster": {
+   "icon": "window"
+  },
+  "das Bett": {
+   "icon": "bed"
+  },
+  "das Glas": {
+   "icon": "tumbler-glass"
+  },
+  "der Kaffee": {
+   "icon": "hot-beverage"
+  },
+  "der Tee": {
+   "icon": "teacup-without-handle"
+  },
+  "die Milch": {
+   "icon": "glass-of-milk"
+  },
+  "der Kuchen": {
+   "icon": "shortcake"
+  },
+  "das Kind": {
+   "icon": "child"
+  },
+  "die Tasche": {
+   "icon": "handbag"
+  },
+  "der Schlüssel": {
+   "icon": "key"
+  },
+  "die Zeitung": {
+   "icon": "newspaper"
+  },
+  "der Stift": {
+   "icon": "pen"
+  },
+  "der Hund": {
+   "icon": "dog"
+  },
+  "der Regenschirm": {
+   "icon": "umbrella"
+  },
+  "das Brot": {
+   "icon": "bread"
+  },
+  "das Fleisch": {
+   "icon": "cut-of-meat"
+  },
+  "das Hähnchen": {
+   "icon": "poultry-leg"
+  },
+  "der Fisch": {
+   "icon": "fish"
+  },
+  "die Suppe": {
+   "icon": "pot-of-food"
+  },
+  "der Salat": {
+   "icon": "green-salad"
+  },
+  "die Pommes": {
+   "icon": "french-fries"
+  },
+  "die Banane": {
+   "icon": "banana"
+  },
+  "die Tomate": {
+   "icon": "tomato"
+  },
+  "die Kartoffel": {
+   "icon": "potato"
+  },
+  "die Zwiebel": {
+   "icon": "onion"
+  },
+  "der Käse": {
+   "icon": "cheese-wedge"
+  },
+  "das Ei": {
+   "icon": "egg"
+  },
+  "das Wasser": {
+   "icon": "droplet"
+  },
+  "die Nachspeise": {
+   "icon": "custard"
+  },
+  "die Toilette": {
+   "icon": "toilet"
+  },
+  "das Bad": {
+   "icon": "bathtub"
+  },
+  "die Uhr": {
+   "icon": "mantelpiece-clock"
+  },
+  "das Frühstück": {
+   "icon": "croissant"
+  },
+  "das Mittagessen": {
+   "icon": "fork-and-knife-with-plate"
+  },
+  "der Bruder": {
+   "icon": "boy"
+  },
+  "die Schwester": {
+   "icon": "girl"
+  },
+  "der Opa": {
+   "icon": "old-man"
+  },
+  "die Oma": {
+   "icon": "old-woman"
+  },
+  "der Arzt / die Ärztin": {
+   "icon": "health-worker"
+  },
+  "der Lehrer / die Lehrerin": {
+   "icon": "teacher"
+  },
+  "der Koch / die Köchin": {
+   "icon": "cook"
+  },
+  "der Mechaniker / die Mechanikerin": {
+   "icon": "mechanic"
+  },
+  "schwimmen": {
+   "icon": "person-swimming"
+  },
+  "lesen": {
+   "icon": "open-book"
+  },
+  "schreiben": {
+   "icon": "writing-hand"
+  },
+  "tanzen": {
+   "icon": "woman-dancing"
+  },
+  "zeichnen": {
+   "icon": "artist-palette"
+  },
+  "kochen": {
+   "icon": "cooking"
+  },
+  "essen": {
+   "icon": "fork-and-knife"
+  },
+  "trinken": {
+   "icon": "cup-with-straw"
+  },
+  "aufstehen": {
+   "icon": "alarm-clock"
+  },
+  "duschen": {
+   "icon": "shower"
+  },
+  "schlafen gehen": {
+   "icon": "person-in-bed"
+  },
+  "helfen": {
+   "icon": "handshake"
+  },
+  "warten": {
+   "icon": "hourglass-not-done"
+  },
+  "aufräumen": {
+   "icon": "broom"
+  },
+  "singen": {
+   "icon": "microphone"
+  },
+  "Auto fahren": {
+   "icon": "oncoming-automobile"
+  },
+  "Gitarre spielen": {
+   "icon": "guitar"
+  },
+  "Fußball spielen": {
+   "icon": "soccer-ball"
+  },
+  "Musik hören": {
+   "icon": "headphone"
+  },
+  "reisen": {
+   "icon": "luggage"
+  },
+  "fotografieren": {
+   "icon": "camera-with-flash"
+  },
+  "arbeiten": {
+   "icon": "laptop"
+  },
+  "der Sommer": {
+   "icon": "sun"
+  },
+  "der Winter": {
+   "icon": "snowflake"
+  },
+  "der Frühling": {
+   "icon": "tulip"
+  },
+  "der Herbst": {
+   "icon": "fallen-leaf"
+  },
+  "der Morgen": {
+   "icon": "sunrise"
+  },
+  "die Nacht": {
+   "icon": "crescent-moon"
+  },
+  "der Geburtstag": {
+   "icon": "birthday-cake"
+  },
+  "das Datum": {
+   "icon": "calendar"
+  },
+  "links": {
+   "icon": "left-arrow"
+  },
+  "rechts": {
+   "icon": "right-arrow"
+  },
+  "Hallo!": {
+   "icon": "waving-hand"
+  },
+  "die Butter": {
+   "icon": "butter"
+  },
+  "die Orange": {
+   "icon": "tangerine"
+  },
+  "der Reis": {
+   "icon": "cooked-rice"
+  },
+  "die Nudeln": {
+   "icon": "spaghetti"
+  },
+  "das Gemüse": {
+   "icon": "broccoli"
+  },
+  "das Obst": {
+   "icon": "grapes"
+  },
+  "das Salz": {
+   "icon": "salt"
+  },
+  "der Saft": {
+   "icon": "beverage-box"
+  },
+  "die Dusche": {
+   "icon": "shower"
+  },
+  "der Spiegel": {
+   "icon": "mirror"
+  },
+  "das Auge": {
+   "icon": "eye"
+  },
+  "das Ohr": {
+   "icon": "ear"
+  },
+  "die Nase": {
+   "icon": "nose"
+  },
+  "der Mund": {
+   "icon": "mouth"
+  },
+  "der Zahn": {
+   "icon": "tooth"
+  },
+  "der Fuß": {
+   "icon": "foot"
+  },
+  "das Bein": {
+   "icon": "leg"
+  },
+  "die Zunge": {
+   "icon": "tongue"
+  },
+  "das Herz": {
+   "icon": "red-heart"
+  },
+  "die Tablette": {
+   "icon": "pill"
+  },
+  "der Arzt": {
+   "icon": "health-worker"
+  },
+  "die Hose": {
+   "icon": "jeans"
+  },
+  "das T-Shirt": {
+   "icon": "t-shirt"
+  },
+  "der Mantel": {
+   "icon": "coat"
+  },
+  "das Kleid": {
+   "icon": "dress"
+  },
+  "die Socken": {
+   "icon": "socks"
+  },
+  "die Bluse": {
+   "icon": "womans-clothes"
+  },
+  "der Schal": {
+   "icon": "scarf"
+  },
+  "die Handschuhe": {
+   "icon": "gloves"
+  },
+  "der Hut": {
+   "icon": "top-hat"
+  },
+  "die Stiefel": {
+   "icon": "womans-boot"
+  },
+  "die Stadt": {
+   "icon": "cityscape"
+  },
+  "der Bahnhof": {
+   "icon": "station"
+  },
+  "der Bus": {
+   "icon": "bus"
+  },
+  "der Zug": {
+   "icon": "train"
+  },
+  "die U-Bahn": {
+   "icon": "metro"
+  },
+  "das Fahrrad": {
+   "icon": "bicycle"
+  },
+  "das Taxi": {
+   "icon": "taxi"
+  },
+  "das Flugzeug": {
+   "icon": "airplane"
+  },
+  "die Haltestelle": {
+   "icon": "bus-stop"
+  },
+  "das Krankenhaus": {
+   "icon": "hospital"
+  },
+  "die Bank": {
+   "icon": "bank"
+  },
+  "die Post": {
+   "icon": "post-office"
+  },
+  "der Supermarkt": {
+   "icon": "shopping-cart"
+  },
+  "die Schule": {
+   "icon": "school"
+  },
+  "das Hotel": {
+   "icon": "hotel"
+  },
+  "der Park": {
+   "icon": "national-park"
+  },
+  "die Sonne": {
+   "icon": "sun"
+  },
+  "der Regen": {
+   "icon": "cloud-with-rain"
+  },
+  "der Schnee": {
+   "icon": "cloud-with-snow"
+  },
+  "der Wind": {
+   "icon": "wind-face"
+  },
+  "die Wolke": {
+   "icon": "cloud"
+  },
+  "das Gewitter": {
+   "icon": "cloud-with-lightning-and-rain"
+  },
+  "der Nebel": {
+   "icon": "fog"
+  },
+  "das Heft": {
+   "icon": "notebook"
+  },
+  "der Kugelschreiber": {
+   "icon": "pen"
+  },
+  "das Papier": {
+   "icon": "page-facing-up"
+  },
+  "der Computer": {
+   "icon": "desktop-computer"
+  },
+  "das Geld": {
+   "icon": "euro-banknote"
+  },
+  "der Brief": {
+   "icon": "envelope"
+  },
+  "das Foto": {
+   "icon": "framed-picture"
+  },
+  "die Brille": {
+   "icon": "glasses"
+  },
+  "der Ausweis": {
+   "icon": "identification-card"
+  },
+  "die Fahrkarte": {
+   "icon": "ticket"
+  },
+  "das Wörterbuch": {
+   "icon": "books"
+  },
+  "der Euro": {
+   "icon": "euro-banknote"
+  },
+  "die Packung": {
+   "icon": "package"
+  },
+  "die Quittung": {
+   "icon": "receipt"
+  },
+  "das Büro": {
+   "icon": "office-building"
+  },
+  "die Musik": {
+   "icon": "musical-notes"
+  },
+  "der Film": {
+   "icon": "clapper-board"
+  },
+  "das Spiel": {
+   "icon": "video-game"
+  },
+  "der Urlaub": {
+   "icon": "beach-with-umbrella"
+  },
+  "das Meer": {
+   "icon": "water-wave"
+  },
+  "der Berg": {
+   "icon": "mountain"
+  },
+  "das Baby": {
+   "icon": "baby"
+  },
+  "der Junge": {
+   "icon": "boy"
+  },
+  "das Mädchen": {
+   "icon": "girl"
+  },
+  "das Restaurant": {
+   "icon": "fork-and-knife-with-plate"
+  },
+  "die Rechnung": {
+   "icon": "receipt"
+  },
+  "der Markt": {
+   "icon": "convenience-store"
+  },
+  "der Fußball": {
+   "icon": "soccer-ball"
+  },
+  "die Adresse": {
+   "icon": "round-pushpin"
+  },
+  "die Straße": {
+   "icon": "motorway"
+  },
+  "die Kaffeetasse": {
+   "icon": "hot-beverage"
+  },
+  "das Schulbuch": {
+   "icon": "books"
+  },
+  "das Dach": {
+   "icon": "house-with-garden"
+  },
+  "das Wohnzimmer": {
+   "icon": "couch-and-lamp"
+  },
+  "der Garten": {
+   "icon": "potted-plant"
+  },
+  "die Arbeit": {
+   "icon": "briefcase"
+  },
+  "die Prüfung": {
+   "icon": "memo"
+  },
+  "der Termin": {
+   "icon": "spiral-calendar"
+  },
+  "das Wetter": {
+   "icon": "sun-behind-cloud"
   }
+ }
 }

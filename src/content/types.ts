@@ -26,7 +26,7 @@ export type Visual =
   | { kind: "color"; value: string } // "#rrggbb" swatch
   | { kind: "emoji"; value: string }
   | { kind: "digits"; value: string }
-  /** A photo or drawing; value = file under public/pictures/ (content/pictures.ts). */
+  /** A word picture; value = file under public/pictures/ (content/pictures.ts). */
   | { kind: "image"; value: string };
 
 /** A German word or phrase with its meaning. */
