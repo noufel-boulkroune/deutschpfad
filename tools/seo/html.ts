@@ -6,7 +6,7 @@ export const esc = (s: string) =>
 /** JSON for a <script type="application/ld+json"> block (no "</script>" breakout). */
 export const jsonLd = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-export const de = (s: string) => `<span lang="de">${esc(s)}</span>`;
+export const de = (s: string) => `<span lang="de" dir="ltr">${esc(s)}</span>`;
 export const ar = (s: string) => `<span lang="ar" dir="rtl">${esc(s)}</span>`;
 
 export const STYLE = `

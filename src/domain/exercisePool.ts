@@ -167,7 +167,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
 
   // Picture → word: words with a visual cue (unique inside a lesson, see the content test).
   // Generic people / building emojis fit several words (👨 = Vater or Bruder?): not used as pictures.
-  const pictured = words.filter((w) => w.visual && !(w.visual.kind === "emoji" && AMBIGUOUS_PICTURES.has(w.visual.value)));
+  const pictured = words.filter((w) => w.visual && !(w.visual.kind === "emoji" && AMBIGUOUS_PICTURES.has(w.visual.value)) && !(w.visual.kind === "image" && AMBIGUOUS_IMAGES.test(w.visual.value)));
   if (pictured.length >= 4) {
     for (const w of pictured) {
       const c = options(w.de, distractors(w, pictured, rnd).map((x) => x.de), rnd);
@@ -185,6 +185,8 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
 
 const ARTICLE_LIST = ["der", "die", "das"] as const;
 const AMBIGUOUS_PICTURES = new Set(["👨", "👩", "🧑", "👦", "👧", "👴", "👵", "👶", "🧒", "👱", "🏢", "🏬"]);
+/** The same for the 3D faces: a child could be Kind, Mädchen or Junge. */
+const AMBIGUOUS_IMAGES = /\/(child|boy|girl|baby|old-man|old-woman)\.webp$/;
 /** Conjugation tables only from the Präsens lesson on (Stunde 4) — and in the Grundlagen idea about verb endings. */
 const NO_CONJUGATION = new Set(["a11-g01", "a11-g02", "a11-g03", "a11-g04", "a11-g05", "a11-g07", "a11-g08", "a11-g09", "a11-g10", "a11-00", "a11-01", "a11-02", "a11-03", "a11-04", "a11-05", "a11-06", "a11-08"]);
 /** Meanings that are plural in English → the German is likely plural too (die Kinder, die Eltern, die Schuhe). */

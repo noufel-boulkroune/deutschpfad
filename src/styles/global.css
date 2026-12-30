@@ -1102,6 +1102,8 @@ ul.card { padding-inline-start: var(--s7); }
 .stabs { background: var(--surface-2); border: 0; border-radius: var(--radius); padding: var(--s1); gap: var(--s1); box-shadow: var(--shadow-inset); }
 .stab, .stab.seen { border-radius: var(--radius-sm); background: transparent; transition: background-color var(--dur); }
 .stab.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+[data-theme="dark"] .stab.on { background: var(--surface-3); }
+.askai .row, .askai .actions { margin-top: var(--s3); }
 @media (hover: hover) {
   .btn:not(:disabled):not(:active):hover { filter: brightness(1.06); transform: translateY(-1px); }
   a.card:hover, a.lesson:hover, button.word:hover, a.statsline:hover, .opt:not(:disabled):hover, .videothumb:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
@@ -1116,13 +1118,11 @@ ul.card { padding-inline-start: var(--s7); }
 .barhint { background: var(--brand-tint); color: var(--brand-strong); border-radius: var(--radius-pill); padding: var(--s3) var(--s4); }
 
 /* instructions must be seen: readable size, strong enough colour */
-.hint { background: var(--brand-tint); color: var(--ink); font-size: var(--fs-md); border-radius: var(--radius-sm); }
+.hint { background: var(--brand-tint); padding: var(--s3); color: var(--ink); font-size: var(--fs-md); border-radius: var(--radius-sm); }
 .hint .ic { color: var(--brand-strong); }
-.morebelow { position: fixed; inset-inline-end: var(--s4); bottom: calc(var(--navh) + var(--s3) + env(safe-area-inset-bottom)); z-index: 28; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-lg); color: var(--brand-strong); display: grid; place-items: center; animation: bob 1.6s ease-in-out infinite; }
+.morebelow { position: fixed; inset-inline-end: var(--s4); z-index: 24; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-lg); color: var(--brand-strong); display: grid; place-items: center; animation: bob 1.6s ease-in-out infinite; }
 .morebelow .ic { transform: rotate(90deg); }
 [dir="rtl"] .morebelow .ic { transform: rotate(90deg); }
-body.in-lesson .morebelow { bottom: calc(var(--bar-h, 96px) + var(--s3)); }
-@media (min-width: 820px) { .morebelow { bottom: var(--s5); } }
 
 /* word pictures */
 .word .visual { align-self: center; }
@@ -1134,10 +1134,10 @@ body.in-lesson .morebelow { bottom: calc(var(--bar-h, 96px) + var(--s3)); }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } }
 @keyframes float { 50% { transform: translateY(-6px); } }
 @keyframes bob { 50% { translate: 0 4px; } }
-main > :not(.actionbar):not(:has(.actionbar)):not(.sr-only) { animation: rise var(--dur-enter) var(--ease) backwards; }
-main > :nth-child(3) { animation-delay: .05s; }
-main > :nth-child(4) { animation-delay: .1s; }
-main > :nth-child(n+5) { animation-delay: .14s; }
+main#app > :not(.actionbar):not(:has(.actionbar)):not(.composer):not(.tuml):not(.sr-only) { animation: rise var(--dur-enter) var(--ease) backwards; }
+main#app > :nth-child(3) { animation-delay: .05s; }
+main#app > :nth-child(4) { animation-delay: .1s; }
+main#app > :nth-child(n+5) { animation-delay: .14s; }
 .opt.right, .mitem.done { animation: good .35s var(--spring); }
 @keyframes good { 50% { transform: scale(1.03); } }
 .wordgrid > * { animation: rise var(--dur-enter) var(--ease) backwards; }

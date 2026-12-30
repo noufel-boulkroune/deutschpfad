@@ -113,7 +113,7 @@ export function CompletionCard({ title, subtitle, stats, step, mapUnit, onLearn,
             ? <button type="button" className="btn big grow" data-primary onClick={isLearn ? onLearn : onReview} autoFocus>{primary.label} <Icon name="arrow" className="flip" /></button>
             : <Link className="btn big grow" data-primary to={primary.href}>{primary.label} <Icon name="arrow" className="flip" /></Link>}
         </BarRow>
-        {!isLearn && (onLearn ? <button type="button" className="barlink" onClick={onLearn}>{t.nx.keepLearning}</button> : <Link className="barlink" to="/continue">{t.nx.keepLearning}</Link>)}
+        {!isLearn && (onLearn ? <button type="button" className="link barlink" onClick={onLearn}>{t.nx.keepLearning}</button> : <Link className="link barlink" to="/continue">{t.nx.keepLearning}</Link>)}
       </ActionBar>
     </>
   );

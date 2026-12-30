@@ -28,9 +28,6 @@
   "das Bett": {
    "icon": "bed"
   },
-  "das Glas": {
-   "icon": "tumbler-glass"
-  },
   "der Kaffee": {
    "icon": "hot-beverage"
   },
@@ -406,9 +403,6 @@
   "das Gewitter": {
    "icon": "cloud-with-lightning-and-rain"
   },
-  "der Nebel": {
-   "icon": "fog"
-  },
   "das Heft": {
    "icon": "notebook"
   },
@@ -481,14 +475,8 @@
   "das Mädchen": {
    "icon": "girl"
   },
-  "das Restaurant": {
-   "icon": "fork-and-knife-with-plate"
-  },
   "die Rechnung": {
    "icon": "receipt"
-  },
-  "der Markt": {
-   "icon": "convenience-store"
   },
   "der Fußball": {
    "icon": "soccer-ball"
@@ -496,23 +484,14 @@
   "die Adresse": {
    "icon": "round-pushpin"
   },
-  "die Straße": {
-   "icon": "motorway"
-  },
   "die Kaffeetasse": {
    "icon": "hot-beverage"
   },
   "das Schulbuch": {
    "icon": "books"
   },
-  "das Dach": {
-   "icon": "house-with-garden"
-  },
   "das Wohnzimmer": {
    "icon": "couch-and-lamp"
-  },
-  "der Garten": {
-   "icon": "potted-plant"
   },
   "die Arbeit": {
    "icon": "briefcase"

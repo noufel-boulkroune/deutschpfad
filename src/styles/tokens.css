@@ -45,9 +45,9 @@
 
   /* ── type ── Atkinson Hyperlegible Next (Latin, German) + IBM Plex Sans Arabic (Arabic, via unicode-range) */
   --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-  --fs-xs: .8rem;    /* 13.6px — badges, the smallest text anywhere */
-  --fs-sm: .9rem;    /* ~15px — captions, hints, labels */
-  --fs-md: 1rem;     /* 17px body */
+  --fs-xs: .85rem;   /* 13.6px — badges, the smallest text anywhere */
+  --fs-sm: .9rem;    /* ~14.4px — captions, hints, labels */
+  --fs-md: 1rem;     /* 16px; body text is set in global.css */
   --fs-lg: 1.15rem;  /* ~20px */
   --fs-xl: 1.35rem;  /* ~23px */
   --fs-2xl: 1.8rem;  /* ~31px */
