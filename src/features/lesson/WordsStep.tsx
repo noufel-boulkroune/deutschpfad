@@ -3,6 +3,7 @@ import type { Lesson } from "../../content";
 import { audio, useAudioState } from "../../services/audio";
 import { useMeaning, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
+import { Visual } from "../../shared/ui/Visual";
 import { ExplainButton } from "../explain/Explain";
 import { GoalBox, NextBar } from "./LessonPage";
 import { PlayerBar } from "../audio/PlayerBar";
@@ -29,6 +30,7 @@ export function WordsStep({ lesson, nextHref }: { lesson: Lesson; nextHref: stri
         {lesson.words.map((w) => (
           <div className="wordcell" key={w.de}>
             <button type="button" className={`word ${playing === w.de ? "playing" : ""}`} onClick={() => void audio.play(w.de)}>
+              <Visual v={w.visual} />
               <b lang="de" dir="ltr">{w.de}</b>
               <span>{meaning(w)}</span>
               <Icon name="play" className="pl" />

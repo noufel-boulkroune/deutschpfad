@@ -26,12 +26,11 @@ export function AboutPage() {
           <p>{p}</p>
         </section>
       ))}
-      {credits.length > 0 && (
-        <details className="card">
+      <details className="card">
           <summary>{t.pictureCredits}</summary>
+          <p className="small" dir="ltr"><a href="https://mulberrysymbols.org" rel="noreferrer noopener" target="_blank">Mulberry Symbols</a> © Steve Lee, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer noopener" target="_blank">CC BY-SA 4.0</a></p>
           {credits.map(([de, c]) => <p className="small" key={de} dir="ltr"><b lang="de">{de}</b>: <a href={c.url} rel="noreferrer noopener" target="_blank">{c.author}</a>, {c.license}</p>)}
-        </details>
-      )}
+      </details>
       <div className="col narrow">
         <Link className="btn big" to="/continue">{t.cont} <Icon name="arrow" className="flip" /></Link>
         <a className="link" href={`${import.meta.env.BASE_URL}learn/`}><Icon name="doc" /> {t.aboutStudyPages}</a>

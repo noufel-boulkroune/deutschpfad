@@ -1,0 +1,5 @@
+Mulberry Symbols
+Copyright 2018-2026 Steve Lee
+Licence: Creative Commons Attribution-Share Alike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Source: https://github.com/mulberrysymbols/mulberry-symbols
+The files are used unchanged (renamed).

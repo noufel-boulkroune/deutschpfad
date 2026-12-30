@@ -23,7 +23,7 @@ const api = (host, params) => `https://${host}/w/api.php?` + new URLSearchParams
 await mkdir(resolve(root, "public/pictures/photo"), { recursive: true });
 const redo = process.argv.includes("--all");
 for (const [de, w] of Object.entries(data.words)) {
-  if (w.photo === false || (w.photo && !redo)) continue;
+  if (!w.wiki || w.photo === false || (w.photo && !redo)) continue;
   try {
     const page = (await get(api("de.wikipedia.org", { titles: w.wiki, prop: "pageimages", piprop: "name", redirects: "1" }))).query.pages[0];
     if (!page.pageimage) { console.log(`- ${de}: no photo on the article`); continue; }

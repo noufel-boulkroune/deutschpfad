@@ -1,12 +1,12 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { getLessons } from ".";
+import { allEntries, getLessons } from ".";
 import { pictureFile, pictures } from "./pictures";
 
 describe("pictures", () => {
   it("every listed picture file exists and belongs to a course word", () => {
-    const words = new Set(getLessons().flatMap((l) => l.lesson.words.map((w) => w.de.split(" – ")[0])));
+    const words = new Set(allEntries().map((e) => e.de.split(" – ")[0]));
     for (const de of Object.keys(pictures)) {
       expect(words.has(de), de).toBe(true);
       const f = pictureFile(de);
