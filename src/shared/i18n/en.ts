@@ -284,7 +284,7 @@ export const en = {
   aboutTitle: "About DeutschPfad", aboutMenuSub: "Who it's for, how it works, privacy.",
   aboutHint: "Free German A1 for Arabic and English speakers.",
   aboutForTitle: "Who it's for", aboutFor: "Complete beginners learning German A1 — especially Arabic and English speakers, and learners in an A1 class who missed lessons. Every explanation is in simple English and Arabic.",
-  aboutHowTitle: "How it works", aboutHow: "Press Continue for short blocks of about 5 minutes. New words: see and hear them first, repeat, recognise, and only on later days recall them. Native German audio, normal and slow. A check at the start of each topic lets you skip what you know.",
+  aboutHowTitle: "How it works", aboutHow: "Press Continue for short blocks of about 5 minutes. New words: see and hear them first, repeat, recognise, and only on later days recall them. German audio, normal and slow. A check at the start of each topic lets you skip what you know.",
   aboutPrivacyTitle: "Privacy", aboutPrivacy: "No account, no ads, no tracking. Your progress stays in this browser (export it any time). Class videos and AI keys never leave your device.",
   aboutFreeTitle: "Free and original", aboutFree: "DeutschPfad is free. The lessons are original and follow a typical A1 course order. The study pages work without JavaScript and can be printed.",
   aboutStudyPages: "Open the study pages",
