@@ -5,27 +5,27 @@
 
 /* `[data-theme]` on any element re-themes that subtree (used by #/dev/design to show both themes side by side). */
 :where(:root), :where([data-theme="light"]) { /* :where() = zero specificity, so the dark block below wins when both match */
-  /* ── colour: light (default) — notebook paper, brown-black ink, ink blue, a yellow highlighter ── */
-  --bg: #f7f1e3;          /* paper: page background */
-  --surface: #fffdf8;     /* cards, sheets, header, tab bar */
-  --surface-2: #f1e9d6;   /* quiet fill: inactive chips, number circles, hover */
-  --surface-3: #e7ddc4;   /* stronger quiet fill: "seen", pressed */
-  --ink: #201d18;         /* main text */
-  --ink-2: #3f3a32;       /* secondary text that must stay strong */
-  --muted: #575043;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
-  --faint: #a39a86;       /* decorative only (never text) */
-  --line: #dcd1b6;        /* dividers, card borders */
-  --line-strong: #857c68; /* input / option borders (≥ 3:1 on paper and white) */
+  /* ── colour: light (default) — calm cool white, deep navy ink, indigo actions, a warm yellow ── */
+  --bg: #f4f5fb;          /* paper: page background */
+  --surface: #ffffff;     /* cards, sheets, header, tab bar */
+  --surface-2: #eef0f8;   /* quiet fill: inactive chips, number circles, hover */
+  --surface-3: #e3e6f2;   /* stronger quiet fill: "seen", pressed */
+  --ink: #171a2b;         /* main text */
+  --ink-2: #363b55;       /* secondary text that must stay strong */
+  --muted: #525873;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
+  --faint: #9ca1b8;       /* decorative only (never text) */
+  --line: #e2e5f0;        /* dividers, card borders */
+  --line-strong: #7b819a; /* input / option borders (≥ 3:1 on paper and white) */
 
-  --brand: #2443b8;        /* green: primary buttons, progress, current item */
-  --brand-strong: #1c358f; /* green text on tints, pressed buttons */
+  --brand: #4f46e5;        /* green: primary buttons, progress, current item */
+  --brand-strong: #3b32b8; /* green text on tints, pressed buttons */
   --on-brand: #ffffff;
-  --brand-tint: #e3e8fa;
+  --brand-tint: #ecebfd;
 
-  --accent: #ffcf33;       /* logo yellow: fills and small highlights only, never text on light */
-  --accent-ink: #765200;   /* yellow-family text */
-  --accent-tint: #fff0bd;
-  --on-accent: #201d18;
+  --accent: #ffc53d;       /* logo yellow: fills and small highlights only, never text on light */
+  --accent-ink: #7a5200;   /* yellow-family text */
+  --accent-tint: #fff1c9;
+  --on-accent: #171a2b;
 
   --good: #1f7a45;  --good-bg: #e6f4eb;
   --bad: #b93434;   --bad-bg: #fbeaea;
@@ -34,62 +34,68 @@
   --der: #2f5fb3;   --die: #b93434;      --das: #1f7a45; /* article colours */
   --disabled-bg: #ddd8ce; --disabled-ink: #505663;
 
-  --shadow: none;              /* flat paper: depth comes from ink lines */
-  --shadow-lg: 0 10px 30px rgba(31, 35, 40, .14);
-  --shadow-up: 0 -8px 30px rgba(31, 35, 40, .14); /* bottom sheets */
+  --shadow: 0 1px 2px rgba(23, 26, 43, .06), 0 6px 18px rgba(23, 26, 43, .07);   /* resting card */
+  --shadow-lg: 0 2px 4px rgba(23, 26, 43, .06), 0 16px 40px rgba(23, 26, 43, .14); /* raised: hero, hover */
+  --shadow-up: 0 -10px 32px rgba(23, 26, 43, .12); /* bottom sheets */
+  --shadow-inset: inset 0 2px 5px rgba(23, 26, 43, .09);  /* wells: inputs, tracks, pressed */
+  --shadow-brand: 0 8px 20px rgba(79, 70, 229, .30), inset 0 1px 0 rgba(255, 255, 255, .22); /* main button */
+  --blur: saturate(180%) blur(18px);  /* glass bars */
   --overlay: rgba(31, 35, 40, .45);
-  --focus: #2443b8;
-  --picture-bg: #ffffff;  /* symbols are drawn for white, also in the dark theme */
+  --focus: #4f46e5;
 
   /* ── type ── Atkinson Hyperlegible Next (Latin, German) + IBM Plex Sans Arabic (Arabic, via unicode-range) */
   --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-  --fs-xs: .75rem;   /* 12.75px — badges only */
-  --fs-sm: .82rem;   /* ~14px — captions, labels (≥ 13px) */
+  --fs-xs: .8rem;    /* 13.6px — badges, the smallest text anywhere */
+  --fs-sm: .9rem;    /* ~15px — captions, hints, labels */
   --fs-md: 1rem;     /* 17px body */
-  --fs-lg: 1.18rem;  /* ~20px */
-  --fs-xl: 1.41rem;  /* ~24px */
-  --fs-2xl: 1.88rem; /* ~32px */
+  --fs-lg: 1.15rem;  /* ~20px */
+  --fs-xl: 1.35rem;  /* ~23px */
+  --fs-2xl: 1.8rem;  /* ~31px */
   --fs-de: 1.08em;   /* German examples a little larger than the translation */
 
-  --font-head: "Bricolage Grotesque Variable", var(--font); /* headings only: a printed, hand-set feel */
+  --font-head: "Bricolage Grotesque Variable", var(--font); /* headings */
 
   /* ── space & shape ── 4/8 grid */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
+  --radius-xs: 8px;     /* tags, small controls */
+  --radius-sm: 12px;    /* buttons, inputs, list rows */
+  --radius: 16px;       /* cards */
+  --radius-lg: 22px;    /* hero, sheets, dialogs */
+  --radius-pill: 999px; /* chips */
   --tap: 44px;        /* minimum touch target */
   --read: 680px;      /* reading width on desktop */
   --navh: 64px;
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.45, .5, 1);
   --dur: .18s;
+  --dur-enter: .4s;
 
   color-scheme: light;
 }
 
 /* ── colour: dark — warm charcoal, tonal surfaces (lighter = higher), never navy ── */
 :where([data-theme="dark"]) {
-  --bg: #191713; --surface: #221f19; --surface-2: #2c2922; --surface-3: #37332a;
-  --ink: #f1ece0; --ink-2: #d3ccbc; --muted: #ada592; --faint: #6b6456; --line: #3b362d; --line-strong: #857c68;
-  --brand: #93a8ff; --brand-strong: #b0beff; --on-brand: #10152e; --brand-tint: #252c4c;
+  --bg: #101117; --surface: #191b24; --surface-2: #232632; --surface-3: #2d3140;
+  --ink: #eef0f8; --ink-2: #c9cddd; --muted: #a6abc1; --faint: #646a80; --line: #2c2f3d; --line-strong: #6f7590;
+  --brand: #a5a1ff; --brand-strong: #bfbcff; --on-brand: #15123a; --brand-tint: #282650;
   --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
   --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
   --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
   --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-  --shadow: none; --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #b0beff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .25); --overlay: rgba(0, 0, 0, .6); --focus: #bfbcff;
   color-scheme: dark;
 }
 /* before services/theme runs (no data-theme yet): follow the system — same values as above */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #191713; --surface: #221f19; --surface-2: #2c2922; --surface-3: #37332a;
-    --ink: #f1ece0; --ink-2: #d3ccbc; --muted: #ada592; --faint: #6b6456; --line: #3b362d; --line-strong: #857c68;
-    --brand: #93a8ff; --brand-strong: #b0beff; --on-brand: #10152e; --brand-tint: #252c4c;
+    --bg: #101117; --surface: #191b24; --surface-2: #232632; --surface-3: #2d3140;
+    --ink: #eef0f8; --ink-2: #c9cddd; --muted: #a6abc1; --faint: #646a80; --line: #2c2f3d; --line-strong: #6f7590;
+    --brand: #a5a1ff; --brand-strong: #bfbcff; --on-brand: #15123a; --brand-tint: #282650;
     --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
     --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
     --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
     --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-    --shadow: none; --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #b0beff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .25); --overlay: rgba(0, 0, 0, .6); --focus: #bfbcff;
     color-scheme: dark;
   }
 }

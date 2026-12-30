@@ -8,14 +8,14 @@ for (const scheme of ["light", "dark"] as const) {
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", scheme);
     // live token values follow the theme: paper in light, charcoal in dark
-    await expect(page.locator(".ds-swatch").first().locator("code")).toHaveText(scheme === "light" ? "#f7f1e3" : "#191713");
+    await expect(page.locator(".ds-swatch").first().locator("code")).toHaveText(scheme === "light" ? "#f4f5fb" : "#101117");
     for (const sel of [".btn.secondary", ".btn.ghost", ".btn.bad", ".listgroup .listrow", ".stepdots", ".empty", ".skel", ".playerbar", ".actionbar.sheet"]) {
       await expect(page.locator(sel).first()).toBeVisible();
     }
     // nested themes: the dark preview really is dark even on a light page (and the reverse)
     const bg = (th: string) => page.locator(`.ds-themes > [data-theme="${th}"]`).evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(await bg("light")).toBe("rgb(247, 241, 227)");
-    expect(await bg("dark")).toBe("rgb(25, 23, 19)");
+    expect(await bg("light")).toBe("rgb(244, 245, 251)");
+    expect(await bg("dark")).toBe("rgb(16, 17, 23)");
   });
 }
 

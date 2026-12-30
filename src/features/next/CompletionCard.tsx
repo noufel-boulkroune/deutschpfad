@@ -13,6 +13,7 @@ import { useApp } from "../../store";
 import { gentleStreak, nextBlockFor, nextStepFor, unitStepsFor } from "../../store/selectors";
 import { blockLabel } from "../study/blockLabel";
 import { useL, useT } from "../../shared/i18n";
+import { Art } from "../../shared/ui/Art";
 import { Icon } from "../../shared/ui/Icon";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { unitLabel } from "../course/unitLabel";
@@ -33,8 +34,7 @@ export function usePlanText() {
   };
 }
 
-export function CompletionCard({ emoji = "🎉", title, subtitle, stats, step, mapUnit, onLearn, onReview, children }: {
-  emoji?: string;
+export function CompletionCard({ title, subtitle, stats, step, mapUnit, onLearn, onReview, children }: {
   title: string;
   subtitle?: ReactNode;
   stats: string[];
@@ -81,7 +81,7 @@ export function CompletionCard({ emoji = "🎉", title, subtitle, stats, step, m
   return (
     <>
       <section className="card blockdone" aria-live="polite" data-done={step.kind}>
-        <div className="confetti" aria-hidden="true">{unit ? "🏆" : emoji}</div>
+        <Art name={unit ? "trophy" : "party"} className="art lg" />
         <h2>{unit ? t.unitDone.title(unitLabel(unit, L)) : title}</h2>
         {subtitle}
         {stats.length > 0 && <p className="muted">{stats.join(" · ")}</p>}

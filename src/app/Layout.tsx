@@ -6,6 +6,7 @@ import { useT } from "../shared/i18n";
 import { Icon, type IconName } from "../shared/ui/Icon";
 import { Toaster } from "../shared/ui/toast";
 import { FirstRun } from "./FirstRun";
+import { MoreBelow } from "./MoreBelow";
 import { UpdateBanner } from "./UpdateBanner";
 import { useStudyClock } from "./useStudyClock";
 
@@ -71,6 +72,7 @@ export function Layout() {
       <main id="app" tabIndex={-1}>
         <Outlet />
       </main>
+      <MoreBelow key={pathname} />
       <UpdateBanner />
       <Toaster />
     </>

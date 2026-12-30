@@ -59,7 +59,7 @@ function Drill({ drill, onExit }: { drill: DrillId; onExit: () => void }) {
   const [right, setRight] = useState(0);
   if (i >= items.length) {
     return (
-      <CompletionCard emoji="🗣️" title={t.drillDone} stats={[t.sumAnswers(right, items.length)]} step={nextStepFor(useApp.getState())}>
+      <CompletionCard title={t.drillDone} stats={[t.sumAnswers(right, items.length)]} step={nextStepFor(useApp.getState())}>
         <p><button type="button" className="btn ghost small" onClick={onExit}>{t.drillAgain}</button></p>
       </CompletionCard>
     );

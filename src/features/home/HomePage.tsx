@@ -15,6 +15,7 @@ import { useApp } from "../../store";
 import { awayDays, dailyGoal, dueCardIds, gentleStreak, studiedMinutes, introGoal, learnedCount, lessonProgress, nextBlockFor, nextStepFor, pathLesson, todayLog, todayPlanFor } from "../../store/selectors";
 import { usePlanText } from "../next/CompletionCard";
 import { useL, useT } from "../../shared/i18n";
+import { Art } from "../../shared/ui/Art";
 import { Icon } from "../../shared/ui/Icon";
 import { ProgressBar } from "../../shared/ui/Progress";
 import { blockLabel } from "../study/blockLabel";
@@ -57,7 +58,7 @@ export function HomePage() {
     <>
       <section className="greet">
         <div>
-          <h1 lang="de" dir="ltr">{t.hello}</h1>
+          <h1 lang="de" dir="ltr">{t.hello}<Art name="wave" className="art inline" /></h1>
           {newcomer && <p className="muted">{t.homeHint}</p>}
         </div>
         {dg && (
@@ -69,6 +70,7 @@ export function HomePage() {
 
       {welcomeBack ? (
         <section className="hero-card" aria-labelledby="next-h" data-step="welcomeback">
+          <Art name="books" className="hero-art" />
           <div className="eyebrow">{t.nextStep}</div>
           <h2 id="next-h">{t.wb.title}</h2>
           <p className="sub">{t.wb.sub}</p>
@@ -77,6 +79,7 @@ export function HomePage() {
         </section>
       ) : engine.kind === "todayDone" ? (
         <section className="hero-card todaydone" aria-labelledby="next-h" data-done="today">
+          <Art name="party" className="hero-art" />
           <div className="eyebrow">{t.nextStep}</div>
           <h2 id="next-h">{t.todayDone.title}</h2>
           <p className="sub">{t.todayDone.sub}</p>
@@ -85,6 +88,7 @@ export function HomePage() {
         </section>
       ) : engine.kind === "plan" && engine.step !== "learn" ? (
         <section className="hero-card" aria-labelledby="next-h" data-step={engine.step}>
+          <Art name={engine.step === "listen" ? "headphone" : engine.step === "speak" ? "mic" : "books"} className="hero-art" />
           <div className="eyebrow">{t.nextStep}</div>
           <h2 id="next-h">{t.planStep[engine.step]}</h2>
           <p className="sub" dir="auto">{planText(engine).reason}</p>
@@ -93,6 +97,7 @@ export function HomePage() {
         </section>
       ) : (
         <section className="hero-card" aria-labelledby="next-h" data-step="learn">
+          <Art name="rocket" className="hero-art" />
           <div className="eyebrow">{t.nextStep}</div>
           <h2 id="next-h">
             {placed

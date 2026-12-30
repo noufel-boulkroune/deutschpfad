@@ -24,6 +24,7 @@ export const ar: Messages = {
   hfScreen: "أبقِ الشاشة مضاءة وهذه الصفحة مفتوحة. السماعات تساعد في مكان فيه ضجيج.",
   drillLater: "الأصوات الرمادية تُفتح عندما تتعرّف على كلمات كافية تحتويها.",
   pictureCredits: "مصادر الصور",
+  moreBelow: "المزيد في الأسفل",
   cardOf: (i: number, n: number) => `القاعدة ${i} من ${n}`, hearExample: "استمع إلى مثال", tapExample: "اضغط على كلمة ألمانية في الجدول لسماعها، أو استعمل الزر.",
   goal: "الهدف", inBook: "في كتابك (Deutsch üben A1):",
   tapToHear: "اضغط على البطاقة لتسمعها.", playAll: "تشغيل الكل", stop: "إيقاف",

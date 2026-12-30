@@ -22,6 +22,7 @@ export const en = {
   hfScreen: "Keep the screen on and this page open. Earphones help in a noisy room.",
   drillLater: "Greyed sounds open when you have met enough words with them.",
   pictureCredits: "Picture credits",
+  moreBelow: "More below",
   cardOf: (i: number, n: number) => `Rule ${i} of ${n}`, hearExample: "Hear an example", tapExample: "Tap a German word in the table to hear it, or use the button.",
   goal: "Goal", inBook: "In your book (Deutsch üben A1):",
   tapToHear: "Tap a card to hear it.", playAll: "Play all", stop: "Stop",
