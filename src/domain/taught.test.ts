@@ -11,7 +11,8 @@ describe("taught", () => {
   it("allows earlier lessons, met words and the answer's topic only", () => {
     const ctx = { order, reach: 0, cards: { "w:met": { stage: 1 } } };
     const at = (group: string, id = "w:x") => ({ id, group });
-    expect(isTaught(at("a"), ctx)).toBe(true);
+    expect(isTaught(at("a"), ctx)).toBe(false); // drills: nothing until a lesson is finished
+    expect(isTaught(at("a"), { ...ctx, finished: new Set(["a"]) })).toBe(true);
     expect(isTaught(at("c"), ctx)).toBe(false);
     expect(isTaught(at("b"), ctx, at("b", "w:answer"))).toBe(true);
     expect(isTaught(at("topic:food", "w:met"), ctx)).toBe(true);

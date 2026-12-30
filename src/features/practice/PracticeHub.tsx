@@ -9,7 +9,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useShallow } from "zustand/react/shallow";
-import { findEntry, getPacks, getTopics } from "../../content";
+import { findEntry, getLesson, getPacks, getTopics } from "../../content";
+import { packOpen } from "../../store/ready";
 import { useApp } from "../../store";
 import { currentListenUnit, dueCardIds, learnedCount } from "../../store/selectors";
 import { useL, useLang, useT } from "../../shared/i18n";
@@ -112,7 +113,14 @@ export function PracticeHub() {
 
       <h2 className="sectionh">{t.packsTitle}</h2>
       <ul className="menu">
-        {getPacks().map((p) => (
+        {getPacks().map((p) => !packOpen(s, p.id) ? (
+          <li key={p.id}>
+            <div className="locked">
+              <Icon name="lock" />
+              <span><b lang="de" dir="ltr">{p.title}</b><small>{t.packLocked(getLesson(p.after)!.lesson.title)}</small></span>
+            </div>
+          </li>
+        ) : (
           <li key={p.id}>
             <Link to={`/practice/pack/${p.id}`}>
               <Icon name={s.packs[p.id]?.done ? "check" : "target"} />

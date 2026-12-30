@@ -4,7 +4,7 @@
  * (session-only by default, sent only to that provider). Phone + desktop, English + Arabic.
  */
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, test, taught } from "./fixtures";
 
 /** Answer whatever exercise is on screen (right or wrong), then continue, until `done()` is true. */
 async function playExercises(page: Page, done: () => Promise<boolean>) {
@@ -51,18 +51,13 @@ test("Home has one big Continue; orphaned and unreviewed cards never freeze anyt
   await expect(page.locator(".checkask")).toBeVisible();
 });
 
-test("'Can I do this?': taking the check shows a result, then the path goes on", async ({ app: page }) => {
-  test.setTimeout(90_000);
+test("a new topic starts with teaching, never a quiz", async ({ app: page }) => {
   await page.goto("/#/continue");
-  await page.locator(".actionbar .btn.ghost").click(); // Check (1 min)
-  await expect(page.locator(".exercise")).toBeVisible();
-  await playExercises(page, () => page.locator(".checkres").isVisible());
-  await expect(page.locator(".checkres h2")).toBeVisible();
-  await page.locator(".actionbar .btn.big").click();
-  await expect(page.locator(".flashcard, .lt-title, .checkask").first()).toBeVisible(); // straight on to the next step (a passed check skips the topic → the next topic's check)
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
-  expect(saved.lessons["a11-00"].check).toMatchObject({ score: expect.any(Number) }); // the path starts with Stunde 0 (Grundlagen is optional)
-  expect(Object.keys(saved.mistakes)).toEqual([]); // check answers never count as "missed exercises"
+  await expect(page.locator(".checkask")).toBeVisible();
+  await expect(page.locator(".actionbar .btn")).toHaveCount(1);
+  await page.locator(".actionbar .btn").click();
+  await expect(page.locator(".soundchart .word").first()).toBeVisible();
+  await expect(page.locator(".exercise")).toHaveCount(0);
 });
 
 test("optional plan → estimated finish date on Me → My progress; removable", async ({ app: page }) => {
@@ -162,6 +157,9 @@ test("AI tutor with your own Claude key: session-only by default, sent only to A
 test("extra packs: W vs V — hear the pairs first, then practise; the pack is marked done", async ({ app: page }) => {
   test.setTimeout(90_000);
   await page.goto("/#/practice");
+  await expect(page.locator('a[href="#/practice/pack/pack-wv"]')).toHaveCount(0); // locked until its lesson is finished
+  await taught(page, "a11-01", { done: true });
+  await page.reload();
   await page.locator('a[href="#/practice/pack/pack-wv"]').click();
   await expect(page.locator(".word").first()).toBeVisible(); // see + hear before any question
   await page.locator(".word").first().click();

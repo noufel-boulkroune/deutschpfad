@@ -16,6 +16,9 @@ export interface StatusProgress {
   check?: unknown;
 }
 
+/** A block the learner worked through. Only opening a page (`seen:…`) is not starting a lesson. */
+export const workedBlocks = (blocks: readonly string[] | undefined) => !!blocks?.some((b) => !b.startsWith("seen:"));
+
 export type LessonStatus = "todo" | "doing" | "done" | "skipped";
 
 /** Done wins over skipped (a skipped lesson studied later is simply done). */
@@ -23,7 +26,7 @@ export function lessonStatus(p: StatusProgress | undefined): LessonStatus {
   if (!p) return "todo";
   if (p.done) return "done";
   if (p.skipped) return "skipped";
-  if ((p.step ?? 0) > 0 || (p.blocks?.length ?? 0) > 0 || p.check) return "doing";
+  if ((p.step ?? 0) > 0 || workedBlocks(p.blocks) || p.check) return "doing";
   return "todo";
 }
 
@@ -52,4 +55,12 @@ export function lessonCounts(order: readonly string[], progress: Record<string, 
     if (st === "skipped") skipped++;
   }
   return { finished, skipped, total: order.length };
+}
+
+/**
+ * May the learner be asked questions on this lesson? (owner 2026-12-30: teach first, then practise)
+ * Yes when it is finished or skipped, its words are all met, or its teaching pages were opened.
+ */
+export function practiceReady(p: StatusProgress | undefined, teaching: readonly string[], allMet: boolean): boolean {
+  return isFinished(p) || allMet || teaching.every((s) => p?.blocks?.includes(`seen:${s}`));
 }

@@ -11,6 +11,7 @@ import { audio } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { lessonStatus } from "../../domain/lessonStatus";
 import { useApp } from "../../store";
+import { lessonReady } from "../../store/ready";
 import { nextStepFor } from "../../store/selectors";
 import { CompletionCard } from "../next/CompletionCard";
 import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
@@ -44,11 +45,12 @@ function ClassSession({ unitId }: { unitId: string }) {
   const [params] = useSearchParams();
   const [step, setStep] = useState<Step>(params.get("step") === "practise" ? "practise" : "overview");
   const [score, setScore] = useState(0);
+  const ready = useApp((s) => !!unit && unit.lessons.every((l) => lessonReady(s, l.id)));
   if (!unit) return <Navigate to="/course" replace />;
   const key = `unit:${unitId}`;
   const title = `${unitLabel(unit, L)} · ${L(unit.name)}`;
 
-  if (step === "practise") {
+  if (step === "practise" && ready) {
     return (
       <>
         <div className="lesson-top"><BackLink to="/course" label={t.tabLearn} /></div>
@@ -103,9 +105,11 @@ function ClassSession({ unitId }: { unitId: string }) {
           );
         })}
       </ol>
-      <ActionBar>
-        <button type="button" className="btn big" onClick={() => { audio.stop(); setStep("practise"); window.scrollTo({ top: 0 }); }}><Icon name="mic" /> {t.practiseUnit}</button>
-      </ActionBar>
+      {ready ? (
+        <ActionBar>
+          <button type="button" className="btn big" onClick={() => { audio.stop(); setStep("practise"); window.scrollTo({ top: 0 }); }}><Icon name="mic" /> {t.practiseUnit}</button>
+        </ActionBar>
+      ) : <p className="muted small">{t.practiseAfter}</p>}
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { allEntries, getLessons, type IndexedEntry } from "../content";
+import { isFinished } from "../domain/lessonStatus";
 import { isTaught, reachedIndex } from "../domain/taught";
 import { useApp } from "./index";
 
@@ -6,6 +7,6 @@ import { useApp } from "./index";
 export function taughtEntries(answer?: IndexedEntry): IndexedEntry[] {
   const { lessons, cards } = useApp.getState();
   const order = getLessons().map((l) => l.lesson.id);
-  const ctx = { order, reach: reachedIndex(order, lessons), cards };
+  const ctx = { order, reach: reachedIndex(order, lessons), cards, finished: new Set(order.filter((id) => isFinished(lessons[id]))) };
   return allEntries().filter((e) => isTaught(e, ctx, answer));
 }
