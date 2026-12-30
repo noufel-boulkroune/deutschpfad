@@ -556,7 +556,7 @@ table.qa th, table.qa td { padding: 6px 8px; }
 .visual.emoji.lg { font-size: 3.4rem; } .visual.emoji.md { font-size: 2rem; } .visual.emoji.sm { font-size: 1.35rem; }
 .visual.digits { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .visual.digits.lg { font-size: 3rem; } .visual.digits.md { font-size: 1.6rem; } .visual.digits.sm { font-size: 1.05rem; min-width: 1.6em; }
-.visual.picture-img { object-fit: cover; border-radius: 10px; }
+.visual.picture-img { object-fit: contain; background: var(--picture-bg); border-radius: var(--radius); padding: 4px; }
 .visual.picture-img.lg { width: 168px; height: 168px; } .visual.picture-img.md { width: 72px; height: 72px; } .visual.picture-img.sm { width: 40px; height: 40px; border-radius: 6px; }
 .flashcard.meet .fc-de { font-size: 2.3rem; }
 .snd { text-decoration: underline 3px var(--accent); text-underline-offset: 7px; text-decoration-skip-ink: none; }
@@ -1033,3 +1033,73 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 /* the letter chart is a chart: several per row; sound rows take a whole row */
 .soundchart .wordgrid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 .soundchart .word.wide { grid-column: 1 / -1; }
+
+/* ══ The notebook look (owner 2026-12-30: "like a human made it"). Paper, ink lines, hard offset
+   shadows on the things you press, a yellow highlighter under headings. No soft shadows, no gradients. ══ */
+body { font-size: 1.0625rem; }
+[dir="rtl"] body { font-size: 1.125rem; }
+html[data-text="large"] { font-size: 18.5px; }
+h1, h2, .brand, .sectionh, .hero-card h2, .checkres h2 { font-family: var(--font-head); letter-spacing: -.015em; }
+h1 { font-size: 2rem; line-height: 1.12; margin: var(--s3) 0; }
+h1, .sectionh { width: fit-content; max-width: 100%; background: linear-gradient(transparent 68%, var(--accent-tint) 68% 94%, transparent 94%); padding-inline: 2px; }
+.sectionh { font-size: 1.2rem; margin: var(--s6) 0 var(--s3); }
+
+header { background: var(--bg); border-bottom: 2px solid var(--ink); }
+.logo { background: var(--ink); color: var(--accent); border-radius: var(--radius-sm); transform: rotate(-4deg); }
+.brand b { color: var(--brand); }
+.langbtn { background: transparent; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); }
+.tabs { border-top: 2px solid var(--ink); background: var(--bg); }
+.tab.on::before { display: none; }
+.tab.on .ic { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 10px; width: 44px; height: 26px; }
+@media (min-width: 820px) { .tabs { border: 0; } .tab.on { background: var(--accent-tint); } .tab.on .ic { background: none; color: inherit; padding: 0; width: 18px; height: 18px; } }
+
+/* one spacing rhythm, so blocks never touch */
+.card, .menu, .exercise, .flashcard, .goal, .tablewrap + *, .wordgrid, .phrases, .lessons, .opts, .drillgrid, .offer { margin-block: var(--s4); }
+.card:first-child, .menu:first-child { margin-top: var(--s2); }
+.row + .card, .card + .row, .wordgrid + .card, .phrases + .card { margin-top: var(--s4); }
+.dialogue .dl { margin-block: var(--s2); }
+main :where(details) { margin-block: var(--s3); }
+main :where(.row.gap, .col, .chips) { gap: var(--s3); }
+
+.card, .menu, .exercise, .flashcard, .phrase, .word, .lesson, .stat, .wlist, .search, .hero-card { border: 1.5px solid var(--line-strong); box-shadow: none; }
+.hero-card, .flashcard, .exercise { border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.hero-card, .exercise { margin-inline-end: 5px; }
+.flashcard { margin-inline-end: 5px; border-radius: var(--radius-lg); }
+[dir="rtl"] :is(.hero-card, .flashcard, .exercise) { box-shadow: -5px 5px 0 var(--ink); }
+.lesson.next { border-color: var(--brand); border-width: 2px; }
+.wlist li, .res li { border-bottom-style: dashed; }
+.menu li + li { border-top: 1.5px dashed var(--line-strong); }
+
+.btn { border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 3px 3px 0 var(--ink); }
+.btn.big { border-radius: var(--radius); }
+.btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.btn.ghost { background: var(--surface); box-shadow: none; border-width: 1.5px; }
+.btn.ghost:active { transform: none; }
+.btn:disabled { border-color: var(--line-strong); box-shadow: none; }
+.chip, .pbtn { border-radius: var(--radius-sm); }
+.badge { border-radius: var(--radius-sm); }
+.flashcard .badge.new { transform: rotate(-3deg); background: var(--accent); color: var(--on-accent); }
+.stabs { border-bottom: 2px solid var(--ink); gap: 2px; }
+.stab, .stab.seen { background: transparent; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.stab.on { background: var(--ink); color: var(--bg); }
+.goal { border: 1.5px dashed var(--line-strong); border-inline-start: 6px solid var(--accent); }
+.speakcard { border: 2px solid var(--ink); background: var(--accent-tint); }
+
+/* the bottom bar is solid: nothing shows through or sits on top of it */
+.actionbar:not(.sticky) { background: var(--bg); border-top: 2px solid var(--ink); }
+.actionbar.sheet.ok { background: var(--good-bg); }
+.actionbar.sheet.no { background: var(--bad-bg); }
+.btn.big { min-width: 0; }
+
+/* "Pop-up" answer messages (Settings) */
+html[data-feedback="popup"] .actionbar.sheet { top: 50%; bottom: auto; left: var(--s4); right: var(--s4); max-width: 420px; margin-inline: auto; transform: translateY(-50%); border: 2px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 0 0 0 100vmax var(--overlay); animation: none; padding: var(--s5) var(--s4); }
+
+/* a pack that isn't open yet */
+.menu .locked { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: var(--muted); }
+.menu .locked > .ic { width: 24px; height: 24px; }
+.mt { margin-top: var(--s4); }
+ul.card { padding-inline-start: 36px; }
+.dialogue .dl { border: 1.5px solid var(--line); }
+
+.word .visual { align-self: center; }
+.word .visual.picture-img { width: 72px; height: 72px; }

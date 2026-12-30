@@ -57,7 +57,7 @@ export function HomePage() {
     <>
       <section className="greet">
         <div>
-          <h1 lang="de" dir="ltr">{t.hello} 👋</h1>
+          <h1 lang="de" dir="ltr">{t.hello}</h1>
           {newcomer && <p className="muted">{t.homeHint}</p>}
         </div>
         {dg && (
