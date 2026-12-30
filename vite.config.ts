@@ -121,7 +121,7 @@ export default defineConfig({
         start_url: "./#/",
         scope: "./",
         display: "standalone",
-        background_color: "#faf8f4",
+        background_color: "#f4f5fb",
         theme_color: "#ffffff",
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -133,7 +133,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,webp,json,woff2}"],
         cleanupOutdatedCaches: true,
         // Study pages and discovery files are real pages, not the app: never answer them with the app shell.
-        navigateFallbackDenylist: [/\/(learn|about)(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
+        navigateFallbackDenylist: [/\/(learn|about|ar)(\/|$|\?)/, /\/(robots\.txt|sitemap\.xml|llms(-full)?\.txt)(\?.*)?$/],
         // The Anthropic SDK (~480 KB) loads only for learners who use their own Claude key: not pre-downloaded by everyone.
         // Class files are not pre-downloaded by every visitor (see lockedUnits); neither is the Anthropic SDK.
         globIgnores: ["**/sdk-*.js", "class-private.js", "class-locked.js"],
