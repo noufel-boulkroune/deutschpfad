@@ -217,6 +217,8 @@ export const en = {
   studySheet: "Study sheet (print)",
   speechIncomplete: "You stopped early. Tap the microphone and say the whole sentence.",
   sessionDone: "Class practised!",
+  textSize: "Text size", textNormal: "Normal", textLarge: "Large", feedbackStyle: "Answer messages", feedbackPanel: "Bottom panel", feedbackPopup: "Pop-up", handsFreeSetting: "Hands-free speaking", handsFreeSettingSub: "The microphone opens by itself and moves on when you say it well.",
+  learnFirstTitle: "Learn it first", learnFirstText: "Look at the words and sentences of this lesson. Then the practice opens.", practiseAfter: "Practice for this Stunde opens after you learn its lessons.", packLocked: (lesson: string) => `Opens after “${lesson}”`,
   sfxSetting: "Answer sounds", sfxSub: "A short sound for right and wrong answers.",
 
   // flexible pace (2026-12-24): Continue, blocks, plan

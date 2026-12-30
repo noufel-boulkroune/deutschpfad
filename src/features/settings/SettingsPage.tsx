@@ -22,6 +22,8 @@ export function SettingsPage() {
   const { doExport, doImport } = useBackup();
   const theme = useDevice((s) => s.theme);
   const setTheme = useDevice((s) => s.setTheme);
+  const { handsFree, textSize, feedbackStyle } = useDevice(useShallow((s) => ({ handsFree: s.handsFree, textSize: s.textSize, feedbackStyle: s.feedbackStyle })));
+  const setPrefs = useDevice((s) => s.setPrefs);
   const resetProgress = useApp((s) => s.resetProgress);
   const resetSkipped = useApp((s) => s.resetSkipped);
   const skipped = useApp((s) => lessonProgress(s).skipped);
@@ -57,6 +59,13 @@ export function SettingsPage() {
             </button>
           ))}
         </div>
+      </section>
+      <section className="card">
+        <h3>{t.textSize}</h3>
+        <Choice label={t.textSize} value={textSize ?? "normal"} options={[["normal", t.textNormal], ["large", t.textLarge]]} onPick={(v) => setPrefs({ textSize: v })} />
+        <h3 className="mt">{t.feedbackStyle}</h3>
+        <Choice label={t.feedbackStyle} value={feedbackStyle ?? "panel"} options={[["panel", t.feedbackPanel], ["popup", t.feedbackPopup]]} onPick={(v) => setPrefs({ feedbackStyle: v })} />
+        <label className="toggle mt"><input type="checkbox" checked={handsFree !== false} onChange={(e) => setPrefs({ handsFree: e.target.checked })} /> <span><b>{t.handsFreeSetting}</b><small className="muted">{t.handsFreeSettingSub}</small></span></label>
       </section>
       <section className="card">
         <h3>{t.speed}</h3>
@@ -132,5 +141,13 @@ export function NewWordsSetting() {
         ))}
       </div>
     </section>
+  );
+}
+
+function Choice<T extends string>({ label, value, options, onPick }: { label: string; value: T; options: [T, string][]; onPick: (v: T) => void }) {
+  return (
+    <div className="row gap wrap" role="radiogroup" aria-label={label}>
+      {options.map(([k, text]) => <button key={k} type="button" role="radio" aria-checked={value === k} className={`chip ${value === k ? "on" : ""}`} onClick={() => onPick(k)}>{text}</button>)}
+    </div>
   );
 }

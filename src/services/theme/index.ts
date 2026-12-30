@@ -14,13 +14,16 @@ function apply() {
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.style.colorScheme = theme;
+  const { textSize, feedbackStyle } = useDevice.getState();
+  root.dataset.text = textSize ?? "normal";
+  root.dataset.feedback = feedbackStyle ?? "panel";
   // index.html has one theme-color per system scheme (no flash before JS); once the theme is known, both follow it.
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "dark" ? "#1e2128" : "#ffffff"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "dark" ? "#191713" : "#f7f1e3"));
 }
 
 /** Call once at start-up (before the first render, so there is no flash). */
 export function initTheme() {
   apply();
   media()?.addEventListener?.("change", apply);
-  useDevice.subscribe((s, prev) => { if (s.theme !== prev.theme) apply(); });
+  useDevice.subscribe((s, prev) => { if (s.theme !== prev.theme || s.textSize !== prev.textSize || s.feedbackStyle !== prev.feedbackStyle) apply(); });
 }
