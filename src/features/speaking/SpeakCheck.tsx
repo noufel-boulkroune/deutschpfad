@@ -19,6 +19,7 @@ import { listenGerman, maxListenMs, recognitionSupported, type ListenError, type
 import { recordingSupported, startRecording, type Recording } from "../../services/speech/recorder";
 import { useApp } from "../../store";
 import { useT } from "../../shared/i18n";
+import { useAutoMic } from "./useAutoMic";
 import { Icon } from "../../shared/ui/Icon";
 import { Rich } from "../../shared/ui/Rich";
 
@@ -40,7 +41,7 @@ export interface Speech {
 /**
  * `profile`: "reading" (default — the German is on screen) or "recall" (answer from memory: more patience).
  */
-export function useSpeech(target: string, onResult?: (r: Result) => void, opts: { replayOnMiss?: boolean; profile?: ListenProfile } = {}): Speech {
+export function useSpeech(target: string, onResult?: (r: Result) => void, opts: { replayOnMiss?: boolean; profile?: ListenProfile; auto?: boolean } = {}): Speech {
   const scoringOn = useApp((s) => s.settings.pronScoring === true);
   const assessAvailable = useAssess((s) => s.available && !s.demo); // demo scores only in the labelled pronunciation loop
   const [phase, setPhase] = useState<Phase>("idle");
@@ -112,8 +113,11 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
       (e: ListenError) => { if (!current()) return; dropRecording(); setError(e); setPhase(e === "aborted" ? "idle" : "error"); },
     );
   };
+  const supported = recognitionSupported() && canCheckSpeech(target);
+  const missed = phase === "done" && !!result && result.verdict !== "great" && result.verdict !== "close";
+  useAutoMic(!!opts.auto && supported && (phase === "idle" || missed || (phase === "error" && error === "no-speech")), target, toggle);
   // Letters and sound patterns can't be checked fairly: callers fall back to listen + record.
-  return { supported: recognitionSupported() && canCheckSpeech(target), phase, partial, result, error, toggle };
+  return { supported, phase, partial, result, error, toggle };
 }
 
 /** Round mic button. `wide` = labelled pill for the bottom bar. */
@@ -198,9 +202,9 @@ function ScoringOffer() {
 }
 
 /** Inline "Say it" (pill + result) for lists and cards. Falls back to record-and-compare. */
-export function SpeakCheck({ target, onResult }: { target: string; onResult?: (r: Result) => void }) {
+export function SpeakCheck({ target, onResult, auto }: { target: string; onResult?: (r: Result) => void; auto?: boolean }) {
   const t = useT();
-  const speech = useSpeech(target, onResult, { replayOnMiss: true });
+  const speech = useSpeech(target, onResult, { replayOnMiss: true, auto });
   if (!speech.supported) return <RecordCompare target={target} />;
   const on = speech.phase === "listening";
   return (

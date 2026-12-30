@@ -18,6 +18,7 @@ import { recordingSupported, startRecording, type Recording } from "../../servic
 import { aiComplete, useTutorReady } from "../../services/tutor";
 import { useApp } from "../../store";
 import { useLang, useMeaning, useT } from "../../shared/i18n";
+import { useAutoMic, useHandsFree } from "./useAutoMic";
 import { Icon } from "../../shared/ui/Icon";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 
@@ -150,6 +151,17 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
   };
 
   const finished = phase === "result" && result != null && (passed || tries >= MAX_TRIES);
+
+  // Hands-free: listen as soon as it is the learner's turn (also for another try), then go on by itself.
+  const handsFree = useHandsFree();
+  useAutoMic(canListen && !micError && (phase === "ready" || (phase === "result" && !!result && !finished)), target, () => void start());
+  const goOn = useRef(onDone);
+  useEffect(() => { goOn.current = onDone; });
+  useEffect(() => {
+    if (!handsFree || !finished) return;
+    const id = setTimeout(() => { audio.stop(); stopOwn(); goOn.current(passed); }, passed ? 1800 : 3500);
+    return () => clearTimeout(id);
+  }, [handsFree, finished, passed]);
 
   return (
     <div className="pronloop">

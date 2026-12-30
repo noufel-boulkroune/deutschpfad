@@ -47,7 +47,7 @@ export function Recall({ entry, grade, onDone, onGrade }: { entry: IndexedEntry;
   const card = useApp((s) => s.cards[entry.id]);
   const [revealed, setRevealed] = useState(false);
   // From memory: the generous "recall" timing (the German is not on screen)
-  const speech = useSpeech(entry.de, (r) => { if (r.verdict === "great" || r.verdict === "close") setRevealed(true); }, { profile: "recall" });
+  const speech = useSpeech(entry.de, (r) => { if (r.verdict === "great" || r.verdict === "close") setRevealed(true); }, { profile: "recall", auto: !revealed });
   const reveal = () => { setRevealed(true); void audio.play(entry.de); };
   const finish = (g: Grade) => { if (grade) onGrade?.(g); onDone(); };
   const r = speech.result;

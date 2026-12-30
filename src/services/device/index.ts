@@ -34,6 +34,11 @@ export interface DeviceState {
   theme: ThemeChoice;
   /** Listen page: "listen" = audio only (lines hidden), "read" = listen + read along. Last choice kept. */
   listenMode: ListenMode;
+  /** Speaking screens open the microphone and move on by themselves (absent = on). */
+  handsFree?: boolean;
+  textSize?: "normal" | "large";
+  /** Where the answer message appears: a panel at the bottom or a pop-up in the middle. */
+  feedbackStyle?: "panel" | "popup";
 }
 
 export type ListenMode = "listen" | "read";
@@ -49,6 +54,7 @@ interface DeviceActions {
   setAi(patch: Partial<DeviceState["ai"]>): void;
   setTheme(theme: ThemeChoice): void;
   setListenMode(mode: ListenMode): void;
+  setPrefs(p: Pick<DeviceState, "handsFree" | "textSize" | "feedbackStyle">): void;
 }
 
 export const DEVICE_KEY = "deutschpfad.device";
@@ -85,6 +91,7 @@ export const useDevice = create<DeviceState & DeviceActions>()(
       setIntro: (intro) => set({ intro }),
       setTheme: (theme) => set({ theme }),
       setListenMode: (listenMode) => set({ listenMode }),
+      setPrefs: (p) => set(p),
       setAi: (patch) => set((s) => ({ ai: { ...s.ai, ...patch, models: { ...s.ai.models, ...(patch.models ?? {}) } } })),
     }),
     { name: DEVICE_KEY, version: 1 },
