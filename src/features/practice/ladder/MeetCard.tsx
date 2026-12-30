@@ -52,7 +52,9 @@ export function MeetCard({ entry, again, onDone }: { entry: IndexedEntry; again?
             <span lang="de" dir="ltr"><Icon name="play" /> {example}</span>
           </button>
         )}
-        {checkable ? <SpeechResult speech={speech} /> : !speech.supported ? <RecordCompare target={entry.de} /> : null}
+        {checkable && <SpeechResult speech={speech} />}
+        {/* your voice next to the native one: record, then play both */}
+        <RecordCompare target={entry.de} />
         <p className="muted small center">{t.meetHint}</p>
       </div>
       <ActionBar>

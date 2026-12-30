@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { getLessons } from "../../content";
 import { mixedReview, WEEKLY_TEST_SIZE } from "../../domain/exercisePool";
+import { gapPool, noTyping } from "../../domain/session";
 import { itemWeight } from "../../domain/skills";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
@@ -58,7 +59,7 @@ export function WeeklyTest() {
             const st = useApp.getState();
             const perLesson = new Map<string, number>();
             for (const [k, m] of Object.entries(st.mistakes)) if (m.count > 0) perLesson.set(k.split("#")[0], (perLesson.get(k.split("#")[0]) ?? 0) + m.count);
-            return mixedReview(lessons, { size: WEEKLY_TEST_SIZE, speaking: recognitionSupported(), weight: (k) => itemWeight(st.mistakes[k]), lessonWeight: (id) => 1 + Math.min(4, (perLesson.get(id) ?? 0) / 3) });
+            return noTyping(mixedReview(lessons, { size: WEEKLY_TEST_SIZE, speaking: recognitionSupported(), weight: (k) => itemWeight(st.mistakes[k]), lessonWeight: (id) => 1 + Math.min(4, (perLesson.get(id) ?? 0) / 3) }), gapPool(lessons));
           }}
           onFinish={(sc) => { completeUnit(WEEKLY_TEST_ID, sc); reset(KEY); setScore(sc); }}
         />

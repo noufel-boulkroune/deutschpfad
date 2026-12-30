@@ -1017,3 +1017,17 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 /* The earlier-lessons offer: one compact row, not a big box (lesson header was too tall). */
 .card.offer { padding: var(--s3) var(--s4); margin: var(--s2) 0; box-shadow: none; background: var(--surface-2); }
 .card.offer p { margin: 2px 0 var(--s2); }
+
+/* Speaking round (2026-12-29): the Speak card, repeat line by line, letter chart */
+.speakcard { display: flex; align-items: center; gap: 14px; text-decoration: none; min-height: 72px; border: 2px solid var(--accent); }
+.speakcard > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.speakcard b { font-size: 1.15rem; }
+.speakcard small { color: var(--muted); }
+.speakcard .speakicon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--on-accent); flex: none; }
+.speakcard .speakicon .ic { width: 26px; height: 26px; }
+.repeatbtn { width: 100%; margin: 12px 0; }
+.repeatlines .rl-de { font-size: 1.5rem; margin: 6px 0; }
+.dictchallenge summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+/* the letter chart is a chart: several per row; sound rows take a whole row */
+.soundchart .wordgrid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.soundchart .word.wide { grid-column: 1 / -1; }

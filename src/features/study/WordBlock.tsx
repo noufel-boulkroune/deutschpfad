@@ -5,7 +5,8 @@
  * `graded: false` = free practice: nothing is scheduled.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findEntry, type IndexedEntry } from "../../content";
+import { findEntry, syllablesOf, type IndexedEntry } from "../../content";
+import { buildTiles } from "../../domain/sounds";
 import { cardText } from "../../domain/cards";
 import { dayKey } from "../../domain/journey";
 import { exerciseFor, isDueWord } from "../../domain/ladder";
@@ -69,7 +70,9 @@ function StepView({ step, graded, onMeet, onFinish }: {
   const entry: IndexedEntry | undefined = findEntry(cardText(step.id));
   if (!entry) return <Skip onSkip={() => onFinish(true)} />;
   const card = cards[step.id];
-  const ex = step.meet || !card || card.stage === 0 ? "meet" : exerciseFor(card.stage, { metToday: card.metOn === dayKey() });
+  const rung = step.meet || !card || card.stage === 0 ? "meet" : exerciseFor(card.stage, { metToday: card.metOn === dayKey() });
+  // a single tile is no puzzle ("Ei" = E + one tile): choose the German instead
+  const ex = rung === "build" && buildTiles(entry.de, { syllables: syllablesOf(entry.de) ?? undefined }).tiles.length < 2 ? "chooseDe" : rung;
   const answered = (ok: boolean) => { if (graded) answerCard(step.id, ok ? "good" : "again"); onFinish(ok, step.id, true); };
   switch (ex) {
     case "meet": return <MeetCard entry={entry} again={!!card && card.stage > 0} onDone={() => { if (graded) { if (!card || card.stage === 0) onMeet(); meetCard(step.id); } onFinish(true, step.id); }} />;

@@ -31,6 +31,7 @@ function soundAt(lo: string, i: number, word: string): [SoundId, number] | null 
   if (two === "ei") return ["ei", 2];
   if (two === "ie") {
     // Familie, Italien, Ferien: "i-e", not a long "ee"
+    if (/^(italien|tunesien|spanien|famili|ferien|lilie)/.test(word)) return null;
     const rest = lo.slice(i + 2);
     if (/^n?$/.test(rest.match(/^\p{L}*/u)![0]) && /[lnr]$/.test(lo.slice(0, i)) && i > 2) return null;
     if (lo[i + 2] === "u") return null; // Ingenieur, Friseur-like French "ieu": not a long ie

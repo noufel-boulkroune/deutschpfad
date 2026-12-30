@@ -60,29 +60,6 @@ async function playPractice(page: Page) {
   throw new Error("practice did not finish");
 }
 
-/** Answer any word card (MEET, choice, build, match) — right or wrong — and go on. */
-async function playWordCard(page: Page) {
-  const card = page.locator(".flashcard");
-  await expect(page.locator(".flashcard, .blockdone").first()).toBeVisible();
-  if (await page.locator(".blockdone").isVisible()) return;
-  const cls = (await card.first().getAttribute("class")) ?? "";
-  if (cls.includes("matchgame")) {
-    const left = page.locator(".match .mcol").first().locator(".mitem");
-    for (let k = 0; k < (await left.count()); k++) {
-      if (await left.nth(k).isDisabled()) continue;
-      for (const r of await page.locator(".match .mcol").last().locator(".mitem:not(:disabled)").all()) { await left.nth(k).click(); await r.click(); if (await left.nth(k).isDisabled()) break; }
-    }
-  } else if (cls.includes("build")) {
-    const tiles = page.locator(".flashcard .chips .wchip:not(.used)");
-    while (await tiles.count()) await tiles.first().click();
-    const check = page.locator(".actionbar .btn.grow");
-    if (await check.isVisible()) await check.click();
-  } else if (!cls.includes("meet")) {
-    await page.locator(".opts .opt").first().click();
-  }
-  await page.locator(".actionbar .btn.big").last().click();
-}
-
 test("new learner: onboarding (plan skipped) → Continue → topic check → new words → block done → Finish", async ({ app: page, lang }, info) => {
   test.setTimeout(120_000);
   await freshLearner(page);
@@ -103,9 +80,14 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await page.screenshot({ path: `test-results/shots/${info.project.name}-check.png` });
   await page.locator(".actionbar .btn.grow").click();
 
-  // A learning block: new words, seen + heard first
-  await expect(page.locator(".flashcard.meet")).toBeVisible();
-  for (let i = 0; i < 60 && !(await page.locator(".blockdone").isVisible()); i++) await playWordCard(page);
+  // The alphabet has no word quiz: a letter chart to tap and repeat, then its first sentences
+  await expect(page.locator(".soundchart .word").first()).toBeVisible();
+  await expect(page.locator(".flashcard")).toHaveCount(0);
+  await page.locator(".actionbar .btn.grow").click();
+  // the second set of sentences follows by itself
+  await expect(page.locator(".autonext")).toBeVisible();
+  await expect(page.locator(".phrases")).toBeVisible({ timeout: 10_000 });
+  await page.locator(".actionbar .btn.grow").click();
   await expect(page.locator(".blockdone h2")).toBeVisible();
   // one main next step (today's plan: Listen now) with its reason, "Back to Today", and "Keep learning instead"
   await expect(page.locator(".blockdone .nextwhy")).toBeVisible();
@@ -120,13 +102,13 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
 
   // Keep learning → another block; Back → Home with the big button
   await page.locator(".actionbar .barlink").click();
-  await expect(page.locator(".flashcard").first()).toBeVisible();
+  await expect(page.locator(".phrases, .flashcard, .grammar, .exercise").first()).toBeVisible();
   await page.locator(".lesson-top .backbtn").click();
   await expect(page.locator(".hero-card .btn.big")).toBeVisible();
-  // saved: the alphabet's first letters were met, the check was answered
+  // saved: the alphabet's first sentences were met, the check was answered
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("deutschpfad.store")!).state);
   expect(saved.lessons["a11-00"].check.skipped).toBe(true);
-  expect(Object.values(saved.cards as Record<string, { stage: number }>).filter((c) => c.stage >= 1).length).toBeGreaterThanOrEqual(4);
+  expect(Object.values(saved.cards as Record<string, { stage: number }>).filter((c) => c.stage >= 1).length).toBeGreaterThanOrEqual(3);
   expect(saved.days[Object.keys(saved.days)[0]].blocks).toBeGreaterThanOrEqual(1);
 });
 

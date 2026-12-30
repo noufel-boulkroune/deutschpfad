@@ -65,6 +65,8 @@ interface Actions {
   markPlanDone(step: "learn" | "listen" | "speak" | "review"): void;
   /** Any learning block finished (for the plan and the accuracy-based suggestion). */
   logBlock(seconds: number, kind?: string): void;
+  /** Time on a learning page outside the Continue path (domain/studyClock.ts). Not a "block". */
+  logStudy(seconds: number): void;
   /** Finished a whole-Stunde practice session. */
   completeUnit(unitId: string, score: number): void;
   /** Finished an extra practice pack. */
@@ -262,6 +264,7 @@ export const useApp = create<AppState>()(
       dismissSkipOffer: (id) => set((s) => ({ lessons: markSkipAsked(s.lessons, id, now()), ...touched(s) })),
 
       logActivity: (add) => set((s) => ({ ...logDay(s, { ...(add.listened ? { listened: Math.round(add.listened) } : {}), ...(add.spoken ? { spoken: add.spoken } : {}) }), ...touched(s) })),
+      logStudy: (seconds) => set((s) => ({ ...logDay(s, { seconds: Math.max(0, Math.round(seconds)) }), ...touched(s) })),
       logBlock: (seconds, kind) => set((s) => ({ ...logDay(s, { blocks: 1, seconds: Math.max(0, Math.round(seconds)), ...(kind && kind !== "review" && kind !== "free" ? { learned: 1 } : {}) }), ...touched(s) })),
 
       markPlanDone: (step) =>

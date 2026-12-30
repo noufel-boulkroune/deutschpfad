@@ -3,22 +3,31 @@
  * (domain/path.ts). Calls onDone with a short summary when the block is finished.
  */
 import { useEffect } from "react";
-import { getLesson, lessonCardIds } from "../../content";
+import { getLesson, lessonCardIds, type Lesson } from "../../content";
 import { collectAudioTexts } from "../../content/audioTexts";
+import { isDrillable } from "../../domain/drill";
 import { completesLesson, type Block } from "../../domain/path";
 import { buildPartQueue } from "../../domain/practice";
+import { shortSession } from "../../domain/session";
 import { audio } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
 import { pathLesson } from "../../store/selectors";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { GrammarStep } from "../lesson/GrammarStep";
+import { SoundChart } from "../lesson/SoundChart";
 import { PhrasesStep } from "../lesson/PhrasesStep";
 import { usePractice } from "../lesson/practiceSession";
 import { useT } from "../../shared/i18n";
 import { CheckBlock } from "./CheckBlock";
 import { PackBlock } from "./PackBlock";
 import { WordBlock } from "./WordBlock";
+
+/** The lesson's letters and sound rows, to tap and repeat (they are not quiz cards). */
+function Chart({ lesson }: { lesson: Lesson }) {
+  const items = [...lesson.words, ...lesson.phrases].filter((e) => !isDrillable(e.de));
+  return items.length ? <SoundChart items={items} /> : null;
+}
 
 export interface BlockSummary {
   newWords: number;
@@ -69,6 +78,7 @@ export function BlockView({ block, onDone }: { block: Block; onDone: (s: BlockSu
       const phrases = placed.lesson.phrases.filter((p) => block.ids.some((id) => id.slice(2) === p.de));
       return (
         <>
+          {block.part === 0 && <Chart lesson={placed.lesson} />}
           <p className="hint">{t.stepHint.phrases}</p>
           <PhrasesStep lesson={placed.lesson} phrases={phrases} onNext={() => { block.ids.forEach((id) => meetCard(id)); lessonBlock(`phrases:${block.part}`, { newWords: block.ids.length }); }} />
         </>
@@ -88,7 +98,7 @@ export function BlockView({ block, onDone }: { block: Block; onDone: (s: BlockSu
       return (
         <ExerciseRunner
           sessionKey={key}
-          build={() => buildPartQueue(placed.lesson, block.part, { speaking: recognitionSupported() })}
+          build={() => shortSession(placed.lesson, buildPartQueue(placed.lesson, block.part, { speaking: recognitionSupported() }), { speaking: recognitionSupported() })}
           onFinish={(score) => { reset(key); lessonBlock(`practice:${block.part}`, { score }); }}
         />
       );

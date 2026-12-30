@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router";
 import { lessonCardIds, type Lesson } from "../../content";
 import { stepsOf } from "../../domain/journey";
-import { practiceSet } from "../../domain/exercisePool";
+import { buildQueue } from "../../domain/practice";
+import { shortSession } from "../../domain/session";
 import { itemWeight } from "../../domain/skills";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
@@ -16,7 +17,7 @@ export function PracticeStep({ lesson }: { lesson: Lesson }) {
   return (
     <ExerciseRunner
       sessionKey={lesson.id}
-      build={() => practiceSet(lesson, { speaking: recognitionSupported(), weight: (k) => itemWeight(useApp.getState().mistakes[k]) })}
+      build={() => shortSession(lesson, buildQueue(lesson, { speaking: recognitionSupported() }), { speaking: recognitionSupported(), weight: (k) => itemWeight(useApp.getState().mistakes[k]) })}
       onFinish={(sc) => {
         // the Stunde celebrates once: only when this lesson is the one that finishes it
         const before = unitCompletedBy(useApp.getState(), lesson.id);

@@ -36,10 +36,11 @@ describe("the Continue button", () => {
     expect(nextBlockFor(state())).toEqual({ kind: "check", lessonId: first });
   });
   it("after the check: new words from that lesson, a few at a time", () => {
-    const first = getLessons()[0].lesson.id;
-    const b = nextBlockFor(state({ lessons: { [first]: { step: 0, done: false, best: 0, check: { at: 1, skipped: true } } } }));
+    // the alphabet has no quiz words (letters are a chart): the sounds lesson after it does
+    const checked = { step: 0, done: false, best: 0, check: { at: 1, skipped: true as const } };
+    const b = nextBlockFor(state({ lessons: { "a11-00": { step: 4, done: true, best: 100, known: true }, "a11-01": checked } }));
     expect(b.kind).toBe("learn");
-    if (b.kind === "learn") { expect(b.lessonId).toBe(first); expect(b.ids.length).toBe(4); }
+    if (b.kind === "learn") { expect(b.lessonId).toBe("a11-01"); expect(b.ids.length).toBe(4); }
   });
   it("estimates time left and, with a plan, a finish day", () => {
     const e = estimate(state({ plan: { days: [1, 3, 5], minutes: 20, updatedAt: 0 } }));
@@ -58,9 +59,8 @@ describe("the Continue button", () => {
 describe("spacing", () => {
   it("a word practised minutes ago waits before the next review block; Continue moves on to new material", async () => {
     const { reviewReadyIds } = await import("./selectors");
-    const first = getLessons()[0].lesson.id;
     const justNow = { ...fresh(now), stage: 2 as const, metOn: "2026-12-24", updatedAt: now - 60_000 };
-    const s = state({ cards: { [real]: justNow }, lessons: { [first]: { step: 0, done: false, best: 0, check: { at: 1, skipped: true } } } });
+    const s = state({ cards: { [real]: justNow }, lessons: { "a11-00": { step: 4, done: true, best: 100, known: true }, "a11-01": { step: 0, done: false, best: 0, check: { at: 1, skipped: true as const } } } });
     expect(dueCardIds(s, now)).toEqual([real]);
     expect(reviewReadyIds(s, now)).toEqual([]);
     expect(reviewReadyIds(s, now + 11 * 60_000)).toEqual([real]);

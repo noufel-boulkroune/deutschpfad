@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { getPack } from "../../content";
 import { buildQueue } from "../../domain/practice";
+import { gapPool, noTyping } from "../../domain/session";
 import { audio, useAudioState } from "../../services/audio";
 import { recognitionSupported } from "../../services/speech/recognizer";
 import { useApp } from "../../store";
@@ -36,7 +37,7 @@ export function PackBlock({ packId, onDone }: { packId: string; onDone: (score: 
     return (
       <ExerciseRunner
         sessionKey={key}
-        build={() => buildQueue(pack, { speaking: recognitionSupported() })}
+        build={() => noTyping(buildQueue(pack, { speaking: recognitionSupported() }), gapPool([pack]))}
         onFinish={(sc) => { reset(key); completePack(pack.id, sc); onDone(sc); }}
       />
     );
