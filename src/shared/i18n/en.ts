@@ -211,7 +211,8 @@ export const en = {
   scoringOn: "Turn it on", noThanks: "No thanks",
   scoringSetting: "Detailed pronunciation scoring", scoringSettingSub: "Scores each word and sound with Microsoft Azure (sends your recording, not stored).",
   // practise with your own AI
-  aiTitle: "Practise more with your own AI", aiSub: "Opens ChatGPT, Claude or Gemini with a teacher prompt for this lesson. Free with your own account.",
+  aiTitle: "Talk with your AI", aiSub: "Free with your own account. 1. Pick your app. 2. Send the message (paste it if the box is empty). 3. Tap its voice button and speak.",
+  aiMenuSub: "Voice practice in ChatGPT, Claude or Gemini",
   aiOpened: "Opened with your lesson prompt (also copied, in case it's empty: paste it).", aiPaste: (name: string) => `Prompt copied. Paste it into ${name} (long-press or Ctrl/⌘+V).`,
   aiOpenedNoCopy: "Opened with your lesson prompt.",
   aiCopied: "Prompt copied.", aiCopyFailed: "Couldn't copy. Open “Show the prompt” and copy it by hand.", aiShowPrompt: "Show the prompt", aiCopy: "Copy prompt",
@@ -336,7 +337,7 @@ export const en = {
   talkModes: { guided: "Role-play (guided)", half: "Half-guided", free: "Free chat" }, talkTopic: (topic: string) => `Topic: ${topic}`,
   talkStart: "Start talking", talkEnd: "End and save", talkListening: "Listening… speak now", talkThinking: "The tutor is thinking…", talkSpeaking: "Listen…",
   talkPaused: "Tap the microphone when you're ready.", talkSaved: "Conversation saved on this device.", talkHistory: "Earlier conversations (this device)",
-  talkYou: "You", talkTeacher: "Tutor", talkPrivateOnly: "Voice conversation works in the private Claude copy of DeutschPfad. Here you can practise with your own AI instead:",
+  talkYou: "You", talkTeacher: "Tutor",
   // Send recordings to my teacher (U4.3)
   recTitle: "Send recordings to my teacher", recMenuSub: "Pick 3 of your recordings and share or download them.",
   recHint: "Your recordings from the pronunciation drills stay on this device. Pick up to 3, then share them (e.g. WhatsApp, e-mail) or download them. Nothing is uploaded by DeutschPfad.",
@@ -398,6 +399,8 @@ export const en = {
   syncNewer: "Your account was saved by a newer version of DeutschPfad. Reload the page to update, then sync again.",
   lastSynced: (time: string) => `Last synced: ${time}`, newPassword: "Choose a new password", savePassword: "Save password", passwordSaved: "Password saved.",
   authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
+  deleteAccount: "Delete my account", deleteAccountWarn: "This deletes your account and the progress saved online. Progress on this device stays. It can't be undone.", deleteAccountYes: "Yes, delete it", accountDeleted: "Account deleted.",
+  roleName: { user: "Learner", admin: "Admin", super_admin: "Super admin" },
   gateTitle: "Welcome to DeutschPfad", gateHint: "Free German A1 with English and Arabic. Sign in to keep your progress on all your devices — or start right away without an account.",
   // Phase UX (2026-12-27)
   tabToday: "Today", tabLearn: "Learn", tabMe: "Me",
