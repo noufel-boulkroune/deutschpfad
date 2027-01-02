@@ -322,6 +322,7 @@ export const fr: Messages = {
     start: (unit) => `Commencer ${unit}`, courseDone: "C’était la dernière Stunde. Bravo\u00a0!",
   },
   parts: { at: (i: number, n: number) => `Partie ${i} sur ${n} de cette leçon`, left: (n: number) => n === 1 ? "Encore 1 partie pour finir la leçon" : `Encore ${n} parties pour finir la leçon`, count: (d: number, n: number) => `${d} sur ${n} parties` },
+  dragHint: "Touchez une pièce pour la retirer, glissez-la pour la déplacer.",
   todayDone: { title: "C’est fait pour aujourd’hui", sub: "Beau travail. Revenez demain, ou continuez si vous voulez.", oneMore: "Continuer" },
   map: { count: (d: number, n: number) => `${d} sur ${n} terminées`,
     title: "Où suis-je\u00a0?", listen: "Écouter\u00a0: dialogue + histoire", practise: "Travailler cette Stunde",

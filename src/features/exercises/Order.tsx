@@ -4,6 +4,7 @@ import { isPunctuation, joinSentence } from "../../domain/answers";
 import { audio } from "../../services/audio";
 import { useKeys } from "../../shared/hooks/useKeys";
 import { useT } from "../../shared/i18n";
+import { PlacedChips } from "../../shared/ui/PlacedChips";
 import { shuffleNotIdentity } from "../../shared/lib";
 import { ActionBar, BarRow } from "./ActionBar";
 import { AudioTools } from "./AudioTools";
@@ -24,7 +25,6 @@ export function Order({ ex, locked, onAnswer }: ExerciseProps<OrderExercise>) {
   useEffect(() => audio.later(300, () => void audio.play(sentence)), [sentence]);
 
   const add = (i: number) => { if (!locked && !built.includes(i)) setBuilt([...built, i]); };
-  const remove = (i: number) => { if (!locked) setBuilt(built.filter((x) => x !== i)); };
   const complete = built.length === words.length;
   const check = () => {
     if (!complete || locked) return;
@@ -39,8 +39,9 @@ export function Order({ ex, locked, onAnswer }: ExerciseProps<OrderExercise>) {
     <>
       <p className="muted small">{t.orderHint}</p>
       <div className={`answerline ${state}`} dir="ltr">
-        {built.map((i) => <button key={i} type="button" className="wchip inline" lang="de" disabled={locked} onClick={() => remove(i)}>{words[i]}</button>)}
+        <PlacedChips className="inline" items={built} label={(i) => words[i]!} disabled={locked} onChange={setBuilt} />
       </div>
+      {!locked && built.length > 1 && <p className="muted small">{t.dragHint}</p>}
       <div className="chips" dir="ltr">
         {order.map((i) => (
           <button key={i} type="button" className={`wchip ${built.includes(i) ? "used" : ""}`} lang="de" disabled={locked || built.includes(i)} onClick={() => add(i)}>{words[i]}</button>

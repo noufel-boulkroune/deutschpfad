@@ -7,6 +7,7 @@ import { sfx } from "../../../services/audio/sfx";
 import { useKeys } from "../../../shared/hooks/useKeys";
 import { useMeaning, useT } from "../../../shared/i18n";
 import { Icon } from "../../../shared/ui/Icon";
+import { PlacedChips } from "../../../shared/ui/PlacedChips";
 import { Visual } from "../../../shared/ui/Visual";
 import { ActionBar, BarRow } from "../../exercises/ActionBar";
 import { FeedbackSheet } from "../../exercises/FeedbackSheet";
@@ -41,10 +42,9 @@ export function BuildWord({ entry, onAnswer }: { entry: IndexedEntry; onAnswer: 
         </div>
         <div className={`answerline ${result == null ? "" : result ? "right" : "bad"}`} lang="de" dir="ltr">
           <span className="wchip given">{plan.given.trim()}</span>
-          {placed.map((i, k) => (
-            <button key={k} type="button" className="wchip" onClick={() => remove(k)}>{plan.tiles[i]}</button>
-          ))}
+          <PlacedChips items={placed} label={(i) => plan.tiles[i]!} disabled={result != null} onChange={setPlaced} />
         </div>
+        {result == null && placed.length > 1 && <p className="muted small center">{t.dragHint}</p>}
         <div className="chips tiles" lang="de" dir="ltr">
           {plan.tiles.map((tile, i) => (
             <button key={i} type="button" className={`wchip ${placed.includes(i) ? "used" : ""}`} disabled={placed.includes(i) || result != null} onClick={() => add(i)}>{tile}</button>
