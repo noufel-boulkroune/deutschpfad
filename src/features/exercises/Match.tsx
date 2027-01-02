@@ -2,14 +2,15 @@ import { useMemo, useState } from "react";
 import type { MatchExercise } from "../../content/types";
 import { audio } from "../../services/audio";
 import { useMeaning, useT } from "../../shared/i18n";
-import { shuffle } from "../../shared/lib";
-import { Visual } from "../../shared/ui/Visual";
+import { derange } from "../../shared/lib";
+import { allShow, Visual } from "../../shared/ui/Visual";
 import type { ExerciseProps } from "./types";
 
 export function Match({ ex, locked, onAnswer }: ExerciseProps<MatchExercise>) {
   const t = useT();
   const meaning = useMeaning();
-  const right = useMemo(() => shuffle(ex.pairs.map((_, i) => i)), [ex]);
+  const right = useMemo(() => derange(ex.pairs.length), [ex]);
+  const pictures = allShow(ex.pairs.map((p) => p.visual));
   const [sel, setSel] = useState<number | null>(null);
   const [done, setDone] = useState<Set<number>>(new Set());
   const [shake, setShake] = useState<number | null>(null);
@@ -37,7 +38,7 @@ export function Match({ ex, locked, onAnswer }: ExerciseProps<MatchExercise>) {
       </div>
       <div className="mcol">
         {right.map((i) => (
-          <button key={i} type="button" className={`mitem ${done.has(i) ? "done" : ""} ${shake === i ? "shake" : ""}`} disabled={locked || done.has(i)} dir="auto" onClick={() => pickRight(i)}><Visual v={ex.pairs[i].visual} size="sm" /> {meaning(ex.pairs[i])}</button>
+          <button key={i} type="button" className={`mitem ${done.has(i) ? "done" : ""} ${shake === i ? "shake" : ""}`} disabled={locked || done.has(i)} dir="auto" onClick={() => pickRight(i)}>{pictures && <Visual v={ex.pairs[i].visual} size="sm" />} {meaning(ex.pairs[i])}</button>
         ))}
       </div>
     </div>

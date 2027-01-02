@@ -9,7 +9,7 @@ import { sfx } from "../../../services/audio/sfx";
 import { useKeys } from "../../../shared/hooks/useKeys";
 import { useMeaning, useT } from "../../../shared/i18n";
 import { Icon } from "../../../shared/ui/Icon";
-import { Visual } from "../../../shared/ui/Visual";
+import { allShow, Visual } from "../../../shared/ui/Visual";
 import { ActionBar, BarRow } from "../../exercises/ActionBar";
 import { AudioTools } from "../../exercises/AudioTools";
 import { FeedbackSheet } from "../../exercises/FeedbackSheet";
@@ -24,6 +24,7 @@ export function LadderChoice({ entry, mode, onAnswer, graded = true }: { entry: 
   const meaningOpts = useMeaningOptions(entry);
   const germanOpts = useGermanOptions(entry);
   const options = mode === "chooseDe" ? germanOpts : meaningOpts;
+  const pictures = mode !== "chooseDe" && allShow(options.map((o) => o.visual));
   const [picked, setPicked] = useState<number | null>(null);
   const isRight = (o: IndexedEntry) => (mode === "chooseDe" ? o.de === entry.de : meaning(o) === meaning(entry));
   const ok = picked != null && isRight(options[picked]);
@@ -63,7 +64,7 @@ export function LadderChoice({ entry, mode, onAnswer, graded = true }: { entry: 
               <button key={o.id} type="button" className={`opt ${cls}`} disabled={picked != null} onClick={() => pick(i)}
                 {...(mode === "chooseDe" ? { lang: "de", dir: "ltr" } : { dir: "auto" })}>
                 <kbd aria-hidden="true">{i + 1}</kbd>
-                {mode !== "chooseDe" && <Visual v={o.visual} size="sm" />}
+                {pictures && <Visual v={o.visual} size="sm" />}
                 <span>{mode === "chooseDe" ? o.de : meaning(o)}</span>
               </button>
             );

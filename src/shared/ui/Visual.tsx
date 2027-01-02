@@ -1,5 +1,8 @@
 import type { Visual as V } from "../../content/types";
 
+/** In a list of answers, pictures are shown on every answer or on none. */
+export const allShow = (visuals: readonly (V | undefined)[]) => visuals.every((v) => !!v && v.kind !== "emoji");
+
 /** Memory cue for a concrete word: a colour swatch, a line icon, or digits. Decorative (the word is always shown or spoken too). */
 export function Visual({ v, size = "md" }: { v?: V; size?: "sm" | "md" | "lg" }) {
   if (!v || v.kind === "emoji") return null; // emojis are not shown
