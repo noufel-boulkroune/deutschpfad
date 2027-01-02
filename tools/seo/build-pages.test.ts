@@ -70,13 +70,13 @@ describe("study pages", () => {
     expect(doc.body.textContent).toContain("العربية");
   });
 
-  it("each lesson page has a Practise-with-your-AI box (ChatGPT + Claude prefilled, Gemini copy), EN and AR", () => {
+  it("each lesson page has a Practise-with-your-AI box (ChatGPT + Claude prefilled, Gemini copy), EN, FR and AR", () => {
     const lv = course[0], l = lv.lessons[2];
     const doc = new JSDOM(readFileSync(join(out, `learn/${lv.slug}/${l.slug}/index.html`), "utf8")).window.document;
     const box = doc.querySelector("#practise-with-ai")!;
-    expect(box.querySelectorAll('a[href^="https://chatgpt.com/?q="]').length).toBe(2);
-    expect(box.querySelectorAll('a[href^="https://claude.ai/new?q="]').length).toBe(2);
-    expect(box.querySelectorAll("button[data-ai-url*=gemini]").length).toBe(2);
+    expect(box.querySelectorAll('a[href^="https://chatgpt.com/?q="]').length).toBe(3);
+    expect(box.querySelectorAll('a[href^="https://claude.ai/new?q="]').length).toBe(3);
+    expect(box.querySelectorAll("button[data-ai-url*=gemini]").length).toBe(3);
     expect(decodeURIComponent(box.querySelector('a[href^="https://chatgpt.com"]')!.getAttribute("href")!)).toContain(l.lesson.title);
     expect((doc.querySelector("#prompt-ar") as HTMLTextAreaElement).value).toContain("بالعربية");
   });
@@ -92,7 +92,7 @@ describe("discovery files", () => {
   it("llms.txt follows the llms.txt format and lists every lesson", () => {
     const t = readFileSync(join(out, "llms.txt"), "utf8");
     expect(t.startsWith("# DeutschPfad\n")).toBe(true);
-    expect(t).toMatch(/\n> .+English AND Arabic/);
+    expect(t).toMatch(/\n> .+English, French AND Arabic/);
     expect(t.match(/^- \[A1\.1 lesson \d+:/gm)?.length).toBe(lessonCount);
     expect(t).toContain(`${SITE}/learn/`);
   });
@@ -119,11 +119,11 @@ it("nothing private is ever generated (class videos, keys, teacher's notes)", ()
   for (const k of secrets) expect(all.includes(k)).toBe(false);
 });
 
-it("descriptions are short enough for search results and lead with English & Arabic", () => {
+it("descriptions are short enough for search results and lead with English, French & Arabic", () => {
   for (const f of walk(join(out, "learn")).filter((x) => x.endsWith(".html") && readFileSync(x, "utf8").includes("<main>"))) {
     const d = new JSDOM(readFileSync(f, "utf8")).window.document.querySelector('meta[name="description"]')!.getAttribute("content")!;
     expect(d.length, f).toBeLessThanOrEqual(160);
-    expect(d, f).toMatch(/English & Arabic/);
+    expect(d, f).toMatch(/English, French & Arabic/);
     expect(d, f).not.toMatch(/\?\./);
   }
 });
@@ -153,7 +153,7 @@ it("study pages and the About page are safe under a strict CSP: no inline script
 
 it("the About page says who it's for", () => {
   const doc = new JSDOM(readFileSync(join(out, "about/index.html"), "utf8")).window.document;
-  expect(doc.querySelector("h1")?.textContent).toMatch(/Arabic and English speakers/);
+  expect(doc.querySelector("h1")?.textContent).toMatch(/Arabic, French and English speakers/);
   expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${SITE}/about/`);
   const ld = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!);
   expect(ld["@type"]).toBe("AboutPage");

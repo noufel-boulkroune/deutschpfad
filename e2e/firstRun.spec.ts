@@ -18,13 +18,13 @@ test("a new visitor sees the welcome screen — no sign-in wall, no dialogs, no 
   await page.goto("/");
   await expect(page.locator(".firstrun h1")).toBeVisible();
   await expect(page.locator(".authgate, .dialog, .tabs")).toHaveCount(0);
-  await expect(page.locator(".fr-actions .btn.big")).toHaveCount(2); // English / العربية — choosing IS starting
+  await expect(page.locator(".fr-actions .btn.big")).toHaveCount(3); // English / Français / العربية — choosing IS starting
 });
 
 test("first word within two taps: language → 'Nothing yet' → the first lesson", async ({ app: page, lang }) => {
   await newVisitor(page);
   await page.goto("/");
-  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 2 : 0).click();
   await page.locator(".choices .choice").first().click();
   await expect(page).toHaveURL(/#\/continue$/);
   await expect(page.locator(".checkask h2")).toHaveText("Das Alphabet");
@@ -47,7 +47,7 @@ test("Back goes one screen back", async ({ app: page }) => {
 test("'A few words' → placement test; 'Stop here' → start at Stunde 0 → Continue", async ({ app: page, lang }, info) => {
   await newVisitor(page);
   await page.goto("/");
-  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 2 : 0).click();
   await page.locator(".choices .choice").nth(1).click();
   await expect(page).toHaveURL(/#\/placement$/);
   await expect(page.locator(".exercise")).toBeVisible();

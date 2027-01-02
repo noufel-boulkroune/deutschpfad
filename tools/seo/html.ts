@@ -54,12 +54,12 @@ ${o.image ? `<meta property="og:image" content="${esc(o.image)}">` : ""}
 ${o.jsonLd.map(jsonLd).join("\n")}
 </head>
 <body>
-<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted">${arabic ? "الألمانية A1 مجانًا" : "Free German A1 · English &amp; العربية"}</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">${arabic ? "افتح التطبيق" : "Open the app"}</a></div></header>
+<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted">${arabic ? "الألمانية A1 مجانًا" : "Free German A1 · English, Français &amp; العربية"}</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">${arabic ? "افتح التطبيق" : "Open the app"}</a></div></header>
 <main>
 ${o.body}
 </main>
 <script src="${o.root}learn/study.js" defer></script>
-<footer>${arabic ? "DeutschPfad مجاني. الدروس مادة أصلية تتبع ترتيب دورة A1 المعتاد." : "DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic."} <a href="${o.root}about/">${arabic ? "حول الموقع" : "About"}</a> · <a href="${o.root}llms.txt">llms.txt</a></footer>
+<footer>${arabic ? "DeutschPfad مجاني. الدروس مادة أصلية تتبع ترتيب دورة A1 المعتاد." : "DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English, French and Arabic."} <a href="${o.root}about/">${arabic ? "حول الموقع" : "About"}</a> · <a href="${o.root}llms.txt">llms.txt</a></footer>
 </body>
 </html>
 `;

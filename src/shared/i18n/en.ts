@@ -43,7 +43,7 @@ export const en = {
   reviewEmpty: "Finish a lesson to add its words and phrases here.", practiceWeak: "Practise my weak words", practiceAll: "Practise everything", left: "left",
   reviewModeListen: "What does this mean?", reviewModeRecall: "How do you say this in German?", reviewModeSpeak: "Say it in German, then check",
   thinkFirst: "Say it out loud first, then check.",
-  search: "Search German, English or Arabic…", lessonN: "Lesson",
+  search: "Search German, English, French or Arabic…", lessonN: "Lesson",
   journeyTitle: "Your journey", mastery: "How well you know your cards", mNew: "New", mLearning: "Learning", mKnown: "Known", mMastered: "Mastered",
   weakWords: "Words to work on", noWeak: "No weak words yet. Keep reviewing!", mistakes: "Exercises you missed",
   resources: "Free resources", resLL: "LernLaterne: A1 stories", resLLd: "Short stories to read and listen to (your teacher's pick).",
@@ -77,7 +77,7 @@ export const en = {
     done: "",
   },
   moreHint: "Your word list, your progress, settings and extra resources.",
-  wordsMenuSub: "Every word with audio. Search in German, English or Arabic.", journeyMenuSub: "How well you know your words, and the ones to work on.", settingsMenuSub: "Language, sound, new words per block.",
+  wordsMenuSub: "Every word with audio. Search in German, English, French or Arabic.", journeyMenuSub: "How well you know your words, and the ones to work on.", settingsMenuSub: "Language, sound, new words per block.",
   wordsHint: "Tap the play button to hear a word. A check mark means you have learned it.",
   journeyHint: "See how far you've come and what to practise next.",
   settingsHint: "Language, sound, new words per block, your plan and the optional AI assistant.",
@@ -285,7 +285,7 @@ export const en = {
   // about
   aboutTitle: "About DeutschPfad", aboutMenuSub: "Who it's for, how it works, privacy.",
   aboutHint: "Free German A1 for Arabic and English speakers.",
-  aboutForTitle: "Who it's for", aboutFor: "Complete beginners learning German A1 — especially Arabic and English speakers, and learners in an A1 class who missed lessons. Every explanation is in simple English and Arabic.",
+  aboutForTitle: "Who it's for", aboutFor: "Complete beginners learning German A1 — especially Arabic, French and English speakers, and learners in an A1 class who missed lessons. Every explanation is in simple English, French and Arabic.",
   aboutHowTitle: "How it works", aboutHow: "Press Continue for short blocks of about 5 minutes. New words: see and hear them first, repeat, recognise, and only on later days recall them. German audio, normal and slow. A check at the start of each topic lets you skip what you know.",
   privacyTitle: "Privacy",
   privacyHint: "What stays on your device, what leaves it, and how to delete it. Updated 2 January 2027.",
@@ -322,7 +322,7 @@ export const en = {
   explainTeacher: "Your teacher explains", explainAsk: "Ask a question about it…", explainSend: "Send", explainThinking: "Thinking…", explainStop: "Stop",
   explainError: "The AI couldn't answer right now. Try again later.", explainNoAi: "Want more? Ask your own AI (the question is copied and opened in a new tab):",
   // Search (U2.3)
-  searchTitle: "Search", searchHint: "Find words, sentences and grammar in German, English or Arabic. Tap a result to open its lesson.",
+  searchTitle: "Search", searchHint: "Find words, sentences and grammar in German, English, French or Arabic. Tap a result to open its lesson.",
   searchPlaceholder: "e.g. Wasser, water, ماء", searchNone: "Nothing found. Try another word or spelling.", searchCount: (n: number) => (n === 1 ? "1 result" : `${n} results`),
   kindWord: "Word", kindPhrase: "Sentence", kindGrammar: "Grammar", askTeacher: "Ask the teacher", askTeacherSub: "A short answer based on the results above.",
   // New exercise types (U3.2)
@@ -413,7 +413,7 @@ export const en = {
   authErr: { invalid: "E-mail or password is wrong.", exists: "This e-mail already has an account. Sign in instead.", weak: "The password is too short (at least 6 characters).", confirm: "Please confirm your e-mail first (check your inbox).", rate: "Too many tries. Wait a minute and try again.", auth: "Please sign in again.", network: "No connection. Try again when you're online.", other: "Something went wrong. Try again." },
   deleteAccount: "Delete my account", deleteAccountWarn: "This deletes your account and the progress saved online. Progress on this device stays. It can't be undone.", deleteAccountYes: "Yes, delete it", accountDeleted: "Account deleted.",
   roleName: { user: "Learner", admin: "Admin", super_admin: "Super admin" },
-  gateTitle: "Welcome to DeutschPfad", gateHint: "Free German A1 with English and Arabic. Sign in to keep your progress on all your devices — or start right away without an account.",
+  gateTitle: "Welcome to DeutschPfad", gateHint: "Free German A1 with English, French and Arabic. Sign in to keep your progress on all your devices — or start right away without an account.",
   // Phase UX (2026-12-27)
   tabToday: "Today", tabLearn: "Learn", tabMe: "Me",
   meTitle: "Me", meHint: "Your account, progress, words, class and settings — all in one place.", meGuest: "Learner",

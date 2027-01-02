@@ -29,11 +29,11 @@ test("Done step: one button opens Claude prefilled; another app can be chosen", 
   await page.screenshot({ path: `test-results/shots/${info.project.name}-askai.png` });
 });
 
-test("study page has the AI box in English and Arabic", async ({ app: page }) => {
+test("study page has the AI box in English, French and Arabic", async ({ app: page }) => {
   await page.goto("/learn/a1-1/hallo-ich-heisse/");
   const box = page.locator("#practise-with-ai");
   await expect(box).toBeVisible();
-  await expect(box.locator('a[href^="https://claude.ai/new?q="]')).toHaveCount(2);
+  await expect(box.locator('a[href^="https://claude.ai/new?q="]')).toHaveCount(3);
   const overflow = await page.evaluate(() => document.scrollingElement!.scrollWidth - document.scrollingElement!.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });

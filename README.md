@@ -1,6 +1,6 @@
 # DeutschPfad
 
-A free website for learning German from zero (level A1.1), with explanations in **English and Arabic**.
+A free website for learning German from zero (level A1.1), with explanations in **English, French and Arabic**.
 
 **Open it:** https://noufel-boulkroune.github.io/deutschpfad/ · [ابدأ بالعربية](https://noufel-boulkroune.github.io/deutschpfad/ar/)
 
