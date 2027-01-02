@@ -24,7 +24,7 @@ export function AccountPage() {
         : sync.recovery ? <NewPassword />
         : sync.email ? <SignedIn />
         : <SignInForm />}
-      {syncConfigured && <p className="muted small">{t.accountPrivacy}</p>}
+      {syncConfigured && <p className="muted small">{t.accountPrivacy} <Link className="link" to="/privacy">{t.privacyTitle}</Link></p>}
     </>
   );
 }

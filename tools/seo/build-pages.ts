@@ -210,7 +210,7 @@ function aboutPage(course: LoadedLevel[]): string {
 <li>Extra practice for typical problems: W vs V, du / er / ihr, and introducing yourself.</li>
 </ul>
 <h2>Privacy · الخصوصية</h2>
-<p>No account needed, no ads, no tracking. Progress stays in your browser and can be exported; an account is optional and only syncs that progress. Videos and AI keys you add never leave your device.</p>
+<p>No account needed, no ads, no tracking. Progress stays in your browser and can be exported; an account is optional and only syncs that progress. Videos and recordings you add stay on your device. <a href="${root}#/privacy">Full privacy page · صفحة الخصوصية</a></p>
 <div class="actions"><a class="btn" href="${root}#/">Start learning</a><a class="btn ghost" href="${root}learn/">All lessons</a></div>`;
   return page({
     title: "About DeutschPfad – free German A1 for Arabic and English speakers",

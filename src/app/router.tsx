@@ -54,6 +54,7 @@ export const router = createHashRouter([
       { path: "session/:unit", lazy: lazy(() => import("../features/session/ClassSessionPage"), "ClassSessionPage") },
       { path: "plan", lazy: lazy(() => import("../features/plan/PlanPage"), "PlanPage") },
       { path: "about", lazy: lazy(() => import("../features/about/AboutPage"), "AboutPage") },
+      { path: "privacy", lazy: lazy(() => import("../features/about/PrivacyPage"), "PrivacyPage") },
       { path: "placement", lazy: lazy(() => import("../features/skip/PlacementPage"), "PlacementPage") },
       { path: "search", lazy: lazy(() => import("../features/search/SearchPage"), "SearchPage") },
       { path: "words", lazy: lazy(() => import("../features/words/WordsPage"), "WordsPage") },

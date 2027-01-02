@@ -21,6 +21,7 @@ export function AboutPage() {
         <section className="card" key={h}>
           <h2 className="h3">{h}</h2>
           <p>{p}</p>
+          {h === t.aboutPrivacyTitle && <Link className="link" to="/privacy">{t.privacyMore}</Link>}
         </section>
       ))}
       <details className="card">
