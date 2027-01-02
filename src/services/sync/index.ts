@@ -20,7 +20,7 @@ import { mergeProgress } from "../../store/merge";
 import { migrate } from "../../store/migrations";
 import { defaultData, STORE_VERSION, type PersistedData } from "../../store/types";
 import { capturedLink } from "./linkCapture";
-import { createSupabase, SupaError, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
+import { createSupabase, SupaError, type Role, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
 
 export interface SyncProvider {
   id: "local" | "supabase";
@@ -45,8 +45,8 @@ type Status = "off" | "signedOut" | "syncing" | "synced" | "offline" | "error";
 
 const gateSkippedAtStart = (() => { try { return localStorage.getItem("dp.authGate") === "skipped"; } catch { return false; } })();
 
-export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean; gateSkipped: boolean }>(() => ({
-  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false, gateSkipped: gateSkippedAtStart,
+export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean; gateSkipped: boolean; role: Role }>(() => ({
+  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false, gateSkipped: gateSkippedAtStart, role: "user",
 }));
 
 /** Start screen: "Continue without an account" (remembered on this device; Settings → Account & sync to sign in later). */
@@ -69,7 +69,7 @@ const ls = {
 function saveSession(s: Session | null) {
   session = s;
   ls.set(AUTH_KEY, s ? JSON.stringify(s) : null);
-  useSync.setState(s ? { email: s.user.email } : { email: null, status: client ? "signedOut" : "off" });
+  useSync.setState(s ? { email: s.user.email } : { email: null, status: client ? "signedOut" : "off", role: "user" });
 }
 
 /** A valid session: re-read the shared copy first (another tab may have refreshed it), refresh if it expires soon. */
@@ -146,6 +146,10 @@ export function syncNow(provider?: SyncProvider): Promise<void> {
       if (!remote || !same(merged, remote.data)) await p.push(merged); // push whenever the account copy differs
       if (!still()) return;
       ls.set(OWNER_KEY, uid);
+      // the role is only a label here (the database enforces it); a database without roles yet is fine
+      const role = await client?.getRole(s).catch(() => null);
+      if (!still()) return;
+      if (role) useSync.setState({ role });
       retryDelay = 30_000;
       useSync.setState({ status: "synced", lastSync: Date.now() });
     } catch (e) {
@@ -208,6 +212,17 @@ export async function signOut(opts: { removeLocal?: boolean } = {}) {
     ls.set(OWNER_KEY, null);
   }
   if (s && client) await client.signOut(s);
+}
+
+/** Delete the account and its online progress (the database does it; this device keeps its own copy). */
+export async function deleteAccount() {
+  const s = await fresh();
+  if (!s) throw new SupaError("auth");
+  await need().deleteAccount(s);
+  clearTimeout(retryTimer);
+  saveSession(null);
+  ls.set(OWNER_KEY, null);
+  useSync.setState({ status: "signedOut", lastSync: null, switched: false, error: null });
 }
 
 /** Startup: restore the session, finish a link from an e-mail (confirm / magic link / reset), sync on changes. */

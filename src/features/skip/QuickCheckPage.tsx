@@ -45,7 +45,7 @@ function QuickCheck({ kind, id }: { kind: SkipKind; id: string }) {
   if (!ids.length || (!unit && !lesson)) return <Navigate to="/course" replace />;
   const name = unit ? `${unitLabel(unit, L)} · ${L(unit.name)}` : lesson!.lesson.title;
   const studyHref = unit ? `/session/${id}` : `/lesson/${id}`;
-  const back = <BackLink to={studyHref} label={unit ? unitLabel(unit, L) : lesson!.lesson.title} />;
+  const back = <BackLink to={studyHref} label={unit ? unitLabel(unit, L) : <bdi lang="de" dir="ltr">{lesson!.lesson.title}</bdi>} />;
 
   if (score == null) {
     const build = () => buildQuickCheck(ids.map((x) => getLesson(x)!.lesson));
@@ -78,7 +78,6 @@ function QuickCheck({ kind, id }: { kind: SkipKind; id: string }) {
     <>
       {back}
       <section className="card checkres" data-testid="quick-result">
-        <div className="confetti" aria-hidden="true">{passed ? "🎉" : "💪"}</div>
         <h2>{passed ? t.quickPassTitle : t.quickFailTitle}</h2>
         <p className="muted">{passed ? t.quickPassText(score) : t.quickFailText(score)}</p>
       </section>

@@ -13,6 +13,9 @@ export interface Session {
   user: { id: string; email: string };
 }
 
+/** Roles live in the database (supabase/migrations/0002); the app only reads its own. */
+export type Role = "user" | "admin" | "super_admin";
+
 export interface RemoteProgress { data: unknown; version: number; updatedAt: string }
 
 export type SupaErrorCode = "invalid" | "exists" | "weak" | "confirm" | "rate" | "auth" | "network" | "other";
@@ -110,6 +113,12 @@ export function createSupabase(cfg: SupabaseConfig) {
     updatePassword: (s: Session, password: string) => call<unknown>(`/auth/v1/user`, { method: "PUT", token: s.accessToken, body: JSON.stringify({ password }) }).then(() => undefined),
     /** Sign out THIS device only (scope=local): the learner's other devices stay signed in. */
     signOut: (s: Session) => call<unknown>(`/auth/v1/logout?scope=local`, { method: "POST", token: s.accessToken }).then(() => undefined).catch(() => undefined),
+
+    async getRole(s: Session): Promise<Role> {
+      const rows = await call<{ role: Role }[]>(`/rest/v1/profiles?select=role&user_id=eq.${encodeURIComponent(s.user.id)}`, { method: "GET", token: s.accessToken });
+      return rows[0]?.role ?? "user";
+    },
+    deleteAccount: (s: Session) => call<unknown>(`/rest/v1/rpc/delete_my_account`, { method: "POST", token: s.accessToken, body: "{}" }).then(() => undefined),
 
     /** The learner's progress row (RLS returns only their own), or null if there is none yet. */
     async getProgress(s: Session): Promise<RemoteProgress | null> {

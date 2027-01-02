@@ -75,7 +75,14 @@
       "de": "arbeiten",
       "en": "to work",
       "ar": "يعمل"
-    }
+    },
+    {"de": "das Wochenende", "en": "weekend", "ar": "عطلة نهاية الأسبوع"},
+    {"de": "der Tee", "en": "tea", "ar": "الشاي", "visual": {"kind": "emoji", "value": "🍵"}},
+    {"de": "der Hunger", "en": "hunger", "ar": "الجوع"},
+    {"de": "trinken", "en": "to drink", "ar": "يشرب"},
+    {"de": "lesen", "en": "to read", "ar": "يقرأ"},
+    {"de": "das Buch – die Bücher", "en": "book – books", "ar": "كتاب – كتب"},
+    {"de": "gern", "en": "gladly (like to)", "ar": "بكل سرور (بِحبّ)"}
   ],
   "phrases": [
     {
@@ -373,7 +380,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Was ___ du am Wochenende? (machen)",
+      "prompt": "Was ___ du am Wochenende? (machen)", "translation": {"en": "What are you doing at the weekend?", "ar": "ماذا تفعل في نهاية الأسبوع؟"},
       "accept": [
         "machst"
       ],
@@ -384,7 +391,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Meine Oma ___ gern Bücher. (lesen)",
+      "prompt": "Meine Oma ___ gern Bücher. (lesen)", "translation": {"en": "My grandma likes reading books.", "ar": "جدّتي تحب قراءة الكتب."},
       "accept": [
         "liest"
       ],
@@ -395,7 +402,7 @@
     },
     {
       "type": "fill",
-      "prompt": "Er ___ einen Tee. (trinken)",
+      "prompt": "Er ___ einen Tee. (trinken)", "translation": {"en": "He is drinking tea.", "ar": "هو يشرب شايًا."},
       "accept": [
         "trinkt"
       ],

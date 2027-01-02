@@ -1,0 +1,188 @@
+{
+  "id": "pack-way",
+  "after": "a11-13",
+  "audioPending": true,
+  "title": "Wo ist der Bahnhof?",
+  "subtitle": {
+    "en": "More · asking the way",
+    "ar": "المزيد · السؤال عن الطريق"
+  },
+  "goal": {
+    "en": "Ask where a place is and understand left, right and straight on.",
+    "ar": "اسأل عن مكان وافهم: يسار، يمين، إلى الأمام."
+  },
+  "words": [
+    {
+      "de": "der Bahnhof",
+      "en": "train station",
+      "ar": "محطة القطار"
+    },
+    {
+      "de": "die Toilette",
+      "en": "toilet",
+      "ar": "المرحاض"
+    },
+    {
+      "de": "links",
+      "en": "left",
+      "ar": "يسارًا"
+    },
+    {
+      "de": "rechts",
+      "en": "right",
+      "ar": "يمينًا"
+    },
+    {
+      "de": "geradeaus",
+      "en": "straight on",
+      "ar": "إلى الأمام"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Entschuldigung, wo ist der Bahnhof?",
+      "en": "Excuse me, where is the station?",
+      "ar": "عفوًا، أين المحطة؟"
+    },
+    {
+      "de": "Gehen Sie geradeaus.",
+      "en": "Go straight on.",
+      "ar": "اذهب إلى الأمام."
+    },
+    {
+      "de": "Dann links.",
+      "en": "Then left.",
+      "ar": "ثم يسارًا."
+    },
+    {
+      "de": "Die Toilette ist rechts.",
+      "en": "The toilet is on the right.",
+      "ar": "المرحاض على اليمين."
+    },
+    {
+      "de": "Vielen Dank!",
+      "en": "Thank you very much!",
+      "ar": "شكرًا جزيلًا!"
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "Wo ist …?",
+        "ar": "Wo ist …?"
+      },
+      "body": {
+        "en": "**Wo ist** + der / die / das + place. Start with **Entschuldigung** to be polite.",
+        "ar": "**Wo ist** + der / die / das + المكان. ابدأ بـ **Entschuldigung** للتأدّب."
+      },
+      "table": {
+        "rows": [
+          [
+            "links",
+            "geradeaus",
+            "rechts"
+          ],
+          [
+            "Dann links.",
+            "Gehen Sie geradeaus.",
+            "Die Toilette ist rechts."
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Gehen Sie geradeaus.",
+      "options": [
+        {
+          "en": "Go straight on.",
+          "ar": "اذهب إلى الأمام."
+        },
+        {
+          "en": "Then left.",
+          "ar": "ثم يسارًا."
+        },
+        {
+          "en": "The toilet is on the right.",
+          "ar": "المرحاض على اليمين."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Gehen Sie geradeaus. = Go straight on.",
+        "ar": "‏Gehen Sie geradeaus. = اذهب إلى الأمام."
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Dann links.",
+      "options": [
+        {
+          "en": "Then right.",
+          "ar": "ثم يمينًا."
+        },
+        {
+          "en": "Then left.",
+          "ar": "ثم يسارًا."
+        },
+        {
+          "en": "Straight on.",
+          "ar": "إلى الأمام."
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Dann links. = Then left.",
+        "ar": "‏Dann links. = ثم يسارًا."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "Which word means “right”?",
+        "ar": "أيّ كلمة تعني «يمينًا»؟"
+      },
+      "options": [
+        "links",
+        "rechts",
+        "geradeaus"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "rechts = right, links = left",
+        "ar": "rechts = يمين، links = يسار"
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Entschuldigung, wo ist der Bahnhof?",
+      "translation": {
+        "en": "Excuse me, where is the station?",
+        "ar": "عفوًا، أين المحطة؟"
+      },
+      "explain": {
+        "en": "Entschuldigung, wo ist der Bahnhof? = Excuse me, where is the station?",
+        "ar": "‏Entschuldigung, wo ist der Bahnhof? = عفوًا، أين المحطة؟"
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Vielen Dank!",
+      "translation": {
+        "en": "Thank you very much!",
+        "ar": "شكرًا جزيلًا!"
+      },
+      "explain": {
+        "en": "Vielen Dank! = Thank you very much!",
+        "ar": "‏Vielen Dank! = شكرًا جزيلًا!"
+      }
+    }
+  ]
+}

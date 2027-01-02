@@ -3,7 +3,7 @@
  * one tap from Today to the first lesson, light/dark theme. Also writes screenshots of every main
  * screen: `SCREENS=1 npx playwright test e2e/ux.spec.ts` saves them to docs/screens/ (EN/AR × light/dark × 375/1280).
  */
-import { expect, test } from "./fixtures";
+import { expect, test, taught } from "./fixtures";
 
 test("a new learner reaches the first lesson in one tap", async ({ app: page }) => {
   await page.goto("/#/");
@@ -71,6 +71,12 @@ test("nothing is cut off at 360 px (Today, Learn, topic intro)", async ({ app: p
 
 test("Learn: 'Practise your Stunde' opens the Stunde's exercises directly", async ({ app: page }) => {
   await page.goto("/#/course");
+  await expect(page.locator(".unit.current .unit-actions a.btn")).toHaveCount(0); // nothing learned yet, nothing to practise
+  await taught(page, "a11-00", { done: true });
+  await taught(page, "a11-g01", { done: true });
+  await taught(page, "a11-01", { done: true });
+  await taught(page, "a11-02"); // the current Stunde is now Stunde 1: its lesson was studied
+  await page.reload();
   await page.locator(".unit.current .unit-actions a.btn").first().click();
   await expect(page).toHaveURL(/step=practise/);
   await expect(page.locator(".exercise, .flashcard, .actionbar").first()).toBeVisible();

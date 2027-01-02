@@ -13,6 +13,7 @@ export class FakeSupabase {
   users = new Map<string, { id: string; password: string; confirmed: boolean }>();
   rows = new Map<string, { data: unknown; version: number; updated_at: string }>();
   refresh = new Map<string, string>(); // refresh token → email
+  roles = new Map<string, string>(); // user id → role (default "user")
   sent: { kind: "confirm" | "magic" | "recover"; email: string }[] = [];
   constructor(public opts: { confirmEmail?: boolean; anonKey?: string } = {}) {}
 
@@ -67,6 +68,13 @@ export class FakeSupabase {
       if (!me) return { status: 401, body: { msg: "not signed in" } };
       this.users.get(me.email)!.password = body.password;
       return { status: 200, body: { id: me.id, email: me.email } };
+    }
+    if (path === "/rest/v1/profiles" || path === "/rest/v1/rpc/delete_my_account") {
+      const me = this.who(req.headers);
+      if (!me) return { status: 401, body: { message: "JWT required" } };
+      if (path === "/rest/v1/profiles") return { status: 200, body: [{ role: this.roles.get(me.id) ?? "user" }] };
+      this.users.delete(me.email); this.rows.delete(me.id); this.roles.delete(me.id);
+      return { status: 204, body: null };
     }
     if (path === "/rest/v1/progress") {
       const me = this.who(req.headers);

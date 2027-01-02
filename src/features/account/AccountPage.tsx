@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import { Link } from "react-router";
-import { sendMagicLink, sendPasswordReset, setNewPassword, signIn, signOut, signUp, skipAuthGate, syncConfigured, syncNow, useSync } from "../../services/sync";
+import { deleteAccount, sendMagicLink, sendPasswordReset, setNewPassword, signIn, signOut, signUp, skipAuthGate, syncConfigured, syncNow, useSync } from "../../services/sync";
 import { SupaError, type SupaErrorCode } from "../../services/sync/supabase";
 import { useLang, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
@@ -84,10 +84,13 @@ export function SignInForm({ onContinueWithout }: { onContinueWithout?: () => vo
 function SignedIn() {
   const t = useT();
   const lang = useLang();
-  const { email, status, lastSync, switched, error } = useSync();
+  const { email, status, lastSync, switched, error, role } = useSync();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const del = useAuthAction();
   return (
     <section className="card authcard">
       <p><Icon name="check" /> <b>{t.signedInAs("")}<bdi dir="ltr">{email}</bdi></b></p>
+      {role !== "user" && <p className="small muted">{t.roleName[role]}</p>}
       <p className="small syncstate" aria-live="polite">{t.syncState[status]}{lastSync && status === "synced" ? ` · ${t.lastSynced(new Date(lastSync).toLocaleTimeString(lang === "ar" ? "ar" : "en", { hour: "2-digit", minute: "2-digit" }))}` : ""}</p>
       {switched && <p className="small authnote">{t.accountSwitched}</p>}
       {error === "newer" && <p className="small autherr" role="alert">{t.syncNewer}</p>}
@@ -98,6 +101,16 @@ function SignedIn() {
         <button type="button" className="btn small ghost" onClick={() => void signOut().then(() => toast(t.signOutNote))}>{t.signOut}</button>
       </div>
       <button type="button" className="link small" onClick={() => void signOut({ removeLocal: true })}>{t.signOutRemove}</button>
+      {!confirmDelete ? <button type="button" className="link small" onClick={() => setConfirmDelete(true)}>{t.deleteAccount}</button> : (
+        <div className="col">
+          <p className="small autherr">{t.deleteAccountWarn}</p>
+          {del.errText && <p className="small autherr" role="alert">{del.errText}</p>}
+          <div className="row gap wrap">
+            <button type="button" className="btn small" disabled={del.busy} onClick={() => void del.run(() => deleteAccount().then(() => true)).then((ok) => { if (ok) toast(t.accountDeleted); })}>{t.deleteAccountYes}</button>
+            <button type="button" className="btn small ghost" onClick={() => setConfirmDelete(false)}>{t.cancel}</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

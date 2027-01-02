@@ -19,6 +19,7 @@ import { PhrasesStep } from "./PhrasesStep";
 import { PracticeStep } from "./PracticeStep";
 import { WordsStep } from "./WordsStep";
 import { unitLabel } from "../course/unitLabel";
+import { lessonReady, teachingPages } from "../../store/ready";
 import { ClassVideo, useHasVideo } from "../videos/ClassVideo";
 
 export function LessonPage() {
@@ -41,6 +42,11 @@ export function LessonPage() {
   useEffect(() => {
     if (placed && current !== "done") reachStep(placed.lesson.id, si);
   }, [placed, si, current, reachStep]);
+  const markSeen = useApp((s) => s.markSeen);
+  const ready = useApp((s) => lessonReady(s, id));
+  useEffect(() => {
+    if (placed && (current === "words" || current === "phrases")) markSeen(placed.lesson.id, current);
+  }, [placed, current, markSeen]);
   useEffect(() => {
     if (!placed) return;
     audio.preload(placed.lesson.id);
@@ -85,7 +91,13 @@ export function LessonPage() {
         {current === "words" && <WordsStep lesson={lesson} nextHref={nextHref} />}
         {current === "phrases" && <PhrasesStep lesson={lesson} nextHref={nextHref} />}
         {current === "grammar" && <GrammarStep lesson={lesson} nextHref={nextHref} />}
-        {current === "practice" && <PracticeStep lesson={lesson} />}
+        {current === "practice" && (ready ? <PracticeStep lesson={lesson} /> : (
+          <section className="card offer">
+            <b>{t.learnFirstTitle}</b>
+            <p className="muted small">{t.learnFirstText}</p>
+            <NextBar to={`/lesson/${lesson.id}/${teachingPages(lesson.id)[0] ?? steps[0]}`} label={t.startLearning} />
+          </section>
+        ))}
         {current === "done" && <DoneStep lesson={lesson} />}
       </div>
     </>

@@ -26,7 +26,7 @@ describe("course content", () => {
 
   it("extra packs follow a real lesson, have unique ids and every exercise explains itself", () => {
     const packs = getPacks();
-    expect(packs.map((p) => p.id).sort()).toEqual(["pack-du-er-ihr", "pack-intro", "pack-wv"]);
+    expect(packs.map((p) => p.id).sort()).toEqual(["pack-classroom", "pack-du-er-ihr", "pack-intro", "pack-pay", "pack-way", "pack-wv"]);
     for (const p of packs) {
       expect(lessons.some((l) => l.lesson.id === p.after), p.id).toBe(true);
       expect(lessons.some((l) => l.lesson.id === p.id), "pack ids must not clash with lesson ids").toBe(false);
@@ -118,7 +118,7 @@ describe("course content", () => {
 
   it("every German text has natural recorded audio", () => {
     if (!Object.keys(manifest.clips).length) return; // audio not generated yet
-    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks()], getTopics(), allListening()).filter((x) => !manifest.clips[audioKey(x)]).map((x) => audioKey(x));
+    const missing = collectAudioTexts([...lessons.map((l) => l.lesson), ...getPacks().filter((p) => !p.audioPending)], getTopics(), allListening()).filter((x) => !manifest.clips[audioKey(x)]).map((x) => audioKey(x));
     expect(missing, "run `npm run audio`").toEqual([]);
   });
 });

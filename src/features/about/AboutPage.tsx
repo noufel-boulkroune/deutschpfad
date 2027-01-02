@@ -23,6 +23,10 @@ export function AboutPage() {
           <p>{p}</p>
         </section>
       ))}
+      <details className="card">
+          <summary>{t.pictureCredits}</summary>
+          <p className="small" dir="ltr"><a href="https://phosphoricons.com" rel="noreferrer noopener" target="_blank">Phosphor Icons</a>, MIT</p>
+      </details>
       <div className="col narrow">
         <Link className="btn big" to="/continue">{t.cont} <Icon name="arrow" className="flip" /></Link>
         <a className="link" href={`${import.meta.env.BASE_URL}learn/`}><Icon name="doc" /> {t.aboutStudyPages}</a>

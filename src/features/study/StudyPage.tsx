@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { findEntry, getLesson, getPack, getTopics } from "../../content";
+import { packOpen } from "../../store/ready";
 import type { Block, BlockKind } from "../../domain/path";
 import { REVIEW_MAX } from "../../domain/path";
 import { cardText } from "../../domain/cards";
@@ -40,6 +41,7 @@ export function StartBlockPage() {
     start = due.length ? { kind: "review", ids: due.slice(0, REVIEW_MAX) } : { kind: "free", ids: knownCardIds(s).slice(0, REVIEW_MAX) };
     if (start.kind === "free" && !start.ids.length) return <Navigate to="/continue" replace />;
   } else if (kind === "pack" && getPack(id)) {
+    if (!packOpen(s, id)) return <Navigate to="/practice" replace />;
     start = { kind: "pack", packId: id };
   } else if (kind === "topic") {
     const topic = getTopics().find((x) => x.id === id);
@@ -133,7 +135,6 @@ function AutoNext({ label, onGo, onStay }: { label: { where: string; what: strin
   return (
     <>
       <section className="card autonext" aria-live="polite">
-        <div className="confetti" aria-hidden="true">✅</div>
         <p className="upnext"><small>{t.nx.upNextAuto}</small> <b dir="auto">{label.what}</b>{label.where && <span className="muted" dir="auto"> · {label.where}</span>}</p>
         {!reduce && <div className="autobar" aria-hidden="true"><span style={{ animationDuration: `${AUTO_MS}ms` }} /></div>}
       </section>

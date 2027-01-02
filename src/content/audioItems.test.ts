@@ -20,7 +20,7 @@ const EXPECTED: Record<string, string> = {
 const ROMAN = /^(?=[MDCLXVI])M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/i;
 const capitalisedRoman = (s: string) => s.split(/[^\p{L}]+/u).filter((t) => t && t[0] === t[0].toUpperCase() && ROMAN.test(t));
 
-const all = collectAudioTexts([...getLessons().map((l) => l.lesson), ...getPacks()], getTopics(), allListening());
+const all = collectAudioTexts([...getLessons().map((l) => l.lesson), ...getPacks().filter((p) => !p.audioPending)], getTopics(), allListening());
 const items = [...new Set(all.map((x) => x.text))];
 
 describe("every playable item says what is displayed", () => {

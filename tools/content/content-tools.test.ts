@@ -11,7 +11,7 @@ describe("content loader", () => {
     const a = course[0];
     expect(a.slug).toBe("a1-1");
     expect(a.lessons[0].lesson.id).toBe("a11-00"); // Stunde 0 first (owner decision 2026-12-28)
-    expect(a.lessons.findIndex((l) => l.lesson.id === "a11-g01")).toBeGreaterThan(a.lessons.findIndex((l) => l.lesson.id === "a11-18")); // Big ideas after the Revision
+    expect(a.lessons.findIndex((l) => l.lesson.id === "a11-g01")).toBe(1); // der/die/das is taught before the first nouns
     expect(a.lessons.length).toBeGreaterThan(15);
     expect(new Set(a.lessons.map((l) => l.slug)).size).toBe(a.lessons.length);
     expect(a.topics.length).toBeGreaterThan(5);

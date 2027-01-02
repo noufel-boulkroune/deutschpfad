@@ -269,7 +269,7 @@
     },
     {
       "type": "fill",
-      "prompt": "der Schüler → die ___",
+      "prompt": "der Schüler → die ___", "translation": {"en": "the pupil → the pupils", "ar": "التلميذ ← التلاميذ"},
       "accept": [
         "Schüler",
         "Schueler"

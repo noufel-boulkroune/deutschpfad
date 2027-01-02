@@ -1,0 +1,170 @@
+{
+  "id": "pack-pay",
+  "after": "a11-10",
+  "audioPending": true,
+  "title": "Zahlen, bitte!",
+  "subtitle": {
+    "en": "More · paying in a café",
+    "ar": "المزيد · الدفع في المقهى"
+  },
+  "goal": {
+    "en": "Ask for the bill and answer the waiter.",
+    "ar": "اطلب الحساب وأجب النادل."
+  },
+  "words": [
+    {
+      "de": "zahlen",
+      "en": "to pay",
+      "ar": "يدفع"
+    },
+    {
+      "de": "zusammen",
+      "en": "together",
+      "ar": "معًا"
+    },
+    {
+      "de": "getrennt",
+      "en": "separately",
+      "ar": "كلٌّ على حدة"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Zahlen, bitte!",
+      "en": "The bill, please!",
+      "ar": "الحساب من فضلك!"
+    },
+    {
+      "de": "Zusammen oder getrennt?",
+      "en": "Together or separately?",
+      "ar": "معًا أم كلٌّ على حدة؟"
+    },
+    {
+      "de": "Zusammen, bitte.",
+      "en": "Together, please.",
+      "ar": "معًا من فضلك."
+    },
+    {
+      "de": "Stimmt so.",
+      "en": "Keep the change.",
+      "ar": "احتفظ بالباقي."
+    }
+  ],
+  "grammar": [
+    {
+      "heading": {
+        "en": "What the waiter asks",
+        "ar": "ما يسأله النادل"
+      },
+      "body": {
+        "en": "**Zusammen oder getrennt?** asks whether one person pays for all.",
+        "ar": "**Zusammen oder getrennt?** يعني: هل يدفع شخص واحد عن الجميع؟"
+      },
+      "table": {
+        "rows": [
+          [
+            "German",
+            "German"
+          ],
+          [
+            "zusammen",
+            "getrennt"
+          ]
+        ],
+        "germanColumns": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "audio": "Zusammen oder getrennt?",
+      "options": [
+        {
+          "en": "Together or separately?",
+          "ar": "معًا أم كلٌّ على حدة؟"
+        },
+        {
+          "en": "Keep the change.",
+          "ar": "احتفظ بالباقي."
+        },
+        {
+          "en": "The bill, please!",
+          "ar": "الحساب من فضلك!"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Zusammen oder getrennt? = Together or separately?",
+        "ar": "‏Zusammen oder getrennt? = معًا أم كلٌّ على حدة؟"
+      }
+    },
+    {
+      "type": "listen",
+      "audio": "Stimmt so.",
+      "options": [
+        {
+          "en": "Together, please.",
+          "ar": "معًا من فضلك."
+        },
+        {
+          "en": "Keep the change.",
+          "ar": "احتفظ بالباقي."
+        },
+        {
+          "en": "The bill, please!",
+          "ar": "الحساب من فضلك!"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Stimmt so. = Keep the change.",
+        "ar": "‏Stimmt so. = احتفظ بالباقي."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": {
+        "en": "You want to pay. What do you say?",
+        "ar": "تريد أن تدفع. ماذا تقول؟"
+      },
+      "options": [
+        "Zahlen, bitte!",
+        "Stimmt so.",
+        "Zusammen oder getrennt?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "zahlen = to pay",
+        "ar": "zahlen = يدفع"
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Zahlen, bitte!",
+      "translation": {
+        "en": "The bill, please!",
+        "ar": "الحساب من فضلك!"
+      },
+      "explain": {
+        "en": "Zahlen, bitte! = The bill, please!",
+        "ar": "‏Zahlen, bitte! = الحساب من فضلك!"
+      }
+    },
+    {
+      "type": "speak",
+      "text": "Zusammen, bitte.",
+      "translation": {
+        "en": "Together, please.",
+        "ar": "معًا من فضلك."
+      },
+      "explain": {
+        "en": "Zusammen, bitte. = Together, please.",
+        "ar": "‏Zusammen, bitte. = معًا من فضلك."
+      }
+    }
+  ]
+}
