@@ -114,7 +114,7 @@ export interface ListenTiming {
   MAX_BASE_MS: number; MAX_PER_WORD_MS: number; MAX_CAP_MS: number;
 }
 export const LISTEN_PROFILES: Record<ListenProfile, ListenTiming> = {
-  reading: { START_MS: 6000, PAUSE_SHORT_OF_MS: 2500, PAUSE_DONE_MS: 1200, MAX_BASE_MS: 7000, MAX_PER_WORD_MS: 900, MAX_CAP_MS: 20000 },
+  reading: { START_MS: 6000, PAUSE_SHORT_OF_MS: 2500, PAUSE_DONE_MS: 700, MAX_BASE_MS: 7000, MAX_PER_WORD_MS: 900, MAX_CAP_MS: 20000 },
   recall: { START_MS: 8000, PAUSE_SHORT_OF_MS: 4000, PAUSE_DONE_MS: 1600, MAX_BASE_MS: 9000, MAX_PER_WORD_MS: 1500, MAX_CAP_MS: 30000 },
 };
 /** The generous (recall) values, kept under their old name. */

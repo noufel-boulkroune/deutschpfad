@@ -37,7 +37,7 @@ export function RepeatLines({ lines, onHeard, onDone, onClose }: { lines: Repeat
       </div>
       <div key={line.de}>
         <SpeakCheck target={line.de} auto onResult={(r) => {
-          if (handsFree && (r.verdict === "great" || r.verdict === "close")) audio.later(1800, () => { if (last) { onDone(); onClose(); } else setI((k) => (k === i ? i + 1 : k)); });
+          if (handsFree && (r.verdict === "great" || r.verdict === "close")) audio.later(900, () => { if (last) { onDone(); onClose(); } else setI((k) => (k === i ? i + 1 : k)); });
         }} />
         {/* without recognition SpeakCheck already is the recorder */}
         {recognitionSupported() && <details className="small"><summary>{t.compareVoice}</summary><RecordCompare target={line.de} /></details>}

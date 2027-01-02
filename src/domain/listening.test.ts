@@ -68,10 +68,10 @@ describe("patience: two profiles", () => {
     // a 3-second thinking pause in the middle must not end the turn
     expect(LISTEN_TIMING.PAUSE_SHORT_OF_MS).toBeGreaterThan(3000);
   });
-  it("reading (text on screen): quicker — 6 s to start, 2.5 s pause while words are missing, 1.2 s after the last word", () => {
+  it("reading (text on screen): quicker — 6 s to start, 2.5 s pause while words are missing, 0.7 s after the last word", () => {
     expect(waitMs({ started: false, heardWords: 0, expected: 4 }, "reading")).toBe(6000);
     expect(waitMs({ started: true, heardWords: 3, expected: 4 }, "reading")).toBe(2500);
-    expect(waitMs({ started: true, heardWords: 4, expected: 4 }, "reading")).toBe(1200);
+    expect(waitMs({ started: true, heardWords: 4, expected: 4 }, "reading")).toBe(700);
   });
   it("hard max grows with the sentence: recall 9 s + 1.5 s/word (≤ 30 s), reading 7 s + 0.9 s/word (≤ 20 s)", () => {
     expect(maxListenMs(2, "recall")).toBe(12000);

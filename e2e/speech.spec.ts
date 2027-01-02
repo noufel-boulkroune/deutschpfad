@@ -1,8 +1,8 @@
 /**
  * Speaking practice with a scripted fake recogniser (see fakeSpeech.ts).
  * Proves: beginners aren't cut off by pauses or by the browser ending recognition,
- * two timing profiles — reading (text on screen: stops ≈1.2 s after the last word, gives up
- * after a 2.5 s pause) and recall (from memory: a 3 s pause is fine, stops ≈1.6 s after) —
+ * the mic closes as soon as the whole sentence was heard; two timing profiles while words are
+ * missing — reading (text on screen: gives up after a 2.5 s pause) and recall (a 3 s pause is fine) —
  * nothing heard is lost or duplicated,
  * letters/syllables are never mic-checked, and result words play slowly.
  */
@@ -22,7 +22,7 @@ async function openPhrases(page: Page, lessonId: string) {
   await expect(page.locator(".phrase").first()).toBeVisible();
 }
 
-test("READING (phrase on screen): a 2-second pause and a browser self-end are fine; mic stops ≈1.2 s after the last word", async ({ app: page }) => {
+test("READING (phrase on screen): a 2-second pause and a browser self-end are fine; mic stops at once after the last word", async ({ app: page }) => {
   await openPhrases(page, "a11-02");
   await script(page, [
     // session 1: "Hallo ich heiße", then Chrome gives up (no-speech) and ends by itself
@@ -37,8 +37,7 @@ test("READING (phrase on screen): a 2-second pause and a browser self-end are fi
   const log = await sr(page);
   expect(log.starts.length).toBe(2); // restarted after the browser ended
   const gap = log.stops[0] - log.finals[log.finals.length - 1];
-  expect(gap).toBeGreaterThan(900);
-  expect(gap).toBeLessThan(1550);
+  expect(gap).toBeLessThan(500); // the whole sentence was heard: no waiting
   // tap a word in the result → it plays slowly
   await c.locator(".sw", { hasText: "Karim" }).click();
   expect(await audioLog(page)).toContainEqual({ text: "Karim", slow: true });
@@ -56,7 +55,7 @@ test("READING: after a 2.5 s pause with words still missing, the mic stops (no l
   expect(gap).toBeLessThan(2900);
 });
 
-test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic stops ≈1.6 s after the last word", async ({ app: page, lang }) => {
+test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic stops at once after the last word", async ({ app: page, lang }) => {
   // a phrase at ladder stage 5, met on an earlier day → the recall card (meaning shown, German hidden)
   const now = Date.now(), day = 864e5;
   const card5 = { stability: 6, stabilityFast: 6, difficulty: 5, state: 2, scheduleStatus: "review", due: now - day, lastReview: now - 7 * day, reps: 4, lapses: 0, scheduledDays: 6, learningStep: 0, stage: 5, metOn: "2026-12-01" };
@@ -77,8 +76,7 @@ test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic st
   const log = await sr(page);
   expect(log.starts.length).toBe(2);
   const gap = log.stops[0] - log.finals[log.finals.length - 1];
-  expect(gap).toBeGreaterThan(1300);
-  expect(gap).toBeLessThan(1950);
+  expect(gap).toBeLessThan(500);
 });
 
 test("Android-style repeated results don't duplicate words", async ({ app: page }) => {

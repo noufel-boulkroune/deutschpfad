@@ -50,7 +50,7 @@ async function turn(profile: ListenProfile, script: [number, string][], expected
 }
 
 describe.each([
-  ["reading", { start: 6000, short: 2500, done: 1200, max3: 7000 + 3 * 900 }],
+  ["reading", { start: 6000, short: 2500, done: 700, max3: 7000 + 3 * 900 }],
   ["recall", { start: 8000, short: 4000, done: 1600, max3: 9000 + 3 * 1500 }],
 ] as const)("%s profile", (profile, t) => {
   it(`waits ${t.start / 1000} s for the first sound`, async () => {

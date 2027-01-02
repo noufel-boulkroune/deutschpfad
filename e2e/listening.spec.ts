@@ -1,5 +1,5 @@
 /**
- * Listening polish: slow replay after a miss, sound tips, "Listen → repeat" shadowing.
+ * Listening polish: one replay after a miss, sound tips, "Listen → repeat" shadowing.
  */
 import type { Page } from "@playwright/test";
 import { audioLog, expect, test } from "./fixtures";
@@ -10,7 +10,7 @@ const script = (page: Page, sessions: Step[][]) =>
 const card = (page: Page, text: string) => page.locator(".phrase", { has: page.locator(".ptext b", { hasText: text }) }).first();
 const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `test-results/shots/${project}-${name}.png` });
 
-test("a wrong attempt replays the sentence slowly once, and explains the sound", async ({ app: page }, info) => {
+test("a wrong attempt replays the sentence once, and explains the sound", async ({ app: page }, info) => {
   await page.goto("/#/lesson/a11-01/phrases");
   const target = "Wir wohnen in Wien.";
   await script(page, [[{ at: 300, type: "final", text: "wir wohnen in Wein" }]]);
@@ -20,7 +20,7 @@ test("a wrong attempt replays the sentence slowly once, and explains the sound",
   await expect(c.locator(".sw.missed, .sw.close")).toHaveCount(1);
   await expect(c.locator(".tips li")).toHaveCount(1);
   await expect(c.locator(".tips li")).toContainText(/ie|ei/);
-  await expect.poll(async () => (await audioLog(page)).filter((a) => a.text === target && a.slow).length, { timeout: 3000 }).toBe(1);
+  await expect.poll(async () => (await audioLog(page)).filter((a) => a.text === target && !a.slow).length, { timeout: 3000 }).toBe(1);
   await c.scrollIntoViewIfNeeded();
   await shot(page, "tip", info.project.name);
   // second miss: no second automatic replay
@@ -29,7 +29,7 @@ test("a wrong attempt replays the sentence slowly once, and explains the sound",
   await expect(c.locator(".micbig.on")).toBeVisible();
   await expect(c.locator(".pron")).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(900);
-  expect((await audioLog(page)).filter((a) => a.text === target && a.slow).length).toBe(1);
+  expect((await audioLog(page)).filter((a) => a.text === target && !a.slow).length).toBe(1);
 });
 
 test("Listen → repeat plays each phrase, waits for the learner, and can be stopped", async ({ app: page }, info) => {

@@ -31,6 +31,8 @@ function tone(freqs: number[], dur: number, type: OscillatorType, gain: number) 
 }
 
 export const sfx = {
+  /** "Your turn": played just before the microphone opens by itself. */
+  ready: () => tone([940], 0.09, "sine", 0.08),
   right: () => tone([660, 880], 0.14, "sine", 0.12),
   wrong: () => tone([220, 180], 0.18, "triangle", 0.1),
 };

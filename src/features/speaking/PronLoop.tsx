@@ -1,7 +1,7 @@
 /**
- * The pronunciation loop (U4.1): native normal → slow → repeat (mic + recording) → score →
+ * The pronunciation loop (U4.1): native once → repeat (mic + recording) → score →
  * your voice and the native one back to back. Strict pass (domain/pronunciation.ts): every word right
- * and the key-sound words pass; otherwise a slow replay and another try (MAX_TRIES).
+ * and the key-sound words pass; otherwise one replay and another try (MAX_TRIES).
  * Scores: browser recognition; Azure (via the Worker) or the labelled demo when available + agreed.
  * Without speech recognition: record, compare by ear, judge yourself.
  */
@@ -51,11 +51,11 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
   const handle = useRef<ListenHandle | null>(null);
   const rec = useRef<Recording | null>(null);
 
-  // A new item: native normal, then slow. Everything stops when the item changes or the loop leaves.
+  // A new item: the native voice says it once (slow only on request). Everything stops when the item changes or the loop leaves.
   useEffect(() => {
     const my = ++turn.current;
     setPhase("listen"); setTries(0); setResult(null); setPassed(false); setUrl(null); setCoach(null); setMicError(false);
-    const stop = audio.playSequence([{ text: target, gapAfterMs: 500 }, { text: target, slow: true, gapAfterMs: 0 }], {
+    const stop = audio.playSequence([{ text: target, gapAfterMs: 0 }], {
       onDone: () => { if (turn.current === my) setPhase("ready"); },
       onCancel: () => { if (turn.current === my) setPhase("ready"); },
     });
@@ -69,7 +69,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
     logActivity({ spoken: 1 });
     setTries(n); setResult(r); setPassed(ok); setPhase("result");
     if (blob) void saveRecording({ text: target, at: Date.now(), blob, score: r ? Math.round(r.score * 100) : undefined, passed: ok });
-    if (!ok && n < MAX_TRIES) audio.later(700, () => void audio.play(target, { slow: true })); // fail → slow replay, then try again
+    if (!ok && n < MAX_TRIES) audio.later(150, () => void audio.play(target)); // miss → hear it once more, then try again
   };
 
   const start = async () => {
@@ -88,7 +88,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
     rec.current = r;
     setPhase("listening");
     if (!canListen) return; // record-only: the learner taps again to stop, then judges
-    const h = listenGerman({ expectedWords: words.length, profile: "reading" });
+    const h = listenGerman({ expectedWords: words.length, profile: "reading", target });
     handle.current = h;
     h.result.then(async (alts) => {
       if (turn.current !== my) return;
@@ -159,7 +159,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
   useEffect(() => { goOn.current = onDone; });
   useEffect(() => {
     if (!handsFree || !finished) return;
-    const id = setTimeout(() => { audio.stop(); stopOwn(); goOn.current(passed); }, passed ? 1800 : 3500);
+    const id = setTimeout(() => { audio.stop(); stopOwn(); goOn.current(passed); }, passed ? 900 : 2200);
     return () => clearTimeout(id);
   }, [handsFree, finished, passed]);
 

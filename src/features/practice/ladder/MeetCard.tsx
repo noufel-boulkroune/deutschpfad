@@ -32,17 +32,17 @@ export function MeetCard({ entry, again, onDone }: { entry: IndexedEntry; again?
   useEffect(() => { next.current = onDone; });
   useEffect(() => {
     if (!handsFree || (verdict !== "great" && verdict !== "close")) return;
-    const id = setTimeout(() => next.current(), 1800);
+    const id = setTimeout(() => next.current(), 900);
     return () => clearTimeout(id);
   }, [handsFree, verdict]);
   const checkable = speech.supported && canCheckSpeech(entry.de);
   const syll = syllablesOf(entry.de);
   const tip = soundTip(entry.de);
   const example = entry.kind === "word" ? exampleSentence(entry) : null;
-  // Hear it first: normal, then slow.
+  // Hear it first, once (the slow button is there when wanted).
   useEffect(() => {
     let stopSeq: (() => void) | undefined;
-    const cancel = audio.later(250, () => { stopSeq = audio.playSequence([{ text: entry.de, gapAfterMs: 600 }, { text: entry.de, slow: true, gapAfterMs: 0 }]); });
+    const cancel = audio.later(250, () => { stopSeq = audio.playSequence([{ text: entry.de, gapAfterMs: 0 }]); });
     return () => { cancel(); stopSeq?.(); };
   }, [entry.de]);
   useKeys({ " ": () => void audio.play(entry.de), Enter: onDone });

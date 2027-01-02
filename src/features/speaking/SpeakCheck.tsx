@@ -36,7 +36,7 @@ export interface Speech {
 
 /**
  * replayOnMiss: after the first wrong/almost-right attempt on a sentence, play it
- * slowly once so the learner hears exactly what to say.
+ * once more so the learner hears exactly what to say.
  */
 /**
  * `profile`: "reading" (default — the German is on screen) or "recall" (answer from memory: more patience).
@@ -75,7 +75,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
     setResult(r); setPhase("done");
     if (opts.replayOnMiss && !replayed.current && (r.verdict === "close" || r.verdict === "retry")) {
       replayed.current = true;
-      replayTimer.current = audio.later(600, () => void audio.play(target, { slow: true }));
+      replayTimer.current = audio.later(150, () => void audio.play(target));
     }
     cb.current?.(r);
   };
@@ -92,7 +92,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
     const current = () => turn.current === myTurn;
     recording.current = scoring ? startRecording(maxListenMs(targetWords(target).length, opts.profile ?? "reading") + 2000).catch(() => null) : null;
     const rec = recording.current;
-    const h: ListenHandle = listenGerman({ onPartial: (t) => { if (current()) setPartial(t); }, expectedWords: targetWords(target).length, profile: opts.profile ?? "reading" });
+    const h: ListenHandle = listenGerman({ onPartial: (t) => { if (current()) setPartial(t); }, expectedWords: targetWords(target).length, profile: opts.profile ?? "reading", target });
     handle.current = h;
     h.result.then(
       async (alts) => {

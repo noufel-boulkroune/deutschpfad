@@ -14,6 +14,7 @@ import {
   applyResults, buildAlternatives, chunksOf, countWords, emptyTranscript, endSession, mapListenError,
   maxListenMs, shouldRestart, transcriptText, waitMs, type ListenError, type ListenProfile, type ResultItem,
 } from "../../domain/listening";
+import { compareSpeech } from "../../domain/speech";
 import { getDictation, inClaude } from "../claude/runtime";
 
 export type { ListenError } from "../../domain/listening";
@@ -51,6 +52,8 @@ export interface ListenOptions {
   expectedWords?: number;
   /** "reading" (German text on screen, default) or "recall" (from memory: more patience). */
   profile?: ListenProfile;
+  /** The sentence to say: the mic closes as soon as all of it was heard. */
+  target?: string;
 }
 
 const toItems = (results: SRResultList): ResultItem[] =>
@@ -71,6 +74,12 @@ export function listenGerman(opts: ListenOptions = {}): ListenHandle {
   h.result.then(clear, clear);
   return h;
 }
+
+/** Every word of the target was heard: no need to wait for a pause. */
+const saidIt = (target: string | undefined, heard: string) => {
+  if (!target || countWords(heard) < countWords(target)) return false; // a free word (a name) may still be coming
+  return compareSpeech(target, [heard]).words.every((w) => w.status === "ok");
+};
 
 function startListening(opts: ListenOptions): ListenHandle {
   const expected = Math.max(1, opts.expectedWords ?? 4);
@@ -144,7 +153,8 @@ function startListening(opts: ListenOptions): ListenHandle {
       const text = transcriptText(transcript);
       if (text) { started = true; heardWords = Math.max(heardWords, countWords(text)); }
       opts.onPartial?.(text);
-      if (!ending) armSilence();
+      if (saidIt(opts.target, text)) finish("stop");
+      else if (!ending) armSilence();
     };
     r.onerror = (e) => {
       if (rec !== r) return;
@@ -204,7 +214,7 @@ function listenWithDictation(opts: ListenOptions, expected: number, profile: Lis
         silence = setTimeout(() => stopFn?.(), waitMs({ started, heardWords: countWords(heard), expected }, profile));
       };
       const hard = setTimeout(() => stopFn?.(), maxListenMs(expected, profile));
-      const activity = (t: string) => { if (t.trim()) started = true; opts.onPartial?.(t.trim()); arm(); };
+      const activity = (t: string) => { if (t.trim()) started = true; opts.onPartial?.(t.trim()); arm(); if (saidIt(opts.target, t.trim())) stopFn?.(); };
       offs.push(d.onPartial(({ text }) => activity(heard + " " + text)));
       offs.push(d.onFinal(({ text }) => { heard += " " + text; activity(heard); }));
       offs.push(d.onState(({ state }) => {

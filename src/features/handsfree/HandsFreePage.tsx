@@ -61,8 +61,8 @@ export function HandsFreePage() {
   }, []);
 
   /** Listen once. Returns what was heard, [] for silence, null when the microphone can't be used. */
-  const hear = async (words: number): Promise<string[] | null> => {
-    mic.current = listenGerman({ expectedWords: words });
+  const hear = async (words: number, target?: string): Promise<string[] | null> => {
+    mic.current = listenGerman({ expectedWords: words, target });
     try {
       return await mic.current.result;
     } catch (e) {
@@ -89,7 +89,7 @@ export function HandsFreePage() {
         await audio.play(item.de, { slow });
         if (!alive()) return;
         setStatus(t.hfYourTurn);
-        const heard = await hear(targetWords(item.de).length);
+        const heard = await hear(targetWords(item.de).length, item.de);
         if (!alive()) return;
         if (heard === null) { setStatus(t.hfNoMic); halt(); return; }
         if (!heard.length) {
@@ -111,12 +111,12 @@ export function HandsFreePage() {
         useApp.getState().recordExercise(handsKey(item.de), ok);
         if (result.verdict === "great") await tell(t.hfGood);
         else if (ok) await tell(t.hfClose);
-        else if (tries < 2) { await tell(t.hfAgain); slow = true; continue; }
+        else if (tries < 2) { await tell(t.hfAgain); continue; }
         else await tell(t.hfLater);
         if (!alive()) return;
-        await new Promise((r) => setTimeout(r, 1200));
+        await new Promise((r) => setTimeout(r, 400));
         if (!alive()) return;
-        if (result.verdict !== "great") await audio.play(item.de, { slow: true }); // hear it right once more
+        if (result.verdict !== "great") await audio.play(item.de); // hear it right once more
 
         // A short window for "Was?", "Nochmal", "Langsam": silence or "Weiter" goes on.
         setStatus(t.hfCommands);
