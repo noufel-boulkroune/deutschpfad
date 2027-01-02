@@ -5,7 +5,7 @@ import { dayKey } from "../domain/journey";
 import { isFinished, lessonCounts, lessonStatus, untouchedBefore } from "../domain/lessonStatus";
 import { allLessonsFinished, nextStep, unitSteps, type NextStep, type UnitStep } from "../domain/nextStep";
 import { isDueWord, type WordCard } from "../domain/ladder";
-import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState } from "../domain/path";
+import { nextBlock, remainingBlocks, reviewOrder, courseShare, type Block, type BlockKind, type PathLesson, type PathState, lessonParts } from "../domain/path";
 import { daysAway, finishDate, minutesFor, newWordsPerBlock, suggestNewWords } from "../domain/plan";
 import { daysThisWeek, longestRun, todayPlan } from "../domain/progress";
 import { practiceParts } from "../domain/practice";
@@ -124,6 +124,12 @@ const packsForPath = () => (pathPacks ??= getPacks().map((p) => ({ id: p.id, aft
 
 /** The path input of one lesson. */
 export const pathLesson = (id: string) => lessonsForPath().find((l) => l.id === id);
+
+/** Parts done of one lesson (rings and the part bar). */
+export function lessonPartsFor(s: Pick<S, "lessons" | "cards">, id: string) {
+  const l = pathLesson(id);
+  return l ? lessonParts(l, s.lessons[id], (c) => (s.cards[c]?.stage ?? 0) > 0) : null;
+}
 
 export function pathState(s: S, last: BlockKind | null = null): PathState {
   return {

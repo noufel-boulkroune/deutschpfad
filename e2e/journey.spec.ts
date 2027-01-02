@@ -144,8 +144,7 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   await expect(page).toHaveURL(/grammar/);
   // one rule at a time: hear an example, Next, … then the Practice link
   await expect(page.locator(".grammar")).toBeVisible();
-  for (let i = 0; i < 8 && !(await page.locator(".actionbar a.btn").isVisible()); i++) await page.locator(".actionbar button.btn").click();
-  await page.locator(".actionbar a.btn").click();
+  for (let i = 0; i < 8 && !/practice/.test(page.url()); i++) await page.locator(".actionbar button.btn").last().click();
   await expect(page).toHaveURL(/practice/);
   await playPractice(page);
 

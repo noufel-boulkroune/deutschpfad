@@ -17,6 +17,7 @@ import { audio } from "../../services/audio";
 import { useApp } from "../../store";
 import { dueCardIds, knownCardIds, nextBlockFor, nextStepFor, newWordsInfo, reviewReadyIds } from "../../store/selectors";
 import type { NextStep } from "../../domain/nextStep";
+import { LessonParts } from "../next/LessonParts";
 import { CompletionCard } from "../next/CompletionCard";
 import { useL, useT } from "../../shared/i18n";
 import { blockLabel } from "./blockLabel";
@@ -156,6 +157,7 @@ function BlockHeader({ block }: { block: Block }) {
     <div className="lt-title">
       <small dir="auto">{where || t.block.path}</small>
       <b>{what}</b>
+      {"lessonId" in block && block.lessonId && <LessonParts lessonId={block.lessonId} />}
     </div>
   );
 }
@@ -196,6 +198,7 @@ function BlockDone({ summary, seconds, step, block, onLearn, onReview }: { summa
       onLearn={onLearn}
       onReview={onReview}
     >
+      {lessonId && !lesson && <LessonParts lessonId={lessonId} finished />}
       <CanSay block={block} />
       <p className="muted small">{t.stopAnytime}</p>
       {lesson && <AskAI lesson={lesson} />}

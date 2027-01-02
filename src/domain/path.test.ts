@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completesLesson, courseShare, lessonBlockIds, lessonStep, nextBlock, remainingBlocks, reviewOrder, type PathLesson, type PathState } from "./path";
+import { completesLesson, courseShare, lessonBlockIds, lessonStep, nextBlock, remainingBlocks, reviewOrder, type PathLesson, type PathState, lessonParts } from "./path";
 
 const L1: PathLesson = { id: "l1", words: ["w:a", "w:b", "w:c", "w:d", "w:e", "w:f"], phrases: ["p:A.", "p:B.", "p:C.", "p:D."], hasGrammar: true, practiceParts: 2 };
 const L2: PathLesson = { id: "l2", words: ["w:x"], phrases: [], hasGrammar: false, practiceParts: 1 };
@@ -105,5 +105,15 @@ describe("lessonStep (Today: step x of y)", () => {
   it("never goes past the last step", () => {
     const all = ["phrases:0", "phrases:1", "grammar", "practice:0", "practice:1"];
     expect(lessonStep(l, { blocks: all }, () => true).step).toBe(6);
+  });
+});
+
+describe("lessonParts (rings and the part bar)", () => {
+  const l = { id: "x", words: ["w:a", "w:b"], phrases: ["p:1", "p:2", "p:3", "p:4"], hasGrammar: true, practiceParts: 1 };
+  it("counts parts, moves the percentage while words are learned, and fills when done", () => {
+    expect(lessonParts(l, undefined, () => false)).toEqual({ done: 0, of: 5, percent: 0 });
+    expect(lessonParts(l, undefined, (id) => id === "w:a")).toEqual({ done: 0, of: 5, percent: 10 });
+    expect(lessonParts(l, { blocks: ["phrases:0", "seen:words"] }, () => true)).toEqual({ done: 2, of: 5, percent: 40 });
+    expect(lessonParts(l, { done: true }, () => false)).toEqual({ done: 5, of: 5, percent: 100 });
   });
 });

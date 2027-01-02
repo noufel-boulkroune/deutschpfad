@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
-import { getLesson, type Lesson } from "../../content";
+import { getLesson, lessonCardIds, type Lesson } from "../../content";
+import { phraseParts } from "../../domain/path";
 import { collectAudioTexts } from "../../content/audioTexts";
 import { stepsOf, type Step } from "../../domain/journey";
 import { isFinished, lessonStatus } from "../../domain/lessonStatus";
 import { audio } from "../../services/audio";
 import { useApp } from "../../store";
-import { skippableBefore } from "../../store/selectors";
+import { pathLesson, skippableBefore } from "../../store/selectors";
 import { toast } from "../../shared/ui/toast";
 import { SkipSheet, UnskipSheet } from "../skip/SkipSheet";
 import { useL, useT } from "../../shared/i18n";
@@ -32,6 +33,8 @@ export function LessonPage() {
   const L = useL();
   const navigate = useNavigate();
   const [query, setQuery] = useSearchParams();
+  const finishLessonBlock = useApp((s) => s.finishLessonBlock);
+  const meetCard = useApp((s) => s.meetCard);
   const hasVideo = useHasVideo(placed?.unit.id ?? "");
   const [sheet, setSheet] = useState<"skip" | "unskip" | null>(null);
 
@@ -60,6 +63,12 @@ export function LessonPage() {
   const { lesson, unit, label } = placed;
   const nextHref = `/lesson/${lesson.id}/${steps[si + 1]}`;
   const isFirstInUnit = unit.lessons[0]?.id === lesson.id;
+  // work done on the tabs counts like the same work on the path, so the lesson's ring moves
+  const saidAll = () => {
+    lessonCardIds(lesson).phrases.forEach((c) => meetCard(c));
+    for (let i = 0; i < phraseParts(pathLesson(lesson.id)!); i++) finishLessonBlock(lesson.id, `phrases:${i}`);
+    navigate(nextHref);
+  };
 
   return (
     <>
@@ -98,10 +107,10 @@ export function LessonPage() {
             <button type="button" className="link say-switch" onClick={() => setQuery(query.has("all") ? {} : { all: "" }, { replace: true })}>{query.has("all") ? t.oneByOne : t.allSentences}</button>
             {query.has("all") || !lesson.phrases.length
               ? <PhrasesStep lesson={lesson} nextHref={nextHref} />
-              : <SayStep key={lesson.id} phrases={lesson.phrases} onDone={() => navigate(nextHref)} />}
+              : <SayStep key={lesson.id} phrases={lesson.phrases} onDone={saidAll} />}
           </>
         )}
-        {current === "grammar" && <GrammarStep lesson={lesson} nextHref={nextHref} />}
+        {current === "grammar" && <GrammarStep lesson={lesson} nextLabel={t.next} onNext={() => { finishLessonBlock(lesson.id, "grammar"); navigate(nextHref); }} />}
         {current === "practice" && (ready ? <PracticeStep lesson={lesson} /> : (
           <section className="card offer">
             <b>{t.learnFirstTitle}</b>

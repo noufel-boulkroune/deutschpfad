@@ -203,3 +203,18 @@ export function lessonStep(l: PathLesson, p: PathProgress | undefined, isMet: (c
   const done = blocks.filter((b) => p?.blocks?.includes(b)).length + (hasWords && wordsMet === l.words.length ? 1 : 0);
   return { step: Math.min(of, done + 1), of, started: done > 0 || wordsMet > 0 || !!p?.check };
 }
+
+/**
+ * How far one lesson is, for rings and bars: `done` of `of` parts (same parts as `lessonStep`) and a
+ * percentage that also moves while the words are being learned. A finished lesson is always full.
+ */
+export function lessonParts(l: PathLesson, p: PathProgress | undefined, isMet: (cardId: string) => boolean): { done: number; of: number; percent: number } {
+  const blocks = lessonBlockIds(l);
+  const hasWords = l.words.length ? 1 : 0;
+  const of = Math.max(1, blocks.length + hasWords);
+  if (p?.done) return { done: of, of, percent: 100 };
+  const words = hasWords ? l.words.filter(isMet).length / l.words.length : 0;
+  const ready = blocks.filter((b) => p?.blocks?.includes(b)).length;
+  const done = ready + (words === 1 ? 1 : 0);
+  return { done, of, percent: Math.min(99, Math.round(((ready + words) / of) * 100)) };
+}

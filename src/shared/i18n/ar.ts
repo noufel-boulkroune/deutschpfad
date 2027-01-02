@@ -366,8 +366,9 @@ export const ar: Messages = {
     title: (unit) => `أنهيت ${unit}!`, left: "ما زال مفتوحًا في هذه الحصة (اختياري):", nothingLeft: "أنهيت كل شيء في هذه الحصة.",
     start: (unit) => `ابدأ ${unit}`, courseDone: "كانت هذه آخر حصة. أحسنت!",
   },
-  todayDone: { title: "أنهيت خطة اليوم", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "أنجز جزءًا آخر" },
-  map: {
+  parts: { at: (i: number, n: number) => `الجزء ${i} من ${n} في هذا الدرس`, left: (n: number) => `الأجزاء المتبقية لإنهاء الدرس: ${n}`, count: (d: number, n: number) => `${d} من ${n} أجزاء` },
+  todayDone: { title: "أنهيت خطة اليوم", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "تابِع" },
+  map: { count: (d: number, n: number) => `أنهيت ${d} من ${n}`,
     title: "أين أنا؟", listen: "استماع: حوار وقصة", practise: "تدرّب على هذه الحصة",
     status: { done: "تمّ", skipped: "تم تخطيه", current: "أنت هنا", left: "لم يُنجز بعد" },
   },

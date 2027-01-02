@@ -12,9 +12,10 @@ import { hasClassMaterials, useClass } from "../../services/class";
 import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { isFinished, lessonStatus } from "../../domain/lessonStatus";
-import { lessonProgress, nextLesson } from "../../store/selectors";
+import { lessonPartsFor, lessonProgress, nextLesson } from "../../store/selectors";
 import { useL, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
+import { Ring } from "../../shared/ui/Ring";
 import { SkippedBadge, SkipUnitButton } from "../skip/SkipSheet";
 import { unitLabel } from "./unitLabel";
 
@@ -22,6 +23,7 @@ export function CoursePage() {
   const t = useT();
   const L = useL();
   const lessons = useApp((s) => s.lessons);
+  const cards = useApp((s) => s.cards);
   const nl = useApp((s) => nextLesson(s));
   const counts = lessonProgress({ lessons });
   const videos = useDevice((s) => s.videos);
@@ -63,7 +65,7 @@ export function CoursePage() {
           <section className={`unit ${u.id === current ? "current" : ""}`} key={u.id}>
             <details open={isOpen} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== isOpen) setOpen({ at: current, m: { ...manual, [u.id]: o } }); }}>
               <summary className="unit-head">
-                <Ring done={done} total={u.lessons.length} />
+                <Ring share={u.lessons.length ? done / u.lessons.length : 0} text={String(done)} />
                 <span className="uname">
                   <span className="unum">{unitLabel(u, L)}</span>{u.optional && <span className="badge new">{t.optionalTag}</span>}
                   {u.number != null && <b dir="auto">{L(u.name)}</b>}
@@ -83,10 +85,13 @@ export function CoursePage() {
                   const st = lessons[id];
                   const isNext = nl?.lesson.id === id;
                   const state = lessonStatus(st);
+                  const parts = state === "doing" ? lessonPartsFor({ lessons, cards }, id) : null;
                   return (
                     <li key={id} className={state === "skipped" ? "lrow" : undefined}>
                       <Link className={`lesson ${state} ${isNext ? "next" : ""}`} to={`/lesson/${id}`}>
-                        <span className="num">{state === "done" ? <Icon name="check" /> : state === "skipped" ? <Icon name="arrow" className="flip" /> : p.index}</span>
+                        {state === "doing"
+                          ? <span className="num ringed"><Ring share={(parts?.percent ?? 0) / 100} text={`${parts?.percent ?? 0}%`} /></span>
+                          : <span className="num">{state === "done" ? <Icon name="check" /> : state === "skipped" ? <Icon name="arrow" className="flip" /> : p.index}</span>}
                         <span className="lt">
                           <small className="lek">{p.label}</small>
                           <b lang="de" dir="ltr">{p.lesson.title}</b>
@@ -107,17 +112,5 @@ export function CoursePage() {
       })}
       </>}
     </>
-  );
-}
-
-/** Small progress ring: lessons finished (done or skipped) out of the Stunde's lessons. */
-function Ring({ done, total }: { done: number; total: number }) {
-  const r = 15, c = 2 * Math.PI * r, share = total ? done / total : 0;
-  return (
-    <svg className={`ring ${share >= 1 ? "full" : ""}`} viewBox="0 0 36 36" aria-hidden="true">
-      <circle cx="18" cy="18" r={r} className="track" />
-      <circle cx="18" cy="18" r={r} className="fill" strokeDasharray={`${c * share} ${c}`} transform="rotate(-90 18 18)" />
-      {share >= 1 ? <path d="M12 18.5l4 4 8-9" className="tick" /> : <text x="18" y="22.5" textAnchor="middle">{done}</text>}
-    </svg>
   );
 }

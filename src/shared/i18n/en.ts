@@ -377,8 +377,9 @@ export const en = {
     title: (unit: string) => `${unit} finished!`, left: "Still open in this Stunde (optional):", nothingLeft: "Everything in this Stunde is done.",
     start: (unit: string) => `Start ${unit}`, courseDone: "That was the last Stunde. Well done!",
   },
-  todayDone: { title: "Today done", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Do one more block" },
-  map: {
+  parts: { at: (i: number, n: number) => `Part ${i} of ${n} of this lesson`, left: (n: number) => n === 1 ? "1 part left to finish this lesson" : `${n} parts left to finish this lesson`, count: (d: number, n: number) => `${d} of ${n} parts` },
+  todayDone: { title: "Today done", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Keep going" },
+  map: { count: (d: number, n: number) => `${d} of ${n} done`,
     title: "Where am I?", listen: "Listen: dialogue + story", practise: "Practise this Stunde",
     status: { done: "done", skipped: "skipped", current: "you are here", left: "to do" },
   },

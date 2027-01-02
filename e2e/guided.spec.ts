@@ -47,11 +47,24 @@ async function forward(page: Page): Promise<string | null> {
     // the screen can move on by itself ("Next: …") between looking and pressing: then look again
     try { const txt = (await primary.first().innerText({ timeout: 2000 })).trim(); await primary.first().click({ timeout: 5000 }); return `primary: ${txt}`; } catch { return null; }
   }
+  // listen-and-say step: say the sentence (start and stop the mic, as a learner does)
+  const sayMic = page.locator(".say .actionbar .saymic .micbtn2");
+  if (await visible(sayMic)) {
+    const say = (await page.locator(".say-de b").innerText()).trim();
+    await page.evaluate((t) => { (window as unknown as { __srScript: unknown }).__srScript = { sessions: [[{ at: 200, type: "final", text: t }]] }; }, say);
+    await sayMic.click();
+    await page.waitForTimeout(500);
+    await sayMic.click();
+    await page.waitForTimeout(500);
+    return "say sentence";
+  }
   // speaking drill: the fake recogniser says the target sentence, then the mic (main button) is tapped
   const target = page.locator(".pron-target b");
   if (await target.isVisible().catch(() => false)) {
-    // listening / scoring: wait for the result (tapping again would stop the mic)
-    if (await page.locator(".actionbar .btn.big.grow[aria-pressed=true], .actionbar .btn.big.grow:disabled").first().isVisible().catch(() => false)) return null;
+    // tests run with the automatic mic off: stop it once the words are in
+    const on = page.locator(".actionbar .btn.big.grow[aria-pressed=true]");
+    if (await visible(on)) { await page.waitForTimeout(700); await on.first().click(); return "stop mic"; }
+    if (await page.locator(".actionbar .btn.big.grow:disabled").first().isVisible().catch(() => false)) return null;
     const main = page.locator(".actionbar .btn.big.grow:enabled");
     if (await visible(main)) {
       const say = (await target.innerText()).trim();
@@ -106,7 +119,8 @@ test("first visit: Today's plan end to end with only the main button; never a sc
   if (!(await page.locator("[data-done=today], [data-done=todayDone]").first().isVisible().catch(() => false))) console.log(log.join("\n"));
   await expect(page.locator("[data-done=today], [data-done=todayDone]").first()).toBeVisible();
   // the plan was walked in order through its own pages
-  for (const u of ["#/continue", "#/listen/:unit", "#/speak"]) expect([...visited], u).toContain(u);
+  // saying the sentences on the path already counts as today's Speak step, so the drills page is not forced
+  for (const u of ["#/continue", "#/listen/:unit"]) expect([...visited], u).toContain(u);
   // and Today agrees: "Today done ✓" with "Do one more block"
   await page.goto("/#/");
   await expect(page.locator(".hero-card[data-done=today]")).toBeVisible();
