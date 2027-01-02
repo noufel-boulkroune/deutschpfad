@@ -16,6 +16,8 @@ test("a wrong attempt replays the sentence once, and explains the sound", async 
   await script(page, [[{ at: 300, type: "final", text: "wir wohnen in Wein" }]]);
   const c = card(page, target);
   await c.locator(".micbig").click();
+  await page.waitForTimeout(600);
+  await c.locator(".micbig").click();
   await expect(c.locator(".pron")).toBeVisible({ timeout: 10_000 });
   await expect(c.locator(".sw.missed, .sw.close")).toHaveCount(1);
   await expect(c.locator(".tips li")).toHaveCount(1);
@@ -27,6 +29,8 @@ test("a wrong attempt replays the sentence once, and explains the sound", async 
   await script(page, [[{ at: 300, type: "final", text: "wir wohnen in Wein" }]]);
   await c.locator(".micbig").click();
   await expect(c.locator(".micbig.on")).toBeVisible();
+  await page.waitForTimeout(600);
+  await c.locator(".micbig").click();
   await expect(c.locator(".pron")).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(900);
   expect((await audioLog(page)).filter((a) => a.text === target && !a.slow).length).toBe(1);

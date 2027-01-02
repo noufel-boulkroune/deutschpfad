@@ -16,7 +16,7 @@ test("drill: the mic opens by itself and a good answer moves to the next sentenc
 
 test("Settings: hands-free, large text and pop-up answers are remembered", async ({ app: page }) => {
   await page.goto("/#/me/settings");
-  const box = page.getByRole("checkbox", { name: /Hands-free|دون لمس/ });
+  const box = page.getByRole("checkbox", { name: /Automatic microphone|ميكروفون تلقائي/ });
   await box.check();
   await page.getByRole("radio", { name: /^(Large|كبير)$/ }).click();
   await page.getByRole("radio", { name: /^(Pop-up|نافذة)/ }).click();

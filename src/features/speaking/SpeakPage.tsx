@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { dailyDrill, DRILLS, drillItems, type DrillId } from "../../domain/pronunciation";
 import { exerciseTags } from "../../domain/skills";
+import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { nextStepFor } from "../../store/selectors";
 import { taughtEntries } from "../../store/taught";
@@ -16,10 +17,13 @@ import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
 import { ProgressBar } from "../../shared/ui/Progress";
 import { PronLoop } from "./PronLoop";
+import { useHandsFree } from "./useAutoMic";
 
 export function SpeakPage() {
   const t = useT();
   const today = useApp((s) => dailyDrill(s.skills));
+  const auto = useHandsFree();
+  const setPrefs = useDevice((s) => s.setPrefs);
   // #/speak?start=today (Today's plan, finish screens): straight into today's drill, no extra tap
   const [params] = useSearchParams();
   const [drill, setDrill] = useState<DrillId | null>(() => (params.get("start") === "today" ? [today, ...DRILLS.map((d) => d.id)].find((d) => d && ready(d)) ?? null : null));
@@ -27,6 +31,10 @@ export function SpeakPage() {
     <>
       <BackLink to="/practice" label={t.practiceTitle} />
       <PageIntro title={t.pronTitle} hint={t.pronHint} />
+      <label className="card micmode">
+        <input type="checkbox" checked={auto} onChange={(e) => setPrefs({ handsFree: e.target.checked })} />
+        <span><b>{t.micAuto}</b><small className="muted">{auto ? t.micAutoOn : t.micAutoOff}</small></span>
+      </label>
       {drill ? <Drill key={drill} drill={drill} onExit={() => setDrill(null)} /> : (
         <>
           {today && ready(today) && (

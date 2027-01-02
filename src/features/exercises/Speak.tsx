@@ -19,7 +19,7 @@ export function Speak({ ex, locked, onAnswer }: ExerciseProps<SpeakExercise>) {
     setTries(n);
     if (r.verdict === "great" || r.verdict === "close") onAnswer({ ok: true, note: r.verdict === "close" ? t.speechClose : undefined });
     else if (n >= MAX_TRIES) onAnswer({ ok: false, solution: ex.text, given: r.transcript });
-  }, { replayOnMiss: true, auto: !locked });
+  }, { replayOnMiss: true });
   // Hear it first, then say it.
   useEffect(() => audio.later(300, () => void audio.play(ex.text)), [ex.text]);
   return (

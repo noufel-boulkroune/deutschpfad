@@ -5,6 +5,9 @@ import { expect, sounding, test, taught  } from "./fixtures";
 async function say(page: Page, text: string) {
   await page.evaluate((t) => { (window as unknown as { __srScript: unknown }).__srScript = { sessions: [[{ at: 400, type: "final", text: t }]] }; }, text);
   await page.locator(".actionbar .btn.grow").click();
+  // tests run with the automatic mic off: the learner stops it
+  await page.waitForTimeout(700);
+  await page.locator(".actionbar .btn.grow").click();
 }
 /** Drills only use words from lessons reached: start this learner well into the course. */
 async function openDrill(page: Page) {

@@ -210,7 +210,8 @@ export const ar: Messages = {
   studySheet: "ورقة الدرس (للطباعة)",
   speechIncomplete: "توقّفت مبكرًا. اضغط على الميكروفون وقل الجملة كاملة.",
   sessionDone: "تدرّبت على الحصة!",
-  textSize: "حجم الخط", textNormal: "عادي", textLarge: "كبير", feedbackStyle: "رسائل الإجابة", feedbackPanel: "لوحة في الأسفل", feedbackPopup: "نافذة منبثقة", handsFreeSetting: "التحدث دون لمس", handsFreeSettingSub: "يفتح الميكروفون وحده وينتقل إلى التالي عندما تنطق جيدًا.",
+  textSize: "حجم الخط", textNormal: "عادي", textLarge: "كبير", feedbackStyle: "رسائل الإجابة", feedbackPanel: "لوحة في الأسفل", feedbackPopup: "نافذة منبثقة", handsFreeSetting: "ميكروفون تلقائي في «تحدّث بالألمانية»", handsFreeSettingSub: "يفتح الميكروفون وحده وينتقل عندما تنطق جيداً. في بقية الموقع أنت من يبدأه ويوقفه.",
+  micAuto: "ميكروفون تلقائي", micAutoOn: "يفتح ويغلق وحده.", micAutoOff: "أنت من يبدأه ويوقفه.",
   learnFirstTitle: "تعلّم أولًا", learnFirstText: "اطّلع على كلمات وجمل هذا الدرس، ثم يُفتح التمرين.", practiseAfter: "يُفتح تمرين هذه الحصة بعد أن تتعلّم دروسها.", packLocked: (lesson: string) => `تُفتح بعد «${lesson}»`,
   sfxSetting: "أصوات الإجابة", sfxSub: "صوت قصير للإجابة الصحيحة والخاطئة.",
 

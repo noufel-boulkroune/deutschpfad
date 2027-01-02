@@ -54,7 +54,12 @@ export interface ListenOptions {
   profile?: ListenProfile;
   /** The sentence to say: the mic closes as soon as all of it was heard. */
   target?: string;
+  /** The learner started it and only the learner stops it (no pause rules), up to MANUAL_MAX_MS. */
+  manual?: boolean;
 }
+
+/** A forgotten open microphone still closes. */
+export const MANUAL_MAX_MS = 60_000;
 
 const toItems = (results: SRResultList): ResultItem[] =>
   Array.from({ length: results.length }, (_, k) => {
@@ -93,7 +98,7 @@ function startListening(opts: ListenOptions): ListenHandle {
   }
 
   const t0 = Date.now();
-  const maxMs = maxListenMs(expected, profile);
+  const maxMs = opts.manual ? MANUAL_MAX_MS : maxListenMs(expected, profile);
   let transcript = emptyTranscript();
   let ending: "stop" | "abort" | null = null;
   let lastError: string | null = null;
@@ -137,6 +142,7 @@ function startListening(opts: ListenOptions): ListenHandle {
 
   const armSilence = () => {
     clearTimeout(silence);
+    if (opts.manual) return;
     silence = setTimeout(() => finish("stop"), waitMs({ started, heardWords, expected }, profile));
   };
 
@@ -153,7 +159,7 @@ function startListening(opts: ListenOptions): ListenHandle {
       const text = transcriptText(transcript);
       if (text) { started = true; heardWords = Math.max(heardWords, countWords(text)); }
       opts.onPartial?.(text);
-      if (saidIt(opts.target, text)) finish("stop");
+      if (!opts.manual && saidIt(opts.target, text)) finish("stop");
       else if (!ending) armSilence();
     };
     r.onerror = (e) => {
@@ -163,7 +169,7 @@ function startListening(opts: ListenOptions): ListenHandle {
     r.onend = () => {
       if (rec !== r || settled) return;
       transcript = endSession(transcript);
-      if (shouldRestart({ ending, lastError, restarts, elapsedMs: Date.now() - t0, maxMs })) {
+      if (shouldRestart({ ending, lastError, restarts: opts.manual ? 0 : restarts, elapsedMs: Date.now() - t0, maxMs })) {
         restarts++;
         lastError = null;
         rec = null;

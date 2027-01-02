@@ -13,7 +13,7 @@ import { compareSpeech, targetWords, type SpeechResult } from "../../domain/spee
 import { audio } from "../../services/audio";
 import { saveRecording } from "../../services/device/recordings";
 import { assessPronunciation, useAssess } from "../../services/speech/assess";
-import { listenGerman, maxListenMs, recognitionSupported, type ListenHandle } from "../../services/speech/recognizer";
+import { listenGerman, MANUAL_MAX_MS, maxListenMs, recognitionSupported, type ListenHandle } from "../../services/speech/recognizer";
 import { recordingSupported, startRecording, type Recording } from "../../services/speech/recorder";
 import { aiComplete, useTutorReady } from "../../services/tutor";
 import { useApp } from "../../store";
@@ -51,6 +51,8 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
   const handle = useRef<ListenHandle | null>(null);
   const rec = useRef<Recording | null>(null);
 
+  const handsFree = useHandsFree();
+
   // A new item: the native voice says it once (slow only on request). Everything stops when the item changes or the loop leaves.
   useEffect(() => {
     const my = ++turn.current;
@@ -80,7 +82,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
     setCoach(null); setCoaching(false); setMicError(false);
     let r: Recording | null = null;
     if (canRecord) {
-      try { r = await startRecording(maxListenMs(words.length, "reading") + 2000); } catch { r = null; }
+      try { r = await startRecording((handsFree ? maxListenMs(words.length, "reading") : MANUAL_MAX_MS) + 2000); } catch { r = null; }
     }
     if (turn.current !== my) { r?.stop(); return; }
     // Record-only mode needs the microphone: denied / missing → say so instead of a stop button that does nothing.
@@ -88,7 +90,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
     rec.current = r;
     setPhase("listening");
     if (!canListen) return; // record-only: the learner taps again to stop, then judges
-    const h = listenGerman({ expectedWords: words.length, profile: "reading", target });
+    const h = listenGerman({ expectedWords: words.length, profile: "reading", target, manual: !handsFree });
     handle.current = h;
     h.result.then(async (alts) => {
       if (turn.current !== my) return;
@@ -152,8 +154,7 @@ export function PronLoop({ item, drill, onDone }: { item: Entry; drill?: DrillId
 
   const finished = phase === "result" && result != null && (passed || tries >= MAX_TRIES);
 
-  // Hands-free: listen as soon as it is the learner's turn (also for another try), then go on by itself.
-  const handsFree = useHandsFree();
+  // Automatic (default, switch on the page): listen as soon as it is the learner's turn, then go on by itself.
   useAutoMic(canListen && !micError && (phase === "ready" || (phase === "result" && !!result && !finished)), target, () => void start());
   const goOn = useRef(onDone);
   useEffect(() => { goOn.current = onDone; });

@@ -9,7 +9,6 @@ import { useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ListenButtons } from "../../shared/ui/Say";
 import { RecordCompare, SpeakCheck } from "../speaking/SpeakCheck";
-import { useHandsFree } from "../speaking/useAutoMic";
 
 export interface RepeatLine { de: string; tr: string; male?: boolean }
 
@@ -18,7 +17,6 @@ export function RepeatLines({ lines, onHeard, onDone, onClose }: { lines: Repeat
   const [i, setI] = useState(0);
   const line = lines[i];
   const last = i === lines.length - 1;
-  const handsFree = useHandsFree();
   const play = (slow = false) => void audio.play(line.de, { male: line.male, slow });
 
   // each new line plays by itself
@@ -36,9 +34,7 @@ export function RepeatLines({ lines, onHeard, onDone, onClose }: { lines: Repeat
           : <ListenButtons text={line.de} />}
       </div>
       <div key={line.de}>
-        <SpeakCheck target={line.de} auto onResult={(r) => {
-          if (handsFree && (r.verdict === "great" || r.verdict === "close")) audio.later(900, () => { if (last) { onDone(); onClose(); } else setI((k) => (k === i ? i + 1 : k)); });
-        }} />
+        <SpeakCheck target={line.de} />
         {/* without recognition SpeakCheck already is the recorder */}
         {recognitionSupported() && <details className="small"><summary>{t.compareVoice}</summary><RecordCompare target={line.de} /></details>}
       </div>

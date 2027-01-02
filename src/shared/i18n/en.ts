@@ -220,7 +220,8 @@ export const en = {
   studySheet: "Study sheet (print)",
   speechIncomplete: "You stopped early. Tap the microphone and say the whole sentence.",
   sessionDone: "Class practised!",
-  textSize: "Text size", textNormal: "Normal", textLarge: "Large", feedbackStyle: "Answer messages", feedbackPanel: "Bottom panel", feedbackPopup: "Pop-up", handsFreeSetting: "Hands-free speaking", handsFreeSettingSub: "The microphone opens by itself and moves on when you say it well.",
+  textSize: "Text size", textNormal: "Normal", textLarge: "Large", feedbackStyle: "Answer messages", feedbackPanel: "Bottom panel", feedbackPopup: "Pop-up", handsFreeSetting: "Automatic microphone in Speak German", handsFreeSettingSub: "The microphone opens by itself and moves on when you say it well. Everywhere else you start and stop it.",
+  micAuto: "Automatic microphone", micAutoOn: "It opens and closes by itself.", micAutoOff: "You start and stop it yourself.",
   learnFirstTitle: "Learn it first", learnFirstText: "Look at the words and sentences of this lesson. Then the practice opens.", practiseAfter: "Practice for this Stunde opens after you learn its lessons.", packLocked: (lesson: string) => `Opens after “${lesson}”`,
   sfxSetting: "Answer sounds", sfxSub: "A short sound for right and wrong answers.",
 

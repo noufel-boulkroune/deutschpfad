@@ -15,11 +15,11 @@ import { soundTips } from "../../domain/soundTips";
 import { canCheckSpeech, compareSpeech, targetWords, type SpeechResult as Result } from "../../domain/speech";
 import { audio } from "../../services/audio";
 import { assessPronunciation, useAssess } from "../../services/speech/assess";
-import { listenGerman, maxListenMs, recognitionSupported, type ListenError, type ListenHandle, type ListenProfile } from "../../services/speech/recognizer";
+import { listenGerman, MANUAL_MAX_MS, maxListenMs, recognitionSupported, type ListenError, type ListenHandle, type ListenProfile } from "../../services/speech/recognizer";
 import { recordingSupported, startRecording, type Recording } from "../../services/speech/recorder";
 import { useApp } from "../../store";
 import { useT } from "../../shared/i18n";
-import { useAutoMic } from "./useAutoMic";
+import { useAutoMic, useHandsFree } from "./useAutoMic";
 import { Icon } from "../../shared/ui/Icon";
 import { Rich } from "../../shared/ui/Rich";
 
@@ -48,6 +48,7 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
   const [partial, setPartial] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<ListenError | null>(null);
+  const handsFree = useHandsFree();
   const handle = useRef<ListenHandle | null>(null);
   const recording = useRef<Promise<Recording | null> | null>(null);
   /** Turn id: bumped by every new attempt, unmount and sentence change. Old turns check it after each await. */
@@ -80,6 +81,8 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
     cb.current?.(r);
   };
 
+  // only a screen that asks for it (and the learner's choice) lets the site run the microphone
+  const manual = !(opts.auto && handsFree);
   const toggle = () => {
     if (phase === "listening") { handle.current?.stop(); return; }
     if (phase === "scoring") return;
@@ -90,9 +93,9 @@ export function useSpeech(target: string, onResult?: (r: Result) => void, opts: 
     const scoring = scoringOn && assessAvailable && recordingSupported();
     const myTurn = ++turn.current;
     const current = () => turn.current === myTurn;
-    recording.current = scoring ? startRecording(maxListenMs(targetWords(target).length, opts.profile ?? "reading") + 2000).catch(() => null) : null;
+    recording.current = scoring ? startRecording((manual ? MANUAL_MAX_MS : maxListenMs(targetWords(target).length, opts.profile ?? "reading")) + 2000).catch(() => null) : null;
     const rec = recording.current;
-    const h: ListenHandle = listenGerman({ onPartial: (t) => { if (current()) setPartial(t); }, expectedWords: targetWords(target).length, profile: opts.profile ?? "reading", target });
+    const h: ListenHandle = listenGerman({ onPartial: (t) => { if (current()) setPartial(t); }, expectedWords: targetWords(target).length, profile: opts.profile ?? "reading", target, manual });
     handle.current = h;
     h.result.then(
       async (alts) => {
@@ -127,7 +130,7 @@ export function MicButton({ speech, wide }: { speech: Speech; wide?: boolean }) 
   return (
     <button type="button" className={`micbtn2 ${on ? "on" : ""} ${wide ? "wide" : ""}`} onClick={speech.toggle} aria-label={on ? t.stopListening : t.speakIt} aria-pressed={on}>
       <Icon name={on ? "stop" : "mic"} />
-      {wide && <span>{on ? t.speakNow : speech.result ? t.tryAgain : t.speakIt}</span>}
+      {wide && <span>{on ? t.stopListening : speech.result ? t.tryAgain : t.speakIt}</span>}
     </button>
   );
 }
@@ -202,15 +205,15 @@ function ScoringOffer() {
 }
 
 /** Inline "Say it" (pill + result) for lists and cards. Falls back to record-and-compare. */
-export function SpeakCheck({ target, onResult, auto }: { target: string; onResult?: (r: Result) => void; auto?: boolean }) {
+export function SpeakCheck({ target, onResult }: { target: string; onResult?: (r: Result) => void }) {
   const t = useT();
-  const speech = useSpeech(target, onResult, { replayOnMiss: true, auto });
+  const speech = useSpeech(target, onResult, { replayOnMiss: true });
   if (!speech.supported) return <RecordCompare target={target} />;
   const on = speech.phase === "listening";
   return (
     <div className="speak">
       <button type="button" className={`micbig small ${on ? "on" : ""}`} onClick={speech.toggle} aria-pressed={on}>
-        <Icon name={on ? "stop" : "mic"} /><span>{on ? t.speakNow : t.speakIt}</span>
+        <Icon name={on ? "stop" : "mic"} /><span>{on ? t.stopListening : t.speakIt}</span>
       </button>
       <SpeechResult speech={speech} />
     </div>

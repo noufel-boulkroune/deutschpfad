@@ -2,7 +2,7 @@
  * Stage 0 — MEET (no test). Big German word with its tricky sounds marked, audio normal then slow,
  * meaning, visual cue, syllables, one sound tip, an example sentence. "Say it" is optional.
  */
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { exampleSentence, syllablesOf, type IndexedEntry } from "../../../content";
 import { soundSpans, soundTip } from "../../../domain/sounds";
 import { canCheckSpeech } from "../../../domain/speech";
@@ -14,7 +14,6 @@ import { Visual } from "../../../shared/ui/Visual";
 import { ActionBar, BarRow } from "../../exercises/ActionBar";
 import { AudioTools } from "../../exercises/AudioTools";
 import { MicButton, RecordCompare, SpeechResult, useSpeech } from "../../speaking/SpeakCheck";
-import { useHandsFree } from "../../speaking/useAutoMic";
 
 /** The German text with its tricky sounds underlined. */
 export function SoundWord({ de }: { de: string }) {
@@ -24,17 +23,7 @@ export function SoundWord({ de }: { de: string }) {
 export function MeetCard({ entry, again, onDone }: { entry: IndexedEntry; again?: boolean; onDone: () => void }) {
   const t = useT();
   const meaning = useMeaning();
-  const handsFree = useHandsFree();
-  const speech = useSpeech(entry.de, undefined, { auto: true });
-  const verdict = speech.result?.verdict;
-  // said well → the next card comes by itself
-  const next = useRef(onDone);
-  useEffect(() => { next.current = onDone; });
-  useEffect(() => {
-    if (!handsFree || (verdict !== "great" && verdict !== "close")) return;
-    const id = setTimeout(() => next.current(), 900);
-    return () => clearTimeout(id);
-  }, [handsFree, verdict]);
+  const speech = useSpeech(entry.de);
   const checkable = speech.supported && canCheckSpeech(entry.de);
   const syll = syllablesOf(entry.de);
   const tip = soundTip(entry.de);

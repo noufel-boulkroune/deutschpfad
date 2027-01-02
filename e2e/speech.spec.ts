@@ -1,18 +1,23 @@
 /**
  * Speaking practice with a scripted fake recogniser (see fakeSpeech.ts).
- * Proves: beginners aren't cut off by pauses or by the browser ending recognition,
- * the mic closes as soon as the whole sentence was heard; two timing profiles while words are
- * missing — reading (text on screen: gives up after a 2.5 s pause) and recall (a 3 s pause is fine) —
- * nothing heard is lost or duplicated,
+ * Proves: outside Speak German the learner starts AND stops the mic (pauses, the browser ending
+ * recognition or a complete sentence never stop it; owner 2027-01-02), nothing heard is lost or duplicated,
  * letters/syllables are never mic-checked, and result words play slowly.
  */
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { audioLog, expect, test } from "./fixtures";
 
 type Step = { at: number; type: "interim" | "final" | "error" | "end"; text?: string; code?: string };
 const script = (page: Page, sessions: Step[][], cumulative = false) =>
   page.evaluate(([s, c]) => { (window as unknown as { __srScript: unknown }).__srScript = { sessions: s, cumulative: c }; }, [sessions, cumulative] as const);
 const sr = (page: Page) => page.evaluate(() => (window as unknown as { __sr: { starts: number[]; stops: number[]; aborts: number[]; finals: number[] } }).__sr);
+
+/** Let the scripted words arrive, check the mic is still open, then stop it as the learner would. */
+async function stopAfter(page: Page, mic: Locator, ms: number) {
+  await page.waitForTimeout(ms);
+  await expect(mic).toHaveAttribute("aria-pressed", "true");
+  await mic.click();
+}
 
 const TARGET = "Hallo! Ich heiße Karim.";
 const card = (page: Page, text: string) => page.locator(".phrase", { has: page.locator(".ptext b", { hasText: text }) }).first();
@@ -22,7 +27,7 @@ async function openPhrases(page: Page, lessonId: string) {
   await expect(page.locator(".phrase").first()).toBeVisible();
 }
 
-test("READING (phrase on screen): a 2-second pause and a browser self-end are fine; mic stops at once after the last word", async ({ app: page }) => {
+test("a 2-second pause, a browser self-end and the last word never stop the mic; the learner does", async ({ app: page }) => {
   await openPhrases(page, "a11-02");
   await script(page, [
     // session 1: "Hallo ich heiße", then Chrome gives up (no-speech) and ends by itself
@@ -32,30 +37,26 @@ test("READING (phrase on screen): a 2-second pause and a browser self-end are fi
   ]);
   const c = card(page, TARGET);
   await c.locator(".micbig").click();
+  await stopAfter(page, c.locator(".micbig"), 5000);
   await expect(c.locator(".pron")).toBeVisible({ timeout: 15_000 });
   await expect(c.locator(".sw.ok")).toHaveText(["Hallo", "Ich", "heiße", "Karim"]);
   const log = await sr(page);
   expect(log.starts.length).toBe(2); // restarted after the browser ended
-  const gap = log.stops[0] - log.finals[log.finals.length - 1];
-  expect(gap).toBeLessThan(500); // the whole sentence was heard: no waiting
   // tap a word in the result → it plays slowly
   await c.locator(".sw", { hasText: "Karim" }).click();
   expect(await audioLog(page)).toContainEqual({ text: "Karim", slow: true });
 });
 
-test("READING: after a 2.5 s pause with words still missing, the mic stops (no long wait)", async ({ app: page }) => {
+test("a long pause with words still missing: the mic waits for the learner", async ({ app: page }) => {
   await openPhrases(page, "a11-02");
   await script(page, [[{ at: 500, type: "final", text: "Hallo ich" }, { at: 4500, type: "final", text: "heiße Karim" }]]);
   const c = card(page, TARGET);
   await c.locator(".micbig").click();
-  await expect(c.locator(".pron")).toBeVisible({ timeout: 10_000 });
-  const log = await sr(page);
-  const gap = log.stops[0] - log.finals[0];
-  expect(gap).toBeGreaterThan(2200);
-  expect(gap).toBeLessThan(2900);
+  await stopAfter(page, c.locator(".micbig"), 5200);
+  await expect(c.locator(".sw.ok")).toHaveText(["Hallo", "Ich", "heiße", "Karim"], { timeout: 10_000 });
 });
 
-test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic stops at once after the last word", async ({ app: page, lang }) => {
+test("RECALL (from memory): a 3-second pause doesn't cut the learner off", async ({ app: page, lang }) => {
   // a phrase at ladder stage 5, met on an earlier day → the recall card (meaning shown, German hidden)
   const now = Date.now(), day = 864e5;
   const card5 = { stability: 6, stabilityFast: 6, difficulty: 5, state: 2, scheduleStatus: "review", due: now - day, lastReview: now - 7 * day, reps: 4, lapses: 0, scheduledDays: 6, learningStep: 0, stage: 5, metOn: "2026-12-01" };
@@ -72,11 +73,10 @@ test("RECALL (from memory): a 3-second pause doesn't cut the learner off; mic st
     [{ at: 1300, type: "final", text: "Karim" }], // ~3 s after "heiße"
   ]);
   await page.locator(".actionbar .micbtn2").click();
+  await stopAfter(page, page.locator(".actionbar .micbtn2"), 5000);
   await expect(page.locator(".flashcard .sw.ok")).toHaveText(["Hallo", "Ich", "heiße", "Karim"], { timeout: 15_000 });
   const log = await sr(page);
   expect(log.starts.length).toBe(2);
-  const gap = log.stops[0] - log.finals[log.finals.length - 1];
-  expect(gap).toBeLessThan(500);
 });
 
 test("Android-style repeated results don't duplicate words", async ({ app: page }) => {
@@ -88,6 +88,7 @@ test("Android-style repeated results don't duplicate words", async ({ app: page 
   ]], true);
   const c = card(page, TARGET);
   await c.locator(".micbig").click();
+  await stopAfter(page, c.locator(".micbig"), 1900);
   await expect(c.locator(".pron")).toBeVisible({ timeout: 15_000 });
   await expect(c.locator(".pron i")).toHaveText("Hallo ich heiße Karim");
   await expect(c.locator(".sw")).toHaveCount(4);
@@ -102,6 +103,7 @@ test("silence before speaking → the browser's no-speech doesn't end the turn",
   ]);
   const c = card(page, TARGET);
   await c.locator(".micbig").click();
+  await stopAfter(page, c.locator(".micbig"), 6800);
   await expect(c.locator(".pron.ok")).toBeVisible({ timeout: 20_000 });
   expect((await sr(page)).starts.length).toBe(2);
 });
@@ -143,6 +145,7 @@ test("only one mic turn at a time: starting a second card stops the first", asyn
   await expect(first.locator(".micbig.on")).toBeVisible();
   await second.locator(".micbig").click();
   await expect(first.locator(".micbig.on")).toHaveCount(0);
+  await stopAfter(page, second.locator(".micbig"), 900);
   await expect(second.locator(".pron.ok")).toBeVisible({ timeout: 10_000 });
   expect((await sr(page)).aborts.length).toBe(1);
 });

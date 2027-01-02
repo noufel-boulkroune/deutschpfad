@@ -30,6 +30,13 @@ async function fakeScoringWorker(page: Page, mode: "ok" | "fail") {
 }
 const script = (page: Page, text: string) =>
   page.evaluate((t) => { (window as unknown as { __srScript: unknown }).__srScript = { sessions: [[{ at: 600, type: "final", text: t }]] }; }, text);
+/** One try: start, let the scripted words arrive, stop. */
+async function speak(page: Page) {
+  const mic = card(page).locator(".micbig");
+  await mic.click();
+  await page.waitForTimeout(900);
+  await mic.click();
+}
 const card = (page: Page) => page.locator(".phrase", { has: page.locator(".ptext b", { hasText: TARGET }) }).first();
 
 test("consent first; then each sound is scored and the weak one is named", async ({ app: page }, info) => {
@@ -38,7 +45,7 @@ test("consent first; then each sound is scored and the weak one is named", async
   const c = card(page);
   // 1st attempt: browser check + the one-time offer
   await script(page, "die Straße ist schon");
-  await c.locator(".micbig").click();
+  await speak(page);
   await expect(c.locator(".pron")).toBeVisible({ timeout: 10_000 });
   await expect(c.locator(".offer")).toBeVisible();
   expect(posts).toHaveLength(0); // nothing sent without consent
@@ -46,7 +53,7 @@ test("consent first; then each sound is scored and the weak one is named", async
   await expect(c.locator(".offer")).toHaveCount(0);
   // 2nd attempt: recorded + scored
   await script(page, "die Straße ist schon");
-  await c.locator(".micbig").click();
+  await speak(page);
   await expect(c.locator(".scoreline")).toContainText("82", { timeout: 15_000 });
   await expect(c.locator(".sw.close")).toHaveText(["schön"]);
   await expect(c.locator(".weaksounds li")).toContainText("øː");
@@ -65,7 +72,7 @@ test("if scoring fails, the browser check still gives a result", async ({ app: p
   });
   await page.goto("/#/lesson/a11-01/phrases");
   await script(page, "die Straße ist schön");
-  await card(page).locator(".micbig").click();
+  await speak(page);
   await expect(card(page).locator(".pron.ok")).toBeVisible({ timeout: 15_000 });
   await expect(card(page).locator(".scoreline")).toHaveCount(0);
 });
@@ -77,7 +84,7 @@ test("learners who said no are never recorded for scoring", async ({ app: page }
   });
   await page.goto("/#/lesson/a11-01/phrases");
   await script(page, "die Straße ist schön");
-  await card(page).locator(".micbig").click();
+  await speak(page);
   await expect(card(page).locator(".pron")).toBeVisible({ timeout: 10_000 });
   await expect(card(page).locator(".offer")).toHaveCount(0);
   expect(posts).toHaveLength(0);

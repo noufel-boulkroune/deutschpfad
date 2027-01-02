@@ -1145,3 +1145,8 @@ html[data-feedback="popup"] .actionbar.sheet { top: 50%; bottom: auto; left: var
 /* two-step login: a scanner needs dark on white in both themes */
 .authcard .qr { background: white; padding: var(--s2); border-radius: var(--radius-sm); align-self: center; }
 .authcard .secret { font-family: monospace; overflow-wrap: anywhere; user-select: all; color: var(--ink); }
+
+/* Speak German: who runs the microphone */
+.micmode { display: flex; align-items: center; gap: var(--s3); min-height: 44px; }
+.micmode input { width: 22px; height: 22px; flex: none; accent-color: var(--brand); }
+.micmode span { display: grid; }
