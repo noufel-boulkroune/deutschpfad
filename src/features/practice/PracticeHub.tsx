@@ -35,7 +35,6 @@ export function PracticeHub() {
   const tutorReady = useTutorReady((st) => st.ready);
   const [hasRecordings, setHasRecordings] = useState(false);
   useEffect(() => { let on = true; void listRecordings().then((r) => { if (on) setHasRecordings(r.length > 0); }); return () => { on = false; }; }, []);
-  const ai = tutorReady || inClaude();
   return (
     <>
       <PageIntro title={t.practiceTitle} hint={t.practiceHint} />
@@ -89,16 +88,15 @@ export function PracticeHub() {
         </li>
       </ul>
 
-      {ai && <>
       <h2 className="sectionh">{t.ph.ai}</h2>
       <ul className="menu">
-        {inClaude() && <li>
+        <li>
           <Link to="/talk">
             <Icon name="chat" />
-            <span><b>{t.talkTitle}</b><small>{t.talkMenuSub}</small></span>
+            <span><b>{inClaude() ? t.talkTitle : t.aiTitle}</b><small>{inClaude() ? t.talkMenuSub : t.aiMenuSub}</small></span>
             <Icon name="arrow" className="flip go" />
           </Link>
-        </li>}
+        </li>
         {tutorReady && (
           <li>
             <Link to="/tutor">
@@ -109,7 +107,6 @@ export function PracticeHub() {
           </li>
         )}
       </ul>
-      </>}
 
       <h2 className="sectionh">{t.packsTitle}</h2>
       <ul className="menu">

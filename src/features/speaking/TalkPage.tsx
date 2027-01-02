@@ -66,8 +66,7 @@ export function TalkPage() {
     return (
       <>
         <BackLink to="/practice" label={t.practiceTitle} />
-        <PageIntro title={t.talkTitle} hint={t.talkHint} />
-        <p className="muted">{t.talkPrivateOnly}</p>
+        <PageIntro title={t.aiTitle} hint={t.aiMenuSub} />
         <AskAI lesson={placed.lesson} />
       </>
     );
