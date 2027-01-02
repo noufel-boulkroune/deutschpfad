@@ -21,7 +21,7 @@ const T = {
     words: (n: number) => `Step ${n} — teach me these words ONE at a time, learn first: write the German word and its meaning, I repeat it. Then quiz me the easy way: you write the German, I say the meaning. Ask for the German from the meaning only at the very end:`,
     phrases: (n: number) => `Step ${n} — then give me these sentences one at a time; I type them (or say them in voice mode) and you check:`,
     weak: (w: string) => `Also bring back these words I keep forgetting: ${w}.`,
-    rules: "Rules: explain in simple English and keep every message short. Correct every mistake: first the corrected German, then a one-line reason. Wait for my answer before the next question and never reveal answers early. Use only A1 German. Watch for beginner traps: W is said like English V, ei vs ie, er/ihr/du. In voice mode, speak German slowly. Start now with the first question.",
+    rules: "Rules: speaking practice. Speak German slowly, A1 only; keep every message short. Correct every mistake: first the corrected German, said aloud, I repeat it. Fix wrong sounds (W as V, ei/ie, ch, ü). Explain in simple English only if needed. Wait for my answer and never reveal answers early. Start now with the first question.",
   },
   ar: {
     intro: (title: string, sub: string) => `أنت أستاذ صبور يعلّمني اللغة الألمانية. أنا في بداية التعلّم تمامًا (المستوى A1). درس اليوم: «${title}» (${sub}).`,
@@ -29,7 +29,7 @@ const T = {
     words: (n: number) => `الخطوة ${n} — علّمني هذه الكلمات واحدة تلو الأخرى، التعلّم أولًا: اكتب الكلمة الألمانية ومعناها وأنا أكرّرها. ثم اختبرني بالطريقة السهلة: تكتب الألمانية وأنا أقول المعنى. لا تطلب مني الألمانية من المعنى إلا في النهاية:`,
     phrases: (n: number) => `الخطوة ${n} — ثم أعطني هذه الجمل واحدة تلو الأخرى؛ أكتبها (أو أقولها في وضع الصوت) وأنت تصحّحها:`,
     weak: (w: string) => `وأعِد معي أيضًا هذه الكلمات التي أنساها: ${w}.`,
-    rules: "القواعد: اشرح بالعربية الفصحى البسيطة واجعل كل رسالة قصيرة. صحّح كل خطأ: أولًا الجملة الألمانية الصحيحة، ثم سبب الخطأ في سطر واحد. انتظر إجابتي قبل السؤال التالي ولا تكشف الإجابات مسبقًا. استعمل ألمانية مستوى A1 فقط. انتبه لأخطاء المبتدئين: W تُنطق مثل V، الفرق بين ei و ie، و er/ihr/du. في وضع الصوت تكلّم الألمانية ببطء. ابدأ الآن بالسؤال الأول.",
+    rules: "القواعد: تدريب محادثة. تكلّم الألمانية ببطء (A1 فقط) واجعل كل رسالة قصيرة. صحّح كل خطأ: قل الصحيح بالألمانية بصوتك وأنا أكرّره. صحّح النطق (W مثل V، ei/ie، ch، ü). اشرح بالعربية عند الحاجة فقط. انتظر إجابتي ولا تكشف الإجابات مسبقًا. ابدأ الآن بالسؤال الأول.",
   },
 } as const;
 
@@ -85,7 +85,7 @@ export function aiLink(provider: AiProvider, prompt: string): { url: string; pre
 }
 
 export const AI_PROVIDERS: { id: AiProvider; name: string }[] = [
-  { id: "chatgpt", name: "ChatGPT" },
   { id: "claude", name: "Claude" },
+  { id: "chatgpt", name: "ChatGPT" },
   { id: "gemini", name: "Gemini" },
 ];

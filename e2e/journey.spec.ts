@@ -139,7 +139,7 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
 
   // Done → AI practice
   await expect(page.locator(".donebox h2")).toBeVisible();
-  await page.locator(".askai").getByRole("button", { name: "Claude" }).click();
+  await page.locator(".askai").getByRole("button", { name: /Claude/ }).first().click();
   const opened = await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
   expect(opened[0]).toMatch(/^https:\/\/claude\.ai\/new\?q=/);
   expect(decodeURIComponent(opened[0])).toContain("Das Alphabet");

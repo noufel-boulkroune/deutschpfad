@@ -1,7 +1,7 @@
 /** "Practise with your AI" on the lesson Done step and on study pages. */
 import { expect, test } from "./fixtures";
 
-test("Done step: AI buttons open ChatGPT/Claude prefilled and copy the prompt; Gemini copies to paste", async ({ app: page, context, lang }, info) => {
+test("Done step: one button opens Claude prefilled; another app can be chosen", async ({ app: page, context, lang }, info) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.addInitScript(() => {
     const s = JSON.parse(localStorage.getItem("deutschpfad.store")!);
@@ -13,15 +13,16 @@ test("Done step: AI buttons open ChatGPT/Claude prefilled and copy the prompt; G
   await page.goto("/#/lesson/a11-02/done");
   const box = page.locator(".askai");
   await expect(box).toBeVisible();
-  await box.getByRole("button", { name: "ChatGPT" }).click();
+  await box.getByRole("button", { name: /Claude/ }).first().click();
   await expect(page.locator("#toast.show")).toBeVisible();
   const opened = await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
-  expect(opened[0]).toMatch(/^https:\/\/chatgpt\.com\/\?q=/);
+  expect(opened[0]).toMatch(/^https:\/\/claude\.ai\/new\?q=/);
   expect(decodeURIComponent(opened[0])).toContain("Hallo! Ich heiße");
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toContain("Hallo! Ich heiße");
   expect(clip).toContain(lang === "ar" ? "بالعربية" : "simple English");
   await box.getByRole("button", { name: "Gemini" }).click();
+  await box.locator("button.btn").first().click();
   expect((await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).at(-1)).toBe("https://gemini.google.com/app");
   await expect(box.locator("a[href*='learn/a1-1/hallo-ich-heisse/']")).toBeVisible();
   await box.scrollIntoViewIfNeeded();

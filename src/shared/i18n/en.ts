@@ -211,8 +211,9 @@ export const en = {
   scoringOn: "Turn it on", noThanks: "No thanks",
   scoringSetting: "Detailed pronunciation scoring", scoringSettingSub: "Scores each word and sound with Microsoft Azure (sends your recording, not stored).",
   // practise with your own AI
-  aiTitle: "Talk with your AI", aiSub: "Free with your own account. 1. Pick your app. 2. Send the message (paste it if the box is empty). 3. Tap its voice button and speak.",
+  aiTitle: "Talk with your AI", aiSub: "Free with your own account. Press the button, send the message, tap the voice button and choose German as the voice language.",
   aiMenuSub: "Voice practice in ChatGPT, Claude or Gemini",
+  aiStart: (n: string) => `Start talking in ${n}`, aiAppLabel: "AI app",
   aiOpened: "Opened with your lesson prompt (also copied, in case it's empty: paste it).", aiPaste: (name: string) => `Prompt copied. Paste it into ${name} (long-press or Ctrl/⌘+V).`,
   aiOpenedNoCopy: "Opened with your lesson prompt.",
   aiCopied: "Prompt copied.", aiCopyFailed: "Couldn't copy. Open “Show the prompt” and copy it by hand.", aiShowPrompt: "Show the prompt", aiCopy: "Copy prompt",

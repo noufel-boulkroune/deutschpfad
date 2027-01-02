@@ -39,7 +39,11 @@ export interface DeviceState {
   textSize?: "normal" | "large";
   /** Where the answer message appears: a panel at the bottom or a pop-up in the middle. */
   feedbackStyle?: "panel" | "popup";
+  /** The AI app "Talk with your AI" opens (absent = Claude). */
+  voiceApp?: VoiceApp;
 }
+
+export type VoiceApp = "claude" | "chatgpt" | "gemini";
 
 export type ListenMode = "listen" | "read";
 
@@ -54,7 +58,7 @@ interface DeviceActions {
   setAi(patch: Partial<DeviceState["ai"]>): void;
   setTheme(theme: ThemeChoice): void;
   setListenMode(mode: ListenMode): void;
-  setPrefs(p: Pick<DeviceState, "handsFree" | "textSize" | "feedbackStyle">): void;
+  setPrefs(p: Pick<DeviceState, "handsFree" | "textSize" | "feedbackStyle" | "voiceApp">): void;
 }
 
 export const DEVICE_KEY = "deutschpfad.device";

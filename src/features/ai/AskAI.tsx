@@ -5,6 +5,7 @@
  */
 import { AI_PROVIDERS, aiLink, lessonPrompt, type AiProvider } from "../../domain/aiPrompt";
 import { studyPagePath, type Lesson } from "../../content";
+import { useDevice } from "../../services/device";
 import { useApp } from "../../store";
 import { weakCardIds } from "../../store/selectors";
 import { useLang, useT, type Messages } from "../../shared/i18n";
@@ -42,16 +43,19 @@ export function AskAI({ lesson }: { lesson: Lesson }) {
   // Weak words make the prompt personal; read once (a prompt shouldn't change while it's being copied).
   const prompt = lessonPrompt(lesson, lang, { weakWords: weakCardIds(useApp.getState(), 8).map((id) => id.slice(2)) });
   const study = studyPagePath(lesson.id);
+  const chosen = useDevice((s) => s.voiceApp ?? "claude");
+  const setPrefs = useDevice((s) => s.setPrefs);
+  const app = AI_PROVIDERS.find((p) => p.id === chosen) ?? AI_PROVIDERS[0];
   // copy first while this page still has focus, then open inside the tap so it isn't blocked
   const open = (p: AiProvider, name: string) => openInAi(p, name, prompt, t);
   return (
     <section className="card askai" aria-labelledby="askai-h">
       <h3 id="askai-h"><Icon name="chat" /> {t.aiTitle}</h3>
       <p className="muted small">{t.aiSub}</p>
-      <button type="button" className="btn small" onClick={() => void copy(prompt).then((ok) => toast(ok ? t.aiCopied : t.aiCopyFailed))}><Icon name="doc" /> {t.aiCopyPrompt}</button>
-      <div className="row gap wrap">
+      <button type="button" className="btn" onClick={() => open(app.id, app.name)}><Icon name="mic" /> {t.aiStart(app.name)}</button>
+      <div className="row gap wrap" role="group" aria-label={t.aiAppLabel}>
         {AI_PROVIDERS.map((p) => (
-          <button key={p.id} type="button" className="btn ghost small" onClick={() => open(p.id, p.name)}>{p.name}</button>
+          <button key={p.id} type="button" className={`chip ${p.id === app.id ? "on" : ""}`} aria-pressed={p.id === app.id} onClick={() => setPrefs({ voiceApp: p.id })}>{p.name}</button>
         ))}
       </div>
       <details className="small">
