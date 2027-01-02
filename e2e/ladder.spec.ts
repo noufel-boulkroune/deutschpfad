@@ -91,7 +91,7 @@ test("new learner: colours batch, heard first, recognised, never recalled on day
     await expect(page.locator(".flashcard.meet .visual.swatch")).toBeVisible();
     const de = (await page.locator(".flashcard.meet .fc-de").innerText()).trim();
     expect(byDe.has(de), `${de} is a colour (one topic)`).toBe(true);
-    await expect.poll(async () => (await audioLog(page)).filter((a) => a.text === de).map((a) => a.slow)).toEqual([false, true]);
+    await expect.poll(async () => (await audioLog(page)).filter((a) => a.text === de).map((a) => a.slow)).toEqual([false]); // each word plays once; slow is on the button
     if (k === 0) await page.screenshot({ path: `test-results/shots/${test.info().project.name}-meet.png` });
     met.push((await step(page, lang)).de!);
   }

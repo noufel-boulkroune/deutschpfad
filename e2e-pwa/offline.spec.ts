@@ -32,7 +32,7 @@ test("works offline after the first visit (Arabic, phone width)", async ({ conte
   await page.reload();
   await expect(page.locator(".lesson").first()).toBeVisible();
   await page.goto("/#/lesson/a11-05/phrases");
-  await expect(page.locator(".phrase").first()).toBeVisible();
+  await expect(page.locator(".say")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
   await context.setOffline(false);
@@ -66,7 +66,7 @@ test("production build: strict CSP, no CSP violations on the main screens, no cl
   await page.goto("/learn/a1-1/hallo-ich-heisse/");
   await expect(page.locator("h1")).toBeVisible();
   await page.goto("/about/");
-  await expect(page.locator("h1")).toContainText("Arabic and English speakers");
+  await expect(page.locator("h1")).toContainText("Arabic, French and English speakers");
   expect(problems).toEqual([]);
 });
 
@@ -80,7 +80,7 @@ test("visitors don't download the encrypted class file until they try a class co
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.goto("/#/videos");
   // the units with class materials are known without the file…
-  await expect(page.locator(".unitvideo").first()).toBeVisible();
+  await expect(page.locator('main a[href="#/session/s1"]')).toBeVisible();
   await expect(page.locator(".lockbox input")).toBeVisible();
   expect(fetched).toEqual([]);
   // …and a code attempt fetches it once

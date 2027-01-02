@@ -75,6 +75,7 @@ test("optional plan → estimated finish date on Me → My progress; removable",
 
 test("own class video: attached by link on this device only — never in progress or exports", async ({ app: page }) => {
   await page.goto("/#/session/s3"); // Stunde 3 has no class recording
+  await page.locator("details summary", { hasText: /class video|فيديو/ }).click(); // folded away by default
   await page.locator(".attachvideo input[type=url]").fill("https://www.youtube.com/watch?v=abcDEF12345");
   await page.locator(".attachvideo .addlink button").click();
   await expect(page.locator(".videothumb")).toBeVisible();

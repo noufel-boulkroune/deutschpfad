@@ -26,7 +26,7 @@ for (const [id, title] of LESSONS) {
       await expect(page.locator(".lt-title b")).toHaveText(title);
       await expect(page.locator(".stab.on")).toBeVisible();
       if (step === "words") await expect(page.locator(".word").first()).toBeVisible();
-      if (step === "phrases") await expect(page.locator(".phrase").first()).toBeVisible();
+      if (step === "phrases") await expect(page.locator(".say")).toBeVisible();
       if (step === "grammar") await expect(page.locator("#stage table").first()).toBeVisible();
       if (step === "practice") await expect(page.locator(".exercise")).toBeVisible();
     }

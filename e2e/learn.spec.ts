@@ -24,6 +24,6 @@ test("Practice hub: grouped, review shows what waits, nothing offered that can't
   await page.goto("/#/practice");
   await expect(page.locator("h2.sectionh").first()).toBeVisible();
   await expect(page.locator('a[href="#/recordings"]')).toHaveCount(0); // no recordings yet
-  await expect(page.locator('a[href="#/talk"]')).toHaveCount(0); // voice talk needs the private Claude copy
+  await expect(page.locator('a[href="#/talk"]')).toHaveCount(1); // "Talk with your AI" (opens your own AI app outside Claude)
   await expect(page.locator('a[href="#/test"]')).toBeVisible();
 });
