@@ -45,5 +45,5 @@ tools          audio, pictures and study-page builders
 Hosting and search engines: [docs/hosting.md](docs/hosting.md).
 
 ## Credits
-- Pictures: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) © Microsoft, MIT license.
+- Pictures: [Phosphor Icons](https://phosphoricons.com), MIT license.
 - Lessons are original material that follows a typical A1 course order.

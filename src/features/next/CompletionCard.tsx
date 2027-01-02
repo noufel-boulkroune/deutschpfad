@@ -13,7 +13,6 @@ import { useApp } from "../../store";
 import { gentleStreak, nextBlockFor, nextStepFor, unitStepsFor } from "../../store/selectors";
 import { blockLabel } from "../study/blockLabel";
 import { useL, useT } from "../../shared/i18n";
-import { Art } from "../../shared/ui/Art";
 import { Icon } from "../../shared/ui/Icon";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { unitLabel } from "../course/unitLabel";
@@ -81,7 +80,6 @@ export function CompletionCard({ title, subtitle, stats, step, mapUnit, onLearn,
   return (
     <>
       <section className="card blockdone" aria-live="polite" data-done={step.kind}>
-        <Art name={unit ? "trophy" : "party"} className="art lg" />
         <h2>{unit ? t.unitDone.title(unitLabel(unit, L)) : title}</h2>
         {subtitle}
         {stats.length > 0 && <p className="muted">{stats.join(" · ")}</p>}

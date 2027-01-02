@@ -78,7 +78,6 @@ function QuickCheck({ kind, id }: { kind: SkipKind; id: string }) {
     <>
       {back}
       <section className="card checkres" data-testid="quick-result">
-        <div className="confetti" aria-hidden="true">{passed ? "🎉" : "💪"}</div>
         <h2>{passed ? t.quickPassTitle : t.quickFailTitle}</h2>
         <p className="muted">{passed ? t.quickPassText(score) : t.quickFailText(score)}</p>
       </section>

@@ -161,8 +161,8 @@ function Talk() {
         {turns.map((x, i) => (
           <li key={i} className={`tturn ${x.role}`}>
             <small className="muted">{x.role === "learner" ? t.talkYou : t.talkTeacher}</small>
-            {x.corrected && <b className="tcorr" lang="de" dir="ltr">✔ {x.corrected}</b>}
-            {x.reason && <span className="treason" dir="auto">💬 {x.reason}</span>}
+            {x.corrected && <b className="tcorr" lang="de" dir="ltr">✓ {x.corrected}</b>}
+            {x.reason && <span className="treason" dir="auto">{x.reason}</span>}
             {looksGerman(x.text) ? <span lang="de" dir="ltr">{x.text}</span> : <span dir="auto">{x.text}</span>}
           </li>
         ))}
@@ -174,7 +174,7 @@ function Talk() {
           {talks.map((tr) => (
             <div key={tr.id} className="talkold">
               <small className="muted">{new Date(tr.at).toLocaleString()} · {t.talkModes[tr.mode]}</small>
-              <ul className="small">{tr.turns.filter((x) => x.corrected).map((x, i) => <li key={i} lang="de" dir="ltr">✔ {x.corrected}{x.reason ? <span dir="auto"> — {x.reason}</span> : null}</li>)}</ul>
+              <ul className="small">{tr.turns.filter((x) => x.corrected).map((x, i) => <li key={i} lang="de" dir="ltr">✓ {x.corrected}{x.reason ? <span dir="auto"> — {x.reason}</span> : null}</li>)}</ul>
             </div>
           ))}
         </details>

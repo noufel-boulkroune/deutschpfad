@@ -5,16 +5,13 @@
    "icon": "chair"
   },
   "das Buch": {
-   "icon": "green-book"
+   "icon": "book"
   },
   "das Auto": {
-   "icon": "automobile"
+   "icon": "car"
   },
   "das Handy": {
-   "icon": "mobile-phone"
-  },
-  "der Apfel": {
-   "icon": "red-apple"
+   "icon": "device-mobile"
   },
   "die Tür": {
    "icon": "door"
@@ -22,26 +19,26 @@
   "das Haus": {
    "icon": "house"
   },
-  "das Fenster": {
-   "icon": "window"
-  },
   "das Bett": {
    "icon": "bed"
   },
   "der Kaffee": {
-   "icon": "hot-beverage"
+   "icon": "coffee"
   },
-  "der Tee": {
-   "icon": "teacup-without-handle"
+  "das Brot": {
+   "icon": "bread"
   },
-  "die Milch": {
-   "icon": "glass-of-milk"
+  "das Ei": {
+   "icon": "egg"
   },
-  "der Kuchen": {
-   "icon": "shortcake"
+  "der Fisch": {
+   "icon": "fish"
   },
-  "das Kind": {
-   "icon": "child"
+  "das Wasser": {
+   "icon": "drop"
+  },
+  "der Käse": {
+   "icon": "cheese"
   },
   "die Tasche": {
    "icon": "handbag"
@@ -61,137 +58,53 @@
   "der Regenschirm": {
    "icon": "umbrella"
   },
-  "das Brot": {
-   "icon": "bread"
-  },
-  "das Fleisch": {
-   "icon": "cut-of-meat"
-  },
-  "das Hähnchen": {
-   "icon": "poultry-leg"
-  },
-  "der Fisch": {
-   "icon": "fish"
-  },
-  "die Suppe": {
-   "icon": "pot-of-food"
-  },
-  "der Salat": {
-   "icon": "green-salad"
-  },
-  "die Pommes": {
-   "icon": "french-fries"
-  },
-  "die Banane": {
-   "icon": "banana"
-  },
-  "die Tomate": {
-   "icon": "tomato"
-  },
-  "die Kartoffel": {
-   "icon": "potato"
-  },
-  "die Zwiebel": {
-   "icon": "onion"
-  },
-  "der Käse": {
-   "icon": "cheese-wedge"
-  },
-  "das Ei": {
-   "icon": "egg"
-  },
-  "das Wasser": {
-   "icon": "droplet"
-  },
-  "die Nachspeise": {
-   "icon": "custard"
-  },
   "die Toilette": {
    "icon": "toilet"
   },
   "das Bad": {
    "icon": "bathtub"
   },
-  "die Uhr": {
-   "icon": "mantelpiece-clock"
-  },
-  "das Frühstück": {
-   "icon": "croissant"
-  },
-  "das Mittagessen": {
-   "icon": "fork-and-knife-with-plate"
-  },
-  "der Bruder": {
-   "icon": "boy"
-  },
-  "die Schwester": {
-   "icon": "girl"
-  },
-  "der Opa": {
-   "icon": "old-man"
-  },
-  "die Oma": {
-   "icon": "old-woman"
-  },
-  "der Arzt / die Ärztin": {
-   "icon": "health-worker"
-  },
-  "der Lehrer / die Lehrerin": {
-   "icon": "teacher"
-  },
-  "der Koch / die Köchin": {
-   "icon": "cook"
-  },
-  "der Mechaniker / die Mechanikerin": {
-   "icon": "mechanic"
-  },
-  "schwimmen": {
-   "icon": "person-swimming"
-  },
-  "lesen": {
-   "icon": "open-book"
-  },
-  "schreiben": {
-   "icon": "writing-hand"
-  },
-  "tanzen": {
-   "icon": "woman-dancing"
-  },
-  "zeichnen": {
-   "icon": "artist-palette"
-  },
-  "kochen": {
-   "icon": "cooking"
-  },
-  "essen": {
-   "icon": "fork-and-knife"
-  },
-  "trinken": {
-   "icon": "cup-with-straw"
-  },
-  "aufstehen": {
-   "icon": "alarm-clock"
-  },
-  "duschen": {
+  "die Dusche": {
    "icon": "shower"
   },
-  "schlafen gehen": {
-   "icon": "person-in-bed"
+  "die Uhr": {
+   "icon": "clock"
+  },
+  "die Suppe": {
+   "icon": "bowl-steam"
+  },
+  "das Sofa": {
+   "icon": "couch"
+  },
+  "lesen": {
+   "icon": "book-open"
+  },
+  "schreiben": {
+   "icon": "pencil-line"
+  },
+  "kochen": {
+   "icon": "cooking-pot"
+  },
+  "essen": {
+   "icon": "fork-knife"
+  },
+  "trinken": {
+   "icon": "pint-glass"
+  },
+  "aufstehen": {
+   "icon": "alarm"
   },
   "helfen": {
    "icon": "handshake"
   },
   "warten": {
-   "icon": "hourglass-not-done"
+   "icon": "hourglass"
   },
   "aufräumen": {
    "icon": "broom"
   },
   "singen": {
-   "icon": "microphone"
-  },
-  "Auto fahren": {
-   "icon": "oncoming-automobile"
+   "icon": "microphone-stage"
   },
   "Gitarre spielen": {
    "icon": "guitar"
@@ -200,16 +113,22 @@
    "icon": "soccer-ball"
   },
   "Musik hören": {
-   "icon": "headphone"
+   "icon": "headphones"
   },
   "reisen": {
-   "icon": "luggage"
+   "icon": "suitcase-rolling"
   },
   "fotografieren": {
-   "icon": "camera-with-flash"
+   "icon": "camera"
   },
   "arbeiten": {
    "icon": "laptop"
+  },
+  "schwimmen": {
+   "icon": "person-simple-swim"
+  },
+  "zeichnen": {
+   "icon": "palette"
   },
   "der Sommer": {
    "icon": "sun"
@@ -218,61 +137,31 @@
    "icon": "snowflake"
   },
   "der Frühling": {
-   "icon": "tulip"
+   "icon": "flower-tulip"
   },
   "der Herbst": {
-   "icon": "fallen-leaf"
+   "icon": "leaf"
   },
   "der Morgen": {
-   "icon": "sunrise"
+   "icon": "sun-horizon"
   },
   "die Nacht": {
-   "icon": "crescent-moon"
+   "icon": "moon"
   },
   "der Geburtstag": {
-   "icon": "birthday-cake"
+   "icon": "cake"
   },
   "das Datum": {
-   "icon": "calendar"
+   "icon": "calendar-blank"
   },
   "links": {
-   "icon": "left-arrow"
+   "icon": "arrow-left"
   },
   "rechts": {
-   "icon": "right-arrow"
+   "icon": "arrow-right"
   },
   "Hallo!": {
-   "icon": "waving-hand"
-  },
-  "die Butter": {
-   "icon": "butter"
-  },
-  "die Orange": {
-   "icon": "tangerine"
-  },
-  "der Reis": {
-   "icon": "cooked-rice"
-  },
-  "die Nudeln": {
-   "icon": "spaghetti"
-  },
-  "das Gemüse": {
-   "icon": "broccoli"
-  },
-  "das Obst": {
-   "icon": "grapes"
-  },
-  "das Salz": {
-   "icon": "salt"
-  },
-  "der Saft": {
-   "icon": "beverage-box"
-  },
-  "die Dusche": {
-   "icon": "shower"
-  },
-  "der Spiegel": {
-   "icon": "mirror"
+   "icon": "hand-waving"
   },
   "das Auge": {
    "icon": "eye"
@@ -280,68 +169,29 @@
   "das Ohr": {
    "icon": "ear"
   },
-  "die Nase": {
-   "icon": "nose"
-  },
-  "der Mund": {
-   "icon": "mouth"
-  },
   "der Zahn": {
    "icon": "tooth"
   },
-  "der Fuß": {
-   "icon": "foot"
-  },
-  "das Bein": {
-   "icon": "leg"
-  },
-  "die Zunge": {
-   "icon": "tongue"
-  },
   "das Herz": {
-   "icon": "red-heart"
+   "icon": "heart"
   },
   "die Tablette": {
    "icon": "pill"
   },
-  "der Arzt": {
-   "icon": "health-worker"
-  },
   "die Hose": {
-   "icon": "jeans"
+   "icon": "pants"
   },
   "das T-Shirt": {
    "icon": "t-shirt"
   },
-  "der Mantel": {
-   "icon": "coat"
-  },
   "das Kleid": {
    "icon": "dress"
   },
-  "die Socken": {
-   "icon": "socks"
-  },
-  "die Bluse": {
-   "icon": "womans-clothes"
-  },
-  "der Schal": {
-   "icon": "scarf"
-  },
-  "die Handschuhe": {
-   "icon": "gloves"
-  },
-  "der Hut": {
-   "icon": "top-hat"
-  },
   "die Stiefel": {
-   "icon": "womans-boot"
+   "icon": "boot"
   },
   "die Stadt": {
-   "icon": "cityscape"
-  },
-  "der Bahnhof": {
-   "icon": "station"
+   "icon": "city"
   },
   "der Bus": {
    "icon": "bus"
@@ -350,7 +200,7 @@
    "icon": "train"
   },
   "die U-Bahn": {
-   "icon": "metro"
+   "icon": "subway"
   },
   "das Fahrrad": {
    "icon": "bicycle"
@@ -361,71 +211,59 @@
   "das Flugzeug": {
    "icon": "airplane"
   },
-  "die Haltestelle": {
-   "icon": "bus-stop"
-  },
   "das Krankenhaus": {
    "icon": "hospital"
   },
   "die Bank": {
    "icon": "bank"
   },
-  "die Post": {
-   "icon": "post-office"
-  },
   "der Supermarkt": {
    "icon": "shopping-cart"
   },
   "die Schule": {
-   "icon": "school"
-  },
-  "das Hotel": {
-   "icon": "hotel"
+   "icon": "graduation-cap"
   },
   "der Park": {
-   "icon": "national-park"
+   "icon": "park"
   },
   "die Sonne": {
    "icon": "sun"
   },
   "der Regen": {
-   "icon": "cloud-with-rain"
+   "icon": "cloud-rain"
   },
   "der Schnee": {
-   "icon": "cloud-with-snow"
+   "icon": "cloud-snow"
   },
   "der Wind": {
-   "icon": "wind-face"
+   "icon": "wind"
   },
   "die Wolke": {
    "icon": "cloud"
   },
   "das Gewitter": {
-   "icon": "cloud-with-lightning-and-rain"
+   "icon": "cloud-lightning"
   },
   "das Heft": {
    "icon": "notebook"
   },
-  "der Kugelschreiber": {
-   "icon": "pen"
-  },
   "das Papier": {
-   "icon": "page-facing-up"
+   "icon": "file"
   },
   "der Computer": {
-   "icon": "desktop-computer"
+   "icon": "desktop"
   },
   "das Geld": {
-   "icon": "euro-banknote"
+   "icon": "money"
   },
   "der Brief": {
    "icon": "envelope"
   },
   "das Foto": {
-   "icon": "framed-picture"
+   "icon": "image"
   },
   "die Brille": {
-   "icon": "glasses"
+   "icon": "eyeglasses"
   },
   "der Ausweis": {
    "icon": "identification-card"
@@ -437,7 +275,7 @@
    "icon": "books"
   },
   "der Euro": {
-   "icon": "euro-banknote"
+   "icon": "currency-eur"
   },
   "die Packung": {
    "icon": "package"
@@ -445,65 +283,50 @@
   "die Quittung": {
    "icon": "receipt"
   },
+  "die Rechnung": {
+   "icon": "invoice"
+  },
   "das Büro": {
-   "icon": "office-building"
+   "icon": "buildings"
   },
   "die Musik": {
-   "icon": "musical-notes"
+   "icon": "music-notes"
   },
   "der Film": {
-   "icon": "clapper-board"
+   "icon": "film-slate"
   },
   "das Spiel": {
-   "icon": "video-game"
+   "icon": "game-controller"
   },
   "der Urlaub": {
-   "icon": "beach-with-umbrella"
+   "icon": "island"
   },
   "das Meer": {
-   "icon": "water-wave"
+   "icon": "waves"
   },
   "der Berg": {
-   "icon": "mountain"
+   "icon": "mountains"
   },
   "das Baby": {
    "icon": "baby"
-  },
-  "der Junge": {
-   "icon": "boy"
-  },
-  "das Mädchen": {
-   "icon": "girl"
-  },
-  "die Rechnung": {
-   "icon": "receipt"
   },
   "der Fußball": {
    "icon": "soccer-ball"
   },
   "die Adresse": {
-   "icon": "round-pushpin"
-  },
-  "die Kaffeetasse": {
-   "icon": "hot-beverage"
-  },
-  "das Schulbuch": {
-   "icon": "books"
-  },
-  "das Wohnzimmer": {
-   "icon": "couch-and-lamp"
+   "icon": "map-pin"
   },
   "die Arbeit": {
    "icon": "briefcase"
   },
-  "die Prüfung": {
-   "icon": "memo"
-  },
   "der Termin": {
-   "icon": "spiral-calendar"
+   "icon": "calendar-check"
+  },
+  "die Prüfung": {
+   "icon": "exam"
   },
   "das Wetter": {
-   "icon": "sun-behind-cloud"
+   "icon": "cloud-sun"
   }
  }
 }

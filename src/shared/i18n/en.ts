@@ -11,7 +11,7 @@ export const en = {
   how2: "Each lesson goes from words to phrases, then grammar, then practice.",
   how3: "Listen, repeat out loud and let the app check your German.",
   how4: "Review a little every day. The app brings words back right before you forget them.",
-  chooseLang: "Explanations in:", allDone: "You finished A1.1! 🎉",
+  chooseLang: "Explanations in:", allDone: "You finished A1.1!",
   step: { words: "Words", phrases: "Phrases", grammar: "Grammar", practice: "Practice", done: "Done" },
   next: "Next", back: "Back", check: "Check", cont: "Continue",
   hfTitle: "Hands-free", hfSub: "Listen and repeat while you do something else", hfHint: "Press Start once, then just listen and speak.",
@@ -39,7 +39,7 @@ export const en = {
   correct: "Correct!", wrong: "Not quite.", answer: "Answer:", almostUmlaut: "Correct, but watch the spelling:", almostCase: "Correct, but watch the capital letters:",
   matchedWithMistakes: "Done, with a couple of mix-ups. That's fine.", typeHere: "Type here…", again: "We'll try this one again at the end.",
   lessonDone: "Lesson complete!", score: "Score", addedCards: (n: number) => `${n} new cards added to your review`, nextLesson: "Next lesson", backToCourse: "Back to course",
-  reviewTitle: "Review", show: "Show answer", gradeAgain: "Forgot", gradeHard: "Hard", gradeGood: "I knew it", gradeEasy: "Easy", reviewDone: "All done for today! 🎉",
+  reviewTitle: "Review", show: "Show answer", gradeAgain: "Forgot", gradeHard: "Hard", gradeGood: "I knew it", gradeEasy: "Easy", reviewDone: "All done for today!",
   reviewEmpty: "Finish a lesson to add its words and phrases here.", practiceWeak: "Practise my weak words", practiceAll: "Practise everything", left: "left",
   reviewModeListen: "What does this mean?", reviewModeRecall: "How do you say this in German?", reviewModeSpeak: "Say it in German, then check",
   thinkFirst: "Say it out loud first, then check.",
@@ -149,7 +149,7 @@ export const en = {
   // Phase 3 (2026-12-29): optional daily goal + welcome back
   dgoal: {
     title: "Daily goal (optional)", hint: "A calm ring on Today. It counts Continue blocks and listening. No reminders, no streak pressure.", off: "Off", min: (n: number) => `${n} min`,
-    ring: (done: number, goal: number) => `Today: ${done} of ${goal} min`, reached: "Today's goal reached ✓",
+    ring: (done: number, goal: number) => `Today: ${done} of ${goal} min`, reached: "Today's goal reached",
   },
   wb: { title: "Welcome back!", sub: "A quick 3-minute review of your weakest words first. Nothing piled up.", action: "Start the review", skip: "Skip — continue where I stopped" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
@@ -361,7 +361,7 @@ export const en = {
     title: (unit: string) => `${unit} finished!`, left: "Still open in this Stunde (optional):", nothingLeft: "Everything in this Stunde is done.",
     start: (unit: string) => `Start ${unit}`, courseDone: "That was the last Stunde. Well done!",
   },
-  todayDone: { title: "Today done ✓", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Do one more block" },
+  todayDone: { title: "Today done", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Do one more block" },
   map: {
     title: "Where am I?", listen: "Listen: dialogue + story", practise: "Practise this Stunde",
     status: { done: "done", skipped: "skipped", current: "you are here", left: "to do" },

@@ -27,7 +27,6 @@ export function DoneStep({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="donebox">
-      <div className="confetti" aria-hidden="true">🎉</div>
       <h2>{t.lessonDone}</h2>
       <ScoreRing value={shown} label={t.score} />
       {!!state?.added && <p className="muted">{t.addedCards(state.added)}</p>}

@@ -135,7 +135,6 @@ function AutoNext({ label, onGo, onStay }: { label: { where: string; what: strin
   return (
     <>
       <section className="card autonext" aria-live="polite">
-        <div className="confetti" aria-hidden="true">✅</div>
         <p className="upnext"><small>{t.nx.upNextAuto}</small> <b dir="auto">{label.what}</b>{label.where && <span className="muted" dir="auto"> · {label.where}</span>}</p>
         {!reduce && <div className="autobar" aria-hidden="true"><span style={{ animationDuration: `${AUTO_MS}ms` }} /></div>}
       </section>

@@ -25,7 +25,7 @@ export function AboutPage() {
       ))}
       <details className="card">
           <summary>{t.pictureCredits}</summary>
-          <p className="small" dir="ltr"><a href="https://github.com/microsoft/fluentui-emoji" rel="noreferrer noopener" target="_blank">Fluent Emoji</a> © Microsoft, MIT</p>
+          <p className="small" dir="ltr"><a href="https://phosphoricons.com" rel="noreferrer noopener" target="_blank">Phosphor Icons</a>, MIT</p>
       </details>
       <div className="col narrow">
         <Link className="btn big" to="/continue">{t.cont} <Icon name="arrow" className="flip" /></Link>

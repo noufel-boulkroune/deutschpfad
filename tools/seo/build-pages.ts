@@ -104,7 +104,7 @@ function lessonPage(level: LoadedLevel, l: LoadedLesson, prev?: LoadedLesson, ne
 <h1>${de(lesson.title)}</h1>
 <p class="muted">${esc(L(lesson.subtitle))} · ${ar(lesson.subtitle.ar)}</p>
 <div class="card"><p><b>Goal:</b> ${esc(lesson.goal.en)}</p><p lang="ar" dir="rtl">${esc(lesson.goal.ar)}</p></div>
-<div class="actions"><a class="btn" href="${root}#/lesson/${esc(lesson.id)}">▶ Learn it with audio</a><button class="btn ghost" type="button" data-print>Print study sheet</button></div>
+<div class="actions"><a class="btn" href="${root}#/lesson/${esc(lesson.id)}">Learn it with audio</a><button class="btn ghost" type="button" data-print>Print study sheet</button></div>
 ${lesson.words.length ? `<h2>Words · الكلمات</h2>${entryTable(lesson.words)}` : ""}
 ${lesson.phrases.length ? `<h2>Phrases · العبارات</h2>${entryTable(lesson.phrases)}` : ""}
 ${lesson.grammar.length ? `<h2>Grammar · القواعد</h2>` : ""}
@@ -143,7 +143,7 @@ function indexPage(course: LoadedLevel[]): string {
 <h1>Learn German A1 for free — explained in English and Arabic</h1>
 <p>${esc(SUMMARY)}</p>
 <p lang="ar" dir="rtl">تعلّم الألمانية من المستوى A1 مجانًا، مع شرح كل كلمة وعبارة وقاعدة بالعربية والإنجليزية، ونطق ألماني واضح.</p>
-<div class="actions"><a class="btn" href="${root}#/">▶ Start learning with audio</a><a class="btn ghost" href="${root}ar/" lang="ar">ابدأ بالعربية</a></div>
+<div class="actions"><a class="btn" href="${root}#/">Start learning with audio</a><a class="btn ghost" href="${root}ar/" lang="ar">ابدأ بالعربية</a></div>
 ${course.map((lv) => `<section id="${esc(lv.slug)}"><h2>${esc(L(lv.level.name))}</h2>${lv.level.units.map((u) => {
     const ls = lv.lessons.filter((l) => l.unit.id === u.id);
     return ls.length ? `<h3>${esc(u.number == null ? L(u.name) : `Stunde ${u.number} · ${L(u.name)}`)} · ${ar(u.name.ar)}</h3><ul class="lessons">${ls.map((l) => `<li><a href="${root}${lessonPath(lv, l)}">${de(l.lesson.title)}</a> — ${esc(L(l.lesson.subtitle))}</li>`).join("")}</ul>` : "";
@@ -171,7 +171,7 @@ function vocabularyPage(level: LoadedLevel): string {
 <nav class="crumbs"><a href="${root}learn/">German A1</a> › ${esc(level.level.id)} › Vocabulary</nav>
 <h1>German ${esc(level.level.id)} vocabulary by topic (English & Arabic)</h1>
 <p class="muted">${total} everyday words and sentences, each with English and Arabic. Practise them with audio in the app.</p>
-<div class="actions"><a class="btn" href="${root}#/practice">▶ Practise these words</a><button class="btn ghost" type="button" data-print>Print</button></div>
+<div class="actions"><a class="btn" href="${root}#/practice">Practise these words</a><button class="btn ghost" type="button" data-print>Print</button></div>
 ${level.topics.map((t) => `<h2 id="${esc(t.id)}">${esc(t.name.en)} · ${ar(t.name.ar)}</h2>${entryTable(t.words)}`).join("\n")}`;
   return page({
     title: `German ${level.level.id} vocabulary by topic – English & Arabic | DeutschPfad`,
@@ -211,7 +211,7 @@ function aboutPage(course: LoadedLevel[]): string {
 </ul>
 <h2>Privacy · الخصوصية</h2>
 <p>No account needed, no ads, no tracking. Progress stays in your browser and can be exported; an account is optional and only syncs that progress. Videos and AI keys you add never leave your device.</p>
-<div class="actions"><a class="btn" href="${root}#/">▶ Start learning</a><a class="btn ghost" href="${root}learn/">All lessons</a></div>`;
+<div class="actions"><a class="btn" href="${root}#/">Start learning</a><a class="btn ghost" href="${root}learn/">All lessons</a></div>`;
   return page({
     title: "About DeutschPfad – free German A1 for Arabic and English speakers",
     description: "DeutschPfad is a free German A1 course for Arabic and English speakers: German audio, short 5-minute blocks, explanations in English & Arabic.",
@@ -243,7 +243,7 @@ function arabicPage(course: LoadedLevel[]): string {
   const body = `
 <h1>تعلّم الألمانية من الصفر بالعربية (المستوى A1) — مجانًا</h1>
 <p>DeutschPfad موقع مجاني للمبتدئين في الجزائر والعالم العربي: كل كلمة وعبارة وقاعدة مشروحة بالعربية، مع نطق ألماني، وتمارين، ومراجعة يومية.</p>
-<div class="actions"><a class="btn" href="${root}#/">▶ ابدأ الآن</a><a class="btn ghost" href="${root}learn/">كل الدروس</a></div>
+<div class="actions"><a class="btn" href="${root}#/">ابدأ الآن</a><a class="btn ghost" href="${root}learn/">كل الدروس</a></div>
 <h2>أول الدروس</h2>
 <ul class="lessons">${lv.lessons.slice(0, 8).map((l) => `<li><a href="${root}${lessonPath(lv, l)}">${de(l.lesson.title)}</a> — ${esc(l.lesson.subtitle.ar)}</li>`).join("")}</ul>
 <h2>أسئلة شائعة</h2>

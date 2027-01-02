@@ -13,7 +13,7 @@ export const ar: Messages = {
   how2: "كل درس: كلمات، ثم عبارات، ثم قواعد، ثم تمارين.",
   how3: "استمع، كرّر بصوت عالٍ، ودع الموقع يصحّح نطقك.",
   how4: "راجع قليلًا كل يوم. يعيد الموقع الكلمات قبل أن تنساها مباشرة.",
-  chooseLang: "لغة الشرح:", allDone: "أنهيت المستوى A1.1! 🎉",
+  chooseLang: "لغة الشرح:", allDone: "أنهيت المستوى A1.1!",
   step: { words: "الكلمات", phrases: "العبارات", grammar: "القواعد", practice: "التمارين", done: "النهاية" },
   next: "التالي", back: "رجوع", check: "تحقّق", cont: "تابِع",
   hfTitle: "بلا يدين", hfSub: "استمع وكرّر وأنت تفعل شيئًا آخر", hfHint: "اضغط «ابدأ» مرة واحدة، ثم استمع وتكلّم فقط.",
@@ -41,7 +41,7 @@ export const ar: Messages = {
   correct: "صحيح!", wrong: "ليس تمامًا.", answer: "الإجابة:", almostUmlaut: "صحيح، لكن انتبه للكتابة:", almostCase: "صحيح، لكن انتبه للحروف الكبيرة:",
   matchedWithMistakes: "انتهيت، مع بعض الأخطاء البسيطة. لا بأس.", typeHere: "اكتب هنا…", again: "سنعيد هذا السؤال في النهاية.",
   lessonDone: "أنهيت الدرس!", score: "النتيجة", addedCards: (n) => `أُضيفت ${n} بطاقة جديدة إلى مراجعتك`, nextLesson: "الدرس التالي", backToCourse: "العودة إلى الدروس",
-  reviewTitle: "المراجعة", show: "أظهر الإجابة", gradeAgain: "نسيت", gradeHard: "صعب", gradeGood: "عرفتها", gradeEasy: "سهل", reviewDone: "انتهت مراجعة اليوم! 🎉",
+  reviewTitle: "المراجعة", show: "أظهر الإجابة", gradeAgain: "نسيت", gradeHard: "صعب", gradeGood: "عرفتها", gradeEasy: "سهل", reviewDone: "انتهت مراجعة اليوم!",
   reviewEmpty: "أنهِ درسًا لتُضاف كلماته وعباراته هنا.", practiceWeak: "تدرّب على الكلمات الصعبة", practiceAll: "تدرّب على كل شيء", left: "متبقية",
   reviewModeListen: "ماذا تعني هذه؟", reviewModeRecall: "كيف تقول هذا بالألمانية؟", reviewModeSpeak: "قلها بالألمانية ثم تحقّق",
   thinkFirst: "قلها بصوت عالٍ أولًا، ثم تحقّق.",
@@ -143,7 +143,7 @@ export const ar: Messages = {
   // Phase 3 (2026-12-29): optional daily goal + welcome back
   dgoal: {
     title: "هدف يومي (اختياري)", hint: "دائرة هادئة في «اليوم». تحسب وحدات «تابع» والاستماع. بلا تذكيرات ولا ضغط.", off: "إيقاف", min: (n: number) => `${n} د`,
-    ring: (done: number, goal: number) => `اليوم: ${done} من ${goal} ${goal <= 10 ? "دقائق" : "دقيقة"}`, reached: "تحقّق هدف اليوم ✓",
+    ring: (done: number, goal: number) => `اليوم: ${done} من ${goal} ${goal <= 10 ? "دقائق" : "دقيقة"}`, reached: "تحقّق هدف اليوم",
   },
   wb: { title: "أهلًا بعودتك!", sub: "مراجعة سريعة لثلاث دقائق لأضعف كلماتك أولًا. لم يتراكم شيء.", action: "ابدأ المراجعة", skip: "تخطَّ — تابع من حيث توقّفت" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
@@ -350,7 +350,7 @@ export const ar: Messages = {
     title: (unit) => `أنهيت ${unit}!`, left: "ما زال مفتوحًا في هذه الحصة (اختياري):", nothingLeft: "أنهيت كل شيء في هذه الحصة.",
     start: (unit) => `ابدأ ${unit}`, courseDone: "كانت هذه آخر حصة. أحسنت!",
   },
-  todayDone: { title: "أنهيت خطة اليوم ✓", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "أنجز جزءًا آخر" },
+  todayDone: { title: "أنهيت خطة اليوم", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "أنجز جزءًا آخر" },
   map: {
     title: "أين أنا؟", listen: "استماع: حوار وقصة", practise: "تدرّب على هذه الحصة",
     status: { done: "تمّ", skipped: "تم تخطيه", current: "أنت هنا", left: "لم يُنجز بعد" },

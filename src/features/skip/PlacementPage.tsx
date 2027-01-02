@@ -45,7 +45,6 @@ export function PlacementPage() {
     return (
       <>
         <section className="card checkres" data-testid="placement-result">
-          <div className="confetti" aria-hidden="true">{start ? "🧭" : "🎉"}</div>
           <h1 ref={heading} tabIndex={-1}>{start ? t.pl.resultTitle(unitLabel(start.unit, L)) : t.pl.allTitle}</h1>
           {start && start.unit.number != null && <p dir="auto"><b>{L(start.unit.name)}</b></p>}
           <p className="muted">{start ? t.pl.resultText(done.passed) : t.pl.allText}</p>
