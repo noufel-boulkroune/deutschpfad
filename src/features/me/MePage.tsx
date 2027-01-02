@@ -85,7 +85,7 @@ export function AccountCard() {
   return (
     <section className="card accountcard" data-account="signed-in">
       <h2 className="h3">{t.account}</h2>
-      <p className="small syncstate" aria-live="polite"><Icon name={status === "error" || status === "offline" ? "info" : "check"} /> {t.syncState[status]}</p>
+      <p className="small syncstate" aria-live="polite"><Icon name={status === "error" || status === "offline" || status === "mfa" ? "info" : "check"} /> {t.syncState[status]}</p>
       <div className="row gap wrap">
         <Link className="btn ghost small" to="/account">{t.accountManage}</Link>
         <button type="button" className="btn ghost small" onClick={() => void signOut().then(() => toast(t.signOutNote))}>{t.signOut}</button>

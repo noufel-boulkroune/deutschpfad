@@ -16,6 +16,10 @@ export interface Session {
 /** Roles live in the database (supabase/migrations/0002); the app only reads its own. */
 export type Role = "user" | "admin" | "super_admin";
 
+/** An authenticator-app factor (two-step login). */
+export interface Factor { id: string; factor_type: string; status: string }
+export interface Enrolment { id: string; qr: string; secret: string; uri: string }
+
 export interface RemoteProgress { data: unknown; version: number; updatedAt: string }
 
 export type SupaErrorCode = "invalid" | "exists" | "weak" | "confirm" | "rate" | "auth" | "network" | "other";
@@ -29,7 +33,7 @@ export interface SupabaseConfig { url: string; anonKey: string; fetch?: typeof f
 export const supabaseBase = (url: string) => url.trim().replace(/\/+$/, "").replace(/\/(rest|auth)\/v1$/, "");
 
 /** JWT payload (no verification needed client-side: the server checks every request). */
-export function jwtClaims(token: string): { sub?: string; email?: string; exp?: number } {
+export function jwtClaims(token: string): { sub?: string; email?: string; exp?: number; aal?: string } {
   try {
     const part = token.split(".")[1] ?? "";
     const bin = atob(part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "="));
@@ -113,6 +117,26 @@ export function createSupabase(cfg: SupabaseConfig) {
     updatePassword: (s: Session, password: string) => call<unknown>(`/auth/v1/user`, { method: "PUT", token: s.accessToken, body: JSON.stringify({ password }) }).then(() => undefined),
     /** Sign out THIS device only (scope=local): the learner's other devices stay signed in. */
     signOut: (s: Session) => call<unknown>(`/auth/v1/logout?scope=local`, { method: "POST", token: s.accessToken }).then(() => undefined).catch(() => undefined),
+
+    /** Two-step login (TOTP). The database enforces it (migration 0003); these calls only drive the screens. */
+    async getFactors(s: Session): Promise<Factor[]> {
+      const u = await call<{ factors?: Factor[] }>(`/auth/v1/user`, { method: "GET", token: s.accessToken });
+      return (u.factors ?? []).filter((x) => x.factor_type === "totp");
+    },
+    async enrolFactor(s: Session): Promise<Enrolment> {
+      const j = await call<{ id: string; totp: { qr_code: string; secret: string; uri: string } }>(`/auth/v1/factors`, { method: "POST", token: s.accessToken, body: JSON.stringify({ factor_type: "totp", friendly_name: "DeutschPfad", issuer: "DeutschPfad" }) });
+      const qr = j.totp.qr_code;
+      return { id: j.id, qr: qr.startsWith("data:") ? qr : `data:image/svg+xml;utf-8,${encodeURIComponent(qr)}`, secret: j.totp.secret, uri: j.totp.uri };
+    },
+    /** Check a 6-digit code; a right one returns the stronger session (aal2). */
+    async verifyFactor(s: Session, factorId: string, code: string): Promise<Session> {
+      const path = `/auth/v1/factors/${encodeURIComponent(factorId)}`;
+      const c = await call<{ id: string }>(`${path}/challenge`, { method: "POST", token: s.accessToken, body: "{}" });
+      const next = toSession(await call(`${path}/verify`, { method: "POST", token: s.accessToken, body: JSON.stringify({ challenge_id: c.id, code }) }));
+      if (!next) throw new SupaError("other");
+      return next;
+    },
+    removeFactor: (s: Session, factorId: string) => call<unknown>(`/auth/v1/factors/${encodeURIComponent(factorId)}`, { method: "DELETE", token: s.accessToken }).then(() => undefined),
 
     async getRole(s: Session): Promise<Role> {
       const rows = await call<{ role: Role }[]>(`/rest/v1/profiles?select=role&user_id=eq.${encodeURIComponent(s.user.id)}`, { method: "GET", token: s.accessToken });

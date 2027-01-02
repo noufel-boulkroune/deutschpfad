@@ -47,6 +47,22 @@ describe("Supabase client (fake backend)", () => {
     expect(await sb.getProgress({ ...b, user: { ...b.user, id: a.user.id } })).toBeNull(); // asking for A's id with B's token
     expect(await code(sb.putProgress({ ...b, user: { ...b.user, id: a.user.id } }, { evil: true }, 8))).toBe("auth");
   });
+  it("two-step login: enrol, then the password alone can't reach the progress", async () => {
+    const { sb } = setup();
+    const a = (await sb.signUp("a@example.com", "geheim123")).session!;
+    await sb.putProgress(a, { mine: 1 }, 8);
+    const e = await sb.enrolFactor(a);
+    expect(e.qr.startsWith("data:image/svg+xml")).toBe(true);
+    expect(await code(sb.verifyFactor(a, e.id, "000000"))).toBe("invalid");
+    const strong = await sb.verifyFactor(a, e.id, FakeSupabase.CODE);
+    expect(jwtClaims(strong.accessToken).aal).toBe("aal2");
+    expect(jwtClaims((await sb.refresh(strong.refreshToken)).accessToken).aal).toBe("aal2");
+    const weak = await sb.signIn("a@example.com", "geheim123");
+    expect((await sb.getFactors(weak)).map((f) => f.status)).toEqual(["verified"]);
+    expect(await sb.getProgress(weak)).toBeNull();
+    expect(await code(sb.putProgress(weak, { evil: true }, 8))).toBe("auth");
+    expect(await sb.getProgress(strong)).not.toBeNull();
+  });
   it("network errors are reported as such", async () => {
     const sb = createSupabase({ url: "https://x", anonKey: "k", fetch: () => Promise.reject(new TypeError("offline")) });
     expect(await code(sb.signIn("a@b.c", "x"))).toBe("network");

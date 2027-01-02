@@ -109,3 +109,32 @@ test("a second account on the same device never gets the first account's progres
   expect((rows.find(([id]) => id === ben)![1].data as { lessons: Record<string, unknown> }).lessons["a11-05"]).toBeUndefined();
   expect((await store(page)).lessons["a11-05"]).toBeUndefined();
 });
+
+test("an admin sets up two-step login; after signing in again the code is asked before anything syncs", async ({ app: page }) => {
+  const fake = new FakeSupabase({ anonKey: "test-anon" });
+  await useFake(page, fake);
+  await page.goto("/#/account");
+  await page.locator('[role=tab]').nth(1).click();
+  await page.locator('input[type=email]').fill("admin@example.com");
+  await page.locator('input[type=password]').fill("geheim123");
+  await page.locator(".authcard .btn.big").click();
+  await expect.poll(() => fake.rows.size).toBe(1);
+  fake.roles.set([...fake.users.values()][0].id, "admin");
+  await page.reload();
+  await page.getByRole("button", { name: /Set up two-step|إعداد التحقق/ }).click();
+  await expect(page.locator(".authcard .qr")).toBeVisible();
+  await page.locator('input[autocomplete="one-time-code"]').fill("000000");
+  await page.locator(".authcard .btn.big").click();
+  await expect(page.locator(".authcard .autherr")).toBeVisible();
+  await page.locator('input[autocomplete="one-time-code"]').fill(FakeSupabase.CODE);
+  await page.locator(".authcard .btn.big").click();
+  await expect(page.getByText(/Two-step login is on|التحقق بخطوتين مفعّل/)).toBeVisible();
+
+  await page.getByRole("button", { name: /^(Sign out|تسجيل الخروج)$/ }).click();
+  await page.locator('input[type=email]').fill("admin@example.com");
+  await page.locator('input[type=password]').fill("geheim123");
+  await page.locator(".authcard .btn.big").click();
+  await page.locator('input[autocomplete="one-time-code"]').fill(FakeSupabase.CODE);
+  await page.locator(".authcard .btn.big").click();
+  await expect(page.locator(".authcard")).toContainText("admin@example.com");
+});

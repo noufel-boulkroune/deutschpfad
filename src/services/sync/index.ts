@@ -20,7 +20,7 @@ import { mergeProgress } from "../../store/merge";
 import { migrate } from "../../store/migrations";
 import { defaultData, STORE_VERSION, type PersistedData } from "../../store/types";
 import { capturedLink } from "./linkCapture";
-import { createSupabase, SupaError, type Role, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
+import { createSupabase, jwtClaims, SupaError, type Enrolment, type Role, type Session, type SupabaseClient, type SupaErrorCode } from "./supabase";
 
 export interface SyncProvider {
   id: "local" | "supabase";
@@ -41,12 +41,13 @@ const AUTH_KEY = "dp.auth";
 const OWNER_KEY = "dp.sync.owner";
 /** The learner chose "Continue without an account" on the start screen (this device only). */
 const GATE_KEY = "dp.authGate";
-type Status = "off" | "signedOut" | "syncing" | "synced" | "offline" | "error";
+/** "mfa": signed in with the password, still waiting for the authenticator code (nothing syncs until then). */
+type Status = "off" | "signedOut" | "syncing" | "synced" | "offline" | "error" | "mfa";
 
 const gateSkippedAtStart = (() => { try { return localStorage.getItem("dp.authGate") === "skipped"; } catch { return false; } })();
 
-export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean; gateSkipped: boolean; role: Role }>(() => ({
-  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false, gateSkipped: gateSkippedAtStart, role: "user",
+export const useSync = create<{ status: Status; email: string | null; lastSync: number | null; recovery: boolean; error: SupaErrorCode | "newer" | null; switched: boolean; gateSkipped: boolean; role: Role; factor: string | null }>(() => ({
+  status: syncConfigured ? "signedOut" : "off", email: null, lastSync: null, recovery: false, error: null, switched: false, gateSkipped: gateSkippedAtStart, role: "user", factor: null,
 }));
 
 /** Start screen: "Continue without an account" (remembered on this device; Settings → Account & sync to sign in later). */
@@ -69,7 +70,7 @@ const ls = {
 function saveSession(s: Session | null) {
   session = s;
   ls.set(AUTH_KEY, s ? JSON.stringify(s) : null);
-  useSync.setState(s ? { email: s.user.email } : { email: null, status: client ? "signedOut" : "off", role: "user" });
+  useSync.setState(s ? { email: s.user.email } : { email: null, status: client ? "signedOut" : "off", role: "user", factor: null });
 }
 
 /** A valid session: re-read the shared copy first (another tab may have refreshed it), refresh if it expires soon. */
@@ -126,12 +127,24 @@ export function syncNow(provider?: SyncProvider): Promise<void> {
   if (running) { pending = true; return running; }
   running = (async () => {
     if (typeof navigator !== "undefined" && navigator.onLine === false) { useSync.setState({ status: "offline" }); return; }
-    useSync.setState({ status: "syncing", error: null });
+    const asking = useSync.getState().status === "mfa"; // the code form stays on screen during a re-check
+    if (!asking) useSync.setState({ status: "syncing", error: null });
+    let token = "";
     try {
       const s = await fresh();
       if (!s) return;
+      token = s.accessToken;
       const uid = s.user.id;
       const still = () => session?.user.id === uid; // stop if signed out / switched meanwhile
+      // two-step login: with a verified factor, a password-only session may not touch the account's data
+      const factor = (await client!.getFactors(s)).find((x) => x.status === "verified")?.id ?? null;
+      if (!still()) return;
+      useSync.setState({ factor });
+      if (factor && jwtClaims(s.accessToken).aal !== "aal2") {
+        const role = await client!.getRole(s).catch(() => null);
+        if (still()) useSync.setState({ status: "mfa", ...(role ? { role } : {}) });
+        return;
+      }
       const p = provider ?? supabaseProvider(s);
       const remote = await p.pull();
       if (!still()) return;
@@ -153,8 +166,11 @@ export function syncNow(provider?: SyncProvider): Promise<void> {
       retryDelay = 30_000;
       useSync.setState({ status: "synced", lastSync: Date.now() });
     } catch (e) {
+      // the session changed under us (code entered, token renewed): this failure is about the old one, sync again
+      if (token && session && session.accessToken !== token) { pending = true; return; }
       const code = e instanceof SupaError ? e.code : "other";
       if (code === "auth" && session) { saveSession(null); useSync.setState({ error: "auth" }); return; } // the account rejected us: sign in again
+      if (asking && session) { scheduleRetry(); return; }
       useSync.setState({ status: code === "network" ? "offline" : session ? "error" : "signedOut", error: code });
       if (session) scheduleRetry();
     } finally {
@@ -214,6 +230,38 @@ export async function signOut(opts: { removeLocal?: boolean } = {}) {
   if (s && client) await client.signOut(s);
 }
 
+/* ── two-step login ── */
+async function signedIn(): Promise<Session> {
+  const s = await fresh();
+  if (!s) throw new SupaError("auth");
+  return s;
+}
+/** Start setting up an authenticator app (a half-finished earlier setup is removed first). */
+export async function startTwoStep(): Promise<Enrolment> {
+  const s = await signedIn();
+  for (const x of await need().getFactors(s)) if (x.status !== "verified") await need().removeFactor(s, x.id);
+  return need().enrolFactor(s);
+}
+/** Enter a code: finishes the setup, or finishes signing in. */
+export async function verifyCode(factorId: string, code: string) {
+  const s = await signedIn();
+  const next = await need().verifyFactor(s, factorId, code.replace(/\s/g, ""));
+  if (session?.user.id !== s.user.id) return; // signed out / switched meanwhile
+  saveSession(next);
+  useSync.setState({ factor: factorId, status: "syncing" });
+  await running; // a sync that started with the old session finishes first
+  await syncNow();
+}
+export async function stopTwoStep(factorId: string) {
+  const s = await signedIn();
+  await need().removeFactor(s, factorId);
+  const next = await need().refresh(s.refreshToken); // back to a normal session
+  if (session?.user.id !== s.user.id) return; // signed out / switched meanwhile
+  saveSession(next);
+  useSync.setState({ factor: null });
+  await syncNow();
+}
+
 /** Delete the account and its online progress (the database does it; this device keeps its own copy). */
 export async function deleteAccount() {
   const s = await fresh();
@@ -253,7 +301,7 @@ export function initSync(): void {
   // another tab signed in / out or refreshed the session
   window.addEventListener("storage", (e) => {
     if (e.key !== AUTH_KEY) return;
-    try { const s = e.newValue ? (JSON.parse(e.newValue) as Session) : null; session = s; useSync.setState(s ? { email: s.user.email } : { email: null, status: "signedOut" }); } catch { /* ignore */ }
+    try { const s = e.newValue ? (JSON.parse(e.newValue) as Session) : null; session = s; useSync.setState(s ? { email: s.user.email } : { email: null, status: "signedOut", role: "user", factor: null }); } catch { /* ignore */ }
   });
   let lastFocus = 0;
   document.addEventListener("visibilitychange", () => {

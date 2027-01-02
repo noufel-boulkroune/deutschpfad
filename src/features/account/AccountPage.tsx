@@ -6,12 +6,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { deleteAccount, sendMagicLink, sendPasswordReset, setNewPassword, signIn, signOut, signUp, skipAuthGate, syncConfigured, syncNow, useSync } from "../../services/sync";
-import { SupaError, type SupaErrorCode } from "../../services/sync/supabase";
 import { useLang, useT } from "../../shared/i18n";
 import { BackLink } from "../../shared/ui/BackLink";
 import { Icon } from "../../shared/ui/Icon";
 import { PageIntro } from "../../shared/ui/PageIntro";
 import { toast } from "../../shared/ui/toast";
+import { EnterCode, TwoStep } from "./TwoStep";
+import { useAuthAction } from "./useAuthAction";
 
 export function AccountPage() {
   const t = useT();
@@ -21,24 +22,13 @@ export function AccountPage() {
       <BackLink to="/me" label={t.meTitle} />
       <PageIntro title={t.account} hint={t.accountHint} />
       {!syncConfigured ? <p className="muted">{t.accountOff}</p>
+        : sync.email && sync.status === "mfa" && sync.factor ? <EnterCode factorId={sync.factor} />
         : sync.recovery ? <NewPassword />
         : sync.email ? <SignedIn />
         : <SignInForm />}
       {syncConfigured && <p className="muted small">{t.accountPrivacy} <Link className="link" to="/privacy">{t.privacyTitle}</Link></p>}
     </>
   );
-}
-
-/** Runs an auth action; resolves with its result, or undefined after showing the error. */
-function useAuthAction() {
-  const t = useT();
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<SupaErrorCode | null>(null);
-  async function run<T>(f: () => Promise<T>): Promise<T | undefined> {
-    setBusy(true); setErr(null);
-    try { return await f(); } catch (e) { setErr(e instanceof SupaError ? e.code : "other"); return undefined; } finally { setBusy(false); }
-  }
-  return { busy, run, errText: err ? t.authErr[err] : null };
 }
 
 export function SignInForm({ onContinueWithout }: { onContinueWithout?: () => void } = {}) {
@@ -84,7 +74,7 @@ export function SignInForm({ onContinueWithout }: { onContinueWithout?: () => vo
 function SignedIn() {
   const t = useT();
   const lang = useLang();
-  const { email, status, lastSync, switched, error, role } = useSync();
+  const { email, status, lastSync, switched, error, role, factor } = useSync();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const del = useAuthAction();
   return (
@@ -97,6 +87,7 @@ function SignedIn() {
       {error && error !== "newer" && status === "error" && <p className="small autherr" role="alert">{t.authErr[error]}</p>}
       <p className="small muted">{t.autoSync}</p>
       {(status === "error" || status === "offline") && <button type="button" className="link small" onClick={() => void syncNow()}>{t.syncRetry}</button>}
+      {(role !== "user" || factor) && <TwoStep />}
       <div className="row gap wrap">
         <button type="button" className="btn small ghost" onClick={() => void signOut().then(() => toast(t.signOutNote))}>{t.signOut}</button>
       </div>

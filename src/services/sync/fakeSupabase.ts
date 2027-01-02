@@ -13,22 +13,32 @@ export class FakeSupabase {
   users = new Map<string, { id: string; password: string; confirmed: boolean }>();
   rows = new Map<string, { data: unknown; version: number; updated_at: string }>();
   refresh = new Map<string, string>(); // refresh token → email
+  private strong = new Set<string>(); // refresh tokens of aal2 sessions
   roles = new Map<string, string>(); // user id → role (default "user")
+  factors = new Map<string, { id: string; factor_type: "totp"; status: "unverified" | "verified" }[]>(); // user id →
+  /** The code the fake authenticator app shows. */
+  static CODE = "123456";
   sent: { kind: "confirm" | "magic" | "recover"; email: string }[] = [];
   constructor(public opts: { confirmEmail?: boolean; anonKey?: string } = {}) {}
 
-  private token(email: string) {
+  private token(email: string, aal: "aal1" | "aal2" = "aal1") {
     const u = this.users.get(email)!;
-    const access = `${b64url('{"alg":"none"}')}.${b64url(JSON.stringify({ sub: u.id, email, exp: Math.floor(Date.now() / 1000) + 3600 }))}.sig`;
+    const access = `${b64url('{"alg":"none"}')}.${b64url(JSON.stringify({ sub: u.id, email, aal, exp: Math.floor(Date.now() / 1000) + 3600 }))}.sig`;
     const refresh = `r-${Math.random().toString(36).slice(2)}`;
     this.refresh.set(refresh, email);
     return { access_token: access, refresh_token: refresh, expires_in: 3600, token_type: "bearer", user: { id: u.id, email } };
   }
-  private who(h: Record<string, string>): { id: string; email: string } | null {
+  private renew(email: string, old: string) {
+    const strong = this.strong.delete(old);
+    const next = this.token(email, strong ? "aal2" : "aal1");
+    if (strong) this.strong.add(next.refresh_token);
+    return next;
+  }
+  private who(h: Record<string, string>): { id: string; email: string; aal: string } | null {
     const auth = (h.authorization ?? h.Authorization ?? "").replace(/^Bearer /, "");
     try {
       const p = JSON.parse(atob(auth.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-      return p.sub ? { id: p.sub, email: p.email } : null;
+      return p.sub ? { id: p.sub, email: p.email, aal: p.aal ?? "aal1" } : null;
     } catch { return null; }
   }
 
@@ -57,12 +67,43 @@ export class FakeSupabase {
         const email = this.refresh.get(body.refresh_token);
         if (!email) return { status: 400, body: { msg: "Invalid Refresh Token" } };
         this.refresh.delete(body.refresh_token);
-        return { status: 200, body: this.token(email) };
+        return { status: 200, body: this.renew(email, body.refresh_token) };
       }
     }
     if (path === "/auth/v1/otp" && req.method === "POST") { this.sent.push({ kind: "magic", email: body.email }); return { status: 200, body: {} }; }
     if (path === "/auth/v1/recover" && req.method === "POST") { this.sent.push({ kind: "recover", email: body.email }); return { status: 200, body: {} }; }
     if (path === "/auth/v1/logout") return { status: 204, body: null };
+    if (path === "/auth/v1/user" && req.method === "GET") {
+      const me = this.who(req.headers);
+      if (!me) return { status: 401, body: { msg: "not signed in" } };
+      return { status: 200, body: { id: me.id, email: me.email, factors: this.factors.get(me.id) ?? [] } };
+    }
+    if (path.startsWith("/auth/v1/factors")) {
+      const me = this.who(req.headers);
+      if (!me) return { status: 401, body: { msg: "not signed in" } };
+      const list = this.factors.get(me.id) ?? [];
+      const [id, action] = path.slice("/auth/v1/factors/".length).split("/");
+      if (path === "/auth/v1/factors") {
+        const f = { id: crypto.randomUUID(), factor_type: "totp" as const, status: "unverified" as const };
+        this.factors.set(me.id, [...list, f]);
+        return { status: 200, body: { id: f.id, type: "totp", totp: { qr_code: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>', secret: "FAKESECRET", uri: "otpauth://totp/DeutschPfad?secret=FAKESECRET" } } };
+      }
+      const f = list.find((x) => x.id === id);
+      if (!f) return { status: 404, body: { msg: "factor not found" } };
+      if (req.method === "DELETE") {
+        if (f.status === "verified" && me.aal !== "aal2") return { status: 422, body: { error_code: "insufficient_aal", msg: "AAL2 required" } };
+        this.factors.set(me.id, list.filter((x) => x !== f));
+        return { status: 200, body: { id } };
+      }
+      if (action === "challenge") return { status: 200, body: { id: "challenge-1" } };
+      if (action === "verify") {
+        if (body.code !== FakeSupabase.CODE) return { status: 422, body: { error_code: "mfa_verification_failed", msg: "Invalid TOTP code entered" } };
+        f.status = "verified";
+        const next = this.token(me.email, "aal2");
+        this.strong.add(next.refresh_token);
+        return { status: 200, body: next };
+      }
+    }
     if (path === "/auth/v1/user" && req.method === "PUT") {
       const me = this.who(req.headers);
       if (!me) return { status: 401, body: { msg: "not signed in" } };
@@ -79,6 +120,8 @@ export class FakeSupabase {
     if (path === "/rest/v1/progress") {
       const me = this.who(req.headers);
       if (!me) return { status: 401, body: { message: "JWT required" } };
+      const weak = me.aal !== "aal2" && (this.factors.get(me.id) ?? []).some((x) => x.status === "verified");
+      if (weak) return req.method === "GET" ? { status: 200, body: [] } : { status: 403, body: { message: "new row violates row-level security policy" } };
       if (req.method === "GET") {
         const want = (u.searchParams.get("user_id") ?? "").replace(/^eq\./, "");
         const row = want === me.id ? this.rows.get(me.id) : undefined; // RLS: only your own row
