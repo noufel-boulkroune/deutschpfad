@@ -54,7 +54,9 @@
       "de": "die Zeit",
       "en": "time",
       "ar": "الوقت"
-    }
+    },
+    {"de": "der Hunger", "en": "hunger", "ar": "الجوع"},
+    {"de": "aber", "en": "but", "ar": "لكن"}
   ],
   "phrases": [
     {

@@ -75,3 +75,17 @@ it("accepts the project URL with an API path; the key never goes in Authorizatio
   expect(seen[0].headers.apikey).toBe("sb_publishable_x");
   expect(seen[0].headers.Authorization).toBeUndefined();
 });
+
+describe("roles and account deletion", () => {
+  it("reads the role and deletes only the signed-in account", async () => {
+    const fake = new FakeSupabase();
+    const c = createSupabase({ url: "https://x.supabase.co", anonKey: "k", fetch: fake.fetch });
+    const { session } = await c.signUp("a@example.com", "secret1");
+    expect(await c.getRole(session!)).toBe("user");
+    fake.roles.set(session!.user.id, "super_admin");
+    expect(await c.getRole(session!)).toBe("super_admin");
+    await c.signUp("b@example.com", "secret1");
+    await c.deleteAccount(session!);
+    expect([...fake.users.keys()]).toEqual(["b@example.com"]);
+  });
+});

@@ -1,5 +1,5 @@
 /** "Explain this" (U2.2): static explanation + AskAI buttons on the public site; a grounded AI answer with follow-ups when Claude is available. */
-import { expect, test } from "./fixtures";
+import { expect, test, taught } from "./fixtures";
 
 test("public: a word's explanation shows meaning, example and the 'ask your AI' buttons", async ({ app: page }, info) => {
   await page.goto("/#/lesson/a11-25/words");
@@ -46,6 +46,9 @@ test("private copy: Claude explains, grounded in the lesson, and answers a follo
 });
 
 test("wrong answer → Explain: shows why; Enter inside the dialog doesn't skip the exercise", async ({ app: page, lang }) => {
+  await page.goto("/#/");
+  await taught(page, "a11-25");
+  await page.reload();
   await page.goto("/#/lesson/a11-25/practice");
   await expect(page.locator(".exercise")).toBeVisible();
   // The first exercise is a listening one: pick an option that is NOT the answer (read from the dev hook).

@@ -38,7 +38,7 @@ function useTalkContext(): TalkContext & { shown: string } {
   const label = (n: string) => (unit.number == null ? n : `${unitLabel(unit, L)} · ${n}`);
   const lessons = unit.lessons.map((l) => getLesson(l.id)?.lesson).filter((x) => !!x);
   const items: string[] = [];
-  for (const [key] of Object.entries(s.mistakes).filter(([, m]) => m.count > 0).sort((a, b) => b[1].count - a[1].count).slice(0, 10)) {
+  for (const [key] of Object.entries(s.mistakes).filter(([k, m]) => m.count > 0 && !k.startsWith("handsfree:")).sort((a, b) => b[1].count - a[1].count).slice(0, 10)) {
     const gen = key.split("#gen:")[1];
     if (gen) { items.push(gen.split(":").slice(1).join(":")); continue; }
     const [lid, n] = key.split("#");
@@ -66,8 +66,7 @@ export function TalkPage() {
     return (
       <>
         <BackLink to="/practice" label={t.practiceTitle} />
-        <PageIntro title={t.talkTitle} hint={t.talkHint} />
-        <p className="muted">{t.talkPrivateOnly}</p>
+        <PageIntro title={t.aiTitle} hint={t.aiMenuSub} />
         <AskAI lesson={placed.lesson} />
       </>
     );
@@ -161,8 +160,8 @@ function Talk() {
         {turns.map((x, i) => (
           <li key={i} className={`tturn ${x.role}`}>
             <small className="muted">{x.role === "learner" ? t.talkYou : t.talkTeacher}</small>
-            {x.corrected && <b className="tcorr" lang="de" dir="ltr">✔ {x.corrected}</b>}
-            {x.reason && <span className="treason" dir="auto">💬 {x.reason}</span>}
+            {x.corrected && <b className="tcorr" lang="de" dir="ltr">✓ {x.corrected}</b>}
+            {x.reason && <span className="treason" dir="auto">{x.reason}</span>}
             {looksGerman(x.text) ? <span lang="de" dir="ltr">{x.text}</span> : <span dir="auto">{x.text}</span>}
           </li>
         ))}
@@ -174,7 +173,7 @@ function Talk() {
           {talks.map((tr) => (
             <div key={tr.id} className="talkold">
               <small className="muted">{new Date(tr.at).toLocaleString()} · {t.talkModes[tr.mode]}</small>
-              <ul className="small">{tr.turns.filter((x) => x.corrected).map((x, i) => <li key={i} lang="de" dir="ltr">✔ {x.corrected}{x.reason ? <span dir="auto"> — {x.reason}</span> : null}</li>)}</ul>
+              <ul className="small">{tr.turns.filter((x) => x.corrected).map((x, i) => <li key={i} lang="de" dir="ltr">✓ {x.corrected}{x.reason ? <span dir="auto"> — {x.reason}</span> : null}</li>)}</ul>
             </div>
           ))}
         </details>

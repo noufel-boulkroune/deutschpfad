@@ -3,7 +3,7 @@
  * should — Stop, other audio, answering, leaving the screen, hiding the tab. Never two sounds at once.
  */
 import type { Page } from "@playwright/test";
-import { audioState, expect, sounding, test } from "./fixtures";
+import { audioState, expect, sounding, test, taught } from "./fixtures";
 
 test.beforeEach(async ({ app: page }) => {
   await page.addInitScript(() => { (window as unknown as { __mediaMs: number }).__mediaMs = 4000; }); // long lines: still playing when we act
@@ -90,6 +90,8 @@ const DIALOGUE = [{ key: "t#dlg", ex: { type: "dialogue", lines: [{ speaker: "A"
 
 test("dialogue exercise: Stop ends it as soon as I know the answer; Check stops it too", async ({ app: page }) => {
   await page.goto("/#/");
+  await taught(page, "a11-25");
+  await page.reload();
   await page.waitForFunction(() => !!(window as unknown as { __dpPractice?: unknown }).__dpPractice);
   await page.evaluate((queue) => {
     (window as unknown as { __dpPractice: { setState(s: unknown): void } }).__dpPractice.setState({ sessions: { "a11-25": { queue, pos: 0, first: {}, retried: {}, retry: true } } });

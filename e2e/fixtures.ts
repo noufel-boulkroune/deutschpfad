@@ -31,6 +31,8 @@ export const test = base.extend<{ lang: Lang; app: Page }>({
       const state = { settings: { lang: l, welcomed: true, sfx: false } };
       // Seed only once per test (each test has a fresh browser context), so reloads keep real progress.
       if (!localStorage.getItem("deutschpfad.store")) localStorage.setItem("deutschpfad.store", JSON.stringify({ state, version: 4 }));
+      // Tests tap the microphone themselves; e2e/handsfree.spec.ts turns hands-free back on.
+      if (!localStorage.getItem("deutschpfad.device")) localStorage.setItem("deutschpfad.device", JSON.stringify({ state: { handsFree: false }, version: 1 }));
       // The start screen (sign in / continue without) is tested in e2e/authGate.spec.ts; other tests start past it.
       if (!sessionStorage.getItem("dp.e2e.gate")) { localStorage.setItem("dp.authGate", "skipped"); sessionStorage.setItem("dp.e2e.gate", "1"); }
       (window as unknown as { __dpAudioLog: unknown[] }).__dpAudioLog = [];
@@ -76,3 +78,10 @@ export const sounding = (page: Page) => page.evaluate(() => (window as unknown a
 export const audioState = (page: Page) => page.evaluate(() => (window as unknown as { __dpAudio: { state(): { playing: string | null; sequence: boolean; pendingTimers: number } } }).__dpAudio.state());
 
 export const audioUsed = (page: Page) => page.evaluate(() => (window as unknown as { __dpAudioUsed: { text: string; provider: string | null }[] }).__dpAudioUsed);
+
+/** Mark a lesson's teaching pages as opened: practice is only offered after teaching. Call after the first goto. */
+export const taught = (page: Page, id: string, extra: { done?: boolean } = {}) => page.evaluate(([lesson, more]) => {
+  const s = JSON.parse(localStorage.getItem("deutschpfad.store")!);
+  s.state.lessons = { ...s.state.lessons, [lesson as string]: { step: 0, blocks: ["seen:words", "seen:phrases"], updatedAt: 1, ...(more as object) } };
+  localStorage.setItem("deutschpfad.store", JSON.stringify(s));
+}, [id, extra] as const);

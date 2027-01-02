@@ -33,6 +33,8 @@ test("dialogue: two voices, line by line, dictation; story: karaoke + tap a word
 test("speaker B uses the male recording", async ({ app: page }) => {
   await page.goto("/#/listen/s1");
   const b = page.locator(".dialogue .dl.B").first();
+  // a long clip: the 150 ms fake one can end before the first look
+  await page.evaluate(() => { (window as unknown as { __mediaMs: number }).__mediaMs = 10_000; });
   await b.locator("button.iconbtn").click();
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __sounding: string | null }).__sounding)) ?? "").toMatch(/^blob:/);
 });

@@ -1,0 +1,332 @@
+{
+ "_comment": "Word → picture (Microsoft Fluent Emoji 3D, MIT). Rebuild with tools/pictures/fluent.py.",
+ "words": {
+  "der Stuhl": {
+   "icon": "chair"
+  },
+  "das Buch": {
+   "icon": "book"
+  },
+  "das Auto": {
+   "icon": "car"
+  },
+  "das Handy": {
+   "icon": "device-mobile"
+  },
+  "die Tür": {
+   "icon": "door"
+  },
+  "das Haus": {
+   "icon": "house"
+  },
+  "das Bett": {
+   "icon": "bed"
+  },
+  "der Kaffee": {
+   "icon": "coffee"
+  },
+  "das Brot": {
+   "icon": "bread"
+  },
+  "das Ei": {
+   "icon": "egg"
+  },
+  "der Fisch": {
+   "icon": "fish"
+  },
+  "das Wasser": {
+   "icon": "drop"
+  },
+  "der Käse": {
+   "icon": "cheese"
+  },
+  "die Tasche": {
+   "icon": "handbag"
+  },
+  "der Schlüssel": {
+   "icon": "key"
+  },
+  "die Zeitung": {
+   "icon": "newspaper"
+  },
+  "der Stift": {
+   "icon": "pen"
+  },
+  "der Hund": {
+   "icon": "dog"
+  },
+  "der Regenschirm": {
+   "icon": "umbrella"
+  },
+  "die Toilette": {
+   "icon": "toilet"
+  },
+  "das Bad": {
+   "icon": "bathtub"
+  },
+  "die Dusche": {
+   "icon": "shower"
+  },
+  "die Uhr": {
+   "icon": "clock"
+  },
+  "die Suppe": {
+   "icon": "bowl-steam"
+  },
+  "das Sofa": {
+   "icon": "couch"
+  },
+  "lesen": {
+   "icon": "book-open"
+  },
+  "schreiben": {
+   "icon": "pencil-line"
+  },
+  "kochen": {
+   "icon": "cooking-pot"
+  },
+  "essen": {
+   "icon": "fork-knife"
+  },
+  "trinken": {
+   "icon": "pint-glass"
+  },
+  "aufstehen": {
+   "icon": "alarm"
+  },
+  "helfen": {
+   "icon": "handshake"
+  },
+  "warten": {
+   "icon": "hourglass"
+  },
+  "aufräumen": {
+   "icon": "broom"
+  },
+  "singen": {
+   "icon": "microphone-stage"
+  },
+  "Gitarre spielen": {
+   "icon": "guitar"
+  },
+  "Fußball spielen": {
+   "icon": "soccer-ball"
+  },
+  "Musik hören": {
+   "icon": "headphones"
+  },
+  "reisen": {
+   "icon": "suitcase-rolling"
+  },
+  "fotografieren": {
+   "icon": "camera"
+  },
+  "arbeiten": {
+   "icon": "laptop"
+  },
+  "schwimmen": {
+   "icon": "person-simple-swim"
+  },
+  "zeichnen": {
+   "icon": "palette"
+  },
+  "der Sommer": {
+   "icon": "sun"
+  },
+  "der Winter": {
+   "icon": "snowflake"
+  },
+  "der Frühling": {
+   "icon": "flower-tulip"
+  },
+  "der Herbst": {
+   "icon": "leaf"
+  },
+  "der Morgen": {
+   "icon": "sun-horizon"
+  },
+  "die Nacht": {
+   "icon": "moon"
+  },
+  "der Geburtstag": {
+   "icon": "cake"
+  },
+  "das Datum": {
+   "icon": "calendar-blank"
+  },
+  "links": {
+   "icon": "arrow-left"
+  },
+  "rechts": {
+   "icon": "arrow-right"
+  },
+  "Hallo!": {
+   "icon": "hand-waving"
+  },
+  "das Auge": {
+   "icon": "eye"
+  },
+  "das Ohr": {
+   "icon": "ear"
+  },
+  "der Zahn": {
+   "icon": "tooth"
+  },
+  "das Herz": {
+   "icon": "heart"
+  },
+  "die Tablette": {
+   "icon": "pill"
+  },
+  "die Hose": {
+   "icon": "pants"
+  },
+  "das T-Shirt": {
+   "icon": "t-shirt"
+  },
+  "das Kleid": {
+   "icon": "dress"
+  },
+  "die Stiefel": {
+   "icon": "boot"
+  },
+  "die Stadt": {
+   "icon": "city"
+  },
+  "der Bus": {
+   "icon": "bus"
+  },
+  "der Zug": {
+   "icon": "train"
+  },
+  "die U-Bahn": {
+   "icon": "subway"
+  },
+  "das Fahrrad": {
+   "icon": "bicycle"
+  },
+  "das Taxi": {
+   "icon": "taxi"
+  },
+  "das Flugzeug": {
+   "icon": "airplane"
+  },
+  "das Krankenhaus": {
+   "icon": "hospital"
+  },
+  "die Bank": {
+   "icon": "bank"
+  },
+  "der Supermarkt": {
+   "icon": "shopping-cart"
+  },
+  "die Schule": {
+   "icon": "graduation-cap"
+  },
+  "der Park": {
+   "icon": "park"
+  },
+  "die Sonne": {
+   "icon": "sun"
+  },
+  "der Regen": {
+   "icon": "cloud-rain"
+  },
+  "der Schnee": {
+   "icon": "cloud-snow"
+  },
+  "der Wind": {
+   "icon": "wind"
+  },
+  "die Wolke": {
+   "icon": "cloud"
+  },
+  "das Gewitter": {
+   "icon": "cloud-lightning"
+  },
+  "das Heft": {
+   "icon": "notebook"
+  },
+  "das Papier": {
+   "icon": "file"
+  },
+  "der Computer": {
+   "icon": "desktop"
+  },
+  "das Geld": {
+   "icon": "money"
+  },
+  "der Brief": {
+   "icon": "envelope"
+  },
+  "das Foto": {
+   "icon": "image"
+  },
+  "die Brille": {
+   "icon": "eyeglasses"
+  },
+  "der Ausweis": {
+   "icon": "identification-card"
+  },
+  "die Fahrkarte": {
+   "icon": "ticket"
+  },
+  "das Wörterbuch": {
+   "icon": "books"
+  },
+  "der Euro": {
+   "icon": "currency-eur"
+  },
+  "die Packung": {
+   "icon": "package"
+  },
+  "die Quittung": {
+   "icon": "receipt"
+  },
+  "die Rechnung": {
+   "icon": "invoice"
+  },
+  "das Büro": {
+   "icon": "buildings"
+  },
+  "die Musik": {
+   "icon": "music-notes"
+  },
+  "der Film": {
+   "icon": "film-slate"
+  },
+  "das Spiel": {
+   "icon": "game-controller"
+  },
+  "der Urlaub": {
+   "icon": "island"
+  },
+  "das Meer": {
+   "icon": "waves"
+  },
+  "der Berg": {
+   "icon": "mountains"
+  },
+  "das Baby": {
+   "icon": "baby"
+  },
+  "der Fußball": {
+   "icon": "soccer-ball"
+  },
+  "die Adresse": {
+   "icon": "map-pin"
+  },
+  "die Arbeit": {
+   "icon": "briefcase"
+  },
+  "der Termin": {
+   "icon": "calendar-check"
+  },
+  "die Prüfung": {
+   "icon": "exam"
+  },
+  "das Wetter": {
+   "icon": "cloud-sun"
+  }
+ }
+}

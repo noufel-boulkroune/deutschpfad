@@ -25,7 +25,9 @@ export type Text = string | Localized;
 export type Visual =
   | { kind: "color"; value: string } // "#rrggbb" swatch
   | { kind: "emoji"; value: string }
-  | { kind: "digits"; value: string };
+  | { kind: "digits"; value: string }
+  /** A word picture; value = file under public/pictures/ (content/pictures.ts). */
+  | { kind: "image"; value: string };
 
 /** A German word or phrase with its meaning. */
 export interface Entry {
@@ -161,6 +163,8 @@ export interface Lesson {
 export interface Pack extends Lesson {
   /** Offered on the guided path once this lesson is done (still open any time from Practice). */
   after: string;
+  /** New German without recorded audio yet (`npm run audio`, then remove the flag). */
+  audioPending?: boolean;
 }
 
 /** A Stunde (class session) in the teacher's order. */

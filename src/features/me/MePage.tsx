@@ -32,7 +32,7 @@ export function MePage() {
     ["/me/ai", "chat", t.aiSetupTitle, t.aiSetupMenuSub],
     ["/about", "info", t.aboutTitle, t.aboutMenuSub],
     // Owner tools: dev server and the private build only.
-    ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1" ? [["/dev/audio-check", "play", t.qa.title, t.qa.hint] as [string, IconName, string, string], ["/dev/design", "star", t.design.title, t.design.hint] as [string, IconName, string, string]] : []),
+    ...(import.meta.env.DEV || import.meta.env.VITE_QA === "1" ? [["/dev/audio-check", "play", t.qa.title, t.qa.hint] as [string, IconName, string, string]] : []),
   ];
   return (
     <>

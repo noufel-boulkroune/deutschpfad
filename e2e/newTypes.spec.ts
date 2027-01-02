@@ -4,7 +4,7 @@
  * A practice session with one of each is seeded via the dev-only practice hook.
  */
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, test, taught } from "./fixtures";
 
 const QUEUE = [
   { key: "t#dict", ex: { type: "dictation", text: "Ich trinke Wasser.", explain: { en: "x", ar: "x" } } },
@@ -19,6 +19,8 @@ const QUEUE = [
 
 async function seed(page: Page) {
   await page.goto("/#/");
+  await taught(page, "a11-25");
+  await page.reload();
   await page.waitForFunction(() => !!(window as unknown as { __dpPractice?: unknown }).__dpPractice);
   await page.evaluate((queue) => {
     const store = (window as unknown as { __dpPractice: { setState(s: unknown): void } }).__dpPractice;

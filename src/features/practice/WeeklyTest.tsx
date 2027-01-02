@@ -37,7 +37,6 @@ export function WeeklyTest() {
   if (score != null) {
     return (
       <div className="donebox">
-        <div className="confetti" aria-hidden="true">🎯</div>
         <h2>{t.weeklyTestDone}</h2>
         <ScoreRing value={score} label={t.score} />
         <div className="col">

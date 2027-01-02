@@ -6,18 +6,18 @@ export const esc = (s: string) =>
 /** JSON for a <script type="application/ld+json"> block (no "</script>" breakout). */
 export const jsonLd = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-export const de = (s: string) => `<span lang="de">${esc(s)}</span>`;
+export const de = (s: string) => `<span lang="de" dir="ltr">${esc(s)}</span>`;
 export const ar = (s: string) => `<span lang="ar" dir="rtl">${esc(s)}</span>`;
 
 export const STYLE = `
-:root{--ink:#1f2328;--muted:#5b6270;--line:#e5e1d8;--bg:#faf8f4;--card:#fff;--accent:#f2b705;--good:#1f7a45;--brand:#2e7d5b;--on-brand:#fff}
-@media (prefers-color-scheme:dark){:root{--ink:#ecedef;--muted:#a2a8b3;--line:#30353e;--bg:#16181d;--card:#1e2128;--good:#5cc98a;--brand:#5fbf8f;--on-brand:#0f1a14}}
+:root{--ink:#1d1c1a;--muted:#5b5851;--line:#e4e1da;--bg:#f7f6f3;--card:#fff;--accent:#d99a2b;--good:#1f7a45;--brand:#1f4e79;--on-brand:#fff;--shadow:0 1px 2px rgba(30,28,24,.07)}
+@media (prefers-color-scheme:dark){:root{--ink:#efede7;--muted:#a9a69d;--line:#33322d;--bg:#151513;--card:#1e1e1b;--good:#5cc98a;--brand:#93bce0;--on-brand:#10222f;--shadow:0 1px 2px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;color:var(--ink);background:var(--bg)}
 main{max-width:860px;margin:0 auto;padding:16px}header.site{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}header.site div{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header.site a{color:var(--ink);text-decoration:none;font-weight:700}header.site b{color:var(--brand)}
 nav.crumbs{font-size:.9rem;color:var(--muted);margin:8px 0}nav.crumbs a{color:inherit}
 h1{font-size:1.7rem;line-height:1.25;margin:.3em 0}h2{margin-top:1.6em;font-size:1.25rem}h3{font-size:1.05rem}
-.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;box-shadow:var(--shadow)}
 .muted{color:var(--muted)}[lang=ar]{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .btn{display:inline-block;background:var(--brand);color:var(--on-brand);padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;border:0;font:inherit;cursor:pointer}
@@ -30,9 +30,10 @@ textarea{width:100%;font:inherit;font-size:16px}ul.lessons{padding-inline-start:
 @media print{:root{--ink:#000;--muted:#444;--line:#bbb;--bg:#fff;--card:#fff;--good:#000}header.site,.actions,.pager,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}details::details-content{content-visibility:visible;display:block}summary{color:#000}}
 `;
 
-export function page(o: { title: string; description: string; canonical?: string; image?: string; root: string; jsonLd: unknown[]; body: string; og?: { type: string } }): string {
+export function page(o: { lang?: "en" | "ar"; title: string; description: string; canonical?: string; image?: string; root: string; jsonLd: unknown[]; body: string; og?: { type: string } }): string {
+  const arabic = o.lang === "ar";
   return `<!doctype html>
-<html lang="en">
+<html lang="${arabic ? 'ar" dir="rtl' : "en"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,12 +54,12 @@ ${o.image ? `<meta property="og:image" content="${esc(o.image)}">` : ""}
 ${o.jsonLd.map(jsonLd).join("\n")}
 </head>
 <body>
-<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted">Free German A1 · English &amp; العربية</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">Open the app</a></div></header>
+<header class="site"><div><a href="${o.root}learn/">Deutsch<b>Pfad</b></a><span class="muted">${arabic ? "الألمانية A1 مجانًا" : "Free German A1 · English &amp; العربية"}</span><a class="btn" style="margin-inline-start:auto;background:var(--brand);color:var(--on-brand)" href="${o.root}#/">${arabic ? "افتح التطبيق" : "Open the app"}</a></div></header>
 <main>
 ${o.body}
 </main>
 <script src="${o.root}learn/study.js" defer></script>
-<footer>DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic. <a href="${o.root}about/">About</a> · <a href="${o.root}llms.txt">llms.txt</a></footer>
+<footer>${arabic ? "DeutschPfad مجاني. الدروس مادة أصلية تتبع ترتيب دورة A1 المعتاد." : "DeutschPfad is free. Lessons are original material that follows a typical A1 course order, with explanations in English and Arabic."} <a href="${o.root}about/">${arabic ? "حول الموقع" : "About"}</a> · <a href="${o.root}llms.txt">llms.txt</a></footer>
 </body>
 </html>
 `;

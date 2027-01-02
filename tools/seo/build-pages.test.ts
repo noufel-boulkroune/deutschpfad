@@ -98,7 +98,7 @@ describe("discovery files", () => {
   });
   it("sitemap lists every lesson; without SITE_URL there is no sitemap and links are relative", () => {
     const sm = readFileSync(join(out, "sitemap.xml"), "utf8");
-    expect(sm.match(/<loc>/g)?.length).toBe(lessonCount + course.length + 3);
+    expect(sm.match(/<loc>/g)?.length).toBe(lessonCount + course.length + 4);
     expect(sm).toContain(`${SITE}/about/`);
     expect(existsSync(join(rel, "sitemap.xml"))).toBe(false);
     expect(readFileSync(join(rel, "llms.txt"), "utf8")).toContain("](learn/a1-1/");
@@ -157,4 +157,14 @@ it("the About page says who it's for", () => {
   expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${SITE}/about/`);
   const ld = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!);
   expect(ld["@type"]).toBe("AboutPage");
+});
+
+it("the Arabic start page is right-to-left, has one h1, FAQ data and working lesson links", () => {
+  const f = join(out, "ar/index.html");
+  const doc = new JSDOM(readFileSync(f, "utf8")).window.document;
+  expect([doc.documentElement.lang, doc.documentElement.dir]).toEqual(["ar", "rtl"]);
+  expect(doc.querySelectorAll("h1").length).toBe(1);
+  expect(doc.querySelector('meta[name="description"]')!.getAttribute("content")!.length).toBeLessThanOrEqual(160);
+  expect(JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@type"]).toBe("FAQPage");
+  for (const a of doc.querySelectorAll("ul.lessons a")) expect(existsSync(join(dirname(f), a.getAttribute("href")!, "index.html"))).toBe(true);
 });

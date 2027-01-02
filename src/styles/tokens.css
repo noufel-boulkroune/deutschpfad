@@ -5,88 +5,97 @@
 
 /* `[data-theme]` on any element re-themes that subtree (used by #/dev/design to show both themes side by side). */
 :where(:root), :where([data-theme="light"]) { /* :where() = zero specificity, so the dark block below wins when both match */
-  /* ── colour: light (default) — warm paper, near-black ink, one green, yellow as a small highlight ── */
-  --bg: #faf8f4;          /* paper: page background */
+  /* ── colour: light (default) — warm white, near-black ink, one deep blue; flat, no gradients ── */
+  --bg: #f7f6f3;          /* paper: page background */
   --surface: #ffffff;     /* cards, sheets, header, tab bar */
-  --surface-2: #f2efe8;   /* quiet fill: inactive chips, number circles, hover */
-  --surface-3: #e9e5dc;   /* stronger quiet fill: "seen", pressed */
-  --ink: #1f2328;         /* main text */
-  --ink-2: #3d434d;       /* secondary text that must stay strong */
-  --muted: #5b6270;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
-  --faint: #9aa0aa;       /* decorative only (never text) */
-  --line: #e5e1d8;        /* dividers, card borders */
-  --line-strong: #8c877b; /* input / option borders (≥ 3:1 on paper and white) */
+  --surface-2: #f0eee9;   /* quiet fill: inactive chips, number circles, hover */
+  --surface-3: #e6e3dc;   /* stronger quiet fill: "seen", pressed */
+  --ink: #1d1c1a;         /* main text */
+  --ink-2: #3d3b37;       /* secondary text that must stay strong */
+  --muted: #5b5851;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
+  --faint: #a8a49b;       /* decorative only (never text) */
+  --line: #e4e1da;        /* dividers, card borders */
+  --line-strong: #827e75; /* input / option borders (≥ 3:1 on paper and white) */
 
-  --brand: #2e7d5b;        /* green: primary buttons, progress, current item */
-  --brand-strong: #25664a; /* green text on tints, pressed buttons */
+  --brand: #1f4e79;        /* blue: primary buttons, progress, current item */
+  --brand-strong: #17395a; /* blue text on tints, pressed buttons */
   --on-brand: #ffffff;
-  --brand-tint: #e6f2ec;
+  --brand-tint: #e9eef3;
 
-  --accent: #f2b705;       /* logo yellow: fills and small highlights only, never text on light */
-  --accent-ink: #855f00;   /* yellow-family text */
-  --accent-tint: #fff3cc;
-  --on-accent: #1f2328;
+  --accent: #d99a2b;       /* logo yellow: fills and small highlights only, never text on light */
+  --accent-ink: #74500c;   /* yellow-family text */
+  --accent-tint: #f6ecd8;
+  --on-accent: #1d1c1a;
 
   --good: #1f7a45;  --good-bg: #e6f4eb;
   --bad: #b93434;   --bad-bg: #fbeaea;
   --info: #35648f;  --info-bg: #e8f0f8;
   --mid: #9a5b00;   --on-mid: #ffffff;   /* "hard" / almost */
   --der: #2f5fb3;   --die: #b93434;      --das: #1f7a45; /* article colours */
-  --disabled-bg: #ddd8ce; --disabled-ink: #505663;
+  --disabled-bg: #dfdcd5; --disabled-ink: #505663;
 
-  --shadow: 0 1px 2px rgba(31, 35, 40, .05), 0 4px 14px rgba(31, 35, 40, .06);
-  --shadow-lg: 0 10px 30px rgba(31, 35, 40, .14);
-  --shadow-up: 0 -8px 30px rgba(31, 35, 40, .14); /* bottom sheets */
+  --shadow: 0 1px 2px rgba(30, 28, 24, .06), 0 6px 18px rgba(30, 28, 24, .07);   /* resting card */
+  --shadow-lg: 0 2px 4px rgba(30, 28, 24, .06), 0 16px 40px rgba(30, 28, 24, .14); /* raised: hero, hover */
+  --shadow-up: 0 -10px 32px rgba(30, 28, 24, .12); /* bottom sheets */
+  --shadow-inset: inset 0 2px 5px rgba(30, 28, 24, .09);  /* wells: inputs, tracks, pressed */
+  --shadow-brand: 0 1px 2px rgba(30, 28, 24, .2); /* main button */
+  --blur: saturate(180%) blur(18px);  /* glass bars */
   --overlay: rgba(31, 35, 40, .45);
-  --focus: #2e7d5b;
+  --focus: #1f4e79;
 
   /* ── type ── Atkinson Hyperlegible Next (Latin, German) + IBM Plex Sans Arabic (Arabic, via unicode-range) */
   --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-  --fs-xs: .75rem;   /* 12.75px — badges only */
-  --fs-sm: .82rem;   /* ~14px — captions, labels (≥ 13px) */
-  --fs-md: 1rem;     /* 17px body */
-  --fs-lg: 1.18rem;  /* ~20px */
-  --fs-xl: 1.41rem;  /* ~24px */
-  --fs-2xl: 1.88rem; /* ~32px */
+  --fs-xs: .85rem;   /* 13.6px — badges, the smallest text anywhere */
+  --fs-sm: .9rem;    /* ~14.4px — captions, hints, labels */
+  --fs-md: 1rem;     /* 16px; body text is set in global.css */
+  --fs-lg: 1.15rem;  /* ~20px */
+  --fs-xl: 1.35rem;  /* ~23px */
+  --fs-2xl: 1.8rem;  /* ~31px */
   --fs-de: 1.08em;   /* German examples a little larger than the translation */
+
+  --font-head: "Bricolage Grotesque Variable", var(--font); /* headings */
 
   /* ── space & shape ── 4/8 grid */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 22px;
+  --radius-xs: 8px;     /* tags, small controls */
+  --radius-sm: 12px;    /* buttons, inputs, list rows */
+  --radius: 16px;       /* cards */
+  --radius-lg: 22px;    /* hero, sheets, dialogs */
+  --radius-pill: 999px; /* chips */
   --tap: 44px;        /* minimum touch target */
   --read: 680px;      /* reading width on desktop */
   --navh: 64px;
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.45, .5, 1);
   --dur: .18s;
+  --dur-enter: .4s;
 
   color-scheme: light;
 }
 
 /* ── colour: dark — warm charcoal, tonal surfaces (lighter = higher), never navy ── */
 :where([data-theme="dark"]) {
-  --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
-  --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #737985;
-  --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
-  --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+  --bg: #151513; --surface: #1e1e1b; --surface-2: #272723; --surface-3: #31312c;
+  --ink: #efede7; --ink-2: #cfccc3; --muted: #a9a69d; --faint: #6b685f; --line: #33322d; --line-strong: #77746a;
+  --brand: #93bce0; --brand-strong: #b4d2ec; --on-brand: #10222f; --brand-tint: #22303b;
+  --accent: #d9a441; --accent-ink: #e6bd6a; --accent-tint: #352c17; --on-accent: #1f2328;
   --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
   --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
   --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); --overlay: rgba(0, 0, 0, .6); --focus: #b4d2ec;
   color-scheme: dark;
 }
 /* before services/theme runs (no data-theme yet): follow the system — same values as above */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #16181d; --surface: #1e2128; --surface-2: #272b33; --surface-3: #30353e;
-    --ink: #ecedef; --ink-2: #c9ccd2; --muted: #a2a8b3; --faint: #5f6570; --line: #30353e; --line-strong: #737985;
-    --brand: #5fbf8f; --brand-strong: #7acfa3; --on-brand: #0f1a14; --brand-tint: #1d3328;
-    --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+    --bg: #151513; --surface: #1e1e1b; --surface-2: #272723; --surface-3: #31312c;
+    --ink: #efede7; --ink-2: #cfccc3; --muted: #a9a69d; --faint: #6b685f; --line: #33322d; --line-strong: #77746a;
+    --brand: #93bce0; --brand-strong: #b4d2ec; --on-brand: #10222f; --brand-tint: #22303b;
+    --accent: #d9a441; --accent-ink: #e6bd6a; --accent-tint: #352c17; --on-accent: #1f2328;
     --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
     --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
     --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35); --shadow-lg: 0 10px 30px rgba(0, 0, 0, .45); --shadow-up: 0 -8px 30px rgba(0, 0, 0, .55); --overlay: rgba(0, 0, 0, .6); --focus: #7acfa3;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); --overlay: rgba(0, 0, 0, .6); --focus: #b4d2ec;
     color-scheme: dark;
   }
 }

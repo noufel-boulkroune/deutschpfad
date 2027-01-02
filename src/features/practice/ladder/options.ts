@@ -1,8 +1,9 @@
 import { useMemo } from "react";
-import { allEntries, type IndexedEntry } from "../../../content";
+import type { IndexedEntry } from "../../../content";
 import { kindDistance } from "../../../domain/drill";
 import { similarDistractors } from "../../../domain/sounds";
 import { useApp } from "../../../store";
+import { taughtEntries } from "../../../store/taught";
 import { useMeaning } from "../../../shared/i18n";
 import { shuffle } from "../../../shared/lib";
 
@@ -13,7 +14,7 @@ import { shuffle } from "../../../shared/lib";
 export function useGermanOptions(entry: IndexedEntry): IndexedEntry[] {
   const meaning = useMeaning();
   return useMemo(() => {
-    const pool = allEntries().filter((e) => e.kind === entry.kind && e.de !== entry.de && meaning(e) !== meaning(entry));
+    const pool = taughtEntries(entry).filter((e) => e.kind === entry.kind && e.de !== entry.de && meaning(e) !== meaning(entry));
     const byDe = new Map(pool.map((e) => [e.de, e]));
     const met = useApp.getState().cards;
     const group = pool.filter((e) => e.group === entry.group);

@@ -33,6 +33,8 @@ interface Actions {
   setPlan(plan: Omit<StudyPlan, "updatedAt"> | null): void;
   /** Free browsing: the learner opened a lesson step. */
   reachStep(lessonId: string, step: number): void;
+  /** A teaching page (words, sentences) was opened: its practice may be offered. */
+  markSeen(lessonId: string, page: string): void;
   /** Free browsing: lesson practice finished. Queues the lesson's words and phrases. Returns how many cards were added. */
   completeLesson(lessonId: string, score: number, lastStep: number, items: LessonItems): number;
   /** One exercise answered (first attempt). `mistake: false` = the topic check: not kept in "Exercises you missed" and not counted in the accuracy (it tests what hasn't been taught yet). */
@@ -147,6 +149,14 @@ export const useApp = create<AppState>()(
           const cur = lessonOf(s, lessonId);
           if (step <= cur.step) return {};
           return { lessons: { ...s.lessons, [lessonId]: { ...cur, step, updatedAt: now() } }, ...touched(s) };
+        }),
+
+      markSeen: (lessonId, page) =>
+        set((s) => {
+          const cur = lessonOf(s, lessonId);
+          const key = `seen:${page}`;
+          if (cur.blocks?.includes(key)) return {};
+          return { lessons: { ...s.lessons, [lessonId]: { ...cur, blocks: [...(cur.blocks ?? []), key], updatedAt: now() } }, ...touched(s) };
         }),
 
       completeLesson: (lessonId, score, lastStep, items) => {

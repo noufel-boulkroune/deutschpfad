@@ -59,6 +59,7 @@ __pycache__/
 .venv/
 *.bundle
 public/about/
+public/ar/
 undefined/
 
 # private notes for Claude and planning docs: local only, never in the public repo
@@ -66,3 +67,4 @@ CLAUDE.md
 **/CLAUDE.md
 docs/*
 !docs/hosting.md
+tools/pictures/review.html

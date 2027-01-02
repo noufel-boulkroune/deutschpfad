@@ -22,6 +22,7 @@ import { initSync } from "./services/sync";
 import { initTheme } from "./services/theme";
 // Fonts are self-hosted (CSP font-src 'self'): Atkinson Hyperlegible Next (Latin incl. ä ö ü ß) + IBM Plex Sans Arabic 400/600.
 import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "./styles/tokens.css";
