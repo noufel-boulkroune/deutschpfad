@@ -58,7 +58,7 @@ function SaySentence({ entry, i, n, onNext }: { entry: Entry; i: number; n: numb
         {mic && <SpeechResult speech={speech} />}
         {!speech.supported && <RecordCompare target={entry.de} />}
         {speech.supported && (
-          <button type="button" className="link say-quiet" onClick={() => { speech.phase === "listening" && speech.toggle(); quietly(!quiet); }}>
+          <button type="button" className="link say-quiet" onClick={() => { if (speech.phase === "listening") speech.toggle(); quietly(!quiet); }}>
             {quiet ? t.canSpeak : t.cantSpeak}
           </button>
         )}
