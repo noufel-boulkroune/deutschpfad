@@ -2,7 +2,7 @@ import type { Messages } from "../../shared/i18n";
 import type { Lang } from "../../store/types";
 
 /** Latin digits in both languages (German, numbers and times are read left to right). */
-const locale = (lang: Lang) => (lang === "ar" ? "ar-u-nu-latn" : "en-GB");
+const locale = (lang: Lang) => ({ ar: "ar-u-nu-latn", fr: "fr-FR", en: "en-GB" }[lang]);
 
 /** "14 March 2027" / "14 مارس 2027". */
 export function formatDay(key: string, lang: Lang): string {

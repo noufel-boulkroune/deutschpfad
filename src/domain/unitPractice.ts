@@ -50,7 +50,7 @@ export function buildUnitQueue(unitId: string, lessons: Lesson[], o: UnitPractic
       if (others.length < 3 && x !== w && !clash(x, w) && !others.some((o) => clash(o, x))) others.push(x);
     }
     const opts = sample([w, ...others], others.length + 1, rnd);
-    const ex: Exercise = { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar })), answer: opts.indexOf(w) };
+    const ex: Exercise = { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar, fr: x.fr })), answer: opts.indexOf(w) };
     return { key: key("w:" + w.de), ex };
   });
 
@@ -58,13 +58,13 @@ export function buildUnitQueue(unitId: string, lessons: Lesson[], o: UnitPractic
   // Only what speech recognition can fairly check (no letters, no syllable drills).
   const speakPool = [...words.filter((w) => w.de.length > 2 && canCheckSpeech(w.de)), ...phrases.filter((p) => sentencePool.includes(p.de))];
   const speak: QueueItem[] = o.speaking
-    ? sample(speakPool, nSpeak, rnd).map((e) => ({ key: key("s:" + e.de), ex: { type: "speak", text: e.de, translation: { en: e.en, ar: e.ar } } as Exercise }))
+    ? sample(speakPool, nSpeak, rnd).map((e) => ({ key: key("s:" + e.de), ex: { type: "speak", text: e.de, translation: { en: e.en, ar: e.ar, fr: e.fr } } as Exercise }))
     : [];
 
   // 3. Combination: hear a sentence, then build it.
   const build: QueueItem[] = sample(sentencePool, nBuild, rnd).map((de) => {
     const e = entryOf(de);
-    return { key: key("o:" + de), ex: { type: "order", words: sentenceTiles(de), translation: { en: e.en, ar: e.ar } } as Exercise };
+    return { key: key("o:" + de), ex: { type: "order", words: sentenceTiles(de), translation: { en: e.en, ar: e.ar, fr: e.fr } } as Exercise };
   });
 
   // Easy → harder, interleaved: listen, listen, speak, build, …

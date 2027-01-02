@@ -59,7 +59,7 @@ export function RecordingsPage() {
           <li key={r.id} className={picked.includes(r.id) ? "on" : ""}>
             <label className="toggle">
               <input type="checkbox" checked={picked.includes(r.id)} disabled={!picked.includes(r.id) && picked.length >= MAX_SHARE} onChange={() => toggle(r.id)} />
-              <span><b lang="de" dir="ltr">{r.text}</b><small className="muted">{new Date(r.at).toLocaleString(lang === "ar" ? "ar" : "en")}{r.score != null ? ` · ${r.score}` : ""}{r.passed ? " ✓" : ""}</small></span>
+              <span><b lang="de" dir="ltr">{r.text}</b><small className="muted">{new Date(r.at).toLocaleString(lang)}{r.score != null ? ` · ${r.score}` : ""}{r.passed ? " ✓" : ""}</small></span>
             </label>
             {urls[r.id] && <audio controls src={urls[r.id]} preload="none" />}
             <button type="button" className="iconbtn sm" aria-label={`${t.recDelete}: ${r.text}`} onClick={() => void remove(r.id)}><Icon name="trash" /></button>

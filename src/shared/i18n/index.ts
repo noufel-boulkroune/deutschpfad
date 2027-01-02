@@ -7,9 +7,10 @@ import type { Lang } from "../../store/types";
 import type { Text } from "../../content/types";
 import { ar } from "./ar";
 import { en, type Messages } from "./en";
+import { fr } from "./fr";
 
 export type { Messages };
-const dict: Record<Lang, Messages> = { en, ar };
+const dict: Record<Lang, Messages> = { en, ar, fr };
 
 export const messages = (lang: Lang) => dict[lang];
 export const useLang = () => useApp((s) => s.settings.lang);
@@ -27,5 +28,5 @@ export const useL = () => {
 /** Meaning of an Entry in the learner's language. */
 export const useMeaning = () => {
   const lang = useLang();
-  return (e: { en: string; ar: string }) => (lang === "ar" ? e.ar : e.en);
+  return (e: { en: string; ar: string; fr?: string }) => e[lang] || e.en;
 };

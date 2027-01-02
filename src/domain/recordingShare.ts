@@ -16,8 +16,9 @@ export function recordingFileName(text: string, at: number, mime: string): strin
 }
 
 /** The short note for the teacher (German texts listed, in the learner's language). */
-export function teacherMessage(texts: readonly string[], lang: "en" | "ar"): string {
+export function teacherMessage(texts: readonly string[], lang: "en" | "ar" | "fr"): string {
   const list = texts.map((t, i) => `${i + 1}) ${t}`).join("\n");
+  if (lang === "fr") return `Bonjour, voici mes enregistrements en allemand faits avec DeutschPfad. Pouvez-vous me dire quoi améliorer dans ma prononciation ? Merci !\n${list}`;
   return lang === "ar"
     ? `مرحبًا، هذه تسجيلاتي بالألمانية من موقع DeutschPfad. هل يمكنك أن تخبرني بما يجب أن أحسّنه في النطق؟ شكرًا!\n${list}`
     : `Hello, here are my German recordings from DeutschPfad. Could you tell me what to improve in my pronunciation? Thank you!\n${list}`;

@@ -11,6 +11,7 @@ import { exampleFor } from "../domain/examples";
 import type { SearchDoc } from "../domain/search";
 import { levelSlug, uniqueSlugs } from "../domain/slug";
 import { extrasByLesson, withExtras } from "./extras";
+import { addFrench } from "./french";
 import { withPicture, withPictures } from "./pictures";
 import type { Entry, ExtraFile, Lesson, Level, LevelInfo, ListeningFile, ListeningUnit, Pack, Unit, VocabTopic, Vocabulary } from "./types";
 import levelsJson from "./levels/levels.json";
@@ -23,12 +24,13 @@ const packFiles = import.meta.glob<Pack>("./levels/*/packs/*.json", { eager: tru
 const extraFiles = import.meta.glob<ExtraFile>("./levels/*/extra/*.json", { eager: true, import: "default" });
 const extras = extrasByLesson(Object.values(extraFiles));
 const listeningFiles = import.meta.glob<ListeningFile>("./levels/*/listening/*.json", { eager: true, import: "default" });
-const listening = Object.values(listeningFiles).flatMap((f) => f.units ?? []);
+const listening = addFrench(Object.values(listeningFiles).flatMap((f) => f.units ?? []));
 /** The Stunde's dialogue + mini story (U5), or undefined. */
 export const getListening = (unitId: string): ListeningUnit | undefined => listening.find((u) => u.unitId === unitId);
 export const allListening = (): ListeningUnit[] => listening;
 
-export const LEVELS: LevelInfo[] = levelsJson;
+export const LEVELS: LevelInfo[] = addFrench(levelsJson);
+addFrench([levelFiles, vocabFiles, packFiles]);
 
 export interface PlacedLesson {
   lesson: Lesson;
@@ -47,7 +49,7 @@ const placed = new Map<string, PlacedLesson>();
 
 for (const [file, lesson] of Object.entries(lessonFiles)) {
   if (lessonsById.has(lesson.id)) throw new Error(`Duplicate lesson id ${lesson.id} (${file})`);
-  lessonsById.set(lesson.id, withPictures(withExtras(lesson, extras)));
+  lessonsById.set(lesson.id, addFrench(withPictures(withExtras(lesson, extras))));
 }
 for (const level of Object.values(levelFiles)) {
   byLevel.set(level.id, level);
@@ -176,13 +178,13 @@ export function searchDocs(level: string = DEFAULT_LEVEL): SearchDoc[] {
   const out: SearchDoc[] = [];
   for (const { lesson } of getLessons(level)) {
     const where = lesson.title;
-    lesson.words.forEach((w, i) => out.push({ id: `${lesson.id}:w${i}`, kind: "word", de: w.de, en: w.en, ar: w.ar, lessonId: lesson.id, where, step: "words" }));
-    lesson.phrases.forEach((p, i) => out.push({ id: `${lesson.id}:p${i}`, kind: "phrase", de: p.de, en: p.en, ar: p.ar, lessonId: lesson.id, where, step: "phrases" }));
+    lesson.words.forEach((w, i) => out.push({ id: `${lesson.id}:w${i}`, kind: "word", de: w.de, en: w.en, ar: w.ar, fr: w.fr, lessonId: lesson.id, where, step: "words" }));
+    lesson.phrases.forEach((p, i) => out.push({ id: `${lesson.id}:p${i}`, kind: "phrase", de: p.de, en: p.en, ar: p.ar, fr: p.fr, lessonId: lesson.id, where, step: "phrases" }));
     lesson.grammar.forEach((g, i) => {
       const cells = g.table ? g.table.rows.slice(1).flatMap((r) => g.table!.germanColumns.map((c) => r[c]).filter(Boolean)) : [];
-      out.push({ id: `${lesson.id}:g${i}`, kind: "grammar", de: cells[0] ?? "", en: g.heading.en, ar: g.heading.ar, more: [g.body.en, g.body.ar, ...cells].join(" "), lessonId: lesson.id, where, step: "grammar" });
+      out.push({ id: `${lesson.id}:g${i}`, kind: "grammar", de: cells[0] ?? "", en: g.heading.en, ar: g.heading.ar, fr: g.heading.fr, more: [g.body.en, g.body.ar, g.body.fr ?? "", ...cells].join(" "), lessonId: lesson.id, where, step: "grammar" });
     });
   }
-  for (const t of getTopics(level)) t.words.forEach((w, i) => out.push({ id: `topic:${t.id}:${i}`, kind: w.de.includes(" ") && /[.?!]$/.test(w.de) ? "phrase" : "word", de: w.de, en: w.en, ar: w.ar, topicId: t.id, where: t.name.en, whereAr: t.name.ar }));
+  for (const t of getTopics(level)) t.words.forEach((w, i) => out.push({ id: `topic:${t.id}:${i}`, kind: w.de.includes(" ") && /[.?!]$/.test(w.de) ? "phrase" : "word", de: w.de, en: w.en, ar: w.ar, fr: w.fr, topicId: t.id, where: t.name.en, whereAr: t.name.ar, whereFr: t.name.fr }));
   return (docs = out);
 }

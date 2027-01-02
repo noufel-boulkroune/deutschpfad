@@ -5,7 +5,7 @@
  */
 import { stageOf, type WordCard } from "../domain/ladder";
 import { fromLegacyBox, type SrsCard } from "../domain/srs";
-import { defaultData, defaultSettings, emptyDay, FOUNDATION_LESSON_IDS, newId, STORE_VERSION, type DayLog, type LessonProgress, type Meta, type PersistedData, type Settings } from "./types";
+import { defaultData, defaultSettings, emptyDay, FOUNDATION_LESSON_IDS, newId, STORE_VERSION, type DayLog, type LessonProgress, type Meta, type PersistedData, type Settings, asLang } from "./types";
 
 interface LegacyV1 {
   lang?: string;
@@ -21,7 +21,7 @@ interface LegacyV1 {
 /** Old site (single object in localStorage "deutschpfad.v1"). */
 export function fromLegacyV1(old: LegacyV1, now = Date.now(), classCode: string | null = null): PersistedData {
   const d = defaultData(now);
-  d.settings.lang = old.lang === "ar" ? "ar" : "en";
+  d.settings.lang = asLang(old.lang);
   if (typeof old.rate === "number") d.settings.rate = old.rate;
   if (typeof old.voice === "string") d.settings.voice = old.voice;
   d.settings.welcomed = !!old.welcomed;
@@ -56,7 +56,7 @@ function settingsOf(raw: unknown): Settings {
   const s = isObj(raw) ? raw : {};
   const base = defaultSettings();
   return {
-    lang: s.lang === "ar" ? "ar" : "en",
+    lang: asLang(s.lang),
     rate: num(s.rate, base.rate),
     voice: typeof s.voice === "string" ? s.voice : base.voice,
     welcomed: typeof s.welcomed === "boolean" ? s.welcomed : base.welcomed,

@@ -65,7 +65,7 @@ export function Layout() {
           </nav>
           <div className="tools">
             <Link to="/search" className={`iconbtn ${section === "search" ? "on" : ""}`} aria-label={t.searchTitle}><Icon name="search" /></Link>
-            <button type="button" className="langbtn" onClick={toggleLang} aria-label={t.switchLanguage}>{lang === "ar" ? "EN" : "عربي"}</button>
+            <button type="button" className="langbtn" onClick={toggleLang} aria-label={t.switchLanguage}>{{ en: "عربي", ar: "FR", fr: "EN" }[lang]}</button>
           </div>
         </div>
       </header>

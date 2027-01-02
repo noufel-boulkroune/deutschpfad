@@ -249,7 +249,7 @@ export function Dialogue({ ex, locked, onAnswer }: ExerciseProps<DialogueExercis
           <li key={i} className={`dl ${l.speaker} ${line === i ? "on" : ""}`}>
             <button type="button" className="iconbtn sm" aria-label={`${t.listen}: ${l.de}`} onClick={() => pl.playLine(i)}><Icon name="play" /></button>
             <span className="who" aria-hidden="true">{l.speaker}</span>
-            <span><b lang="de" dir="ltr">{l.de}</b>{checked && <small dir="auto">{lang === "ar" ? l.ar : l.en}</small>}</span>
+            <span><b lang="de" dir="ltr">{l.de}</b>{checked && <small dir="auto">{l[lang] || l.en}</small>}</span>
           </li>
         ))}
       </ol>

@@ -149,7 +149,7 @@ export const ar: Messages = {
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
   fr: {
     headline: "تعلّم الألمانية خطوة بخطوة", sub: "مجاني. دروس قصيرة بالصوت، مشروحة بالعربية أو الإنجليزية.",
-    startEn: "Start in English", startAr: "ابدأ بالعربية", haveAccount: "لديّ حساب بالفعل",
+    startFr: "Commencer en français", startEn: "Start in English", startAr: "ابدأ بالعربية", haveAccount: "لديّ حساب بالفعل",
     levelTitle: "كم تعرف من الألمانية؟", levelHint: "يمكنك تغيير هذا لاحقًا. لا شيء مقفل.",
     nothing: "لا شيء بعد", nothingSub: "ابدأ بالحروف والأصوات",
     some: "بعض الكلمات", someSub: "اختبار قصير: تخطَّ ما تعرفه",

@@ -20,7 +20,7 @@ import { newCard, type Grade } from "../domain/srs";
 import { exportEnvelope, importAny, migrate, withStages } from "./migrations";
 import { localRepository, persistStorage, type ProgressRepository } from "./repository";
 import { addKnownCards, dropSkipCards, markSkipAsked, passLessons, skipLessons, unskipLessons } from "./skip";
-import { defaultData, emptyDay, STORE_KEY, STORE_VERSION, type DayLog, type Lang, type LessonProgress, type PersistedData, type Settings } from "./types";
+import { defaultData, emptyDay, NEXT_LANG, STORE_KEY, STORE_VERSION, type DayLog, type LessonProgress, type PersistedData, type Settings } from "./types";
 
 /** Card ids of a lesson's words and phrases (content/index.ts → lessonCardIds). */
 export type LessonItems = readonly string[];
@@ -141,7 +141,7 @@ export const useApp = create<AppState>()(
 
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch, updatedAt: now() }, ...touched(s) })),
       welcome: (patch = {}, finished = true) => set((s) => ({ settings: { ...s.settings, ...patch, ...(finished ? { welcomed: true } : {}) }, ...touched(s) })),
-      toggleLang: () => set((s) => ({ settings: { ...s.settings, lang: (s.settings.lang === "ar" ? "en" : "ar") as Lang, updatedAt: now() }, ...touched(s) })),
+      toggleLang: () => set((s) => ({ settings: { ...s.settings, lang: NEXT_LANG[s.settings.lang], updatedAt: now() }, ...touched(s) })),
       setPlan: (plan) => set((s) => (plan ? { plan: { ...plan, updatedAt: now() }, ...touched(s) } : { plan: null, meta: { ...s.meta, updatedAt: now(), planClearedAt: now() } })),
 
       reachStep: (lessonId, step) =>

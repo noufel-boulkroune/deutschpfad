@@ -24,7 +24,7 @@ export function correctAnswer(ex: Exercise, lang: PromptLang = "en"): string {
     case "choice": case "listen": return loc(ex.options[ex.answer], lang);
     case "fill": return ex.accept[0] ?? "";
     case "order": return ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1");
-    case "match": return ex.pairs.map((p) => `${p.de} = ${lang === "ar" ? p.ar : p.en}`).join("; ");
+    case "match": return ex.pairs.map((p) => `${p.de} = ${p[lang] || p.en}`).join("; ");
     case "speak": return ex.text;
     case "dictation": return ex.text;
     case "pairs": case "picture": return ex.options[ex.answer];
@@ -45,12 +45,12 @@ export function exerciseQuestion(ex: Exercise, lang: PromptLang = "en"): string 
     case "order": return ex.translation ? loc(ex.translation, lang) : ex.words.filter((w) => !/^[.?!,;:]$/.test(w)).join(" · ");
     case "match": return ex.pairs.map((p) => p.de).join(", ");
     case "speak": return ex.text;
-    case "dictation": return lang === "ar" ? "اكتب ما تسمعه" : "Write what you hear";
+    case "dictation": return { ar: "اكتب ما تسمعه", fr: "Écrivez ce que vous entendez", en: "Write what you hear" }[lang];
     case "pairs": return `🔊 ${ex.options.join(" / ")}`;
     case "sort": return `der / die / das: ${ex.nouns.map((n) => n.replace(/^(der|die|das)\s+/, "")).join(", ")}`;
     case "mistake": return ex.words.join(" ").replace(/ ([.?!,;:])/g, "$1");
     case "conjugate": return ex.verb;
-    case "picture": return `${ex.visual.kind === "image" ? (lang === "ar" ? "صورة" : "a picture") : ex.visual.value} (${ex.options.join(" / ")})`;
+    case "picture": return `${ex.visual.kind === "image" ? { ar: "صورة", fr: "une image", en: "a picture" }[lang] : ex.visual.value} (${ex.options.join(" / ")})`;
     case "dialogue": return ex.lines.map((l) => `${l.speaker}: ${l.de}`).join(" ");
     case "write": return loc(ex.task, lang);
   }
@@ -78,6 +78,20 @@ const T = {
     mistake: (q: string, a: string, g?: string) => `I answered an exercise wrong. Question: ${q}. Correct answer: ${a}.${g ? ` My answer: ${g}.` : ""} Explain why the correct answer is right${g ? " and what was wrong in mine" : ""}.`,
     link: "Explain it in simple English for a complete beginner (A1), in at most 6 short lines, then give 3 very short example sentences in German with their meaning. Don't invent grammar rules. Then ask me if I have a question.",
   },
+  fr: {
+    role: "Tu es un professeur d'allemand patient pour un vrai débutant (niveau A1). Réponds en français simple.",
+    rules: [
+      "Appuie-toi UNIQUEMENT sur le contenu de la leçon ci-dessous pour les règles de grammaire. N'invente jamais de règle ; si un point n'est pas couvert, dis-le brièvement et renvoie à la leçon.",
+      "Sois bref : 6 lignes courtes au plus, puis exactement 3 phrases d'exemple A1 très courtes en allemand, avec leur sens.",
+      "Texte brut seulement : pas de titres, tableaux, liens ni code. Les mots allemands restent en allemand.",
+      "Si l'élève pose une autre question, réponds de la même façon (court, fondé sur la leçon).",
+    ],
+    lesson: "Contenu de la leçon",
+    entry: (de: string, m: string) => `Explique l'allemand « ${de} » (= ${m}) : le sens, quand l'utiliser, comment le dire et le piège pour un débutant.`,
+    grammar: (h: string) => `Explique simplement ce point de grammaire : « ${h} ».`,
+    mistake: (q: string, a: string, g?: string) => `J'ai raté un exercice. Question : ${q}. Bonne réponse : ${a}.${g ? ` Ma réponse : ${g}.` : ""} Explique pourquoi la bonne réponse est juste${g ? " et ce qui était faux dans la mienne" : ""}.`,
+    link: "Explique-le en français simple pour un vrai débutant (A1), en 6 lignes courtes au plus, puis donne 3 phrases d'exemple très courtes en allemand avec leur sens. N'invente pas de règles. Ensuite, demande-moi si j'ai une question.",
+  },
   ar: {
     role: "أنت أستاذ صبور يعلّم اللغة الألمانية لمبتدئ تمامًا (المستوى A1). أجب بالعربية الفصحى البسيطة.",
     rules: [
@@ -97,7 +111,7 @@ const T = {
 /** The question the learner asks about the target, in their language. */
 export function explainQuestion(t: ExplainTarget, lang: PromptLang): string {
   const s = T[lang];
-  if (t.kind === "entry") return s.entry(t.entry.de, lang === "ar" ? t.entry.ar : t.entry.en);
+  if (t.kind === "entry") return s.entry(t.entry.de, t.entry[lang] || t.entry.en);
   if (t.kind === "grammar") return s.grammar(loc(t.section.heading, lang));
   const g = t.given?.trim();
   return s.mistake(exerciseQuestion(t.exercise, lang), correctAnswer(t.exercise, lang), g || undefined);
@@ -113,7 +127,7 @@ export function grounding(lesson: Pick<Lesson, "title" | "goal" | "grammar" | "w
     lines.push(`## ${g.heading.en}`, g.body.en);
     if (g.table) lines.push(...g.table.rows.map((r) => r.join(" | ")));
   }
-  const m = (e: Entry) => `${e.de} = ${lang === "ar" ? e.ar : e.en}`;
+  const m = (e: Entry) => `${e.de} = ${e[lang] || e.en}`;
   if (lesson.words.length) lines.push("## Words", lesson.words.map(m).join("; "));
   if (lesson.phrases.length) lines.push("## Phrases", ...lesson.phrases.map(m));
   const text = lines.join("\n");
@@ -133,7 +147,7 @@ const fits = (p: string) => p.length <= MAX_PROMPT && encodeURIComponent(p).leng
 /** A self-contained prompt for ChatGPT / Claude / Gemini links (no grounding: it must fit a URL). */
 export function explainLinkPrompt(t: ExplainTarget, lesson: Pick<Lesson, "title"> | null, lang: PromptLang): string {
   const s = T[lang];
-  const head = lesson ? (lang === "ar" ? `(من درس «${lesson.title}»)` : `(from the lesson "${lesson.title}")`) : "";
+  const head = lesson ? { ar: `(من درس «${lesson.title}»)`, fr: `(de la leçon « ${lesson.title} »)`, en: `(from the lesson "${lesson.title}")` }[lang] : "";
   let q = explainQuestion(t, lang);
   let p = [q, head, s.link].filter(Boolean).join("\n");
   // Long exercises (match lists): shorten the question, never the instructions.
@@ -143,7 +157,9 @@ export function explainLinkPrompt(t: ExplainTarget, lesson: Pick<Lesson, "title"
 
 /** Writing task (U3.2): ask the AI to correct the learner's text, grounded in the task and model answer. */
 export function writeCorrectionRequest(task: string, model: string, text: string, lang: PromptLang): { system: string; question: string } {
-  const system = lang === "ar"
+  const system = lang === "fr"
+    ? `Tu es un professeur d'allemand patient pour un débutant (A1). Corrige le texte : d'abord tout le texte allemand corrigé, puis une ligne courte en français simple par erreur pour dire pourquoi. S'il n'y a pas d'erreur, dis-le et félicite brièvement. N'invente pas de règles et n'ajoute pas de vocabulaire au-delà de A1. Texte brut seulement.\nTâche : ${task}\nModèle pour comparer : ${model}`
+    : lang === "ar"
     ? `أنت أستاذ ألمانية صبور لمبتدئ (A1). صحّح نصّ المتعلّم: اكتب أولًا النص الألماني المصحَّح كاملًا، ثم لكل خطأ سطرًا واحدًا بالعربية البسيطة يشرح السبب. إن لم توجد أخطاء فقل ذلك وامدح باختصار. لا تخترع قواعد ولا تضف كلمات خارج مستوى A1. نص عادي فقط.\nالمهمة: ${task}\nإجابة نموذجية للمقارنة: ${model}`
     : `You are a patient German teacher for a beginner (A1). Correct the learner's text: first the full corrected German text, then one short line in simple English per mistake explaining why. If there are no mistakes, say so and praise briefly. Don't invent rules or add vocabulary beyond A1. Plain text only.\nTask: ${task}\nModel answer for comparison: ${model}`;
   return { system, question: text.trim() };

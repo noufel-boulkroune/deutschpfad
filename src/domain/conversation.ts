@@ -14,7 +14,7 @@ export type TalkMode = "guided" | "half" | "free";
 export const TALK_MODES: TalkMode[] = ["guided", "half", "free"];
 
 export interface TalkContext {
-  lang: "en" | "ar";
+  lang: "en" | "ar" | "fr";
   /** Current Stunde, e.g. "Stunde 3 · Origin · countries · jobs". */
   topic: string;
   /** Words and phrases the learner knows from that Stunde (German). */
@@ -31,7 +31,7 @@ const MODE_TASK: Record<TalkMode, string> = {
 
 /** System instructions for the conversation (always the same format, so it can be parsed and read aloud). */
 export function talkSystem(mode: TalkMode, c: TalkContext): string {
-  const lang = c.lang === "ar" ? "Modern Standard Arabic (simple)" : "simple English";
+  const lang = { ar: "Modern Standard Arabic (simple)", fr: "simple French", en: "simple English" }[c.lang];
   const weak = [
     c.weak.items.length ? `German items they often get wrong: ${c.weak.items.slice(0, 8).join("; ")}.` : "",
     c.weak.sounds.length ? `Sounds they find hard: ${c.weak.sounds.join(", ")} — use words with these sounds on purpose.` : "",
@@ -46,7 +46,7 @@ export function talkSystem(mode: TalkMode, c: TalkContext): string {
     "✔ <the learner's last sentence, corrected; or \"Richtig!\" if it was right; on your first turn write \"Hallo!\">",
     `💬 <one short reason in ${lang}, only if you corrected something; otherwise leave this line out>`,
     "❓ <your next question, in German>",
-    "No emojis or markdown other than these three markers. Never answer in English or Arabic except the 💬 line.",
+    "No emojis or markdown other than these three markers. Never answer in English, French or Arabic except the 💬 line.",
   ].join("\n");
 }
 

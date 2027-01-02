@@ -114,7 +114,7 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
   const line = pl.pos.index;
   const active = pl.pos.status !== "idle";
   const [repeating, setRepeating] = useState(false);
-  const repeatLines = useMemo(() => d.lines.map((l) => ({ de: l.de, tr: lang === "ar" ? l.ar : l.en, male: l.speaker === "B" })), [d, lang]);
+  const repeatLines = useMemo(() => d.lines.map((l) => ({ de: l.de, tr: l[lang] || l.en, male: l.speaker === "B" })), [d, lang]);
 
   if (repeating) {
     return (
@@ -137,7 +137,7 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
             {visible(i) ? (
               <span>
                 <b lang="de" dir="ltr">{l.de}</b>
-                {read && <small dir="auto">{lang === "ar" ? l.ar : l.en}</small>}
+                {read && <small dir="auto">{l[lang] || l.en}</small>}
               </span>
             ) : (
               <button type="button" className="hidden-line" onClick={() => tapLine(i)} aria-label={`${t.tapToReveal}: ${d.names[l.speaker]}`}>…</button>
@@ -268,7 +268,7 @@ function StoryView({ data, onFinished }: { data: ListeningUnit; onFinished: () =
         ))}
       </div>
       {gloss && <p className="glossline" aria-live="polite"><b lang="de" dir="ltr">{gloss.word}</b> <span dir="auto">= {gloss.meaning}</span></p>}
-      <details className="small"><summary>{t.translationLabel}</summary>{s.sentences.map((x, i) => <p key={i} dir="auto">{lang === "ar" ? x.ar : x.en}</p>)}</details>
+      <details className="small"><summary>{t.translationLabel}</summary>{s.sentences.map((x, i) => <p key={i} dir="auto">{x[lang] || x.en}</p>)}</details>
       <Questions qs={s.questions} onAll={onFinished} />
       <ActionBar>
         <PlayerBar pl={pl} />

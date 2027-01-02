@@ -48,7 +48,7 @@ function draw(items: readonly QueueItem[], n: number, rnd: () => number, weight:
 
 /** Speaking drills from the lesson: sentences first, then single words. */
 function sayItems(lesson: Lesson, n: number, rnd: () => number, taken: ReadonlySet<string>): QueueItem[] {
-  const item = (e: { de: string; en: string; ar: string }): QueueItem => ({ key: `${lesson.id}#say:${e.de}`, ex: { type: "speak", text: e.de, translation: { en: e.en, ar: e.ar } } });
+  const item = (e: { de: string; en: string; ar: string; fr?: string }): QueueItem => ({ key: `${lesson.id}#say:${e.de}`, ex: { type: "speak", text: e.de, translation: { en: e.en, ar: e.ar, fr: e.fr } } });
   const phrases = speakablePhrases(lesson).flatMap((de) => lesson.phrases.find((p) => p.de === de) ?? []);
   const words = lesson.words.filter((w) => w.de.length > 2 && isDrillable(w.de) && canCheckSpeech(w.de));
   const free = (list: typeof words) => list.filter((e) => !taken.has(e.de)).map((e) => ({ e, k: rnd() })).sort((a, b) => a.k - b.k).map((x) => x.e);

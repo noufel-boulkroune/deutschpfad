@@ -2,7 +2,9 @@ import type { WordCard } from "../domain/ladder";
 import type { StudyPlan } from "../domain/plan";
 import type { SkillStat } from "../domain/skills";
 
-export type Lang = "en" | "ar";
+export type Lang = "en" | "ar" | "fr";
+export const NEXT_LANG: Record<Lang, Lang> = { en: "ar", ar: "fr", fr: "en" };
+export const asLang = (v: unknown): Lang => (v === "ar" || v === "fr" ? v : "en");
 
 export interface Settings {
   lang: Lang;

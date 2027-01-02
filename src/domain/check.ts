@@ -30,7 +30,7 @@ function listenWords(lesson: Lesson, n: number, key: (k: string) => string, rnd:
   return sample(words, n, rnd).map((w: Entry) => {
     const others = byKind(w.de, sample(words.filter((x) => !clash(x, w)), words.length, rnd), (e) => e.de).slice(0, 3);
     const opts = sample([w, ...others], others.length + 1, rnd);
-    return { key: key("w:" + w.de), ex: { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar })), answer: opts.indexOf(w) } };
+    return { key: key("w:" + w.de), ex: { type: "listen", audio: w.de, options: opts.map((x) => ({ en: x.en, ar: x.ar, fr: x.fr })), answer: opts.indexOf(w) } };
   });
 }
 

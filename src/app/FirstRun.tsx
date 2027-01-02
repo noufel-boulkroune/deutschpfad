@@ -7,6 +7,7 @@
  * The account is offered later, after the first finished block (features/account/SaveProgressCard).
  * Goal / plan are optional and live in Me; nothing here blocks studying.
  */
+import type { Lang } from "../store/types";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { getLevel } from "../content";
@@ -50,7 +51,7 @@ export function FirstRun() {
 
   // welcome(): the first-visit choices don't count as a settings change (a synced account's settings still win).
   const finish = (to: string) => { welcome(); navigate(to); };
-  const pickLang = (lang: "en" | "ar") => { welcome({ lang }, false); setScreen("level"); };
+  const pickLang = (lang: Lang) => { welcome({ lang }, false); setScreen("level"); };
   const startAt = (unitId: string) => {
     const ids = lessonsBefore(units, unitId);
     if (ids.length) skipLessons(ids);
@@ -75,6 +76,7 @@ export function FirstRun() {
           <p className="fr-sample" lang="de" dir="ltr" aria-hidden="true">Hallo! · Guten Morgen! · Danke!</p>
           <div className="fr-actions">
             <button type="button" className="btn big" lang="en" dir="ltr" onClick={() => pickLang("en")}>{t.fr.startEn} <Icon name="arrow" /></button>
+            <button type="button" className="btn big secondary" lang="fr" dir="ltr" onClick={() => pickLang("fr")}>{t.fr.startFr} <Icon name="arrow" /></button>
             <button type="button" className="btn big secondary" lang="ar" dir="rtl" onClick={() => pickLang("ar")}>{t.fr.startAr} <Icon name="arrow" className="ic-rtl" /></button>
             {syncConfigured && <button type="button" className="link" onClick={() => finish("/account")}>{t.fr.haveAccount}</button>}
           </div>

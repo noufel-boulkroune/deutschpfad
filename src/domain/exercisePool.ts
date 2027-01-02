@@ -33,7 +33,7 @@ function shuffle<T>(arr: readonly T[], rnd: () => number): T[] {
 }
 
 const RLM = "\u200f";
-const eq = (e: Entry): Localized => ({ en: `${e.de} = ${e.en}`, ar: `${RLM}${e.de} = ${e.ar}` });
+const eq = (e: Entry): Localized => ({ en: `${e.de} = ${e.en}`, ar: `${RLM}${e.de} = ${e.ar}`, fr: `${e.de} = ${e.fr ?? e.en}` });
 /** One entry per meaning (two entries with the same meaning would make two right options). */
 const byMeaning = (entries: readonly Entry[]) => entries.filter((e, i, a) => a.findIndex((x) => x.en === e.en || x.ar === e.ar) === i);
 
@@ -76,7 +76,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   const out: QueueItem[] = [];
   const key = (kind: string, id: string) => `${lesson.id}#gen:${kind}:${id}`;
   const words = vocab(lesson);
-  const meaning = (e: Entry): Localized => ({ en: e.en, ar: e.ar });
+  const meaning = (e: Entry): Localized => ({ en: e.en, ar: e.ar, fr: e.fr });
 
   if (words.length >= 4) {
     for (const w of words) {
@@ -84,7 +84,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
       const l = options(meaning(w), others.map(meaning), rnd);
       out.push({ key: key("listen", w.de), ex: { type: "listen", audio: w.de, options: l.options, answer: l.answer, explain: eq(w) } });
       const c = options(w.de, others.map((x) => x.de), rnd);
-      out.push({ key: key("german", w.de), ex: { type: "choice", prompt: { en: `Which is “${w.en}” in German?`, ar: `ما «${w.ar}» بالألمانية؟` }, options: c.options, answer: c.answer, explain: eq(w) } });
+      out.push({ key: key("german", w.de), ex: { type: "choice", prompt: { en: `Which is “${w.en}” in German?`, ar: `ما «${w.ar}» بالألمانية؟`, fr: `Comment dit-on « ${w.fr ?? w.en} » en allemand ?` }, options: c.options, answer: c.answer, explain: eq(w) } });
     }
     // Groups of 4; a short rest (1–2 words) joins the last group (≤ 6 pairs).
     const groups: Entry[][] = [];
@@ -92,7 +92,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
     if (groups.length > 1 && groups[groups.length - 1].length < 3) { const rest = groups.pop()!; groups[groups.length - 1].push(...rest); }
     for (const pairs of groups) {
       if (pairs.length < 3) continue;
-      out.push({ key: key("match", pairs.map((p) => p.de).join("|")), ex: { type: "match", pairs, explain: { en: pairs.map((p) => `${p.de} = ${p.en}`).join(" · "), ar: pairs.map((p) => `${RLM}${p.de} = ${p.ar}`).join(" · ") } } });
+      out.push({ key: key("match", pairs.map((p) => p.de).join("|")), ex: { type: "match", pairs, explain: { en: pairs.map((p) => `${p.de} = ${p.en}`).join(" · "), ar: pairs.map((p) => `${RLM}${p.de} = ${p.ar}`).join(" · "), fr: pairs.map((p) => `${p.de} = ${p.fr ?? p.en}`).join(" · ") } } });
     }
   }
 
@@ -117,7 +117,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
       if (i === 0 && head === "Sie") continue; // "___ arbeitet …": Sie (you) or sie (she)? The capital hides it.
       const tail = tokens[i].slice(head.length);
       const gapped = [...tokens.slice(0, i), "___" + tail, ...tokens.slice(i + 1)].join(" ");
-      out.push({ key: key("fill", p.de), ex: { type: "fill", prompt: { en: `${gapped} (${w.en})`, ar: `${RLM}${gapped} (${w.ar})` }, accept: [head], explain: eq(p) } });
+      out.push({ key: key("fill", p.de), ex: { type: "fill", prompt: { en: `${gapped} (${w.en})`, ar: `${RLM}${gapped} (${w.ar})`, fr: `${gapped} (${w.fr ?? w.en})` }, accept: [head], explain: eq(p) } });
       break;
     }
   }
@@ -133,7 +133,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
   for (let i = 0; i + 4 <= nouns.length && i < 12; i += 6) {
     const group = nouns.slice(i, i + 6);
     if (new Set(group.map((n) => n.de.split(" ")[0])).size < 2) continue; // all one gender = no sorting
-    out.push({ key: key("sort", group.map((n) => n.de).join("|")), ex: { type: "sort", nouns: group.map((n) => n.de), explain: { en: group.map((n) => n.de).join(" · "), ar: RLM + group.map((n) => n.de).join(" · ") } } });
+    out.push({ key: key("sort", group.map((n) => n.de).join("|")), ex: { type: "sort", nouns: group.map((n) => n.de), explain: { en: group.map((n) => n.de).join(" · "), ar: RLM + group.map((n) => n.de).join(" · "), fr: group.map((n) => n.de).join(" · ") } } });
   }
 
   // Find the mistake: a lesson sentence with one article swapped. Only where the sentence uses the noun's own
@@ -152,7 +152,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
       const swapped = others[Math.floor(rnd() * others.length)];
       const wrong = i === 0 ? swapped[0].toUpperCase() + swapped.slice(1) : swapped;
       const words2 = tokens.slice(); words2[i] = wrong;
-      out.push({ key: key("mistake", p.de), ex: { type: "mistake", words: words2, wrong: i, fix: art, correct: p.de, explain: { en: `${w.de} (${w.en}) → ${art} ${m[2]}`, ar: `${RLM}${w.de} (${w.ar}) ← ${art} ${m[2]}` } } });
+      out.push({ key: key("mistake", p.de), ex: { type: "mistake", words: words2, wrong: i, fix: art, correct: p.de, explain: { en: `${w.de} (${w.en}) → ${art} ${m[2]}`, ar: `${RLM}${w.de} (${w.ar}) ← ${art} ${m[2]}`, fr: `${w.de} (${w.fr ?? w.en}) → ${art} ${m[2]}` } } });
       break;
     }
   }
@@ -162,7 +162,7 @@ export function generatePool(lesson: Lesson, rnd: () => number = Math.random, ex
     const forms = conjugate(w.de);
     if (!forms) continue;
     const blanks = shuffle([0, 1, 2, 3, 4, 5], rnd).slice(0, 3);
-    out.push({ key: key("conjugate", w.de), ex: { type: "conjugate", verb: w.de, rows: PERSONS.map((person, i) => ({ person, form: forms[i], given: !blanks.includes(i) })), explain: { en: `${w.de} = ${w.en}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join(", ")}`, ar: `${RLM}${w.de} = ${w.ar}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join("، ")}` } } });
+    out.push({ key: key("conjugate", w.de), ex: { type: "conjugate", verb: w.de, rows: PERSONS.map((person, i) => ({ person, form: forms[i], given: !blanks.includes(i) })), explain: { en: `${w.de} = ${w.en}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join(", ")}`, ar: `${RLM}${w.de} = ${w.ar}: ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join("، ")}`, fr: `${w.de} = ${w.fr ?? w.en} : ${PERSONS.map((pp, i) => `${pp} ${forms[i]}`).join(", ")}` } } });
   }
 
   // Picture → word: words with a visual cue (unique inside a lesson, see the content test).

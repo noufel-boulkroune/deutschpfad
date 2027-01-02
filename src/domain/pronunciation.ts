@@ -89,10 +89,12 @@ export function dailyDrill(skills: Record<string, SkillStat>): DrillId | null {
 }
 
 /** "Coach me" (private copy / own key): turn the score into a short, kind tip in the learner's language. */
-export function coachingRequest(target: string, result: SpeechResult, drill: DrillId | undefined, lang: "en" | "ar", opts: { demo?: boolean } = {}): { system: string; question: string } {
+export function coachingRequest(target: string, result: SpeechResult, drill: DrillId | undefined, lang: "en" | "ar" | "fr", opts: { demo?: boolean } = {}): { system: string; question: string } {
   // Demo scores are made up: never send them as if they were measurements.
   const words = result.words.map((w) => `${w.word}: ${w.status}${w.score != null && !opts.demo ? ` (${Math.round(w.score)})` : ""}${w.heard && w.heard !== w.word ? ` heard "${w.heard}"` : ""}`).join("; ");
-  const system = lang === "ar"
+  const system = lang === "fr"
+    ? "Tu es un coach de prononciation allemande patient pour un débutant (A1). Réponds en français simple, 4 lignes courtes au plus : le son le plus difficile de cet essai, la position de la bouche, de la langue et des lèvres, un conseil, puis une courte phrase allemande à réessayer. N'invente pas de notes. Texte brut seulement."
+    : lang === "ar"
     ? "أنت مدرّب نطق ألماني صبور لمبتدئ عربي (A1). أجب بالعربية الفصحى البسيطة في أربعة أسطر قصيرة على الأكثر: الصوت الأصعب في هذه المحاولة، ووضع الفم واللسان والشفتين، ونصيحة واحدة، ثم عبارة قصيرة واحدة لإعادة المحاولة بالألمانية. لا تخترع درجات. نص عادي فقط."
     : "You are a patient German pronunciation coach for a beginner (A1). Answer in simple English in at most 4 short lines: the hardest sound in this attempt, the mouth/tongue/lip position, one tip, then one short German phrase to retry. Don't invent scores. Plain text only.";
   return { system, question: `Sentence: "${target}"${drill ? ` (drill: ${drill})` : ""}.${opts.demo ? "" : ` Score ${Math.round(result.score * 100)}/100.`} Words: ${words}.` };

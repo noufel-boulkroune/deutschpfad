@@ -37,7 +37,7 @@ export const useTutor = create<TutorState>()(
 );
 
 export interface LearnerContext {
-  lang: "en" | "ar";
+  lang: "en" | "ar" | "fr";
   level: string;
   finished: string[];
   current: { title: string; subtitle: string; goal: string; words: string[]; phrases: string[] } | null;
@@ -55,8 +55,8 @@ const TASKS: Record<TutorMode, string> = {
 
 /** The system prompt. Public on purpose: no personal details of anyone. */
 export function tutorInstructions(mode: TutorMode, c: LearnerContext): string {
-  const lang = c.lang === "ar" ? "Arabic (simple Modern Standard Arabic, gender-neutral where possible)" : "simple English";
-  return `You are a warm, patient German teacher called "Frau Lehmann" for an adult complete beginner (CEFR ${c.level}) who speaks ${c.lang === "ar" ? "Arabic" : "English"}. ${TASKS[mode]}
+  const lang = { ar: "Arabic (simple Modern Standard Arabic, gender-neutral where possible)", fr: "simple French", en: "simple English" }[c.lang];
+  return `You are a warm, patient German teacher called "Frau Lehmann" for an adult complete beginner (CEFR ${c.level}) who speaks ${{ ar: "Arabic", fr: "French", en: "English" }[c.lang]}. ${TASKS[mode]}
 Lessons finished: ${c.finished.join(", ") || "none yet"}.
 ${c.current ? `Current lesson: "${c.current.title}" (${c.current.subtitle}). Goal: ${c.current.goal}. Its words: ${c.current.words.join(", ")}. Its sentences: ${c.current.phrases.join(" | ")}.` : ""}
 ${c.weakWords.length ? `Words the learner keeps forgetting: ${c.weakWords.join(", ")}. Reuse them naturally.` : ""}

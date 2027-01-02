@@ -16,6 +16,7 @@ export interface SearchDoc {
   de: string;
   en: string;
   ar: string;
+  fr?: string;
   /** Extra searchable text (grammar body, table cells). Not shown. */
   more?: string;
   /** Where it lives: a lesson (`/lesson/:id`) or a vocabulary topic. */
@@ -25,6 +26,7 @@ export interface SearchDoc {
   where: string;
   /** Arabic version of `where` (topic names); lesson titles are German and need none. */
   whereAr?: string;
+  whereFr?: string;
   /** Lesson step to open ("words" | "phrases" | "grammar"). */
   step?: string;
 }
@@ -64,10 +66,10 @@ function fieldScore(field: string, term: string): number {
 const KIND_BONUS: Record<SearchKind, number> = { word: 6, phrase: 3, grammar: 0 };
 
 /** A search index: docs with their folded fields (build once, search often). */
-export interface SearchIndex { docs: SearchDoc[]; folded: { de: string; en: string; ar: string; more: string }[] }
+export interface SearchIndex { docs: SearchDoc[]; folded: { de: string; en: string; ar: string; fr: string; more: string }[] }
 
 export function buildIndex(docs: readonly SearchDoc[]): SearchIndex {
-  return { docs: [...docs], folded: docs.map((d) => ({ de: fold(d.de), en: fold(d.en), ar: fold(d.ar), more: fold(d.more ?? "") })) };
+  return { docs: [...docs], folded: docs.map((d) => ({ de: fold(d.de), en: fold(d.en), ar: fold(d.ar), fr: fold(d.fr ?? ""), more: fold(d.more ?? "") })) };
 }
 
 export function search(index: SearchIndex, q: string, limit = 30): SearchHit[] {
@@ -78,7 +80,7 @@ export function search(index: SearchIndex, q: string, limit = 30): SearchHit[] {
     const f = index.folded[i];
     let score = 0;
     for (const term of terms) {
-      const best = Math.max(fieldScore(f.de, term) * 1.2, fieldScore(f.en, term), fieldScore(f.ar, term), fieldScore(f.more, term) * 0.4);
+      const best = Math.max(fieldScore(f.de, term) * 1.2, fieldScore(f.en, term), fieldScore(f.ar, term), fieldScore(f.fr, term), fieldScore(f.more, term) * 0.4);
       if (!best) return; // every query word must match somewhere
       score += best;
     }
@@ -99,10 +101,12 @@ export function hitHref(d: SearchDoc): string {
 }
 
 /** "Ask the teacher" under the results (private copy / own key): grounded in the top results only. */
-export function askTeacherRequest(q: string, hits: readonly SearchHit[], lang: "en" | "ar"): { system: string; question: string } {
+export function askTeacherRequest(q: string, hits: readonly SearchHit[], lang: "en" | "ar" | "fr"): { system: string; question: string } {
   const top = hits.slice(0, 6);
-  const sources = top.map((h, i) => `[${i + 1}] ${h.doc.de} = ${lang === "ar" ? h.doc.ar : h.doc.en} (${h.doc.where})${h.doc.more ? ` — ${h.doc.more.slice(0, 300)}` : ""}`).join("\n");
-  const system = lang === "ar"
+  const sources = top.map((h, i) => `[${i + 1}] ${h.doc.de} = ${h.doc[lang] || h.doc.en} (${h.doc.where})${h.doc.more ? ` — ${h.doc.more.slice(0, 300)}` : ""}`).join("\n");
+  const system = lang === "fr"
+    ? `Tu es un professeur d'allemand patient pour un débutant (A1). Réponds en français simple, 5 lignes courtes au plus. Utilise UNIQUEMENT les sources numérotées du cours ci-dessous et cite-les comme [1]. N'invente jamais de grammaire ; si les sources ne suffisent pas, dis-le. Texte brut seulement.\n\nSources :\n${sources}`
+    : lang === "ar"
     ? `أنت أستاذ صبور يعلّم الألمانية لمبتدئ (A1). أجب بالعربية الفصحى البسيطة في خمسة أسطر قصيرة على الأكثر. اعتمد فقط على المصادر المرقّمة أدناه من الدورة، واذكر رقم المصدر بين قوسين مثل [1]. لا تخترع قواعد؛ إن لم تكفِ المصادر فقل ذلك. نص عادي فقط.\n\nالمصادر:\n${sources}`
     : `You are a patient German teacher for a beginner (A1). Answer in simple English in at most 5 short lines. Use ONLY the numbered course sources below and cite them like [1]. Never invent grammar; if the sources aren't enough, say so. Plain text only.\n\nSources:\n${sources}`;
   return { system, question: q.trim() };

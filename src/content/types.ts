@@ -10,6 +10,8 @@
 export interface Localized {
   en: string;
   ar: string;
+  /** Added at load time from content/fr.json (keyed by the English text). */
+  fr?: string;
 }
 
 /**
@@ -34,6 +36,7 @@ export interface Entry {
   de: string;
   en: string;
   ar: string;
+  fr?: string;
   visual?: Visual;
 }
 
@@ -114,7 +117,7 @@ export interface PictureExercise extends ExerciseBase { type: "picture"; visual:
 /** A short dialogue to listen to, then comprehension questions (all must be right). */
 export interface DialogueExercise extends ExerciseBase {
   type: "dialogue";
-  lines: { speaker: "A" | "B"; de: string; en: string; ar: string }[];
+  lines: { speaker: "A" | "B"; de: string; en: string; ar: string; fr?: string }[];
   questions: { prompt: Localized; options: Localized[]; answer: number }[];
 }
 /** Write a few sentences; AI correction in the private copy / own key, else self-check against the model answer. */
@@ -209,7 +212,7 @@ export interface ListeningUnit {
     title: Localized;
     /** A = a woman (female German voice), B = a man (male German voice). */
     names: { A: string; B: string };
-    lines: { speaker: "A" | "B"; de: string; en: string; ar: string }[];
+    lines: { speaker: "A" | "B"; de: string; en: string; ar: string; fr?: string }[];
     /** Line indices to write down (dictation). */
     dictation: number[];
     questions: Question[];
@@ -217,7 +220,7 @@ export interface ListeningUnit {
   story: {
     title: string;
     titleTr: Localized;
-    sentences: { de: string; en: string; ar: string }[];
+    sentences: { de: string; en: string; ar: string; fr?: string }[];
     /** Every word form of the story (lower-case) → meaning in context. */
     glossary: Record<string, Localized>;
     questions: Question[];

@@ -154,8 +154,8 @@ export const en = {
   wb: { title: "Welcome back!", sub: "A quick 3-minute review of your weakest words first. Nothing piled up.", action: "Start the review", skip: "Skip — continue where I stopped" },
   // First visit (Phase 2, 2026-12-28): full screen, one question per screen, no pop-ups
   fr: {
-    headline: "Learn German step by step", sub: "Free. Short lessons with audio, explained in English or Arabic.",
-    startEn: "Start in English", startAr: "ابدأ بالعربية", haveAccount: "I already have an account",
+    headline: "Learn German step by step", sub: "Free. Short lessons with audio, explained in English, French or Arabic.",
+    startEn: "Start in English", startFr: "Commencer en français", startAr: "ابدأ بالعربية", haveAccount: "I already have an account",
     levelTitle: "How much German do you know?", levelHint: "You can change this later. Nothing is locked.",
     nothing: "Nothing yet", nothingSub: "Start with letters and sounds",
     some: "A few words", someSub: "Take a short test: skip what you know",

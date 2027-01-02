@@ -15,7 +15,7 @@ export function WordsPage() {
   const cards = useApp((s) => s.cards);
   const [q, setQ] = useState("");
   const query = useDeferredValue(q.trim().toLowerCase());
-  const match = (w: { de: string; en: string; ar: string }) => !query || [w.de, w.en, w.ar].some((x) => x.toLowerCase().includes(query));
+  const match = (w: { de: string; en: string; ar: string; fr?: string }) => !query || [w.de, w.en, w.ar, w.fr ?? ""].some((x) => x.toLowerCase().includes(query));
   const groups = [
     ...getLessons().map((p) => ({ key: p.lesson.id, label: `${t.lessonN} ${p.index}`, title: p.lesson.title, de: true, words: p.lesson.words.filter(match) })),
     ...getTopics().map((tp) => ({ key: tp.id, label: t.topic, title: L(tp.name), de: false, words: tp.words.filter(match) })),

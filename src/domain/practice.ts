@@ -32,7 +32,7 @@ export function buildQueue(lesson: Lesson, opts: { speaking: boolean; pick?: (n:
     while (chosen.length < 2 && pool.length) chosen.push(pool.splice(pick(pool.length), 1)[0]);
     for (const text of chosen) {
       const entry = lesson.phrases.find((p) => p.de === text)!;
-      items.push({ key: `${lesson.id}#say:${text}`, ex: { type: "speak", text, translation: { en: entry.en, ar: entry.ar } } });
+      items.push({ key: `${lesson.id}#say:${text}`, ex: { type: "speak", text, translation: { en: entry.en, ar: entry.ar, fr: entry.fr } } });
     }
   } else if (!opts.speaking) {
     return items.filter((i) => i.ex.type !== "speak");

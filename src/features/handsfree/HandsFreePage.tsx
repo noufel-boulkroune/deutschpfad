@@ -32,7 +32,7 @@ const round = (): HandsItem[] => {
 export function HandsFreePage() {
   const t = useT();
   const meaning = useMeaning();
-  const lang = useApp((s) => (s.settings.lang === "ar" ? "ar" : "en"));
+  const lang = useApp((s) => s.settings.lang);
   const [items, setItems] = useState(round);
   const [i, setI] = useState(0);
   const [running, setRunning] = useState(false);

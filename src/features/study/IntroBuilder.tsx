@@ -18,7 +18,7 @@ export function IntroBuilder() {
   const intro = useDevice((s) => s.intro) ?? EMPTY;
   const setIntro = useDevice((s) => s.setIntro);
   const set = (patch: Partial<IntroProfile>) => setIntro({ ...intro, ...patch });
-  const label = (c: { en: string; ar: string }) => (lang === "ar" ? c.ar : c.en);
+  const label = (c: { en: string; ar: string; fr?: string }) => c[lang] || c.en;
   const lines = introSentences(intro);
   const text = lines.join(" ");
   const nameRejected = intro.name.trim() !== "" && !cleanName(intro.name);

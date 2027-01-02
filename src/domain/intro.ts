@@ -1,10 +1,11 @@
+import { addFrench } from "../content/french";
 /**
  * "Introduce yourself" (first goal): the learner's own short introduction, built from a few
  * choices so the German is always correct (country names with "aus dem / aus der / aus den").
  * Pure, unit tested.
  */
 
-export interface IntroChoice { de: string; en: string; ar: string }
+export interface IntroChoice { de: string; en: string; ar: string; fr?: string }
 
 /** "aus …" form of each country (A1 list, many learners come from Arabic-speaking countries). */
 export const INTRO_COUNTRIES: IntroChoice[] = [
@@ -32,6 +33,7 @@ export const INTRO_COUNTRIES: IntroChoice[] = [
   { de: "aus der Schweiz", en: "Switzerland", ar: "سويسرا" },
   { de: "aus den USA", en: "the USA", ar: "الولايات المتحدة" },
 ];
+addFrench(INTRO_COUNTRIES);
 
 export const INTRO_LANGUAGES: IntroChoice[] = [
   { de: "Arabisch", en: "Arabic", ar: "العربية" },
@@ -42,6 +44,7 @@ export const INTRO_LANGUAGES: IntroChoice[] = [
   { de: "Kurdisch", en: "Kurdish", ar: "الكردية" },
   { de: "Persisch", en: "Persian", ar: "الفارسية" },
 ];
+addFrench(INTRO_LANGUAGES);
 
 export const INTRO_JOBS: IntroChoice[] = [
   { de: "Ich bin Student.", en: "I'm a student (man)", ar: "أنا طالب" },
@@ -49,6 +52,7 @@ export const INTRO_JOBS: IntroChoice[] = [
   { de: "Ich lerne Deutsch.", en: "I'm learning German", ar: "أتعلّم الألمانية" },
   { de: "Ich arbeite.", en: "I work", ar: "أعمل" },
 ];
+addFrench(INTRO_JOBS);
 
 export interface IntroInput {
   name: string;

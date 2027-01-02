@@ -9,7 +9,7 @@
 import type { Entry, Lesson } from "../content/types";
 
 export type AiProvider = "chatgpt" | "claude" | "gemini";
-export type PromptLang = "en" | "ar";
+export type PromptLang = "en" | "ar" | "fr";
 export const MAX_PROMPT = 1400;
 /** Prefill links aren't documented to have a limit; stay safe: <= 4,000 URL-encoded characters (Arabic encodes ~4x longer). */
 export const MAX_ENCODED = 4000;
@@ -22,6 +22,14 @@ const T = {
     phrases: (n: number) => `Step ${n} — then give me these sentences one at a time; I type them (or say them in voice mode) and you check:`,
     weak: (w: string) => `Also bring back these words I keep forgetting: ${w}.`,
     rules: "Rules: speaking practice. Speak German slowly, A1 only; keep every message short. Correct every mistake: first the corrected German, said aloud, I repeat it. Fix wrong sounds (W as V, ei/ie, ch, ü). Explain in simple English only if needed. Wait for my answer and never reveal answers early. Start now with the first question.",
+  },
+  fr: {
+    intro: (title: string, sub: string) => `Tu es mon professeur d'allemand, patient. Je suis un vrai débutant (A1). Leçon du jour : « ${title} » (${sub}).`,
+    goal: (g: string) => `Mon objectif : ${g}`,
+    words: (n: number) => `Étape ${n} — apprends-moi ces mots UN par un : écris le mot allemand et son sens, je le répète. Puis interroge-moi : tu écris l'allemand, je dis le sens. L'inverse seulement à la toute fin :`,
+    phrases: (n: number) => `Étape ${n} — puis donne-moi ces phrases une par une ; je les écris (ou je les dis en mode vocal) et tu vérifies :`,
+    weak: (w: string) => `Reprends aussi ces mots que j'oublie souvent : ${w}.`,
+    rules: "Règles : pratique orale. Parle allemand lentement, niveau A1 ; messages courts. Corrige chaque erreur : d'abord l'allemand correct à voix haute, je le répète. Corrige la prononciation (W comme V, ei/ie, ch, ü). Explique en français simple si besoin. Attends ma réponse, ne la donne jamais d'avance. Commence par la première question.",
   },
   ar: {
     intro: (title: string, sub: string) => `أنت أستاذ صبور يعلّمني اللغة الألمانية. أنا في بداية التعلّم تمامًا (المستوى A1). درس اليوم: «${title}» (${sub}).`,
@@ -36,10 +44,10 @@ const T = {
 /** Build the prompt from the first `nw` words and `np` phrases. */
 function build(lesson: Lesson, lang: PromptLang, nw: number, np: number, weak: readonly string[] = []): string {
   const t = T[lang];
-  const meaning = (e: Entry) => (lang === "ar" ? e.ar : e.en);
+  const meaning = (e: Entry) => (e[lang] || e.en);
   const words = lesson.words.slice(0, nw);
   const phrases = lesson.phrases.slice(0, np);
-  const parts = [`${t.intro(lesson.title, lesson.subtitle[lang])}\n${t.goal(lesson.goal[lang])}`];
+  const parts = [`${t.intro(lesson.title, lesson.subtitle[lang] || lesson.subtitle.en)}\n${t.goal(lesson.goal[lang] || lesson.goal.en)}`];
   if (words.length) parts.push(`${t.words(1)}\n${words.map((e) => `${e.de} = ${meaning(e)}`).join("; ")}`);
   if (phrases.length) parts.push(`${t.phrases(words.length ? 2 : 1)}\n${phrases.map((e, i) => `${i + 1}) ${e.de}`).join("\n")}`);
   if (weak.length) parts.push(t.weak(weak.join(", ")));

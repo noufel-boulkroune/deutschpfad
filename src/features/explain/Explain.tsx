@@ -57,7 +57,7 @@ function StaticExplanation({ target }: { target: ExplainTarget }) {
           <b lang="de" dir="ltr">{e.de}</b>
           <button type="button" className="iconbtn sm" aria-label={t.listen} onClick={() => void audio.play(e.de)}><Icon name="play" /></button>
         </p>
-        <p>{lang === "ar" ? e.ar : e.en}</p>
+        <p>{e[lang] || e.en}</p>
         {example && example !== e.de && (
           <p className="small"><span className="muted">{t.explainExample}:</span> <span lang="de" dir="ltr">{example}</span>{" "}
             <button type="button" className="iconbtn sm" aria-label={t.listen} onClick={() => void audio.play(example)}><Icon name="play" /></button>

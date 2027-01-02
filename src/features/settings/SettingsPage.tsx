@@ -47,6 +47,7 @@ export function SettingsPage() {
         <h3>{t.language}</h3>
         <div className="row gap">
           <button type="button" className={`chip ${settings.lang === "en" ? "on" : ""}`} onClick={() => setSettings({ lang: "en" })}>English</button>
+          <button type="button" className={`chip ${settings.lang === "fr" ? "on" : ""}`} onClick={() => setSettings({ lang: "fr" })}>Français</button>
           <button type="button" className={`chip ${settings.lang === "ar" ? "on" : ""}`} onClick={() => setSettings({ lang: "ar" })}>العربية</button>
         </div>
       </section>

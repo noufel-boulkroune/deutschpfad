@@ -91,7 +91,7 @@ function SignedIn() {
     <section className="card authcard">
       <p><Icon name="check" /> <b>{t.signedInAs("")}<bdi dir="ltr">{email}</bdi></b></p>
       {role !== "user" && <p className="small muted">{t.roleName[role]}</p>}
-      <p className="small syncstate" aria-live="polite">{t.syncState[status]}{lastSync && status === "synced" ? ` · ${t.lastSynced(new Date(lastSync).toLocaleTimeString(lang === "ar" ? "ar" : "en", { hour: "2-digit", minute: "2-digit" }))}` : ""}</p>
+      <p className="small syncstate" aria-live="polite">{t.syncState[status]}{lastSync && status === "synced" ? ` · ${t.lastSynced(new Date(lastSync).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }))}` : ""}</p>
       {switched && <p className="small authnote">{t.accountSwitched}</p>}
       {error === "newer" && <p className="small autherr" role="alert">{t.syncNewer}</p>}
       {error && error !== "newer" && status === "error" && <p className="small autherr" role="alert">{t.authErr[error]}</p>}

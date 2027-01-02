@@ -24,14 +24,14 @@ export function commandOf(alternatives: readonly string[]): Command | null {
   return null;
 }
 
-export interface HandsItem { de: string; en: string; ar: string; lessonId: string }
+export interface HandsItem { de: string; en: string; ar: string; fr?: string; lessonId: string }
 
 /**
  * The sentences of one round, only ones already shown (`met`): missed ones first, then the newest
  * lessons (the oldest sentences are already the best known).
  */
 export function pickRound(
-  lessons: readonly { id: string; phrases: readonly { de: string; en: string; ar: string }[] }[],
+  lessons: readonly { id: string; phrases: readonly { de: string; en: string; ar: string; fr?: string }[] }[],
   met: (de: string, lessonId: string, index: number) => boolean,
   missed: Readonly<Record<string, boolean | undefined>>,
   n = 5,
@@ -39,7 +39,7 @@ export function pickRound(
   const all = lessons.slice().reverse().flatMap((l) =>
     l.phrases.map((p, i) => ({ p, i })).filter(({ p, i }) => met(p.de, l.id, i))
       .filter(({ p }) => /[.?!]$/.test(p.de) && !/[–/…\d]/.test(p.de) && p.de.split(/\s+/).length >= 2 && p.de.split(/\s+/).length <= 7)
-      .map(({ p }) => ({ de: p.de, en: p.en, ar: p.ar, lessonId: l.id })));
+      .map(({ p }) => ({ de: p.de, en: p.en, ar: p.ar, fr: p.fr, lessonId: l.id })));
   const seen = new Set<string>();
   const unique = all.filter((x) => !seen.has(x.de) && !!seen.add(x.de));
   return [...unique.filter((x) => missed[handsKey(x.de)]), ...unique.filter((x) => !missed[handsKey(x.de)])].slice(0, n);

@@ -43,10 +43,10 @@ export function SearchPage() {
             <Link className="result" to={hitHref(h.doc)}>
               <span className="rnum" aria-hidden="true">{i + 1}</span>
               <span className="rt">
-                <small className="muted">{h.doc.kind === "word" ? t.kindWord : h.doc.kind === "phrase" ? t.kindPhrase : t.kindGrammar} · <span dir="auto">{lang === "ar" ? (h.doc.whereAr ?? h.doc.where) : h.doc.where}</span></small>
+                <small className="muted">{h.doc.kind === "word" ? t.kindWord : h.doc.kind === "phrase" ? t.kindPhrase : t.kindGrammar} · <span dir="auto">{(lang === "ar" ? h.doc.whereAr : lang === "fr" ? h.doc.whereFr : undefined) ?? h.doc.where}</span></small>
                 {h.doc.kind === "grammar"
-                  ? <b dir="auto">{L({ en: h.doc.en, ar: h.doc.ar })}</b>
-                  : <><b lang="de" dir="ltr">{h.doc.de}</b><span dir="auto">{lang === "ar" ? h.doc.ar : h.doc.en}</span></>}
+                  ? <b dir="auto">{L({ en: h.doc.en, ar: h.doc.ar, fr: h.doc.fr })}</b>
+                  : <><b lang="de" dir="ltr">{h.doc.de}</b><span dir="auto">{h.doc[lang] || h.doc.en}</span></>}
               </span>
             </Link>
             {h.doc.kind !== "grammar" && <PlayButton text={h.doc.de} />}
