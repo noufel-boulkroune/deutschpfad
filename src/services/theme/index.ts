@@ -18,7 +18,7 @@ function apply() {
   root.dataset.text = textSize ?? "normal";
   root.dataset.feedback = feedbackStyle ?? "panel";
   // index.html has one theme-color per system scheme (no flash before JS); once the theme is known, both follow it.
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "dark" ? "#101117" : "#f4f5fb"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "dark" ? "#151513" : "#f7f6f3"));
 }
 
 /** Call once at start-up (before the first render, so there is no flash). */

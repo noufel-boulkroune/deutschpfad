@@ -5,43 +5,43 @@
 
 /* `[data-theme]` on any element re-themes that subtree (used by #/dev/design to show both themes side by side). */
 :where(:root), :where([data-theme="light"]) { /* :where() = zero specificity, so the dark block below wins when both match */
-  /* ── colour: light (default) — calm cool white, deep navy ink, indigo actions, a warm yellow ── */
-  --bg: #f4f5fb;          /* paper: page background */
+  /* ── colour: light (default) — warm white, near-black ink, one deep blue; flat, no gradients ── */
+  --bg: #f7f6f3;          /* paper: page background */
   --surface: #ffffff;     /* cards, sheets, header, tab bar */
-  --surface-2: #eef0f8;   /* quiet fill: inactive chips, number circles, hover */
-  --surface-3: #e3e6f2;   /* stronger quiet fill: "seen", pressed */
-  --ink: #171a2b;         /* main text */
-  --ink-2: #363b55;       /* secondary text that must stay strong */
-  --muted: #525873;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
-  --faint: #9ca1b8;       /* decorative only (never text) */
-  --line: #e2e5f0;        /* dividers, card borders */
-  --line-strong: #7b819a; /* input / option borders (≥ 3:1 on paper and white) */
+  --surface-2: #f0eee9;   /* quiet fill: inactive chips, number circles, hover */
+  --surface-3: #e6e3dc;   /* stronger quiet fill: "seen", pressed */
+  --ink: #1d1c1a;         /* main text */
+  --ink-2: #3d3b37;       /* secondary text that must stay strong */
+  --muted: #5b5851;       /* hints, captions (≥ 4.5:1 on bg/surface/surface-2/surface-3) */
+  --faint: #a8a49b;       /* decorative only (never text) */
+  --line: #e4e1da;        /* dividers, card borders */
+  --line-strong: #827e75; /* input / option borders (≥ 3:1 on paper and white) */
 
-  --brand: #4f46e5;        /* green: primary buttons, progress, current item */
-  --brand-strong: #3b32b8; /* green text on tints, pressed buttons */
+  --brand: #1f4e79;        /* blue: primary buttons, progress, current item */
+  --brand-strong: #17395a; /* blue text on tints, pressed buttons */
   --on-brand: #ffffff;
-  --brand-tint: #ecebfd;
+  --brand-tint: #e9eef3;
 
-  --accent: #ffc53d;       /* logo yellow: fills and small highlights only, never text on light */
-  --accent-ink: #7a5200;   /* yellow-family text */
-  --accent-tint: #fff1c9;
-  --on-accent: #171a2b;
+  --accent: #d99a2b;       /* logo yellow: fills and small highlights only, never text on light */
+  --accent-ink: #74500c;   /* yellow-family text */
+  --accent-tint: #f6ecd8;
+  --on-accent: #1d1c1a;
 
   --good: #1f7a45;  --good-bg: #e6f4eb;
   --bad: #b93434;   --bad-bg: #fbeaea;
   --info: #35648f;  --info-bg: #e8f0f8;
   --mid: #9a5b00;   --on-mid: #ffffff;   /* "hard" / almost */
   --der: #2f5fb3;   --die: #b93434;      --das: #1f7a45; /* article colours */
-  --disabled-bg: #ddd8ce; --disabled-ink: #505663;
+  --disabled-bg: #dfdcd5; --disabled-ink: #505663;
 
-  --shadow: 0 1px 2px rgba(23, 26, 43, .06), 0 6px 18px rgba(23, 26, 43, .07);   /* resting card */
-  --shadow-lg: 0 2px 4px rgba(23, 26, 43, .06), 0 16px 40px rgba(23, 26, 43, .14); /* raised: hero, hover */
-  --shadow-up: 0 -10px 32px rgba(23, 26, 43, .12); /* bottom sheets */
-  --shadow-inset: inset 0 2px 5px rgba(23, 26, 43, .09);  /* wells: inputs, tracks, pressed */
-  --shadow-brand: 0 8px 20px rgba(79, 70, 229, .30), inset 0 1px 0 rgba(255, 255, 255, .22); /* main button */
+  --shadow: 0 1px 2px rgba(30, 28, 24, .06), 0 6px 18px rgba(30, 28, 24, .07);   /* resting card */
+  --shadow-lg: 0 2px 4px rgba(30, 28, 24, .06), 0 16px 40px rgba(30, 28, 24, .14); /* raised: hero, hover */
+  --shadow-up: 0 -10px 32px rgba(30, 28, 24, .12); /* bottom sheets */
+  --shadow-inset: inset 0 2px 5px rgba(30, 28, 24, .09);  /* wells: inputs, tracks, pressed */
+  --shadow-brand: 0 1px 2px rgba(30, 28, 24, .2); /* main button */
   --blur: saturate(180%) blur(18px);  /* glass bars */
   --overlay: rgba(31, 35, 40, .45);
-  --focus: #4f46e5;
+  --focus: #1f4e79;
 
   /* ── type ── Atkinson Hyperlegible Next (Latin, German) + IBM Plex Sans Arabic (Arabic, via unicode-range) */
   --font: "Atkinson Hyperlegible Next Variable", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
@@ -75,27 +75,27 @@
 
 /* ── colour: dark — warm charcoal, tonal surfaces (lighter = higher), never navy ── */
 :where([data-theme="dark"]) {
-  --bg: #101117; --surface: #191b24; --surface-2: #232632; --surface-3: #2d3140;
-  --ink: #eef0f8; --ink-2: #c9cddd; --muted: #a6abc1; --faint: #646a80; --line: #2c2f3d; --line-strong: #6f7590;
-  --brand: #a5a1ff; --brand-strong: #bfbcff; --on-brand: #15123a; --brand-tint: #282650;
-  --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+  --bg: #151513; --surface: #1e1e1b; --surface-2: #272723; --surface-3: #31312c;
+  --ink: #efede7; --ink-2: #cfccc3; --muted: #a9a69d; --faint: #6b685f; --line: #33322d; --line-strong: #77746a;
+  --brand: #93bce0; --brand-strong: #b4d2ec; --on-brand: #10222f; --brand-tint: #22303b;
+  --accent: #d9a441; --accent-ink: #e6bd6a; --accent-tint: #352c17; --on-accent: #1f2328;
   --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
   --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
   --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .25); --overlay: rgba(0, 0, 0, .6); --focus: #bfbcff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); --overlay: rgba(0, 0, 0, .6); --focus: #b4d2ec;
   color-scheme: dark;
 }
 /* before services/theme runs (no data-theme yet): follow the system — same values as above */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #101117; --surface: #191b24; --surface-2: #232632; --surface-3: #2d3140;
-    --ink: #eef0f8; --ink-2: #c9cddd; --muted: #a6abc1; --faint: #646a80; --line: #2c2f3d; --line-strong: #6f7590;
-    --brand: #a5a1ff; --brand-strong: #bfbcff; --on-brand: #15123a; --brand-tint: #282650;
-    --accent: #f2b705; --accent-ink: #f5cc4a; --accent-tint: #3a3110; --on-accent: #1f2328;
+    --bg: #151513; --surface: #1e1e1b; --surface-2: #272723; --surface-3: #31312c;
+    --ink: #efede7; --ink-2: #cfccc3; --muted: #a9a69d; --faint: #6b685f; --line: #33322d; --line-strong: #77746a;
+    --brand: #93bce0; --brand-strong: #b4d2ec; --on-brand: #10222f; --brand-tint: #22303b;
+    --accent: #d9a441; --accent-ink: #e6bd6a; --accent-tint: #352c17; --on-accent: #1f2328;
     --good: #5cc98a; --good-bg: #173322; --bad: #f28b82; --bad-bg: #3a1d1f; --info: #8db4e0; --info-bg: #1b2738;
     --mid: #e6a23c; --on-mid: #1f2328; --der: #8db4f0; --die: #f28b82; --das: #5cc98a;
     --disabled-bg: #30353e; --disabled-ink: #a2a8b3;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .25); --overlay: rgba(0, 0, 0, .6); --focus: #bfbcff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .28); --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5); --shadow-up: 0 -10px 32px rgba(0, 0, 0, .5); --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .4); --shadow-brand: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); --overlay: rgba(0, 0, 0, .6); --focus: #b4d2ec;
     color-scheme: dark;
   }
 }

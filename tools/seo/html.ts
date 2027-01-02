@@ -10,8 +10,8 @@ export const de = (s: string) => `<span lang="de" dir="ltr">${esc(s)}</span>`;
 export const ar = (s: string) => `<span lang="ar" dir="rtl">${esc(s)}</span>`;
 
 export const STYLE = `
-:root{--ink:#171a2b;--muted:#525873;--line:#e2e5f0;--bg:#f4f5fb;--card:#fff;--accent:#ffc53d;--good:#1f7a45;--brand:#4f46e5;--on-brand:#fff;--shadow:0 1px 2px rgba(23,26,43,.06),0 6px 18px rgba(23,26,43,.07)}
-@media (prefers-color-scheme:dark){:root{--ink:#eef0f8;--muted:#a6abc1;--line:#2c2f3d;--bg:#101117;--card:#191b24;--good:#5cc98a;--brand:#a5a1ff;--on-brand:#15123a;--shadow:0 8px 22px rgba(0,0,0,.3)}}
+:root{--ink:#1d1c1a;--muted:#5b5851;--line:#e4e1da;--bg:#f7f6f3;--card:#fff;--accent:#d99a2b;--good:#1f7a45;--brand:#1f4e79;--on-brand:#fff;--shadow:0 1px 2px rgba(30,28,24,.07)}
+@media (prefers-color-scheme:dark){:root{--ink:#efede7;--muted:#a9a69d;--line:#33322d;--bg:#151513;--card:#1e1e1b;--good:#5cc98a;--brand:#93bce0;--on-brand:#10222f;--shadow:0 1px 2px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;color:var(--ink);background:var(--bg)}
 main{max-width:860px;margin:0 auto;padding:16px}header.site{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}header.site div{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header.site a{color:var(--ink);text-decoration:none;font-weight:700}header.site b{color:var(--brand)}
