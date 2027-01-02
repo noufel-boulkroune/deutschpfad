@@ -76,7 +76,7 @@ test("new learner: onboarding 'start at Stunde 3' → Continue opens the first S
     if (!sessionStorage.getItem("fresh")) { sessionStorage.setItem("fresh", "1"); localStorage.removeItem("deutschpfad.store"); }
   });
   await page.goto("/");
-  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 2 : 0).click();
   await page.locator(".choices .choice").nth(2).click(); // I'm in an A1 class
   // Which class session? Stunde 0 … 9 + Revision (no optional sections)
   await expect(page.locator(".choices.compact .choice")).toHaveCount(11);

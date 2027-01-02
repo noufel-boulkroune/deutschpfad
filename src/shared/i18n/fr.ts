@@ -101,6 +101,8 @@ export const fr: Messages = {
   tapAnswer: "Touchez la bonne réponse", orderHint: "Écoutez d’abord. Puis touchez les mots dans l’ordre entendu.", tryAgain: "Réessayer",
   watchPractise: "Regarder et s’exercer", practiseUnit: "Travailler votre Stunde", startSession: "Commencer",
   practiseHint: "Mots, prononciation et phrases de ce cours. Écoutez d’abord, puis répondez.",
+  sayCount: (i: number, n: number) => `Phrase ${i} sur ${n}`, sayTry: (i: number, n: number) => `essai ${i} sur ${n}`, nextSentence: "Phrase suivante", skipSentence: "Passer cette phrase",
+  canSpeak: "Je peux parler", quietOn: "Écoute seule pendant 15 minutes\u00a0: écoutez et lisez chaque phrase.", allSentences: "Voir toutes les phrases", oneByOne: "Une phrase à la fois",
   shadowStart: "Écouter → répéter", shadowStop: "Arrêter", listenNow: "Écoutez…", yourTurn: "À vous\u00a0: dites-le\u00a0!",
   tipsTitle: "Astuce de prononciation",
   tips: {

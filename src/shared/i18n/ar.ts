@@ -103,6 +103,8 @@ export const ar: Messages = {
   tapAnswer: "اضغط على الإجابة الصحيحة", orderHint: "استمع أولًا. ثم اضغط على الكلمات بالترتيب الذي سمعته.", tryAgain: "حاول مجددًا",
   watchPractise: "شاهد وتدرّب", practiseUnit: "تدرّب على حصتك", startSession: "ابدأ",
   practiseHint: "كلمات ونطق وجمل من هذه الحصة. استمع أولًا ثم أجب.",
+  sayCount: (i: number, n: number) => `الجملة ${i} من ${n}`, sayTry: (i: number, n: number) => `المحاولة ${i} من ${n}`, nextSentence: "الجملة التالية", skipSentence: "تخطَّ هذه الجملة",
+  canSpeak: "أستطيع التحدث الآن", quietOn: "استماع فقط لمدة 15 دقيقة: اسمع كل جملة واقرأها.", allSentences: "عرض كل الجمل", oneByOne: "جملة جملة",
   shadowStart: "استمع ← كرّر", shadowStop: "إيقاف", listenNow: "استمع…", yourTurn: "دورك: قلها!",
   tipsTitle: "نصيحة للنطق",
   tips: {

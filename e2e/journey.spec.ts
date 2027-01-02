@@ -14,6 +14,15 @@ async function freshLearner(page: Page) {
   });
 }
 
+/** The listen-and-say step, without a microphone ("I can't speak now"): every sentence in turn. */
+async function sayAll(page: Page) {
+  const count = await page.locator(".say > p").first().innerText(); // "Sentence 1 of 3"
+  const n = Number(count.match(/\d+/g)![1]);
+  const quiet = page.locator(".say-quiet");
+  if (await page.locator(".actionbar .micbtn2").count()) await quiet.click();
+  for (let i = 0; i < n; i++) await page.locator(".actionbar .btn.grow").click();
+}
+
 /** Answer whatever exercise is on screen (right or wrong doesn't matter), then continue. */
 async function playPractice(page: Page) {
   for (let i = 0; i < 240; i++) { // ~24 items + retries
@@ -68,7 +77,7 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
   await expect(page.locator(".firstrun h1")).toBeVisible();
   await expect(page.locator(".dialog, .authgate")).toHaveCount(0);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-firstrun-welcome.png` });
-  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 1 : 0).click();
+  await page.locator(".fr-actions .btn.big").nth(lang === "ar" ? 2 : 0).click();
   await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   await expect(page.locator(".choices .choice")).toHaveCount(3);
   await page.screenshot({ path: `test-results/shots/${info.project.name}-firstrun-level.png` });
@@ -82,12 +91,12 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
 
   // The alphabet has no word quiz: a letter chart to tap and repeat, then its first sentences
   await expect(page.locator(".soundchart .word").first()).toBeVisible();
-  await expect(page.locator(".flashcard")).toHaveCount(0);
-  await page.locator(".actionbar .btn.grow").click();
+  await expect(page.locator(".soundchart ~ .say .saycard")).toBeVisible();
+  await sayAll(page);
   // the second set of sentences follows by itself
   await expect(page.locator(".autonext")).toBeVisible();
-  await expect(page.locator(".phrases")).toBeVisible({ timeout: 10_000 });
-  await page.locator(".actionbar .btn.grow").click();
+  await expect(page.locator(".say")).toBeVisible({ timeout: 10_000 });
+  await sayAll(page);
   await expect(page.locator(".blockdone h2")).toBeVisible();
   // one main next step (today's plan: Listen now) with its reason, "Back to Today", and "Keep learning instead"
   await expect(page.locator(".blockdone .nextwhy")).toBeVisible();
@@ -102,7 +111,7 @@ test("new learner: onboarding (plan skipped) → Continue → topic check → ne
 
   // Keep learning → another block; Back → Home with the big button
   await page.locator(".actionbar .barlink").click();
-  await expect(page.locator(".phrases, .flashcard, .grammar, .exercise").first()).toBeVisible();
+  await expect(page.locator(".say, .flashcard, .grammar, .exercise").first()).toBeVisible();
   await page.locator(".lesson-top .backbtn").click();
   await expect(page.locator(".hero-card .btn.big")).toBeVisible();
   // saved: the alphabet's first sentences were met, the check was answered
@@ -124,9 +133,12 @@ test("free browsing: a whole lesson (listen, speak, grammar, practice) → done 
   await page.locator(".word").first().click();
   await page.locator(".actionbar a.btn").click();
   await expect(page).toHaveURL(/phrases/);
+  await page.locator(".say-switch").click(); // the whole list
   const card = page.locator(".phrase", { has: page.locator(".ptext b", { hasText: "Wie bitte?" }) });
   await page.evaluate(() => { (window as unknown as { __srScript: unknown }).__srScript = { sessions: [[{ at: 500, type: "final", text: "wie bitte" }]] }; });
   await card.locator(".micbig").click();
+  await page.waitForTimeout(800);
+  await card.locator(".micbig").click(); // the learner stops the mic
   await expect(card.locator(".pron.ok")).toBeVisible({ timeout: 10_000 });
   await page.locator(".actionbar a.btn.grow").click();
   await expect(page).toHaveURL(/grammar/);

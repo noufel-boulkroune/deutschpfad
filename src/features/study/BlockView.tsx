@@ -16,10 +16,10 @@ import { pathLesson } from "../../store/selectors";
 import { ExerciseRunner } from "../exercises/ExerciseRunner";
 import { GrammarStep } from "../lesson/GrammarStep";
 import { SoundChart } from "../lesson/SoundChart";
-import { PhrasesStep } from "../lesson/PhrasesStep";
 import { usePractice } from "../lesson/practiceSession";
 import { useT } from "../../shared/i18n";
 import { CheckBlock } from "./CheckBlock";
+import { SayStep } from "./SayStep";
 import { PackBlock } from "./PackBlock";
 import { WordBlock } from "./WordBlock";
 
@@ -80,7 +80,7 @@ export function BlockView({ block, onDone }: { block: Block; onDone: (s: BlockSu
         <>
           {block.part === 0 && <Chart lesson={placed.lesson} />}
           <p className="hint">{t.stepHint.phrases}</p>
-          <PhrasesStep lesson={placed.lesson} phrases={phrases} onNext={() => { block.ids.forEach((id) => meetCard(id)); lessonBlock(`phrases:${block.part}`, { newWords: block.ids.length }); }} />
+          <SayStep phrases={phrases} onDone={() => { block.ids.forEach((id) => meetCard(id)); lessonBlock(`phrases:${block.part}`, { newWords: block.ids.length }); }} />
         </>
       );
     }

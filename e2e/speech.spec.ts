@@ -23,7 +23,7 @@ const TARGET = "Hallo! Ich heiße Karim.";
 const card = (page: Page, text: string) => page.locator(".phrase", { has: page.locator(".ptext b", { hasText: text }) }).first();
 
 async function openPhrases(page: Page, lessonId: string) {
-  await page.goto(`/#/lesson/${lessonId}/phrases`);
+  await page.goto(`/#/lesson/${lessonId}/phrases?all`);
   await expect(page.locator(".phrase").first()).toBeVisible();
 }
 

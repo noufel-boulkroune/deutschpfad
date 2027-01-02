@@ -108,6 +108,8 @@ export const en = {
   watchPractise: "Watch & practise", practiseUnit: "Practise your Stunde", startSession: "Start",
   practiseHint: "Words, pronunciation and sentences from this class. Listen first, then answer.",
   // listening polish
+  sayCount: (i: number, n: number) => `Sentence ${i} of ${n}`, sayTry: (i: number, n: number) => `try ${i} of ${n}`, nextSentence: "Next sentence", skipSentence: "Skip this sentence",
+  canSpeak: "I can speak again", quietOn: "Listening only for 15 minutes: hear and read each sentence.", allSentences: "See all sentences", oneByOne: "One sentence at a time",
   shadowStart: "Listen → repeat", shadowStop: "Stop", listenNow: "Listen…", yourTurn: "Your turn: say it!",
   tipsTitle: "Sound tip",
   tips: {

@@ -41,7 +41,7 @@ const card = (page: Page) => page.locator(".phrase", { has: page.locator(".ptext
 
 test("consent first; then each sound is scored and the weak one is named", async ({ app: page }, info) => {
   const posts = await fakeScoringWorker(page, "ok");
-  await page.goto("/#/lesson/a11-01/phrases");
+  await page.goto("/#/lesson/a11-01/phrases?all");
   const c = card(page);
   // 1st attempt: browser check + the one-time offer
   await script(page, "die Straße ist schon");
@@ -70,7 +70,7 @@ test("if scoring fails, the browser check still gives a result", async ({ app: p
     const raw = localStorage.getItem("deutschpfad.store")!;
     const s = JSON.parse(raw); s.state.settings.pronScoring = true; localStorage.setItem("deutschpfad.store", JSON.stringify(s));
   });
-  await page.goto("/#/lesson/a11-01/phrases");
+  await page.goto("/#/lesson/a11-01/phrases?all");
   await script(page, "die Straße ist schön");
   await speak(page);
   await expect(card(page).locator(".pron.ok")).toBeVisible({ timeout: 15_000 });
@@ -82,7 +82,7 @@ test("learners who said no are never recorded for scoring", async ({ app: page }
   await page.addInitScript(() => {
     const s = JSON.parse(localStorage.getItem("deutschpfad.store")!); s.state.settings.pronScoring = false; localStorage.setItem("deutschpfad.store", JSON.stringify(s));
   });
-  await page.goto("/#/lesson/a11-01/phrases");
+  await page.goto("/#/lesson/a11-01/phrases?all");
   await script(page, "die Straße ist schön");
   await speak(page);
   await expect(card(page).locator(".pron")).toBeVisible({ timeout: 10_000 });

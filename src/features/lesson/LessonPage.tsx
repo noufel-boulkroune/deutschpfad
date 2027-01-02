@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { getLesson, type Lesson } from "../../content";
 import { collectAudioTexts } from "../../content/audioTexts";
 import { stepsOf, type Step } from "../../domain/journey";
@@ -16,6 +16,7 @@ import { ActionBar } from "../exercises/ActionBar";
 import { DoneStep } from "./DoneStep";
 import { GrammarStep } from "./GrammarStep";
 import { PhrasesStep } from "./PhrasesStep";
+import { SayStep } from "../study/SayStep";
 import { PracticeStep } from "./PracticeStep";
 import { WordsStep } from "./WordsStep";
 import { unitLabel } from "../course/unitLabel";
@@ -29,6 +30,8 @@ export function LessonPage() {
   const reachStep = useApp((s) => s.reachStep);
   const t = useT();
   const L = useL();
+  const navigate = useNavigate();
+  const [query, setQuery] = useSearchParams();
   const hasVideo = useHasVideo(placed?.unit.id ?? "");
   const [sheet, setSheet] = useState<"skip" | "unskip" | null>(null);
 
@@ -89,7 +92,15 @@ export function LessonPage() {
       {hasVideo && si === 0 && isFirstInUnit && <ClassVideo unitId={unit.id} title={`${t.classVideo} · ${unitLabel(unit, L)}`} compact />}
       <div id="stage">
         {current === "words" && <WordsStep lesson={lesson} nextHref={nextHref} />}
-        {current === "phrases" && <PhrasesStep lesson={lesson} nextHref={nextHref} />}
+        {current === "phrases" && (
+          <>
+            {/* one sentence at a time is the way through; the whole list stays one tap away */}
+            <button type="button" className="link say-switch" onClick={() => setQuery(query.has("all") ? {} : { all: "" }, { replace: true })}>{query.has("all") ? t.oneByOne : t.allSentences}</button>
+            {query.has("all") || !lesson.phrases.length
+              ? <PhrasesStep lesson={lesson} nextHref={nextHref} />
+              : <SayStep key={lesson.id} phrases={lesson.phrases} onDone={() => navigate(nextHref)} />}
+          </>
+        )}
         {current === "grammar" && <GrammarStep lesson={lesson} nextHref={nextHref} />}
         {current === "practice" && (ready ? <PracticeStep lesson={lesson} /> : (
           <section className="card offer">

@@ -36,6 +36,8 @@ export interface DeviceState {
   listenMode: ListenMode;
   /** Speaking screens open the microphone and move on by themselves (absent = on). */
   handsFree?: boolean;
+  /** "I can't speak now": the listen-and-say step doesn't ask for the microphone until this time. */
+  quietUntil?: number;
   textSize?: "normal" | "large";
   /** Where the answer message appears: a panel at the bottom or a pop-up in the middle. */
   feedbackStyle?: "panel" | "popup";
@@ -58,7 +60,7 @@ interface DeviceActions {
   setAi(patch: Partial<DeviceState["ai"]>): void;
   setTheme(theme: ThemeChoice): void;
   setListenMode(mode: ListenMode): void;
-  setPrefs(p: Pick<DeviceState, "handsFree" | "textSize" | "feedbackStyle" | "voiceApp">): void;
+  setPrefs(p: Pick<DeviceState, "handsFree" | "quietUntil" | "textSize" | "feedbackStyle" | "voiceApp">): void;
 }
 
 export const DEVICE_KEY = "deutschpfad.device";

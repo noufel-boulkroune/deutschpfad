@@ -11,7 +11,7 @@ const card = (page: Page, text: string) => page.locator(".phrase", { has: page.l
 const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `test-results/shots/${project}-${name}.png` });
 
 test("a wrong attempt replays the sentence once, and explains the sound", async ({ app: page }, info) => {
-  await page.goto("/#/lesson/a11-01/phrases");
+  await page.goto("/#/lesson/a11-01/phrases?all");
   const target = "Wir wohnen in Wien.";
   await script(page, [[{ at: 300, type: "final", text: "wir wohnen in Wein" }]]);
   const c = card(page, target);
@@ -37,7 +37,7 @@ test("a wrong attempt replays the sentence once, and explains the sound", async 
 });
 
 test("Listen → repeat plays each phrase, waits for the learner, and can be stopped", async ({ app: page }, info) => {
-  await page.goto("/#/lesson/a11-02/phrases");
+  await page.goto("/#/lesson/a11-02/phrases?all");
   await expect(page.locator(".phrase").first()).toBeVisible();
   const phrases = await page.locator(".phrase .ptext b").allTextContents();
   const btn = page.locator(".shadowbtn");
@@ -57,7 +57,7 @@ test("Listen → repeat plays each phrase, waits for the learner, and can be sto
 });
 
 test("tapping the mic during Listen → repeat stops the playlist cleanly", async ({ app: page }) => {
-  await page.goto("/#/lesson/a11-02/phrases");
+  await page.goto("/#/lesson/a11-02/phrases?all");
   await script(page, [[{ at: 300, type: "final", text: "Hallo ich heiße Karim" }]]);
   await page.locator(".shadowbtn").click();
   await expect(page.locator(".phrase.on")).toHaveCount(1);

@@ -28,7 +28,7 @@ test("New words: 'Got it' during the auto-play (normal, then slow) stops it for 
 });
 
 test("Lesson: 'Next' during Listen → repeat stops the whole sequence", async ({ app: page }) => {
-  await page.goto("/#/lesson/a11-02/phrases");
+  await page.goto("/#/lesson/a11-02/phrases?all");
   await page.locator(".actionbar button", { hasText: /Listen → repeat|استمع/ }).click();
   await expect.poll(() => sounding(page)).not.toBeNull();
   const before = (await audioLog(page)).length;
