@@ -8,6 +8,7 @@ import { recognitionSupported } from "../../services/speech/recognizer";
 import { useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ListenButtons } from "../../shared/ui/Say";
+import { Sentence } from "../../shared/ui/Sentence";
 import { RecordCompare, SpeakCheck } from "../speaking/SpeakCheck";
 
 export interface RepeatLine { de: string; tr: string; male?: boolean }
@@ -25,7 +26,7 @@ export function RepeatLines({ lines, onHeard, onDone, onClose }: { lines: Repeat
   return (
     <div className="card repeatlines">
       <p className="muted small">{t.repeatStep(i + 1, lines.length)}</p>
-      <p className="rl-de"><b lang="de" dir="ltr">{line.de}</b></p>
+      <p className="rl-de"><b lang="de" dir="ltr"><Sentence de={line.de} /></b></p>
       <p className="muted" dir="auto">{line.tr}</p>
       {/* speaker B has a male voice: play it with that voice, not the default one */}
       <div className="row gap wrap">

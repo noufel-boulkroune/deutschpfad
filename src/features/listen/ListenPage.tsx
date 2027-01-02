@@ -6,6 +6,8 @@
  * Dictation lines, 3 questions. Story: karaoke (sentence + word follow the audio), tap any word to hear
  * it and see its meaning, tap a sentence to hear it alone, 3 questions. Listening time is logged.
  */
+import { gloss as gloss$ } from "../../content/glossary";
+import { Sentence } from "../../shared/ui/Sentence";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RepeatLines } from "./RepeatLines";
 import { Link, Navigate, useParams } from "react-router";
@@ -136,7 +138,7 @@ function DialogueView({ data, onFinished }: { data: ListeningUnit; onFinished: (
             <span className="who">{d.names[l.speaker]}</span>
             {visible(i) ? (
               <span>
-                <b lang="de" dir="ltr">{l.de}</b>
+                <b lang="de" dir="ltr"><Sentence de={l.de} /></b>
                 {read && <small dir="auto">{l[lang] || l.en}</small>}
               </span>
             ) : (
@@ -247,7 +249,7 @@ function StoryView({ data, onFinished }: { data: ListeningUnit; onFinished: () =
     void audio.play(w); // ends the story playback (one sound at a time)
     const k = w.toLowerCase();
     const m = s.glossary[k] ?? s.glossary[k.replace(/['’]s$/, "")]; // geht's → geht
-    setGloss({ word: w, meaning: m ? L(m) : "" });
+    setGloss({ word: w, meaning: m ? L(m) : gloss$(w)?.[lang] ?? "" });
   };
 
   return (

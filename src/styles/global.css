@@ -133,6 +133,11 @@ body.in-lesson { padding-bottom: 110px; }
 .word .pl { position: absolute; bottom: 10px; inset-inline-end: 10px; width: 14px; height: 14px; color: var(--faint); }
 .playing { box-shadow: 0 0 0 3px var(--brand) !important; }
 .tip { display: flex; gap: var(--s2); align-items: center; }
+.gw { background: none; border: 0; border-bottom: 2px dotted var(--line-strong); border-radius: 0; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; }
+.gw.on { border-bottom-color: var(--brand); background: var(--brand-tint); }
+.glosspop { position: fixed; z-index: 70; transform: translate(-50%, -100%); width: max-content; max-width: min(300px, calc(100vw - 16px)); display: flex; flex-direction: column; align-items: center; gap: var(--s1); text-align: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s3) var(--s4); }
+.glosspop.below { transform: translate(-50%, 0); }
+.gp-de { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-lg); }
 .say-de { font-size: var(--fs-xl); text-align: center; margin: var(--s2) 0; }
 .say-tr { text-align: center; color: var(--muted); font-size: var(--fs-lg); margin: 0; }
 .saycard .speechout { margin-top: var(--s3); }

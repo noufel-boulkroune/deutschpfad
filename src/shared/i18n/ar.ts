@@ -368,6 +368,7 @@ export const ar: Messages = {
   },
   parts: { at: (i: number, n: number) => `الجزء ${i} من ${n} في هذا الدرس`, left: (n: number) => `الأجزاء المتبقية لإنهاء الدرس: ${n}`, count: (d: number, n: number) => `${d} من ${n} أجزاء` },
   dragHint: "اضغط على القطعة لإزالتها، أو اسحبها لتغيير مكانها.",
+  tapAWord: "اضغط على أي كلمة لتعرف معناها.",
   todayDone: { title: "أنهيت خطة اليوم", sub: "عمل رائع. عُد غدًا، أو تابِع إن أردت.", oneMore: "تابِع" },
   map: { count: (d: number, n: number) => `أنهيت ${d} من ${n}`,
     title: "أين أنا؟", listen: "استماع: حوار وقصة", practise: "تدرّب على هذه الحصة",

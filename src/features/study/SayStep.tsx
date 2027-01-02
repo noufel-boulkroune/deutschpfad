@@ -10,6 +10,7 @@ import { useKeys } from "../../shared/hooks/useKeys";
 import { useMeaning, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
 import { ProgressBar } from "../../shared/ui/Progress";
+import { Sentence } from "../../shared/ui/Sentence";
 import { useDevice } from "../../services/device";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { AudioTools } from "../exercises/AudioTools";
@@ -53,8 +54,9 @@ function SaySentence({ entry, i, n, onNext }: { entry: Entry; i: number; n: numb
       <p className="muted small center">{t.sayCount(i + 1, n)}{mic && !passed && tries < SAY_TRIES ? ` · ${t.sayTry(tries + 1, SAY_TRIES)}` : ""}</p>
       <ProgressBar slim value={(i + (canGo && mic ? 1 : 0)) / n} label={t.sayCount(i + 1, n)} />
       <div className="flashcard saycard">
-        <p className="say-de"><b lang="de" dir="ltr">{entry.de}</b></p>
+        <p className="say-de"><b lang="de" dir="ltr"><Sentence de={entry.de} /></b></p>
         <p className="say-tr" dir="auto">{meaning(entry)}</p>
+        <p className="muted small center">{t.tapAWord}</p>
         {mic && <SpeechResult speech={speech} />}
         {!speech.supported && <RecordCompare target={entry.de} />}
         {speech.supported && (

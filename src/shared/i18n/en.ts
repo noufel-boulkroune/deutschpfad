@@ -379,6 +379,7 @@ export const en = {
   },
   parts: { at: (i: number, n: number) => `Part ${i} of ${n} of this lesson`, left: (n: number) => n === 1 ? "1 part left to finish this lesson" : `${n} parts left to finish this lesson`, count: (d: number, n: number) => `${d} of ${n} parts` },
   dragHint: "Tap a tile to remove it, drag it to move it.",
+  tapAWord: "Tap a word to see what it means.",
   todayDone: { title: "Today done", sub: "Great work. Come back tomorrow, or keep going if you like.", oneMore: "Keep going" },
   map: { count: (d: number, n: number) => `${d} of ${n} done`,
     title: "Where am I?", listen: "Listen: dialogue + story", practise: "Practise this Stunde",

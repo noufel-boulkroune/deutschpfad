@@ -1,0 +1,402 @@
+# form|dictionary form (empty = same)|English|French|Arabic
+Abend|der Abend|evening|le soir|المساء
+abends||in the evening|le soir|مساءً
+aber||but|mais|لكن
+acht||eight|huit|ثمانية
+achtundzwanzig||twenty-eight|vingt-huit|ثمانية وعشرون
+achtzehn||eighteen|dix-huit|ثمانية عشر
+Adresse|die Adresse|address|l’adresse|العنوان
+Algerien||Algeria|l’Algérie|الجزائر (البلد)
+Algier||Algiers|Alger|مدينة الجزائر
+alles||everything|tout|كل شيء
+als||as (job: “als Lehrer”)|comme (métier : « als Lehrer »)|بصفة (في المهنة)
+alt||old (also used for age)|vieux (aussi pour l’âge)|كبير السن، عمره
+am|an dem|on the / at the (day, time)|le / au (jour, moment)|في (لليوم أو الوقت)
+an||at, on (also the end of verbs like “anfangen”)|à, sur (aussi la fin de verbes comme « anfangen »)|عند، على (وتأتي أيضًا نهاية بعض الأفعال)
+Apfel|der Apfel|apple|la pomme|التفاحة
+Äpfel|der Apfel|apples|les pommes|التفاح
+Arabisch||Arabic|l’arabe|العربية
+arbeite|arbeiten|(I) work|(je) travaille|أعمل
+arbeiten||to work|travailler|يعمل
+arbeitest|arbeiten|(you) work|(tu) travailles|تعمل
+arbeitet|arbeiten|works|travaille|يعمل
+Arbeitszimmer|das Arbeitszimmer|study (work room)|le bureau (pièce)|غرفة المكتب
+Ärztin|die Ärztin|doctor (woman)|la médecin|طبيبة
+auch||also, too|aussi|أيضًا
+auf||on, up (also the end of “aufstehen”)|sur (aussi la fin de « aufstehen »)|على (وتأتي أيضًا نهاية فعل النهوض)
+aufstehen||to get up|se lever|ينهض
+aus||from, out of|de, hors de|من
+Auto|das Auto|car|la voiture|السيارة
+Bad|das Bad|bathroom, bath|la salle de bains, le bain|الحمّام
+Badezimmer|das Badezimmer|bathroom|la salle de bains|الحمّام
+Bahnhof|der Bahnhof|train station|la gare|محطة القطار
+Balkon|der Balkon|balcony|le balcon|الشرفة
+Bananen|die Banane|bananas|les bananes|الموز
+Berlin||Berlin|Berlin|برلين
+Beruf|der Beruf|job, profession|le métier|المهنة
+beruflich||for work, as a job|professionnellement|مهنيًا
+beginnt|beginnen|starts, begins|commence|يبدأ
+bestellt|bestellen|orders / ordered|commande / commandé|يطلب
+bezahlen||to pay|payer|يدفع
+bin|sein|(I) am|(je) suis|أنا (أكون)
+bis||until, see you at|jusqu’à, à (plus tard)|حتى، إلى
+bisschen|ein bisschen|a little|un peu|قليلًا
+bist|sein|(you) are|(tu) es|أنت (تكون)
+bitte||please; also “you’re welcome”|s’il vous plaît ; aussi « de rien »|من فضلك؛ وأيضًا «عفوًا»
+brauche|brauchen|(I) need|(j’)ai besoin|أحتاج
+Bruder|der Bruder|brother|le frère|الأخ
+Brüder|der Bruder|brothers|les frères|الإخوة
+Buch|das Buch|book|le livre|الكتاب
+Bücher|das Buch|books|les livres|الكتب
+buchstabieren||to spell|épeler|يتهجّى
+Café|das Café|café|le café (lieu)|المقهى
+Constantine||Constantine (city)|Constantine|قسنطينة
+da||there; here (present)|là|هناك، موجود
+Dank|der Dank|thanks (“Vielen Dank”)|merci (« Vielen Dank »)|شكر (شكرًا جزيلًا)
+danke||thank you|merci|شكرًا
+dann||then|alors, ensuite|ثم، إذن
+das||the (neuter); that, this|le / la (neutre) ; ça|أداة التعريف للمحايد؛ هذا
+dein||your (to a friend)|ton (à un ami)|‎ـك (لصديق)
+deine|dein|your (feminine or plural)|ta, tes|‎ـك (للمؤنث أو الجمع)
+deiner|dein|(of / to) your|de ta, à ta|‎ـك
+dem|der / das|the (after mit, in, zu…)|le (après mit, in, zu…)|أداة التعريف (حالة الجر)
+den|der|the (masculine, as object)|le (complément)|أداة التعريف (المفعول المذكر)
+denn||then, so (makes a question friendlier)|donc (adoucit une question)|إذن (تلطّف السؤال)
+der||the (masculine)|le (masculin)|أداة التعريف (للمذكر)
+die||the (feminine and plural)|la, les|أداة التعريف (للمؤنث والجمع)
+Deutsch||German (language)|l’allemand|اللغة الألمانية
+Deutschland||Germany|l’Allemagne|ألمانيا
+dich|du|you (as object)|te, toi|‎ـك (مفعول)
+Dienstag|der Dienstag|Tuesday|mardi|الثلاثاء
+dir|du|to you, for you|à toi, te|لك
+drei||three|trois|ثلاثة
+dreißig||thirty|trente|ثلاثون
+dritte||third|troisième|الثالث
+du||you (to a friend)|tu|أنت (لصديق)
+dunkel||dark|sombre|مظلم
+ein||a, one|un|أداة النكرة، واحد
+eine|ein|a (feminine)|une|أداة النكرة (للمؤنث)
+einen|ein|a (masculine, as object)|un (complément)|أداة النكرة (مفعول مذكر)
+einer|ein|one; of a|un, une|واحد
+einmal||once, one time|une fois|مرة واحدة
+elf||eleven|onze|أحد عشر
+Eltern|die Eltern|parents|les parents|الوالدان
+Englisch||English|l’anglais|الإنجليزية
+Entschuldigung|die Entschuldigung|excuse me, sorry|pardon, excusez-moi|عذرًا، آسف
+Entwickler|der Entwickler|developer|le développeur|مطوّر
+er||he|il|هو
+Erdgeschoss|das Erdgeschoss|ground floor|le rez-de-chaussée|الطابق الأرضي
+es||it (“es gibt” = there is)|il, ce (« es gibt » = il y a)|هو/هي لغير العاقل («es gibt» = يوجد)
+essen||to eat|manger|يأكل
+Essen|das Essen|food, meal|la nourriture, le repas|الطعام
+etwas||something; a bit|quelque chose ; un peu|شيء ما؛ قليلًا
+Euro|der Euro|euro|l’euro|يورو
+Familie|die Familie|family|la famille|العائلة
+Familienname|der Familienname|surname|le nom de famille|اللقب
+fängt|anfangen|starts (“fängt … an”)|commence (« fängt … an »)|يبدأ
+Fenster|das Fenster|window|la fenêtre|النافذة
+fern|fernsehen|end of “fernsehen” = to watch TV|fin de « fernsehen » = regarder la télé|جزء من فعل «fernsehen» = يشاهد التلفاز
+Fisch|der Fisch|fish|le poisson|السمك
+Flasche|die Flasche|bottle|la bouteille|القارورة
+Fleisch|das Fleisch|meat|la viande|اللحم
+Formular|das Formular|form (to fill in)|le formulaire|استمارة
+Fotografieren|fotografieren|taking photos|la photographie|التصوير
+Frage|die Frage|question|la question|السؤال
+Frankreich||France|la France|فرنسا
+Französisch||French|le français|الفرنسية
+Frau|die Frau|woman, Mrs, wife|la femme, madame|امرأة، السيدة، زوجة
+Freitag|der Freitag|Friday|vendredi|الجمعة
+Freizeit|die Freizeit|free time|les loisirs|وقت الفراغ
+Freund|der Freund|friend|l’ami|الصديق
+freut|freuen|pleases (“Freut mich” = nice to meet you)|réjouit (« Freut mich » = enchanté)|يُسعد («Freut mich» = تشرفنا)
+frühstücke|frühstücken|(I) have breakfast|(je) prends le petit-déjeuner|أتناول الفطور
+fünf||five|cinq|خمسة
+fünfundzwanzig||twenty-five|vingt-cinq|خمسة وعشرون
+fünfzehn||fifteen|quinze|خمسة عشر
+Fußball|der Fußball|football|le football|كرة القدم
+geboren||born|né|مولود
+Geburtstag|der Geburtstag|birthday|l’anniversaire|عيد الميلاد
+gehe|gehen|(I) go|(je) vais|أذهب
+gehen||to go|aller|يذهب
+geht|gehen|goes (“Wie geht’s?” = how are you?)|va (« Wie geht’s ? » = comment ça va ?)|يذهب («Wie geht’s?» = كيف حالك؟)
+gemütlich||cosy, comfortable|confortable, douillet|مريح ودافئ
+geradeaus||straight ahead|tout droit|إلى الأمام مباشرة
+gern||gladly (with a verb: like doing)|volontiers (avec un verbe : aimer faire)|بكل سرور (مع الفعل: يحب أن يفعل)
+Geschwister|die Geschwister|brothers and sisters|les frères et sœurs|الإخوة والأخوات
+getrennt||separately (pay)|séparément (payer)|كلٌّ على حدة
+gibt|geben|gives (“es gibt” = there is)|donne (« es gibt » = il y a)|يعطي («es gibt» = يوجد)
+Glas|das Glas|glass|le verre|كأس زجاجية
+groß||big, tall|grand|كبير، طويل
+gut||good, well|bon, bien|جيد
+Guten|gut|good (in greetings)|bon (salutations)|طيّب (في التحية)
+habe|haben|(I) have|(j’)ai|لديّ
+haben||to have|avoir|يملك
+hast|haben|(you) have|(tu) as|لديك
+hat|haben|has|a|لديه
+hätte|haben|would have (“Ich hätte gern” = I’d like)|aurais (« Ich hätte gern » = je voudrais)|أودّ («Ich hätte gern» = أريد من فضلك)
+Hähnchen|das Hähnchen|chicken (food)|le poulet|الدجاج
+halb||half (“halb drei” = half past two)|demi (« halb drei » = deux heures et demie)|نصف («halb drei» = الثانية والنصف)
+Hallo||hello|salut, bonjour|مرحبًا
+Handy|das Handy|mobile phone|le portable|الهاتف المحمول
+Haus|das Haus|house|la maison|المنزل
+Haustür|die Haustür|front door|la porte d’entrée|باب المنزل
+heiß||hot|chaud|ساخن
+heiße|heißen|(I) am called|(je) m’appelle|اسمي
+heißen||to be called|s’appeler|يُسمّى
+heißt|heißen|is called; means|s’appelle ; signifie|يُسمّى؛ يعني
+helfen||to help|aider|يساعد
+hell||bright, light|clair|مضيء، فاتح
+Herr|der Herr|Mr, gentleman|monsieur|السيد
+heute||today|aujourd’hui|اليوم
+Hobby|das Hobby|hobby|le loisir|هواية
+Hobbys|das Hobby|hobbies|les loisirs|الهوايات
+Hör|hören|listen!|écoute !|اسمع!
+hört|hören|hears, listens|entend, écoute|يسمع
+Hund|der Hund|dog|le chien|الكلب
+hundert||hundred|cent|مئة
+Hunger|der Hunger|hunger (“Ich habe Hunger” = I’m hungry)|la faim (« Ich habe Hunger » = j’ai faim)|الجوع («Ich habe Hunger» = أنا جائع)
+ich||I|je|أنا
+ihn|er|him, it (as object)|le, lui|‎ـه (مفعول)
+Ihnen|Sie|to you (formal)|à vous|لكم (بصيغة الاحترام)
+ihr||you (several friends); her|vous (plusieurs amis) ; son (à elle)|أنتم؛ ‎ـها
+Ihre|Ihr|your (formal); her|votre ; sa (à elle)|‎ـكم (احترامًا)؛ ‎ـها
+im|in dem|in the|dans le|في الـ
+in||in, into|dans, en|في
+Ingenieur|der Ingenieur|engineer|l’ingénieur|مهندس
+Ingenieurin|die Ingenieurin|engineer (woman)|l’ingénieure|مهندسة
+ins|in das|into the|dans le (vers)|إلى داخل الـ
+ist|sein|is|est|يكون (هو)
+Italien||Italy|l’Italie|إيطاليا
+Italienisch||Italian|l’italien|الإيطالية
+ja||yes|oui|نعم
+Jahre|das Jahr|years|les ans, les années|سنوات
+Juni|der Juni|June|juin|جوان (يونيو)
+Kaffee|der Kaffee|coffee|le café (boisson)|القهوة
+Kaffeetasse|die Kaffeetasse|coffee cup|la tasse à café|فنجان القهوة
+kann|können|can|peux, peut|أستطيع / يستطيع
+Kannst|können|can you…?|peux-tu… ?|هل تستطيع…؟
+Können|können|can (formal: can you…?)|pouvez-vous… ?|هل يمكنكم…؟
+Käse|der Käse|cheese|le fromage|الجبن
+kaufe|kaufen|(I) buy|(j’)achète|أشتري
+kein||no, not a|pas de, aucun|ليس (أي)
+keine|kein|no (feminine or plural)|pas de|لا (للمؤنث والجمع)
+keinen|kein|no (masculine, as object)|pas de|لا (للمفعول المذكر)
+Keller|der Keller|cellar|la cave|القبو
+Kellner|der Kellner|waiter|le serveur|النادل
+Kennst|kennen|do you know…?|connais-tu… ?|هل تعرف…؟
+Kilo|das Kilo|kilo|le kilo|كيلوغرام
+Kind|das Kind|child|l’enfant|الطفل
+Kinder|das Kind|children|les enfants|الأطفال
+Kinderzimmer|das Kinderzimmer|children’s room|la chambre d’enfant|غرفة الأطفال
+Kino|das Kino|cinema|le cinéma|السينما
+klein||small|petit|صغير
+Koch|der Koch|cook|le cuisinier|الطباخ
+koche|kochen|(I) cook|(je) cuisine|أطبخ
+Köln||Cologne|Cologne|كولونيا (مدينة)
+komm|kommen|come|viens|تعال
+komme|kommen|(I) come|(je) viens|آتي
+kommen||to come|venir|يأتي
+kommst|kommen|(you) come|(tu) viens|تأتي
+kommt|kommen|comes|vient|يأتي
+kosten||to cost|coûter|يكلّف
+kostet|kosten|costs|coûte|يكلّف
+krank||ill, sick|malade|مريض
+Küche|die Küche|kitchen|la cuisine|المطبخ
+Kuchen|der Kuchen|cake|le gâteau|الكعكة
+Kurs|der Kurs|course|le cours|الدورة
+Lampe|die Lampe|lamp|la lampe|المصباح
+Lampen|die Lampe|lamps|les lampes|المصابيح
+Land|das Land|country|le pays|البلد
+langsam||slow, slowly|lent, lentement|ببطء
+lebe|leben|(I) live|(je) vis|أعيش
+ledig||single (not married)|célibataire|أعزب
+Lehrerin|die Lehrerin|teacher (woman)|l’enseignante|معلّمة
+leider||unfortunately|malheureusement|للأسف
+lerne|lernen|(I) learn|(j’)apprends|أتعلّم
+lernen||to learn|apprendre|يتعلّم
+Lernst|lernen|are you learning…?|apprends-tu… ?|هل تتعلّم…؟
+lernt|lernen|learns|apprend|يتعلّم
+lese|lesen|(I) read|(je) lis|أقرأ
+Lies|lesen|read!|lis !|اقرأ!
+links||left|à gauche|على اليسار
+Mach|machen|do!, make!|fais !|افعل!
+machen||to do, to make|faire|يفعل، يصنع
+machst|machen|(you) do|(tu) fais|تفعل
+macht|machen|does, makes (price: comes to)|fait (prix : ça fait)|يفعل (في السعر: المجموع)
+mag|mögen|like|aime|أحب
+man||one, people (“Wie schreibt man…?”)|on|المرء (صيغة عامة)
+Mann|der Mann|man, husband|l’homme, le mari|رجل، زوج
+März|der März|March|mars|مارس
+Mechaniker|der Mechaniker|mechanic|le mécanicien|ميكانيكي
+mein||my|mon|‎ـي (ملكي)
+meine|mein|my (feminine or plural)|ma, mes|‎ـي (للمؤنث والجمع)
+meiner|mein|(of / to) my|de ma, à ma|‎ـي
+mich|ich|me|me, moi|‎ـني
+Milch|die Milch|milk|le lait|الحليب
+mir|ich|to me, for me|à moi, me|لي
+mit||with|avec|مع
+möchte|möchten|would like|voudrais|أودّ
+möchten||would like to|vouloir (poliment)|يودّ
+Möchtest|möchten|would you like…?|voudrais-tu… ?|هل تودّ…؟
+modern||modern|moderne|عصري
+Montag|der Montag|Monday|lundi|الاثنين
+morgen||tomorrow|demain|غدًا
+Morgen|der Morgen|morning|le matin|الصباح
+müde||tired|fatigué|متعب
+Musik|die Musik|music|la musique|الموسيقى
+muss|müssen|must, have to|dois, doit|يجب أن
+müssen||to have to|devoir|يجب
+Mutter|die Mutter|mother|la mère|الأم
+nach||to (a city or country); after|à, vers ; après|إلى (مدينة أو بلد)؛ بعد
+Nachmittag|der Nachmittag|afternoon|l’après-midi|بعد الظهر
+Nachspeise|die Nachspeise|dessert|le dessert|التحلية
+Name|der Name|name|le nom|الاسم
+nehme|nehmen|(I) take|(je) prends|آخذ
+nein||no|non|لا
+nett||nice, kind|gentil|لطيف
+neu||new|nouveau|جديد
+nicht||not|ne… pas|لا، ليس
+noch||still; also, more|encore|لا يزال؛ أيضًا
+null||zero|zéro|صفر
+Nummer|die Nummer|number|le numéro|الرقم
+oder||or|ou|أو
+ohne||without|sans|بدون
+Oma|die Oma|grandma|mamie|الجدة
+Oran||Oran (city)|Oran|وهران
+Orangensaft|der Orangensaft|orange juice|le jus d’orange|عصير البرتقال
+Pommes|die Pommes|chips, fries|les frites|البطاطا المقلية
+Quadratmeter|der Quadratmeter|square metre|le mètre carré|متر مربع
+räume|aufräumen|(I) tidy (“räume … auf”)|(je) range (« räume … auf »)|أرتّب
+Rechnung|die Rechnung|bill|l’addition, la facture|الفاتورة
+rechts||right (side)|à droite|على اليمين
+Regenschirm|der Regenschirm|umbrella|le parapluie|المظلة
+Reisen|reisen|travelling|les voyages|السفر
+reist|reisen|travels|voyage|يسافر
+Restaurant|das Restaurant|restaurant|le restaurant|المطعم
+rot||red|rouge|أحمر
+rufe|anrufen|(I) call (“rufe … an” = phone)|(j’)appelle (« rufe … an » = téléphoner)|أتصل
+ruhig||quiet|calme|هادئ
+s|es|short for “es” (geht’s = geht es)|abréviation de « es » (geht’s = geht es)|اختصار «es»
+Salat|der Salat|salad|la salade|السلطة
+Samstag|der Samstag|Saturday|samedi|السبت
+satt||full (not hungry)|rassasié|شبعان
+schlafen||to sleep|dormir|ينام
+schläft|schlafen|sleeps|dort|ينام
+Schlafzimmer|das Schlafzimmer|bedroom|la chambre à coucher|غرفة النوم
+Schlüssel|der Schlüssel|key|la clé|المفتاح
+schmecken||to taste (good)|avoir (bon) goût|يكون مذاقه
+schmeckt|schmecken|tastes (“Schmeckt’s?” = is it good?)|a bon goût (« Schmeckt’s ? » = c’est bon ?)|مذاقه («Schmeckt’s?» = هل هو لذيذ؟)
+schön||nice, beautiful|beau, joli|جميل
+schreibt|schreiben|writes (“Wie schreibt man das?” = how do you spell it?)|écrit (« Wie schreibt man das ? » = comment ça s’écrit ?)|يكتب
+Schwester|die Schwester|sister|la sœur|الأخت
+schwimmen||to swim|nager|يسبح
+sechzig||sixty|soixante|ستون
+sehe|sehen|(I) see, watch|(je) vois, regarde|أرى، أشاهد
+sehr||very|très|جدًا
+Sei|sein|be…! (“Sei still”)|sois… !|كن…!
+Seid|sein|are you (plural)…?; be!|êtes-vous… ? ; soyez !|هل أنتم…؟ كونوا!
+Setzen|setzen|“Setzen Sie sich” = sit down|« Setzen Sie sich » = asseyez-vous|«Setzen Sie sich» = تفضلوا بالجلوس
+sich||yourself, himself, herself|se|نفسه
+Sie||you (formal); at the start it can also mean she / they|vous ; en début de phrase aussi elle / ils|حضرتكم؛ وفي بداية الجملة قد تعني هي / هم
+sie||she; they|elle ; ils|هي؛ هم
+sieben||seven|sept|سبعة
+sieht|sehen|sees, looks|voit, regarde|يرى
+sind|sein|are (we, they, you formal)|sommes, sont, êtes|نكون / يكونون
+so||so, like this|comme ça, si|هكذا
+Sofa|das Sofa|sofa|le canapé|الأريكة
+Sohn|der Sohn|son|le fils|الابن
+Sommer|der Sommer|summer|l’été|الصيف
+Sonst||otherwise (“Sonst noch etwas?” = anything else?)|sinon (« Sonst noch etwas ? » = et avec ça ?)|غير ذلك («Sonst noch etwas?» = هل من شيء آخر؟)
+Spanisch||Spanish|l’espagnol|الإسبانية
+spät||late (“Wie spät ist es?” = what time is it?)|tard (« Wie spät ist es ? » = quelle heure est-il ?)|متأخر («Wie spät ist es?» = كم الساعة؟)
+Speisekarte|die Speisekarte|menu|la carte (menu)|قائمة الطعام
+spiele|spielen|(I) play|(je) joue|ألعب
+spielst|spielen|(you) play|(tu) joues|تلعب
+spielt|spielen|plays|joue|يلعب
+Sprachen|die Sprache|languages|les langues|اللغات
+spreche|sprechen|(I) speak|(je) parle|أتكلم
+sprechen||to speak|parler|يتكلم
+Sprich|sprechen|speak!|parle !|تكلّم!
+sprichst|sprechen|(you) speak|(tu) parles|تتكلم
+spricht|sprechen|speaks|parle|يتكلم
+Stadt|die Stadt|city, town|la ville|المدينة
+stehe|stehen|(I) stand (“stehe … auf” = get up)|(je) suis debout (« stehe … auf » = je me lève)|أقف («stehe … auf» = أنهض)
+stehst|stehen|(you) stand / get up|(tu) te lèves|تقف / تنهض
+steht|stehen|stands, is (written)|est debout, est (écrit)|يقف، مكتوب
+Stift|der Stift|pen|le stylo|القلم
+Stimmt|stimmen|that’s right|c’est juste|صحيح
+Straße|die Straße|street|la rue|الشارع
+Student|der Student|student|l’étudiant|طالب
+Studentin|die Studentin|student (woman)|l’étudiante|طالبة
+Studenten|der Student|students|les étudiants|الطلاب
+Stühle|der Stuhl|chairs|les chaises|الكراسي
+suche|suchen|(I) look for|(je) cherche|أبحث عن
+Suppe|die Suppe|soup|la soupe|الحساء
+Tag|der Tag|day (“Guten Tag” = hello)|le jour (« Guten Tag » = bonjour)|اليوم («Guten Tag» = طاب يومك)
+Tamazight||Tamazight (Berber)|le tamazight|الأمازيغية
+tanze|tanzen|(I) dance|(je) danse|أرقص
+tanzt|tanzen|dances|danse|يرقص
+Tasche|die Tasche|bag|le sac|الحقيبة
+Tee|der Tee|tea|le thé|الشاي
+Telefonnummer|die Telefonnummer|phone number|le numéro de téléphone|رقم الهاتف
+teuer||expensive|cher|غالٍ
+Text|der Text|text|le texte|النص
+Tisch|der Tisch|table|la table|الطاولة
+Tlemcen||Tlemcen (city)|Tlemcen|تلمسان
+Tochter|die Tochter|daughter|la fille|البنت (الابنة)
+Toilette|die Toilette|toilet|les toilettes|المرحاض
+Tomaten|die Tomate|tomatoes|les tomates|الطماطم
+trinke|trinken|(I) drink|(je) bois|أشرب
+trinken||to drink|boire|يشرب
+Trinkst|trinken|do you drink…?|bois-tu… ?|هل تشرب…؟
+trinkt|trinken|drinks|boit|يشرب
+Tschüss||bye|salut, au revoir|مع السلامة
+Tunesien||Tunisia|la Tunisie|تونس
+Türkei|die Türkei|Turkey|la Turquie|تركيا
+Uhr|die Uhr|o’clock; clock|heure ; horloge|الساعة
+um||at (a time)|à (une heure)|في (الساعة كذا)
+und||and|et|و
+Vater|der Vater|father|le père|الأب
+verheiratet||married|marié|متزوج
+verstehe|verstehen|(I) understand|(je) comprends|أفهم
+Vetter|der Vetter|cousin (man)|le cousin|ابن العم أو الخال
+viel||much, a lot|beaucoup|كثير
+viele|viel|many|beaucoup de|كثير من
+Vielen|viel|many (“Vielen Dank” = thank you very much)|beaucoup (« Vielen Dank » = merci beaucoup)|جزيل («Vielen Dank» = شكرًا جزيلًا)
+vier||four|quatre|أربعة
+Viertel|das Viertel|quarter|le quart|ربع
+vierzehn||fourteen|quatorze|أربعة عشر
+von||from, of|de|من
+vor||before, to (time); in front of|avant, moins (heure) ; devant|قبل (وفي الوقت: إلا)؛ أمام
+Vorname|der Vorname|first name|le prénom|الاسم الأول
+Wann||when|quand|متى
+was||what|que, quoi|ماذا
+Wasser|das Wasser|water|l’eau|الماء
+Welche|welch-|which (feminine or plural)|quelle, quels|أيّ
+Welcher|welch-|which (masculine)|quel|أيّ
+wer||who|qui|مَن
+wie||how; like|comment ; comme|كيف؛ مثل
+Wien||Vienna|Vienne|فيينا
+will|wollen|want|veux, veut|أريد / يريد
+Willst|wollen|do you want…?|veux-tu… ?|هل تريد…؟
+wir||we|nous|نحن
+wo||where|où|أين
+Wochenende|das Wochenende|weekend|le week-end|عطلة نهاية الأسبوع
+Woher||where from|d’où|من أين
+wohne|wohnen|(I) live (in a place)|(j’)habite|أسكن
+wohnen||to live (in a place)|habiter|يسكن
+wohnst|wohnen|(you) live|(tu) habites|تسكن
+wohnt|wohnen|lives|habite|يسكن
+Wohnung|die Wohnung|flat, apartment|l’appartement|الشقة
+Wohnzimmer|das Wohnzimmer|living room|le salon|غرفة الجلوس
+Zahlen|die Zahl|numbers; “zahlen” also means to pay|les nombres ; « zahlen » = payer|الأرقام؛ و«zahlen» تعني يدفع
+zehnten|zehn-|tenth|dixième|العاشر
+Zeit|die Zeit|time|le temps|الوقت
+Zimmer|das Zimmer|room|la pièce, la chambre|الغرفة
+zu||to; too (too much)|à, vers ; trop|إلى؛ أكثر من اللازم
+Zucker|der Zucker|sugar|le sucre|السكر
+Zusammen||together (pay)|ensemble (payer)|معًا
+zwanzig||twenty|vingt|عشرون
+zwei||two|deux|اثنان
+zweiundzwanzig||twenty-two|vingt-deux|اثنان وعشرون
+zwölf||twelve|douze|اثنا عشر

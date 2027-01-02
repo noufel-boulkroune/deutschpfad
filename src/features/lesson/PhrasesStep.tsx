@@ -6,6 +6,7 @@ import { targetWords } from "../../domain/speech";
 import { audio } from "../../services/audio";
 import { useMeaning, useT } from "../../shared/i18n";
 import { Icon } from "../../shared/ui/Icon";
+import { Sentence } from "../../shared/ui/Sentence";
 import { ListenButtons } from "../../shared/ui/Say";
 import { ActionBar, BarRow } from "../exercises/ActionBar";
 import { SpeakCheck } from "../speaking/SpeakCheck";
@@ -55,7 +56,7 @@ export function PhrasesStep({ lesson, nextHref, phrases = lesson.phrases, onNext
           return (
             <div className={`phrase ${on ? "on" : ""}`} key={p.de} ref={(el) => { cards.current[i] = el; }}>
               {on && <span className={`shadowtag ${shadow!.phase}`}>{shadow!.phase === "play" ? t.listenNow : t.yourTurn}</span>}
-              <div className="ptext"><b lang="de" dir="ltr">{p.de}</b><span>{meaning(p)}</span></div>
+              <div className="ptext"><b lang="de" dir="ltr"><Sentence de={p.de} /></b><span>{meaning(p)}</span></div>
               <div className="pbtns">
                 <ListenButtons text={p.de} />
                 <ExplainButton target={{ kind: "entry", entry: p }} lessonId={lesson.id} compact />
